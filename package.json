@@ -1,0 +1,52 @@
+{
+  "name": "@arr2019/web-components",
+  "version": "0.0.10",
+  "main": "index.js",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "dev": "npm run build:icons && vite",
+    "build": "npm run build:icons && vite build",
+    "build:icons": "node build-assets.icon-font.js",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "storybook": "npm run build:icons && storybook dev -p 9001 --disable-telemetry --no-open",
+    "build-storybook": "npm run build:icons && storybook build"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components",
+  "dependencies": {
+    "@arr2019/colorful": "0.0.6",
+    "a11y-key-conjurer": "1.1.2"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "^4.1.3",
+    "@eslint/js": "9.39.1",
+    "@storybook/addon-a11y": "^10.1.2",
+    "@storybook/addon-docs": "^10.1.2",
+    "@storybook/web-components-vite": "^10.1.2",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.4",
+    "eslint-plugin-storybook": "^10.1.2",
+    "globals": "16.5.0",
+    "lit": "^3.3.1",
+    "sass": "^1.94.2",
+    "storybook": "^10.1.2",
+    "svg-font-conjurer": "1.3.0",
+    "svgo": "^4.0.0",
+    "vite": "^7.2.6"
+  }
+}

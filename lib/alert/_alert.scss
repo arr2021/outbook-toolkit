@@ -1,0 +1,57 @@
+@use '../_scss/measures';
+@use '@arr2019/colorful/palettes-oklch' as colors;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+
+  outbook-alert {
+    --alert--font-size: #{$-baseline * 2.5};
+    --alert--line-height: #{$-baseline * 4};
+    --alert--icon-size: #{$-baseline * 4};
+    --alert--color: light-dark(#{colors.$neutral_900}, #{colors.$neutral_200});
+
+    &[type="info"] {
+      --alert--color: light-dark(#{colors.$sky_900}, #{colors.$sky_200});
+    }
+
+    &[type="success"] {
+      --alert--color: light-dark(#{colors.$green_900}, #{colors.$green_200});
+    }
+
+    &[type="error"] {
+      --alert--color: light-dark(#{colors.$red_900}, #{colors.$red_200});
+    }
+
+    &[type="warning"] {
+      --alert--color: light-dark(#{colors.$amber_900}, #{colors.$amber_200});
+    }
+
+    &[size="small"] {
+      --alert--font-size: #{$-baseline * 2};
+      --alert--line-height: #{$-baseline * 3};
+      --alert--icon-size: #{$-baseline * 3};
+    }
+
+    .alert {
+      display: flex;
+    }
+
+    .alert__icon {
+      width: var(--alert--icon-size);
+      height: var(--alert--icon-size);
+      margin-right: #{$-baseline};
+    }
+
+    .alert__text {
+      font-size: var(--alert--font-size);
+      line-height: var(--alert--line-height);
+      margin: 0;
+    }
+
+    .alert__icon,
+    .alert__text {
+      color: var(--alert--color);
+    }
+  }
+}
