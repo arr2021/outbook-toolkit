@@ -4,10 +4,15 @@
 @use '../lib/button-default/button-default';
 @use '../lib/file-extension/file-extension';
 @use '../lib/icon/icon';
+@use '../lib/input-text/input-text';
 
 @use './scss/icons/variables-webicon';
 @use './scss/icons/unicode';
 @use './scss/icons/list-webicon';
+
+* {
+  box-sizing: border-box;
+}
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -124,6 +129,7 @@ button:focus-visible {
 @include button-default.style();
 @include file-extension.style();
 @include icon.style();
+@include input-text.style();
 
 @font-face {
   font-family: 'webicon';

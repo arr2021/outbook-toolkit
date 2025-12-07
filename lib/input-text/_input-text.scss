@@ -1,0 +1,108 @@
+@use '@arr2019/colorful/palettes-oklch' as colors;
+@use '../_scss/measures';
+//@use '../../scss/base/outline';
+
+$-baseline: measures.$baseline;
+$input-padding: $-baseline * 2;
+
+@mixin style() {
+  .input {
+    --input-input-padding-left: #{$input-padding};
+    --input-input-padding-right: #{$input-padding};
+    --input-input-border-color: #{colors.$gray_400};
+    --input-input-bg-color: #{colors.$gray_100};
+    --input-input-text-color: #{colors.$gray_700};
+    .is-dark & {
+      --input-input-border-color: #{colors.$gray_400};
+      --input-input-bg-color: #{colors.$gray_600};
+      --input-input-text-color: #{colors.$white};
+    }
+    &.input--icon {
+      --input-input-padding-left: #{$-baseline * 7};
+    }
+    &.input--password {
+      --input-input-padding-right: #{$-baseline * 7};
+    }
+    &.input--invalid {
+      --input-input-border-color: #{colors.$red_400};
+      --input-input-bg-color: #{colors.$red_100};
+      --input-input-text-color: #{colors.$red_800};
+    }
+  }
+
+  .input {
+    padding-left: #{$-baseline * 0.25};
+    padding-right: #{$-baseline * 0.25};
+  }
+
+  .input__main {
+    position: relative;
+  }
+
+  .input__label,
+  .input__label-text {
+    display: block;
+  }
+
+  .input__label-text {
+    font-size: $-baseline * 2.5;
+    margin-bottom: $-baseline;
+  }
+
+  .input__inner,
+  .input__input {
+    width: 100%;
+  }
+
+  .input__inner {
+    display: block;
+    position: relative;
+  }
+
+  .input__input {
+    border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
+    border-style: solid;
+    border-color: var(--input-input-border-color);
+    border-width: 0 0 1px 0;
+    color: var(--input-input-text-color);
+    background-color: var(--input-input-bg-color);
+    padding: #{$input-padding - 0.1rem} var(--input-input-padding-right) #{$input-padding} var(--input-input-padding-left);
+    font-size: $-baseline * 2.5;
+    line-height: #{$-baseline * 3.5};
+    &:focus-visible {
+      //@include outline.outside();
+    }
+    &::-ms-reveal {
+      display: none;
+    }
+  }
+
+  .input__icon {
+    color: var(--input-input-text-color);
+    left: $input-padding;
+    font-size: $-baseline * 2.5;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .input__toggle-password-visibility-icon {
+    font-size: #{$-baseline * 4};
+    color: var(--input-input-text-color);
+  }
+
+  .input__toggle-password-visibility {
+    display: block;
+    position: absolute;
+    right: $input-padding;
+    bottom: #{$-baseline * 3.875};
+    transform: translateY(50%);
+    width: #{$-baseline * 4};
+    height: #{$-baseline * 4};
+  }
+
+  .input__error {
+    padding-left: #{$-baseline * 1.75};
+    margin-top: #{$-baseline}
+  }
+}
