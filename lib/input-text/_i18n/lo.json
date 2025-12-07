@@ -2,5 +2,8 @@
   "password": {
     "invisible": "ສະແດງລະຫັດຜ່ານ",
     "visible": "ເຊື່ອງລະຫັດຜ່ານ"
+  },
+  "validation": {
+    "fieldMandatory": "ຊ່ອງຂໍ້ມູນຈໍາເປັນ"
   }
 }

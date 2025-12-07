@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Показати пароль",
     "visible": "Сховати пароль"
+  },
+  "validation": {
+    "fieldMandatory": "Обов'язкове поле"
   }
 }

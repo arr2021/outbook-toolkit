@@ -2,5 +2,8 @@
   "password": {
     "invisible": "បង្ហាញពាក្យសម្ងាត់",
     "visible": "លាក់ពាក្យសម្ងាត់"
+  },
+  "validation": {
+    "fieldMandatory": "វាលចាំបាច់"
   }
 }

@@ -2,5 +2,8 @@
   "password": {
     "invisible": "نمایش گذرواژه",
     "visible": "پنهان کردن گذرواژه"
+  },
+  "validation": {
+    "fieldMandatory": "فیلد الزامی است"
   }
 }

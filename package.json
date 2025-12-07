@@ -29,7 +29,8 @@
   "description": "Web components",
   "dependencies": {
     "@arr2019/colorful": "0.0.6",
-    "a11y-key-conjurer": "1.1.2"
+    "a11y-key-conjurer": "1.1.2",
+    "uuid": "13.0.0"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^4.1.3",

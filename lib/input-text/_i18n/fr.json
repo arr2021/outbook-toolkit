@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Afficher le mot de passe",
     "visible": "Masquer le mot de passe"
+  },
+  "validation": {
+    "fieldMandatory": "Champ obligatoire"
   }
 }

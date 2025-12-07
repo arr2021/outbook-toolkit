@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Näytä salasana",
     "visible": "Piilota salasana"
+  },
+  "validation": {
+    "fieldMandatory": "Kenttä pakollinen"
   }
 }

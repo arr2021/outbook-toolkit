@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Amosar o contrasinal",
     "visible": "Ocultar o contrasinal"
+  },
+  "validation": {
+    "fieldMandatory": "Campo obrigatorio"
   }
 }

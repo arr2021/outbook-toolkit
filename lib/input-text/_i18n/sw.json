@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Onyesha nenosiri",
     "visible": "Ficha nenosiri"
+  },
+  "validation": {
+    "fieldMandatory": "Sehemu ya lazima"
   }
 }

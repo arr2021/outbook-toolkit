@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Mostra la contrasenya",
     "visible": "Amaga la contrasenya"
+  },
+  "validation": {
+    "fieldMandatory": "Camp obligatori"
   }
 }

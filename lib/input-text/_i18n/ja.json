@@ -2,5 +2,8 @@
   "password": {
     "invisible": "パスワードを表示",
     "visible": "パスワードを非表示"
+  },
+  "validation": {
+    "fieldMandatory": "必須項目"
   }
 }

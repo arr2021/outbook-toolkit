@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Mostra password",
     "visible": "Nascondi password"
+  },
+  "validation": {
+    "fieldMandatory": "Campo obbligatorio"
   }
 }

@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Εμφάνιση κωδικού πρόσβασης",
     "visible": "Απόκρυψη κωδικού πρόσβασης"
+  },
+  "validation": {
+    "fieldMandatory": "Υποχρεωτικό πεδίο"
   }
 }

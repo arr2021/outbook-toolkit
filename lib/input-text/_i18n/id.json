@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Tampilkan kata sandi",
     "visible": "Sembunyikan kata sandi"
+  },
+  "validation": {
+    "fieldMandatory": "Bidang wajib diisi"
   }
 }

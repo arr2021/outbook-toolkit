@@ -2,5 +2,8 @@
   "password": {
     "invisible": "Vis passord",
     "visible": "Skjul passord"
+  },
+  "validation": {
+    "fieldMandatory": "Felt påkrevd"
   }
 }
