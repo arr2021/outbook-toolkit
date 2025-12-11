@@ -4,6 +4,7 @@
     "visible": "Versteek wagwoord"
   },
   "validation": {
-    "fieldMandatory": "Veld verpligtend"
+    "fieldMandatory": "Veld verpligtend",
+    "invalidEmail": "Ongeldige e-posformaat"
   }
 }

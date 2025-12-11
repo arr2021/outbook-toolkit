@@ -4,6 +4,7 @@
     "visible": "Ezkutatu pasahitza"
   },
   "validation": {
-    "fieldMandatory": "Eremu nahitaezkoa"
+    "fieldMandatory": "Eremu nahitaezkoa",
+    "invalidEmail": "Posta elektroniko formatu baliogabea"
   }
 }

@@ -4,6 +4,7 @@
     "visible": "パスワードを非表示"
   },
   "validation": {
-    "fieldMandatory": "必須項目"
+    "fieldMandatory": "必須項目",
+    "invalidEmail": "無効なメール形式"
   }
 }

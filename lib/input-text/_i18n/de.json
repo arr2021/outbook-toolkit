@@ -4,6 +4,7 @@
     "visible": "Passwort ausblenden"
   },
   "validation": {
-    "fieldMandatory": "Feld erforderlich"
+    "fieldMandatory": "Feld erforderlich",
+    "invalidEmail": "Ungültiges E-Mail-Format"
   }
 }

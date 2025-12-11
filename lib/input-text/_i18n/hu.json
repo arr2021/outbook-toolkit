@@ -4,6 +4,7 @@
     "visible": "Jelszó elrejtése"
   },
   "validation": {
-    "fieldMandatory": "Kötelező mező"
+    "fieldMandatory": "Kötelező mező",
+    "invalidEmail": "Érvénytelen email formátum"
   }
 }

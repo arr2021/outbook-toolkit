@@ -4,6 +4,7 @@
     "visible": "Sembunyikan kata laluan"
   },
   "validation": {
-    "fieldMandatory": "Medan wajib"
+    "fieldMandatory": "Medan wajib",
+    "invalidEmail": "Format e-mel tidak sah"
   }
 }

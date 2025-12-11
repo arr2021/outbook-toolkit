@@ -4,6 +4,7 @@
     "visible": "Nascondi password"
   },
   "validation": {
-    "fieldMandatory": "Campo obbligatorio"
+    "fieldMandatory": "Campo obbligatorio",
+    "invalidEmail": "Formato email non valido"
   }
 }

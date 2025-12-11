@@ -4,6 +4,7 @@
     "visible": "Boye kalmar sirri"
   },
   "validation": {
-    "fieldMandatory": "Wajibi fili"
+    "fieldMandatory": "Wajibi fili",
+    "invalidEmail": "Tsarin imel mara inganci"
   }
 }

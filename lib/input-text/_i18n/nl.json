@@ -4,6 +4,7 @@
     "visible": "Wachtwoord verbergen"
   },
   "validation": {
-    "fieldMandatory": "Veld verplicht"
+    "fieldMandatory": "Veld verplicht",
+    "invalidEmail": "Ongeldig emailformaat"
   }
 }

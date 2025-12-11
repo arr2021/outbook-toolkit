@@ -4,6 +4,7 @@
     "visible": "Скрий паролата"
   },
   "validation": {
-    "fieldMandatory": "Задължително поле"
+    "fieldMandatory": "Задължително поле",
+    "invalidEmail": "Невалиден имейл формат"
   }
 }

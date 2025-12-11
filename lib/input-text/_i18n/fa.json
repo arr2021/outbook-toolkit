@@ -4,6 +4,7 @@
     "visible": "پنهان کردن گذرواژه"
   },
   "validation": {
-    "fieldMandatory": "فیلد الزامی است"
+    "fieldMandatory": "فیلد الزامی است",
+    "invalidEmail": "فرمت ایمیل نامعتبر است"
   }
 }

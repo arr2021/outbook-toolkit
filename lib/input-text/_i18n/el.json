@@ -4,6 +4,7 @@
     "visible": "Απόκρυψη κωδικού πρόσβασης"
   },
   "validation": {
-    "fieldMandatory": "Υποχρεωτικό πεδίο"
+    "fieldMandatory": "Υποχρεωτικό πεδίο",
+    "invalidEmail": "Μη έγκυρη μορφή email"
   }
 }

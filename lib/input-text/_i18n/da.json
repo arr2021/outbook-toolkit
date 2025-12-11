@@ -4,6 +4,7 @@
     "visible": "Skjul adgangskode"
   },
   "validation": {
-    "fieldMandatory": "Felt påkrævet"
+    "fieldMandatory": "Felt påkrævet",
+    "invalidEmail": "Ugyldigt e-mailformat"
   }
 }

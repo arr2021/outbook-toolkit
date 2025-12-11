@@ -4,6 +4,7 @@
     "visible": "Hide password"
   },
   "validation": {
-    "fieldMandatory": "Field mandatory"
+    "fieldMandatory": "Field mandatory",
+    "invalidEmail": "Invalid email format"
   }
 }

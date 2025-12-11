@@ -4,6 +4,7 @@
     "visible": "إخفاء كلمة المرور"
   },
   "validation": {
-    "fieldMandatory": "الحقل إلزامي"
+    "fieldMandatory": "الحقل إلزامي",
+    "invalidEmail": "صيغة البريد الإلكتروني غير صالحة"
   }
 }

@@ -4,6 +4,7 @@
     "visible": "Piilota salasana"
   },
   "validation": {
-    "fieldMandatory": "Kenttä pakollinen"
+    "fieldMandatory": "Kenttä pakollinen",
+    "invalidEmail": "Virheellinen sähköpostiosoite"
   }
 }

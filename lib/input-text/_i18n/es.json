@@ -4,6 +4,7 @@
     "visible": "Ocultar contraseña"
   },
   "validation": {
-    "fieldMandatory": "Campo obligatorio"
+    "fieldMandatory": "Campo obligatorio",
+    "invalidEmail": "Formato de correo electrónico no válido"
   }
 }

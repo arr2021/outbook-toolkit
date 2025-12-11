@@ -4,6 +4,7 @@
     "visible": "Amaga la contrasenya"
   },
   "validation": {
-    "fieldMandatory": "Camp obligatori"
+    "fieldMandatory": "Camp obligatori",
+    "invalidEmail": "Format de correu electrònic no vàlid"
   }
 }

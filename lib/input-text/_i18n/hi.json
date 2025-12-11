@@ -4,6 +4,7 @@
     "visible": "पासवर्ड छिपाएं"
   },
   "validation": {
-    "fieldMandatory": "फ़ील्ड अनिवार्य है"
+    "fieldMandatory": "फ़ील्ड अनिवार्य है",
+    "invalidEmail": "अमान्य ईमेल प्रारूप"
   }
 }

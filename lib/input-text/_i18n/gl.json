@@ -4,6 +4,7 @@
     "visible": "Ocultar o contrasinal"
   },
   "validation": {
-    "fieldMandatory": "Campo obrigatorio"
+    "fieldMandatory": "Campo obrigatorio",
+    "invalidEmail": "Formato de correo electrónico non válido"
   }
 }
