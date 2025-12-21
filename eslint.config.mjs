@@ -9,7 +9,6 @@ export default [
   { languageOptions: { globals: { ...globals.browser, ...globals.node } } },
   pluginJs.configs.recommended,
   prettierRecommended,
-  storybook,
   {
     rules: {
       'prettier/prettier': [
@@ -26,5 +25,5 @@ export default [
       ]
     }
   },
-  ...storybook.configs["flat/recommended"]
+  ...storybook.configs['flat/recommended']
 ];
