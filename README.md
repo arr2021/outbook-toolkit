@@ -58,6 +58,16 @@ Then you can use it in your HTML:
 -   `icon`: The name of the icon to display in the button.
 -   `status`: Set to `disabled` to disable the button.
 
+#### Events
+
+-   `outbook-button-default-click`: Dispatched when the button is clicked. The event `detail` object contains the original click event.
+
+    ```javascript
+    document.querySelector('outbook-button-default').addEventListener('outbook-button-default-click', (ev) => {
+      console.log('Button clicked!', ev.detail.originalEvent);
+    });
+    ```
+
 ### outbook-icon
 
 To use the `outbook-icon` component, import its registration function:
@@ -100,6 +110,54 @@ Then you can use it in your HTML:
 #### Attributes
 
 -   `text`: The text to display in the file extension badge.
+
+### outbook-input
+
+To use the `outbook-input` component, import its registration function:
+
+```javascript
+import { RegisterInputText } from '@arr2019/web-components/input-text';
+
+// Register the custom element
+RegisterInputText();
+```
+
+Then you can use it in your HTML:
+
+```html
+<outbook-input type="email" label="Email Address" required="required"></outbook-input>
+```
+
+#### Attributes
+
+-   `lang`: Sets the language for localization (e.g., "en", "es").
+-   `type`: The input type, e.g., `text`, `email`, `password`. Default is `text`.
+-   `input-name`: The `name` for the internal `<input>` element.
+-   `label`: The text for the input's label.
+-   `input-id`: The `id` for the internal `<input>` element. A unique ID is generated if not provided.
+-   `icon`: The name of an icon to display inside the input.
+-   `value`: The initial value of the input.
+-   `required`: Set to `required` to make the field mandatory.
+-   `validate-message`: A custom error message to display on validation failure.
+-   `test-id`: A test identifier for testing purposes.
+
+#### Events
+
+-   `validated`: Dispatched whenever the input's validity changes. The event `detail` object is `{ isValid: boolean }`.
+
+    ```javascript
+    document.querySelector('outbook-input').addEventListener('validated', (ev) => {
+      console.log('Input validity is:', ev.detail.isValid);
+    });
+    ```
+
+-   `input-keyup`: Dispatched on every `keyup` event inside the input. The event `detail` object contains the original keyup event.
+
+    ```javascript
+    document.querySelector('outbook-input').addEventListener('input-keyup', (ev) => {
+      console.log('Original keyup event:', ev.detail.originalEvent);
+    });
+    ```
 
 ---
 
