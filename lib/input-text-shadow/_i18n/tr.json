@@ -1,9 +1,0 @@
-{
-  "password": {
-    "invisible": "Şifreyi göster",
-    "visible": "Şifreyi gizle"
-  },
-  "validation": {
-    "fieldMandatory": "Alan zorunlu"
-  }
-}

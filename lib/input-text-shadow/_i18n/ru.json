@@ -1,9 +1,0 @@
-{
-  "password": {
-    "invisible": "Показать пароль",
-    "visible": "Скрыть пароль"
-  },
-  "validation": {
-    "fieldMandatory": "Обязательное поле"
-  }
-}
