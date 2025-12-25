@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Veza iphasiwedi",
+    "visible": "Fihla iphasiwedi"
+  },
+  "validation": {
+    "fieldMandatory": "Indawo edingekayo"
+  }
+}

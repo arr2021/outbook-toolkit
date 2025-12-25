@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "显示密码",
+    "visible": "隐藏密码"
+  },
+  "validation": {
+    "fieldMandatory": "必填字段"
+  }
+}

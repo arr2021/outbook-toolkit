@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Jelszó megjelenítése",
+    "visible": "Jelszó elrejtése"
+  },
+  "validation": {
+    "fieldMandatory": "Kötelező mező",
+    "invalidEmail": "Érvénytelen email formátum"
+  }
+}

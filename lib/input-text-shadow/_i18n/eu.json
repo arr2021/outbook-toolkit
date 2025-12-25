@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Erakutsi pasahitza",
+    "visible": "Ezkutatu pasahitza"
+  },
+  "validation": {
+    "fieldMandatory": "Eremu nahitaezkoa",
+    "invalidEmail": "Posta elektroniko formatu baliogabea"
+  }
+}

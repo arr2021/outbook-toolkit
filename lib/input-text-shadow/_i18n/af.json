@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Wys wagwoord",
+    "visible": "Versteek wagwoord"
+  },
+  "validation": {
+    "fieldMandatory": "Veld verpligtend",
+    "invalidEmail": "Ongeldige e-posformaat"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Nuna kalmar sirri",
+    "visible": "Boye kalmar sirri"
+  },
+  "validation": {
+    "fieldMandatory": "Wajibi fili",
+    "invalidEmail": "Tsarin imel mara inganci"
+  }
+}

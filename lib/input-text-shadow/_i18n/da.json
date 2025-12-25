@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Vis adgangskode",
+    "visible": "Skjul adgangskode"
+  },
+  "validation": {
+    "fieldMandatory": "Felt påkrævet",
+    "invalidEmail": "Ugyldigt e-mailformat"
+  }
+}

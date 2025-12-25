@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Tunjukkan kata laluan",
+    "visible": "Sembunyikan kata laluan"
+  },
+  "validation": {
+    "fieldMandatory": "Medan wajib",
+    "invalidEmail": "Format e-mel tidak sah"
+  }
+}

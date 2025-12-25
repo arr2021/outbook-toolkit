@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Ipakita ang password",
+    "visible": "Itago ang password"
+  },
+  "validation": {
+    "fieldMandatory": "Kinakailangan ang field"
+  }
+}

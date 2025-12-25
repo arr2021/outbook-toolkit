@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Zobraziť heslo",
+    "visible": "Skryť heslo"
+  },
+  "validation": {
+    "fieldMandatory": "Pole je povinné"
+  }
+}

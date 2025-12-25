@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Zobrazit heslo",
+    "visible": "Skrýt heslo"
+  },
+  "validation": {
+    "fieldMandatory": "Pole je povinné",
+    "invalidEmail": "Neplatný formát e-mailu"
+  }
+}

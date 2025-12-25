@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "បង្ហាញពាក្យសម្ងាត់",
+    "visible": "លាក់ពាក្យសម្ងាត់"
+  },
+  "validation": {
+    "fieldMandatory": "វាលចាំបាច់",
+    "invalidEmail": "ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវ"
+  }
+}

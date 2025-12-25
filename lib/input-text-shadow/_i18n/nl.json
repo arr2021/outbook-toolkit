@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Wachtwoord tonen",
+    "visible": "Wachtwoord verbergen"
+  },
+  "validation": {
+    "fieldMandatory": "Veld verplicht",
+    "invalidEmail": "Ongeldig emailformaat"
+  }
+}

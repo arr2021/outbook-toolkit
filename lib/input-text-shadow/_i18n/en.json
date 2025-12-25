@@ -1,0 +1,10 @@
+{
+  "password": {
+    "invisible": "Show password",
+    "visible": "Hide password"
+  },
+  "validation": {
+    "fieldMandatory": "Field mandatory",
+    "invalidEmail": "Invalid email format"
+  }
+}

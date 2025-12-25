@@ -1,0 +1,127 @@
+@use '@arr2019/colorful/palettes-oklch' as colors;
+@use '../_scss/measures';
+
+$-baseline: measures.$baseline;
+
+// Define variables at the root of the component (:host)
+// This allows external overrides like: outbook-input { --input-bg-color: red; }
+:host {
+  display: block;
+
+  --input-border-color: #{colors.$gray_400};
+  --input-bg-color: #{colors.$gray_100};
+  --input-text-color: #{colors.$gray_700};
+
+  --input-icon-size: #{$-baseline * 2.5};
+  --input-toggle-size: #{$-baseline * 4};
+
+  --input-radius: #{measures.$radius-xs};
+  --input-font-size: #{$-baseline * 2.5};
+
+  // Dark Mode Support
+  // This looks "outside" the shadow DOM for the .is-dark class
+  :host-context(.is-dark) {
+    --input-border-color: #{colors.$gray_400};
+    --input-bg-color: #{colors.$gray_600};
+    --input-text-color: #{colors.$white};
+  }
+}
+
+.input {
+  color: var(--input-text-color);
+
+  &--invalid {
+    --input-border-color: #{colors.$red_400};
+    --input-bg-color: #{colors.$red_100};
+    --input-text-color: #{colors.$red_800};
+  }
+}
+
+.input__label-text {
+  display: block;
+  font-size: var(--input-font-size);
+  margin-bottom: $-baseline;
+  color: var(--input-text-color);
+  cursor: pointer;
+}
+
+// The container for the input + icons
+.input__inner {
+  position: relative;
+  display: flex; /* Flexbox handles alignment automatically */
+  align-items: center; /* Vertically centers everything */
+  width: 100%;
+  background-color: var(--input-bg-color);
+  border-bottom: 1px solid var(--input-border-color);
+  border-radius: var(--input-radius) var(--input-radius) 0 0;
+  transition: border-color 0.2s ease;
+
+  &:focus-within {
+    // Add your focus mixin here, or use a standard outline
+    outline: 2px solid var(--input-border-color);
+    outline-offset: -1px;
+  }
+}
+
+.input__input {
+  flex: 1; /* Takes all remaining space */
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: var(--input-font-size);
+  line-height: #{$-baseline * 3.5};
+  padding: #{$-baseline * 2} 0; /* Vertical padding only */
+  margin: 0 #{measures.$baseline * 2}; /* Horizontal spacing */
+  min-width: 0; /* Prevents flexbox overflow issues */
+
+  &:focus {
+    outline: none; // Handled by container focus-within
+  }
+
+  // Remove IE/Edge password reveal button since we built a custom one
+  &::-ms-reveal {
+    display: none;
+  }
+}
+
+// Icon Styling
+.input__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: #{measures.$baseline * 2};
+  font-size: var(--input-icon-size);
+  color: var(--input-text-color);
+
+  // If icon exists, remove left margin of input so it sits tight against the icon
+  & + .input__input {
+    margin-left: #{measures.$baseline};
+  }
+}
+
+// Password Toggle Styling
+.input__toggle-password-visibility {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: #{measures.$baseline * 2};
+  width: var(--input-toggle-size);
+  height: var(--input-toggle-size);
+  cursor: pointer;
+  color: var(--input-text-color);
+  border-radius: 50%; // Nice touch for hover state
+
+  &:hover {
+    background-color: rgba(0,0,0, 0.05);
+  }
+
+  .input__toggle-password-visibility-icon {
+    font-size: var(--input-toggle-size);
+  }
+}
+
+.input__error-container {
+  padding-left: #{$-baseline * 1.75};
+  margin-top: #{$-baseline};
+  min-height: #{$-baseline * 3}; /* Prevents UI jumping */
+}

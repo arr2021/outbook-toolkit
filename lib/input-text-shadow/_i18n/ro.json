@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Afișare parolă",
+    "visible": "Ascundere parolă"
+  },
+  "validation": {
+    "fieldMandatory": "Câmp obligatoriu"
+  }
+}

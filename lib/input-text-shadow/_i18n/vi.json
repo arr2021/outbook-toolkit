@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Hiện mật khẩu",
+    "visible": "Ẩn mật khẩu"
+  },
+  "validation": {
+    "fieldMandatory": "Trường bắt buộc"
+  }
+}

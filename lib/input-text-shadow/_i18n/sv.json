@@ -1,0 +1,9 @@
+{
+  "password": {
+    "invisible": "Visa lösenord",
+    "visible": "Dölj lösenord"
+  },
+  "validation": {
+    "fieldMandatory": "Fält obligatoriskt"
+  }
+}
