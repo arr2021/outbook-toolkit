@@ -13,7 +13,7 @@ $-baseline: measures.$baseline;
 
     .button-default {
       font-size: $-baseline * 2.5;
-      padding: ($-baseline * 2) ($-baseline * 2);
+      padding: #{$-baseline * 2} #{$-baseline * 3};
       color: var(--button-default-color, light-dark(#{color.$indigo_50}, #{color.$indigo_950}));
       background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
       border: 0;
@@ -23,6 +23,10 @@ $-baseline: measures.$baseline;
       border-radius: #{measures.$radius-s};
       cursor: pointer;
 
+      &.button-default--square {
+        padding: #{$-baseline * 2};
+      }
+
       &:hover {
         background-color: var(--button-default-background--hover, light-dark(#{color.$indigo_900}, #{color.$indigo_300}));
       }
@@ -30,7 +34,6 @@ $-baseline: measures.$baseline;
       &.is-disabled {
         opacity: 0.4;
         cursor: not-allowed;
-
         &,
         &:hover {
           background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
