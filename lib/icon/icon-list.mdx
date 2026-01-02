@@ -1,0 +1,16 @@
+import { IconGallery, IconItem } from '@storybook/addon-docs/blocks';
+import { ICON_LIST } from './_lib/icon-list.js';
+import './icon.js';
+
+export const meta = {
+  title: 'Icon list'
+};
+
+<ul class="icon-list">
+  {Object.entries(ICON_LIST).map(([name]) => (
+    <li class="icon-list__item">
+      <outbook-icon size="L" name={name}></outbook-icon>
+      <div class="icon-list__name">{name}</div>
+    </li>
+  ))}
+</ul>

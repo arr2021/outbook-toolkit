@@ -150,3 +150,22 @@ button:focus-visible {
     }
   }
 }
+
+.icon-list {
+  color: #{color.$neutral_950};
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.icon-list__item {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 6rem;
+}
+
+.icon-list__name {
+  margin-top: 0.25rem;
+  text-align: center;
+}
