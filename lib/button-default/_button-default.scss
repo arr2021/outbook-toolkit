@@ -13,7 +13,7 @@ $-baseline: measures.$baseline;
 
     .button-default {
       font-size: $-baseline * 2.5;
-      padding: ($-baseline * 2) ($-baseline * 5);
+      padding: ($-baseline * 2) ($-baseline * 2);
       color: var(--button-default-color, light-dark(#{color.$indigo_50}, #{color.$indigo_950}));
       background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
       border: 0;
@@ -40,8 +40,11 @@ $-baseline: measures.$baseline;
 
     .button-default__icon {
       margin-right: $-baseline;
-      height: #{measures.$baseline * 3};
-      width: #{measures.$baseline * 3};
+      height: #{$-baseline * 3};
+      width: #{$-baseline * 3};
+      &:last-child {
+        margin-right: 0;
+      }
     }
   }
 }
