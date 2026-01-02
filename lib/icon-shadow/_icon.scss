@@ -1,0 +1,72 @@
+@use '../_scss/measures';
+
+$-baseline: measures.$baseline;
+
+@mixin -base-properties() {
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@mixin -customProperties() {
+  outbook-icon {
+    &[size="XXS"] {
+      --icon--dimensions: #{$-baseline * 2};
+    }
+    &[size="XS"] {
+      --icon--dimensions: #{$-baseline * 2.5};
+    }
+    &[size="S"] {
+      --icon--dimensions: #{$-baseline * 3};
+    }
+    &[size="M"] {
+      --icon--dimensions: #{$-baseline * 4};
+    }
+    &[size="L"] {
+      --icon--dimensions: #{$-baseline * 6};
+    }
+    &[size="XL"] {
+      --icon--dimensions: #{$-baseline * 8};
+    }
+    &[size="XXL"] {
+      --icon--dimensions: #{$-baseline * 12};
+    }
+  }
+}
+
+@mixin style() {
+  @include -customProperties();
+
+  outbook-icon {
+    display: flex;
+    align-items: center;
+    width: var(--icon--dimensions, auto);
+    height: var(--icon--dimensions, auto);
+    aspect-ratio: 1 / 1;
+
+    .icon {
+      &, svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .icon--font {
+      @include -base-properties();
+      font-size: var(--icon--dimensions, unset);
+    }
+
+    .icon--svg {
+      svg {
+        display: block;
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ $input-padding: $-baseline * 2;
   --input-input-border-color: light-dark(#{colors.$gray_400}, #{colors.$gray_400});
   --input-input-bg-color: light-dark(#{colors.$gray_100}, #{colors.$gray_600});
   --input-input-text-color: light-dark(#{colors.$gray_700}, #{colors.$white});
+  --input-text--icon-display: none;
 }
 
 :host, * {
@@ -25,6 +26,7 @@ $input-padding: $-baseline * 2;
 }
 .input--icon {
   --input-input-padding-left: #{$-baseline * 7};
+  --input-text--icon-display: block;
 }
 .input--password {
   --input-input-padding-right: #{$-baseline * 7};
@@ -84,6 +86,7 @@ $input-padding: $-baseline * 2;
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  display: var(--input-text--icon-display);
 }
 
 .input__toggle-password-visibility-icon {
