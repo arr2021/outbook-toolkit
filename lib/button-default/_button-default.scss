@@ -40,6 +40,8 @@ $-baseline: measures.$baseline;
 
     .button-default__icon {
       margin-right: $-baseline;
+      height: #{measures.$baseline * 3};
+      width: #{measures.$baseline * 3};
     }
   }
 }
