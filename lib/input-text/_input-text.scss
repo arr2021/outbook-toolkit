@@ -80,7 +80,9 @@ $input-padding: $-baseline * 2;
   .input__icon {
     color: var(--input-input-text-color);
     left: $input-padding;
-    font-size: $-baseline * 2.5;
+    font-size: #{$-baseline * 2.5};
+    height: #{$-baseline * 2.5};
+    width: #{$-baseline * 2.5};
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

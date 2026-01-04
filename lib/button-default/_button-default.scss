@@ -45,6 +45,7 @@ $-baseline: measures.$baseline;
       margin-right: $-baseline;
       height: #{$-baseline * 3};
       width: #{$-baseline * 3};
+      font-size: #{$-baseline * 3};
       &:last-child {
         margin-right: 0;
       }
