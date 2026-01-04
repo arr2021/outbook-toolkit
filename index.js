@@ -9,7 +9,12 @@ export {
   ComponentFileExtension,
   RegisterFileExtension
 } from './lib/file-extension/file-extension.js';
-export { Icon, ComponentIcon, RegisterIcon } from './lib/icon/icon.js';
+export {
+  Icon,
+  ComponentIcon,
+  RegisterIcon,
+  ICON_LIST
+} from './lib/icon/icon.js';
 export {
   InputText,
   ComponentInputText,
