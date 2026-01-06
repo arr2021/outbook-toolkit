@@ -15,8 +15,4 @@ export {
   RegisterIcon,
   ICON_LIST
 } from './lib/icon/icon.js';
-export {
-  InputText,
-  ComponentInputText,
-  RegisterInputText
-} from './lib/input-text/input-text.js';
+export { InputText, RegisterInputText } from './lib/input-text/input-text.js';
