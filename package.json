@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/web-components",
-  "version": "0.0.43",
+  "version": "0.0.44",
   "main": "index.js",
   "type": "module",
   "private": false,
