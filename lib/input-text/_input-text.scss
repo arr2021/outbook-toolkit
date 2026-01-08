@@ -33,6 +33,9 @@ $input-padding: $-baseline * 2;
   .input {
     padding-left: #{$-baseline * 0.25};
     padding-right: #{$-baseline * 0.25};
+    &.is-disabled {
+      opacity: 0.4;
+    }
   }
 
   .input__main {
