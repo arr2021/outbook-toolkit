@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-button-default",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "button-default.js",
   "type": "module",
   "private": false,

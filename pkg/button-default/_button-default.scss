@@ -1,53 +1,64 @@
 @use '@arr2019/webcomponents-design-decisions/measures';
+@use '@arr2019/webcomponents-type-icon/type-icon.scss' as type-icon;
 @use '@arr2019/colorful/palettes-oklch' as color;
+
+$webcomponent-button-default-loaded: false !default;
 
 $-baseline: measures.$baseline;
 
 @mixin style() {
 
-  outbook-button-default {
-    --button-default-color: var(light-dark(--color-accent-50, --color-accent-950));
-    --button-default-background: var(light-dark(--color-accent-700, --color-accent-100));
-    --button-default-background--hover: var(light-dark(--color-accent-900, --color-accent-300));
-    display: inline-block;
+  @include type-icon.style();
 
-    .button-default {
-      font-size: $-baseline * 2.5;
-      padding: #{$-baseline * 2} #{$-baseline * 3};
-      color: var(--button-default-color, light-dark(#{color.$indigo_50}, #{color.$indigo_950}));
-      background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
-      border: 0;
-      display: flex;
-      align-items: center;
-      line-height: #{$-baseline * 3.5};
-      border-radius: #{measures.$radius-s};
-      cursor: pointer;
+  @if not $webcomponent-button-default-loaded {
+    $webcomponent-button-default-loaded: true !global;
 
-      &.button-default--square {
-        padding: #{$-baseline * 2};
-      }
+    outbook-button-default {
+      --button-default-color: var(light-dark(--color-accent-50, --color-accent-950));
+      --button-default-background: var(light-dark(--color-accent-700, --color-accent-100));
+      --button-default-background--hover: var(light-dark(--color-accent-900, --color-accent-300));
+      display: inline-block;
 
-      &:hover {
-        background-color: var(--button-default-background--hover, light-dark(#{color.$indigo_900}, #{color.$indigo_300}));
-      }
+      .button-default {
+        font-size: $-baseline * 2.5;
+        padding: #{$-baseline * 2} #{$-baseline * 3};
+        color: var(--button-default-color, light-dark(#{color.$indigo_50}, #{color.$indigo_950}));
+        background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
+        border: 0;
+        display: flex;
+        align-items: center;
+        line-height: #{$-baseline * 3.5};
+        border-radius: #{measures.$radius-s};
+        cursor: pointer;
 
-      &.is-disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-        &,
+        &.button-default--square {
+          padding: #{$-baseline * 2};
+        }
+
         &:hover {
-          background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
+          background-color: var(--button-default-background--hover, light-dark(#{color.$indigo_900}, #{color.$indigo_300}));
+        }
+
+        &.is-disabled {
+          opacity: 0.4;
+          cursor: not-allowed;
+
+          &,
+          &:hover {
+            background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
+          }
         }
       }
-    }
 
-    .button-default__icon {
-      margin-right: $-baseline;
-      height: #{$-baseline * 3};
-      width: #{$-baseline * 3};
-      font-size: #{$-baseline * 3};
-      &:last-child {
-        margin-right: 0;
+      .button-default__icon {
+        margin-right: $-baseline;
+        height: #{$-baseline * 3};
+        width: #{$-baseline * 3};
+        font-size: #{$-baseline * 3};
+
+        &:last-child {
+          margin-right: 0;
+        }
       }
     }
   }

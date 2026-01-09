@@ -1,7 +1,11 @@
 {
   "name": "@arr2019/webcomponents-design-decisions",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "index.scss",
+  "exports": {
+    ".": "./index.scss",
+    "./measures": "./_measures.scss"
+  },
   "type": "module",
   "private": false,
   "scripts": {},
