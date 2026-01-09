@@ -3,7 +3,7 @@
   "version": "0.0.49",
   "main": "index.js",
   "type": "module",
-  "private": false,
+  "private": true,
   "scripts": {
     "dev": "npm run build:icons && vite",
     "build": "npm run build:icons && vite build",
@@ -27,6 +27,14 @@
   "author": "Antonio Rodríguez",
   "license": "MIT",
   "description": "Web components",
+  "workspaces": [
+    "pkg/badge-file-extension",
+    "pkg/button-default",
+    "pkg/design-decisions",
+    "pkg/form-input-text",
+    "pkg/notification-alert",
+    "pkg/type-icon"
+  ],
   "dependencies": {
     "@arr2019/colorful": "0.0.6",
     "a11y-key-conjurer": "1.1.2",
@@ -43,18 +51,12 @@
     "eslint-plugin-prettier": "5.5.4",
     "eslint-plugin-storybook": "^10.1.2",
     "globals": "16.5.0",
-    "haunted": "6.1.0",
-    "lit": "3.3.2",
-    "sass": "1.97.1",
+    "haunted": "^6.1.0",
+    "lit": "^3.3.2",
+    "sass": "^1.97.1",
     "storybook": "^10.1.2",
     "svg-font-conjurer": "1.4.0",
     "svgo": "4.0.0",
-    "uuid": "^13.0.0",
-    "vite": "7.3.0"
-  },
-  "peerDependencies": {
-    "lit": "^3.0.0",
-    "haunted": "^5.0.0 || ^6.0.0",
-    "uuid": "^12.0.0 || ^13.0.0"
+    "vite": "7.3.1"
   }
 }

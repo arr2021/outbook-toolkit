@@ -1,4 +1,4 @@
-export class ComponentFileExtension extends HTMLElement {
+export class ComponentBadgeFileExtension extends HTMLElement {
   // Define which attributes to watch for changes
   static get observedAttributes() {
     return ['text'];
@@ -29,20 +29,23 @@ export class ComponentFileExtension extends HTMLElement {
    */
   render() {
     const text = this.getAttribute('text') || '';
-    const mainClasses = 'file-extension';
+    const mainClasses = 'badge-file-extension';
     this.innerHTML = `
       <div class="${mainClasses}">${text}</div>
     `;
   }
 }
 
-export function RegisterFileExtension() {
-  if (!customElements.get('outbook-file-extension')) {
-    customElements.define('outbook-file-extension', ComponentFileExtension);
+export function RegisterBadgeFileExtension() {
+  if (!customElements.get('outbook-badge-file-extension')) {
+    customElements.define(
+      'outbook-badge-file-extension',
+      ComponentBadgeFileExtension
+    );
   }
 }
 
-RegisterFileExtension();
+RegisterBadgeFileExtension();
 
 /**
  * Wrapper function.
@@ -52,10 +55,10 @@ RegisterFileExtension();
  * @param {string} props.text - Maps to the 'text' attribute
  * @param {string} [props.extraClasses] - Classes to add to the host element
  */
-export function FileExtension(props) {
+export function BadgeFileExtension(props) {
   const { text, extraClasses } = props;
 
-  const el = document.createElement('outbook-file-extension');
+  const el = document.createElement('outbook-badge-file-extension');
 
   if (text) {
     el.setAttribute('text', text);

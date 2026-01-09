@@ -1,13 +1,13 @@
-@use '../_scss/measures';
+@use '@arr2019/webcomponents-design-decisions/measures';
 @use '@arr2019/colorful/palettes-oklch' as color;
 
 $-baseline: measures.$baseline;
 
 @mixin style() {
-  outbook-file-extension {
+  outbook-badge-file-extension {
     --file-extension--border-color: light-dark(#{color.$gray_400}, #{color.$gray_300});
     --file-extension--text-color: light-dark(#{color.$gray_700}, #{color.$white});
-    .file-extension {
+    .badge-file-extension {
       font-size: #{$-baseline * 1.5};
       color: var(--file-extension--text-color);
       border: 1px solid var(--file-extension--border-color);

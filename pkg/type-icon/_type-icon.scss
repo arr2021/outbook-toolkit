@@ -1,4 +1,4 @@
-@use '../_scss/measures';
+@use '@arr2019/webcomponents-design-decisions/measures';
 
 $-baseline: measures.$baseline;
 
@@ -16,7 +16,7 @@ $-baseline: measures.$baseline;
 }
 
 @mixin -customProperties() {
-  outbook-icon {
+  outbook-type-icon {
     &[size="XXS"] {
       --icon--dimensions: #{$-baseline * 2};
     }
@@ -44,26 +44,26 @@ $-baseline: measures.$baseline;
 @mixin style() {
   @include -customProperties();
 
-  outbook-icon {
+  outbook-type-icon {
     display: flex;
     align-items: center;
     width: var(--icon--dimensions, auto);
     height: var(--icon--dimensions, auto);
     aspect-ratio: 1 / 1;
 
-    .icon {
+    .type-icon {
       &, svg {
         width: 100%;
         height: 100%;
       }
     }
 
-    .icon--font {
+    .type-icon--font {
       @include -base-properties();
       font-size: var(--icon--dimensions, unset);
     }
 
-    .icon--svg {
+    .type-icon--svg {
       svg {
         display: block;
       }

@@ -1,0 +1,29 @@
+{
+  "name": "@arr2019/webcomponents-type-icon",
+  "version": "0.0.1",
+  "main": "type-icon.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/type-icon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/type-icon"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components type-icon",
+  "dependencies": {
+    "@arr2019/webcomponents-design-decisions": "*"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2"
+  }
+}

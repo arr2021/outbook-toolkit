@@ -1,11 +1,11 @@
-import { FileExtension } from './file-extension.js';
-import { defaultDecorator } from '../../src/stories/js/decorators.js';
+import { BadgeFileExtension } from '@arr2019/webcomponents-badge-file-extension';
+import { defaultDecorator } from '../js/decorators.js';
 
 export default {
-  title: 'WebComponents/FileExtension',
+  title: 'WebComponents/BadgeFileExtension',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => FileExtension(args),
+  render: args => BadgeFileExtension(args),
   args: {
     text: String
   }

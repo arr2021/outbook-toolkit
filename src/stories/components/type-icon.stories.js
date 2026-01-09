@@ -1,14 +1,14 @@
 import { fn } from 'storybook/test';
-import { Icon } from './icon.js';
+import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 import { html } from 'lit';
-import { defaultDecorator } from '../../src/stories/js/decorators.js';
+import { defaultDecorator } from '../js/decorators.js';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 export default {
-  title: 'WebComponents/Icon',
+  title: 'WebComponents/TypeIcon',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => Icon(args),
+  render: args => TypeIcon(args),
   argTypes: {
     icon: {
       control: 'text',
@@ -50,7 +50,7 @@ export const Default = {
   decorators: [sizedDecorator]
 };
 
-export const IconSvg = {
+export const Svg = {
   args: {
     ...defaultArgs,
     icon: 'info',
@@ -59,49 +59,49 @@ export const IconSvg = {
   decorators: [sizedDecorator]
 };
 
-export const IconSizeXXS = {
+export const SizeXXS = {
   args: {
     ...defaultArgs,
     size: 'XXS'
   }
 };
 
-export const IconSizeXS = {
+export const SizeXS = {
   args: {
     ...defaultArgs,
     size: 'XS'
   }
 };
 
-export const IconSizeS = {
+export const SizeS = {
   args: {
     ...defaultArgs,
     size: 'S'
   }
 };
 
-export const IconSizeM = {
+export const SizeM = {
   args: {
     ...defaultArgs,
     size: 'M'
   }
 };
 
-export const IconSizeL = {
+export const SizeL = {
   args: {
     ...defaultArgs,
     size: 'L'
   }
 };
 
-export const IconSizeXL = {
+export const SizeXL = {
   args: {
     ...defaultArgs,
     size: 'XL'
   }
 };
 
-export const IconSizeXXL = {
+export const SizeXXL = {
   args: {
     icon: 'audiotrack',
     size: 'XXL'

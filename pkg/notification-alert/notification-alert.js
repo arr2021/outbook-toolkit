@@ -1,6 +1,6 @@
-import { Icon } from '../icon/icon.js';
+import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 
-export class ComponentAlert extends HTMLElement {
+export class ComponentNotificationAlert extends HTMLElement {
   // Define which attributes to watch for changes
   static get observedAttributes() {
     return ['type', 'text', 'size', 'test-id'];
@@ -35,7 +35,11 @@ export class ComponentAlert extends HTMLElement {
     const size = this.getAttribute('size') || 'medium';
     const testId = this.getAttribute('test-id');
 
-    const classes = ['alert', `alert--${type}`, `alert--size-${size}`];
+    const classes = [
+      'notification-alert',
+      `notification-alert--${type}`,
+      `notification-alert--size-${size}`
+    ];
     const mainClasses = classes.join(' ');
 
     // Define the icon to use based on the alert type
@@ -46,15 +50,15 @@ export class ComponentAlert extends HTMLElement {
       warning: 'warning'
     };
     const iconName = icons[type] || 'info';
-    const iconHTML = Icon({ icon: iconName }).outerHTML;
+    const iconHTML = TypeIcon({ icon: iconName }).outerHTML;
 
     // Conditionally add the test-id attribute
     const testIdAttr = testId ? `data-test-id="${testId}"` : '';
 
     this.innerHTML = `
       <div class="${mainClasses}" role="alert">
-        <div class="alert__icon">${iconHTML}</div>
-        <p class="alert__text" ${testIdAttr}>
+        <div class="notification-alert__icon">${iconHTML}</div>
+        <p class="notification-alert__text" ${testIdAttr}>
           ${text}
         </p>
       </div>
@@ -63,8 +67,11 @@ export class ComponentAlert extends HTMLElement {
 }
 
 export function RegisterAlert() {
-  if (!customElements.get('outbook-alert')) {
-    customElements.define('outbook-alert', ComponentAlert);
+  if (!customElements.get('outbook-notification-alert')) {
+    customElements.define(
+      'outbook-notification-alert',
+      ComponentNotificationAlert
+    );
   }
 }
 
@@ -82,10 +89,10 @@ RegisterAlert();
  * @param {string} [props.extraClasses] - Classes to add to the host element
  * @param {string} [props.descriptionId] - Maps to the 'id' attribute
  */
-export function Alert(props) {
+export function NotificationAlert(props) {
   const { type, text, size, testId, extraClasses, descriptionId } = props;
 
-  const el = document.createElement('outbook-alert');
+  const el = document.createElement('outbook-notification-alert');
 
   if (type) {
     el.setAttribute('type', type);

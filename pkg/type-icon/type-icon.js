@@ -6,7 +6,7 @@ export const ICON_LIST = _ICON_LIST;
 /**
  * Vanilla Web Component implementation of 'outbook-icon'
  */
-export class ComponentIcon extends HTMLElement {
+export class ComponentTypeIcon extends HTMLElement {
   // Define which attributes to watch for changes
   static get observedAttributes() {
     return ['name', 'size'];
@@ -59,20 +59,20 @@ export class ComponentIcon extends HTMLElement {
     const svgIcon = ICON_LIST[name] || null;
 
     this.innerHTML = svgIcon
-      ? `<i class="icon icon--svg" aria-hidden="true">${svg({ svg: svgIcon })}</i>`
-      : `<i class="icon icon--font icon-${name}" aria-hidden="true"></i>
+      ? `<i class="type-icon type-icon--svg" aria-hidden="true">${svg({ svg: svgIcon })}</i>`
+      : `<i class="type-icon type-icon--font type-icon-${name}" aria-hidden="true"></i>
     `;
   }
 }
 
-export function RegisterIcon() {
-  if (!customElements.get('outbook-icon')) {
-    customElements.define('outbook-icon', ComponentIcon);
+export function RegisterTypeIcon() {
+  if (!customElements.get('outbook-type-icon')) {
+    customElements.define('outbook-type-icon', ComponentTypeIcon);
   }
 }
 
 // Register the custom element
-RegisterIcon();
+RegisterTypeIcon();
 
 /**
  * Wrapper function to maintain API compatibility with the original export.
@@ -83,10 +83,10 @@ RegisterIcon();
  * @param {string} props.icon - Maps to the 'name' attribute
  * @param {string} [props.size] - Maps to the 'size' attribute
  */
-export function Icon(props) {
+export function TypeIcon(props) {
   const { extraClasses, icon, size } = props;
 
-  const el = document.createElement('outbook-icon');
+  const el = document.createElement('outbook-type-icon');
 
   if (extraClasses) {
     el.className = extraClasses;
