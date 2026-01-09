@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-notification-alert",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "notification-alert.js",
   "type": "module",
   "private": false,
