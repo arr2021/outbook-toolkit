@@ -4,8 +4,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
-import { Alert } from '../alert/alert.js';
-import { Icon } from '../icon/icon.js';
+import { NotificationAlert } from '@arr2019/webcomponents-notification-alert';
+import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 
@@ -17,7 +17,7 @@ function getValidateMessage({ literals, type, isRequired }) {
       : '';
 }
 
-function ComponentInputText(element) {
+function ComponentFormInputText(element) {
   const {
     type,
     inputName,
@@ -135,10 +135,10 @@ function ComponentInputText(element) {
   }, []);
 
   const mainClasses = classMap({
-    input: true,
-    'input--icon': icon !== null,
-    'input--password': type === 'password',
-    'input--invalid': inputInvalid,
+    'form-input-text': true,
+    'has-icon': icon !== null,
+    'has-password': type === 'password',
+    'is-invalid': inputInvalid,
     'is-disabled': isDisabled
   });
 
@@ -146,18 +146,18 @@ function ComponentInputText(element) {
 
   return html`
     <div class="${mainClasses}">
-      <div class="input__main">
+      <div class="form-input-text__main">
         <label
-          class="input__label"
+          class="form-input-text__label"
           for="${_inputId}"
           data-test-id="${ifDefined(testId ? `label-${testId}` : undefined)}"
         >
           ${label
-            ? html`<span class="input__label-text">${label}</span>`
+            ? html`<span class="form-input-text__label-text">${label}</span>`
             : nothing}
-          <span class="input__inner">
+          <span class="form-input-text__inner">
             <input
-              class="input__input"
+              class="form-input-text__input"
               type="${passwordVisible ? 'text' : type}"
               name="${inputName}"
               id="${_inputId}"
@@ -174,14 +174,18 @@ function ComponentInputText(element) {
               @blur="${handleBlur}"
             />
             ${icon
-              ? Icon({ icon, extraClasses: 'input__icon input__icon--default' })
+              ? TypeIcon({
+                  icon,
+                  extraClasses:
+                    'form-input-text__icon form-input-text__icon--default'
+                })
               : nothing}
           </span>
         </label>
         ${type === 'password'
           ? html`
               <span
-                class="input__toggle-password-visibility"
+                class="form-input-text__toggle-password-visibility"
                 tabindex="0"
                 role="button"
                 aria-label="${passwordVisible
@@ -190,9 +194,10 @@ function ComponentInputText(element) {
                 @click="${handlePasswordVisibility}"
                 @keydown="${handlePasswordVisibility}"
               >
-                ${Icon({
+                ${TypeIcon({
                   icon: passwordVisible ? 'visibility_off' : 'visibility',
-                  extraClasses: 'input__toggle-password-visibility-icon'
+                  extraClasses:
+                    'form-input-text__toggle-password-visibility-icon'
                 })}
               </span>
             `
@@ -200,8 +205,8 @@ function ComponentInputText(element) {
       </div>
       ${inputInvalid
         ? html`
-            <div class="input__error">
-              ${Alert({
+            <div class="form-input-text__error">
+              ${NotificationAlert({
                 text: validateMessage,
                 type: 'error',
                 size: 'small',
@@ -215,11 +220,11 @@ function ComponentInputText(element) {
   `;
 }
 
-export function RegisterInputText() {
-  if (!customElements.get('outbook-input')) {
+export function RegisterFormInputText() {
+  if (!customElements.get('outbook-form-input-text')) {
     customElements.define(
-      'outbook-input',
-      component(model => ComponentInputText(model), {
+      'outbook-form-input-text',
+      component(model => ComponentFormInputText(model), {
         observedAttributes: [
           'type',
           'input-name',
@@ -240,8 +245,8 @@ export function RegisterInputText() {
   }
 }
 
-export function InputText(props) {
-  RegisterInputText();
+export function FormInputText(props) {
+  RegisterFormInputText();
   const {
     type,
     name,
@@ -261,7 +266,7 @@ export function InputText(props) {
   } = props;
 
   return html`
-    <outbook-input
+    <outbook-form-input-text
       type="${type || 'text'}"
       input-name="${name}"
       label="${ifDefined(label || undefined)}"
@@ -277,6 +282,6 @@ export function InputText(props) {
       input-value="${inputValue}"
       @validated="${validateFn}"
       @input-keyup="${onKeyup}"
-    ></outbook-input>
+    ></outbook-form-input-text>
   `;
 }

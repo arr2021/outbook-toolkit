@@ -1,0 +1,31 @@
+{
+  "name": "@arr2019/webcomponents-button-default",
+  "version": "0.0.1",
+  "main": "button-default.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/button-default#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/button-default"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components button-default",
+  "dependencies": {
+    "@arr2019/colorful": "0.0.6",
+    "@arr2019/webcomponents-design-decisions": "*",
+    "@arr2019/webcomponents-type-icon": "*"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2"
+  }
+}

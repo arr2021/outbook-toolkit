@@ -1,11 +1,11 @@
-import { Alert } from './alert.js';
-import { defaultDecorator } from '../../src/stories/js/decorators.js';
+import { NotificationAlert } from '@arr2019/webcomponents-notification-alert';
+import { defaultDecorator } from '../js/decorators.js';
 
 export default {
-  title: 'WebComponents/Alert',
+  title: 'WebComponents/NotificationAlert',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => Alert(args),
+  render: args => NotificationAlert(args),
   argTypes: {
     text: String,
     type: {
@@ -30,7 +30,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const AlertInfo = {
+export const Info = {
   args: {
     ...defaultProps
   },
@@ -39,7 +39,7 @@ export const AlertInfo = {
   }
 };
 
-export const AlertSuccess = {
+export const Success = {
   args: {
     ...defaultProps,
     type: 'success'
@@ -49,7 +49,7 @@ export const AlertSuccess = {
   }
 };
 
-export const AlertError = {
+export const Error = {
   args: {
     ...defaultProps,
     type: 'error'
@@ -59,7 +59,7 @@ export const AlertError = {
   }
 };
 
-export const AlertWarning = {
+export const Warning = {
   args: {
     ...defaultProps,
     type: 'warning'
@@ -69,7 +69,7 @@ export const AlertWarning = {
   }
 };
 
-export const AlertInfoSmall = {
+export const InfoSmall = {
   args: {
     ...defaultProps,
     size: 'small'
@@ -79,7 +79,7 @@ export const AlertInfoSmall = {
   }
 };
 
-export const AlertSuccessSmall = {
+export const SuccessSmall = {
   args: {
     ...defaultProps,
     type: 'success',
@@ -90,7 +90,7 @@ export const AlertSuccessSmall = {
   }
 };
 
-export const AlertErrorSmall = {
+export const ErrorSmall = {
   args: {
     ...defaultProps,
     type: 'error',
@@ -101,7 +101,7 @@ export const AlertErrorSmall = {
   }
 };
 
-export const AlertInfoDark = {
+export const InfoDark = {
   args: {
     ...defaultProps
   },
@@ -111,7 +111,7 @@ export const AlertInfoDark = {
   }
 };
 
-export const AlertSuccessDark = {
+export const SuccessDark = {
   args: {
     ...defaultProps,
     type: 'success'
@@ -122,7 +122,7 @@ export const AlertSuccessDark = {
   }
 };
 
-export const AlertErrorDark = {
+export const ErrorDark = {
   args: {
     ...defaultProps,
     type: 'error'
@@ -133,7 +133,7 @@ export const AlertErrorDark = {
   }
 };
 
-export const AlertWarningDark = {
+export const WarningDark = {
   args: {
     ...defaultProps,
     type: 'warning'

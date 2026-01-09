@@ -1,5 +1,5 @@
-import { ButtonDefault } from './button-default.js';
-import { defaultDecorator } from '../../src/stories/js/decorators.js';
+import { ButtonDefault } from '@arr2019/webcomponents-button-default';
+import { defaultDecorator } from '../js/decorators.js';
 
 export default {
   title: 'WebComponents/ButtonDefault',
@@ -47,7 +47,7 @@ export const IconFromFont = {
   }
 };
 
-export const ButtonNoIcon = {
+export const NoIcon = {
   args: {
     ...defaultProps,
     icon: null
@@ -57,7 +57,7 @@ export const ButtonNoIcon = {
   }
 };
 
-export const ButtonOnlyIcon = {
+export const OnlyIcon = {
   args: {
     ...defaultProps,
     text: null,
@@ -68,7 +68,7 @@ export const ButtonOnlyIcon = {
   }
 };
 
-export const ButtonDisabled = {
+export const Disabled = {
   args: {
     ...defaultProps,
     isDisabled: true
@@ -78,7 +78,7 @@ export const ButtonDisabled = {
   }
 };
 
-export const ButtonDark = {
+export const Dark = {
   args: {
     ...defaultProps
   },

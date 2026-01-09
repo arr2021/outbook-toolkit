@@ -1,11 +1,11 @@
-@use '../_scss/measures';
+@use '@arr2019/webcomponents-design-decisions/measures';
 @use '@arr2019/colorful/palettes-oklch' as colors;
 
 $-baseline: measures.$baseline;
 
 @mixin style() {
 
-  outbook-alert {
+  outbook-notification-alert {
     --alert--font-size: #{$-baseline * 2.5};
     --alert--line-height: #{$-baseline * 4};
     --alert--icon-size: #{$-baseline * 4};
@@ -33,24 +33,24 @@ $-baseline: measures.$baseline;
       --alert--icon-size: #{$-baseline * 3};
     }
 
-    .alert {
+    .notification-alert {
       display: flex;
     }
 
-    .alert__icon {
+    .notification-alert__icon {
       width: var(--alert--icon-size);
       height: var(--alert--icon-size);
       margin-right: #{$-baseline};
     }
 
-    .alert__text {
+    .notification-alert__text {
       font-size: var(--alert--font-size);
       line-height: var(--alert--line-height);
       margin: 0;
     }
 
-    .alert__icon,
-    .alert__text {
+    .notification-alert__icon,
+    .notification-alert__text {
       color: var(--alert--color);
     }
   }

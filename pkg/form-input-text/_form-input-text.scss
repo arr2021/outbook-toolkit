@@ -1,36 +1,31 @@
 @use '@arr2019/colorful/palettes-oklch' as colors;
-@use '../_scss/measures';
+@use '@arr2019/webcomponents-design-decisions/measures';
 //@use '../../scss/base/outline';
 
 $-baseline: measures.$baseline;
 $input-padding: $-baseline * 2;
 
 @mixin style() {
-  .input {
+  .form-input-text {
     --input-input-padding-left: #{$input-padding};
     --input-input-padding-right: #{$input-padding};
-    --input-input-border-color: #{colors.$gray_400};
-    --input-input-bg-color: #{colors.$gray_100};
-    --input-input-text-color: #{colors.$gray_700};
-    .is-dark & {
-      --input-input-border-color: #{colors.$gray_400};
-      --input-input-bg-color: #{colors.$gray_600};
-      --input-input-text-color: #{colors.$white};
-    }
-    &.input--icon {
+    --input-input-border-color: light-dark(#{colors.$gray_400}, #{colors.$gray_400});
+    --input-input-bg-color: light-dark(#{colors.$gray_100}, #{colors.$gray_600});
+    --input-input-text-color: light-dark(#{colors.$gray_700}, #{colors.$white});
+    &.has-icon {
       --input-input-padding-left: #{$-baseline * 7};
     }
-    &.input--password {
+    &.has-password {
       --input-input-padding-right: #{$-baseline * 7};
     }
-    &.input--invalid {
-      --input-input-border-color: #{colors.$red_400};
-      --input-input-bg-color: #{colors.$red_100};
-      --input-input-text-color: #{colors.$red_800};
+    &.is-invalid {
+      --input-input-border-color: light-dark(#{colors.$red_400}, #{colors.$red_400});
+      --input-input-bg-color: light-dark(#{colors.$red_100}, #{colors.$red_100});
+      --input-input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
     }
   }
 
-  .input {
+  .form-input-text {
     padding-left: #{$-baseline * 0.25};
     padding-right: #{$-baseline * 0.25};
     &.is-disabled {
@@ -38,31 +33,31 @@ $input-padding: $-baseline * 2;
     }
   }
 
-  .input__main {
+  .form-input-text__main {
     position: relative;
   }
 
-  .input__label,
-  .input__label-text {
+  .form-input-text__label,
+  .form-input-text__label-text {
     display: block;
   }
 
-  .input__label-text {
+  .form-input-text__label-text {
     font-size: $-baseline * 2.5;
     margin-bottom: $-baseline;
   }
 
-  .input__inner,
-  .input__input {
+  .form-input-text__inner,
+  .form-input-text__input {
     width: 100%;
   }
 
-  .input__inner {
+  .form-input-text__inner {
     display: block;
     position: relative;
   }
 
-  .input__input {
+  .form-input-text__input {
     border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
     border-style: solid;
     border-color: var(--input-input-border-color);
@@ -80,7 +75,7 @@ $input-padding: $-baseline * 2;
     }
   }
 
-  .input__icon {
+  .form-input-text__icon {
     color: var(--input-input-text-color);
     left: $input-padding;
     font-size: #{$-baseline * 2.5};
@@ -91,12 +86,12 @@ $input-padding: $-baseline * 2;
     transform: translateY(-50%);
   }
 
-  .input__toggle-password-visibility-icon {
+  .form-input-text__toggle-password-visibility-icon {
     font-size: #{$-baseline * 4};
     color: var(--input-input-text-color);
   }
 
-  .input__toggle-password-visibility {
+  .form-input-text__toggle-password-visibility {
     display: block;
     position: absolute;
     right: $input-padding;
@@ -106,7 +101,7 @@ $input-padding: $-baseline * 2;
     height: #{$-baseline * 4};
   }
 
-  .input__error {
+  .form-input-text__error {
     padding-left: #{$-baseline * 1.75};
     margin-top: #{$-baseline}
   }

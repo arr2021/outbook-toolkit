@@ -18,12 +18,9 @@ svgFontConjurer({
   createFormatWoff2: true,
   fontName: 'webicon',
   icons: JSON.parse(
-    readFileSync(
-      './src/icons/icon-list.json',
-      {
-        encoding: 'utf-8'
-      }
-    )
+    readFileSync('./src/icons/icon-list.json', {
+      encoding: 'utf-8'
+    })
   ),
   cb: () => console.log('Created icon font'),
   routes: {

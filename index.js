@@ -1,18 +1,25 @@
-export { Alert, ComponentAlert, RegisterAlert } from './lib/alert/alert.js';
+export {
+  Alert,
+  ComponentAlert,
+  RegisterAlert
+} from '@arr2019/webcomponents-notification-alert';
 export {
   ButtonDefault,
   ComponentButtonDefault,
   RegisterButtonDefault
-} from './lib/button-default/button-default.js';
+} from '@arr2019/webcomponents-button-default';
 export {
   FileExtension,
   ComponentFileExtension,
   RegisterFileExtension
-} from './lib/file-extension/file-extension.js';
+} from '@arr2019/webcomponents-badge-file-extension.js';
 export {
   Icon,
   ComponentIcon,
   RegisterIcon,
   ICON_LIST
-} from './lib/icon/icon.js';
-export { InputText, RegisterInputText } from './lib/input-text/input-text.js';
+} from '@arr2019/webcomponents-type-icon';
+export {
+  InputText,
+  RegisterInputText
+} from '@arr2019/webcomponents-input-text';

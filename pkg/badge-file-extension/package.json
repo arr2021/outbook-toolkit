@@ -1,0 +1,29 @@
+{
+  "name": "@arr2019/webcomponents-badge-file-extension",
+  "version": "0.0.1",
+  "main": "badge-file-extension.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/badge-file-extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/badge-file-extension"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components badge-file-extension",
+  "dependencies": {
+    "@arr2019/colorful": "0.0.6"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2"
+  }
+}

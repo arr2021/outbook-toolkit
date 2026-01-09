@@ -1,14 +1,11 @@
-import { InputText } from './input-text.js';
-import {
-  defaultDecorator,
-  externalLabelDecorator
-} from '../../src/stories/js/decorators.js';
+import { FormInputText } from '@arr2019/webcomponents-form-input-text';
+import { defaultDecorator, externalLabelDecorator } from '../js/decorators.js';
 
 export default {
-  title: 'WebComponents/InputText',
+  title: 'WebComponents/FormInputText',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => InputText(args),
+  render: args => FormInputText(args),
   args: {
     type: {
       type: String,
@@ -46,7 +43,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const InputDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -55,7 +52,7 @@ export const InputDefault = {
   }
 };
 
-export const InputDark = {
+export const Dark = {
   args: {
     ...defaultProps,
     name: 'dark',
@@ -88,7 +85,7 @@ export const DisabledDark = {
   }
 };
 
-export const InputEmail = {
+export const Email = {
   args: {
     ...defaultProps,
     icon: 'login',
@@ -101,7 +98,7 @@ export const InputEmail = {
   }
 };
 
-export const InputPassword = {
+export const Password = {
   args: {
     ...defaultProps,
     icon: 'password',
@@ -114,7 +111,7 @@ export const InputPassword = {
   }
 };
 
-export const InputPasswordDark = {
+export const PasswordDark = {
   args: {
     ...defaultProps,
     icon: 'password',
@@ -140,7 +137,7 @@ export const ExternalLabel = {
   }
 };
 
-export const InputLanguageTh = {
+export const LanguageTh = {
   args: {
     ...defaultProps,
     validateMessage: null,
@@ -151,7 +148,7 @@ export const InputLanguageTh = {
   }
 };
 
-export const InputLanguageEs = {
+export const LanguageEs = {
   args: {
     ...defaultProps,
     type: 'password',

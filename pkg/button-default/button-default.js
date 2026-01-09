@@ -1,7 +1,7 @@
-import { RegisterIcon } from '../icon/icon.js';
+import { RegisterTypeIcon } from '@arr2019/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
-RegisterIcon();
+RegisterTypeIcon();
 
 export class ComponentButtonDefault extends HTMLElement {
   constructor() {
@@ -89,7 +89,7 @@ export class ComponentButtonDefault extends HTMLElement {
         class="${mainClassesString}"
         ${isDisabled ? 'aria-disabled="true"' : ''}
       >
-        ${icon ? `<outbook-icon name="${icon}" class="button-default__icon"></outbook-icon>` : ''}
+        ${icon ? `<outbook-type-icon name="${icon}" class="button-default__icon"></outbook-type-icon>` : ''}
         ${text ? `<span class="button-default__text">${text}</span>` : ''}
       </span>
     `;

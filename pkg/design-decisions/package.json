@@ -1,0 +1,26 @@
+{
+  "name": "@arr2019/webcomponents-design-decisions",
+  "version": "0.0.1",
+  "main": "index.scss",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/design-decisions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/design-decisions"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components design decisions",
+  "peerDependencies": {
+    "sass": "^1.97.2"
+  }
+}
