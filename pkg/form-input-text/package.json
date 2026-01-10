@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-form-input-text",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "main": "form-input-text.js",
   "type": "module",
   "private": false,

@@ -64,6 +64,16 @@ export const Dark = {
   }
 };
 
+export const NotRequired = {
+  args: {
+    ...defaultProps,
+    isRequired: false
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Disabled = {
   args: {
     ...defaultProps,

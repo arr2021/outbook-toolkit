@@ -274,7 +274,7 @@ export function FormInputText(props) {
       placeholder="${ifDefined(placeholder || undefined)}"
       input-id="${ifDefined(id || undefined)}"
       icon="${ifDefined(icon || undefined)}"
-      required="${ifDefined(isRequired ? 'required' : 'optional')}"
+      required="${isRequired ? 'required' : 'optional'}"
       disabled="${ifDefined(isDisabled ? 'disabled' : undefined)}"
       validate-message="${ifDefined(validateMessage || undefined)}"
       test-id="${ifDefined(testId || undefined)}"
