@@ -95,7 +95,7 @@ function ComponentFormInputText(element) {
   function handleSoftValidation(ev) {
     let isValid = null;
     const target =
-      ev?.currentTarget || document.querySelector(`[name="${inputName}"]`);
+      ev?.currentTarget || element.querySelector(`[name="${inputName}"]`);
     if (target) {
       isValid = target.validity.valid;
       element.dispatchEvent(
@@ -249,7 +249,7 @@ export function FormInputText(props) {
   RegisterFormInputText();
   const {
     type,
-    name,
+    inputName,
     label,
     labelledby,
     placeholder,
@@ -268,7 +268,7 @@ export function FormInputText(props) {
   return html`
     <outbook-form-input-text
       type="${type || 'text'}"
-      input-name="${name}"
+      input-name="${inputName}"
       label="${ifDefined(label || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
       placeholder="${ifDefined(placeholder || undefined)}"
