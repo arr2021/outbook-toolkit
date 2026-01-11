@@ -1,67 +1,31 @@
 import { ICON_LIST as _ICON_LIST } from './_lib/icon-list.js';
-import { svg } from './_lib/svg.js';
+import { svgElement } from './_lib/svg-element.js';
+import { LitElement, html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 
 export const ICON_LIST = _ICON_LIST;
 
-/**
- * Vanilla Web Component implementation of 'outbook-icon'
- */
-export class ComponentTypeIcon extends HTMLElement {
-  // Define which attributes to watch for changes
-  static get observedAttributes() {
-    return ['name', 'size'];
+export class ComponentTypeIcon extends LitElement {
+  static properties = {
+    name: { type: String },
+    size: { type: String }
+  };
+
+  createRenderRoot() {
+    return this;
   }
 
-  constructor() {
-    super();
-  }
-
-  connectedCallback() {
-    this.render();
-  }
-
-  attributeChangedCallback(name, oldValue, newValue) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
-  }
-
-  // Getters and Setters for property <-> attribute reflection
-  get name() {
-    return this.getAttribute('name');
-  }
-
-  set name(val) {
-    if (val) {
-      this.setAttribute('name', val);
-    } else {
-      this.removeAttribute('name');
-    }
-  }
-
-  get size() {
-    return this.getAttribute('size');
-  }
-
-  set size(val) {
-    if (val) {
-      this.setAttribute('size', val);
-    } else {
-      this.removeAttribute('size');
-    }
-  }
-
-  /**
-   * Renders the component
-   */
   render() {
-    const name = this.getAttribute('name') || '';
-    const svgIcon = ICON_LIST[name] || null;
+    const svgIcon = ICON_LIST[this.name] || null;
 
-    this.innerHTML = svgIcon
-      ? `<i class="type-icon type-icon--svg" aria-hidden="true">${svg({ svg: svgIcon })}</i>`
-      : `<i class="type-icon type-icon--font type-icon-${name}" aria-hidden="true"></i>
-    `;
+    return svgIcon
+      ? html`<i class="type-icon type-icon--svg" aria-hidden="true"
+          >${svgElement({ svg: svgIcon })}</i
+        >`
+      : html`<i
+          class="type-icon type-icon--font type-icon-${this.name}"
+          aria-hidden="true"
+        ></i>`;
   }
 }
 
@@ -71,12 +35,10 @@ export function RegisterTypeIcon() {
   }
 }
 
-// Register the custom element
 RegisterTypeIcon();
 
 /**
- * Wrapper function to maintain API compatibility with the original export.
- * Returns a DOM Node (HTMLElement) to satisfy Storybook and prevent HTML escaping.
+ * Wrapper function
  *
  * @param {Object} props
  * @param {string} [props.extraClasses] - Classes to add to the host element
@@ -84,21 +46,11 @@ RegisterTypeIcon();
  * @param {string} [props.size] - Maps to the 'size' attribute
  */
 export function TypeIcon(props) {
-  const { extraClasses, icon, size } = props;
+  const { extraClasses, icon = 'warning', size } = props;
 
-  const el = document.createElement('outbook-type-icon');
-
-  if (extraClasses) {
-    el.className = extraClasses;
-  }
-
-  if (icon) {
-    el.setAttribute('name', icon);
-  }
-
-  if (size) {
-    el.setAttribute('size', size);
-  }
-
-  return el;
+  return html`<outbook-type-icon
+    name="${icon}"
+    size="${ifDefined(size || undefined)}"
+    class="${ifDefined(extraClasses || undefined)}"
+  ></outbook-type-icon>`;
 }
