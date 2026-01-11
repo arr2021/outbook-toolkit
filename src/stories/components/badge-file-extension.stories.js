@@ -6,7 +6,7 @@ export default {
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => BadgeFileExtension(args),
-  args: {
+  argTypes: {
     text: String
   }
 };

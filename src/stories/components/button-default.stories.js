@@ -6,7 +6,7 @@ export default {
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => ButtonDefault(args),
-  args: {
+  argTypes: {
     text: String,
     isDisabled: Boolean,
     icon: String,

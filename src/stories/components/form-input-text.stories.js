@@ -6,10 +6,13 @@ export default {
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => FormInputText(args),
-  args: {
+  argTypes: {
     type: {
-      type: String,
       options: ['text', 'password'],
+      control: { type: 'radio' }
+    },
+    theme: {
+      options: ['default', 'glass'],
       control: { type: 'radio' }
     },
     labelledby: String,
@@ -35,6 +38,7 @@ const defaultProps = {
   isRequired: true,
   isDisabled: false,
   validateMessage: 'Field mandatory',
+  theme: 'default',
   validateFn: () => isValid => isValid
 };
 
