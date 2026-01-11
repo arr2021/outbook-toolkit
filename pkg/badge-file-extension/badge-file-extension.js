@@ -1,55 +1,29 @@
-export class ComponentBadgeFileExtension extends HTMLElement {
-  // Define which attributes to watch for changes
-  static get observedAttributes() {
-    return ['text'];
+import { html, LitElement } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
+
+export class ComponentBadgeFileExtension extends LitElement {
+  static properties = {
+    text: { type: String }
+  };
+
+  createRenderRoot() {
+    return this;
   }
 
-  constructor() {
-    super();
-  }
-
-  /**
-   * Called when the element is added to the document.
-   */
-  connectedCallback() {
-    this.render();
-  }
-
-  /**
-   * Called when an observed attribute changes.
-   */
-  attributeChangedCallback(name, oldValue, newValue) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
-  }
-
-  /**
-   * Renders the component.
-   */
   render() {
-    const text = this.getAttribute('text') || '';
-    const mainClasses = 'badge-file-extension';
-    this.innerHTML = `
-      <div class="${mainClasses}">${text}</div>
-    `;
+    return html`<div class="badge-file-extension">${this.text}</div>`;
   }
 }
 
-export function RegisterBadgeFileExtension() {
-  if (!customElements.get('outbook-badge-file-extension')) {
-    customElements.define(
-      'outbook-badge-file-extension',
-      ComponentBadgeFileExtension
-    );
-  }
+if (!customElements.get('outbook-badge-file-extension')) {
+  customElements.define(
+    'outbook-badge-file-extension',
+    ComponentBadgeFileExtension
+  );
 }
-
-RegisterBadgeFileExtension();
 
 /**
- * Wrapper function.
- * Returns a DOM Node (HTMLElement).
+ * Wrapper function
  *
  * @param {Object} props
  * @param {string} props.text - Maps to the 'text' attribute
@@ -58,14 +32,8 @@ RegisterBadgeFileExtension();
 export function BadgeFileExtension(props) {
   const { text, extraClasses } = props;
 
-  const el = document.createElement('outbook-badge-file-extension');
-
-  if (text) {
-    el.setAttribute('text', text);
-  }
-  if (extraClasses) {
-    el.className = extraClasses;
-  }
-
-  return el;
+  return html`<outbook-badge-file-extension
+    text="${text}"
+    class="${ifDefined(extraClasses || undefined)}"
+  ></outbook-badge-file-extension>`;
 }
