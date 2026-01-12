@@ -13,7 +13,7 @@ export default {
       control: { type: 'radio' }
     },
     size: {
-      options: ['default', 'small'],
+      options: ['medium', 'small'],
       control: { type: 'radio' }
     }
   }

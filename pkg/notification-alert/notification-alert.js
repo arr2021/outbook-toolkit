@@ -1,6 +1,55 @@
+import { html, LitElement } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 
-export class ComponentNotificationAlert extends HTMLElement {
+export class ComponentNotificationAlert extends LitElement {
+  static properties = {
+    text: { type: String },
+    type: { type: String },
+    size: { type: String },
+    testId: { type: String }
+  };
+
+  createRenderRoot() {
+    return this;
+  }
+
+  render() {
+    const sizes = ['small', 'medium'];
+    const icons = {
+      error: 'error',
+      info: 'info',
+      success: 'success',
+      warning: 'warning'
+    };
+
+    const iconName = icons[this.type] || 'info';
+    const size = sizes.includes(this.size) ? this.size : 'medium';
+
+    const mainClasses = classMap({
+      'notification-alert': true,
+      [`notification-alert--${this.type}`]: true,
+      [`notification-alert--size-${size}`]: true
+    });
+
+    return html`
+      <div class="${mainClasses}" role="alert">
+        <div class="notification-alert__icon">
+          ${TypeIcon({ icon: iconName })}
+        </div>
+        <p
+          class="notification-alert__text"
+          data-test-id="${ifDefined(this.testId)}"
+        >
+          ${this.text}
+        </p>
+      </div>
+    `;
+  }
+}
+
+export class ComponentNotificationAlert2 extends HTMLElement {
   // Define which attributes to watch for changes
   static get observedAttributes() {
     return ['type', 'text', 'size', 'test-id'];
@@ -66,20 +115,10 @@ export class ComponentNotificationAlert extends HTMLElement {
   }
 }
 
-export function RegisterAlert() {
-  if (!customElements.get('outbook-notification-alert')) {
-    customElements.define(
-      'outbook-notification-alert',
-      ComponentNotificationAlert
-    );
-  }
-}
-
-RegisterAlert();
+customElements.define('outbook-notification-alert', ComponentNotificationAlert);
 
 /**
  * Wrapper function.
- * Returns a DOM Node (HTMLElement).
  *
  * @param {Object} props
  * @param {string} props.type - Maps to the 'type' attribute ('info', 'success', 'error', 'warning')
@@ -90,28 +129,21 @@ RegisterAlert();
  * @param {string} [props.descriptionId] - Maps to the 'id' attribute
  */
 export function NotificationAlert(props) {
-  const { type, text, size, testId, extraClasses, descriptionId } = props;
+  const {
+    type = 'info',
+    text,
+    size = 'medium',
+    testId,
+    extraClasses,
+    descriptionId
+  } = props;
 
-  const el = document.createElement('outbook-notification-alert');
-
-  if (type) {
-    el.setAttribute('type', type);
-  }
-  if (text) {
-    el.setAttribute('text', text);
-  }
-  if (size) {
-    el.setAttribute('size', size);
-  }
-  if (testId) {
-    el.setAttribute('test-id', testId);
-  }
-  if (extraClasses) {
-    el.className = extraClasses;
-  }
-  if (descriptionId) {
-    el.id = descriptionId;
-  }
-
-  return el;
+  return html`<outbook-notification-alert
+    type="${type}"
+    size="${size}"
+    text="${text}"
+    test-id="${ifDefined(testId)}"
+    class="${ifDefined(extraClasses)}"
+    id="${ifDefined(descriptionId)}"
+  ></outbook-notification-alert>`;
 }
