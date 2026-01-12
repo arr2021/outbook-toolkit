@@ -1,43 +1,19 @@
-import { RegisterTypeIcon } from '@arr2019/webcomponents-type-icon';
+import { html, LitElement, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
+import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
-RegisterTypeIcon();
+export class ComponentButtonDefault extends LitElement {
+  static properties = {
+    text: { type: String },
+    label: { type: String },
+    icon: { type: String },
+    status: { type: String }
+  };
 
-export class ComponentButtonDefault extends HTMLElement {
-  constructor() {
-    super();
-    this._handleButtonClick = this._handleButtonClick.bind(this);
-    this._handleButtonKeyDown = this._handleButtonKeyDown.bind(this);
-  }
-
-  static get observedAttributes() {
-    return ['text', 'icon', 'status'];
-  }
-
-  connectedCallback() {
-    this.render();
-  }
-
-  disconnectedCallback() {
-    if (this.buttonElement) {
-      this.buttonElement.removeEventListener('click', this._handleButtonClick);
-      this.buttonElement.removeEventListener(
-        'keydown',
-        this._handleButtonKeyDown
-      );
-    }
-  }
-
-  attributeChangedCallback() {
-    this.render();
-  }
-
-  get buttonElement() {
-    return this.querySelector('[role="button"]');
-  }
-
-  get status() {
-    return this.getAttribute('status');
+  createRenderRoot() {
+    return this;
   }
 
   _handleButtonInteraction(ev) {
@@ -64,57 +40,40 @@ export class ComponentButtonDefault extends HTMLElement {
   }
 
   render() {
-    const wasFocused =
-      this.buttonElement && this.buttonElement === document.activeElement;
-    const text = this.getAttribute('text');
-    const label = this.getAttribute('label');
-    const icon = this.getAttribute('icon');
-    const status = this.getAttribute('status');
-    const isDisabled = status === 'disabled';
+    const isDisabled = this.status === 'disabled';
 
-    const mainClasses = {
+    const mainClasses = classMap({
       'button-default': true,
-      'button-default--square': !text && label && icon,
+      'button-default--square': !this.text && this.label && this.icon,
       'is-disabled': isDisabled
-    };
-    const mainClassesString = Object.keys(mainClasses)
-      .filter(k => mainClasses[k])
-      .join(' ');
-
-    this.innerHTML = `
+    });
+    return html`
       <span
-        ${isDisabled ? '' : 'tabindex="0"'}
-        ${label ? `aria-label="${label}"` : ''}
+        tabindex="${isDisabled ? '-1' : '0'}"
+        aria-label="${ifDefined(this.label)}"
         role="button"
-        class="${mainClassesString}"
-        ${isDisabled ? 'aria-disabled="true"' : ''}
+        class="${mainClasses}"
+        aria-disabled="${ifDefined(isDisabled ? 'true' : undefined)}"
+        @click="${ifDefined(isDisabled ? undefined : this._handleButtonClick)}"
+        @keydown="${ifDefined(
+          isDisabled ? undefined : this._handleButtonKeyDown
+        )}"
       >
-        ${icon ? `<outbook-type-icon name="${icon}" class="button-default__icon"></outbook-type-icon>` : ''}
-        ${text ? `<span class="button-default__text">${text}</span>` : ''}
+        ${this.icon
+          ? TypeIcon({ icon: this.icon, extraClasses: 'button-default__icon' })
+          : nothing}
+        ${this.text
+          ? html`<span class="button-default__text">${this.text}</span>`
+          : nothing}
       </span>
     `;
-
-    if (this.buttonElement) {
-      this.buttonElement.addEventListener('click', this._handleButtonClick);
-      this.buttonElement.addEventListener('keydown', this._handleButtonKeyDown);
-      if (wasFocused) {
-        this.buttonElement.focus();
-      }
-    }
   }
 }
 
-export function RegisterButtonDefault() {
-  if (!customElements.get('outbook-button-default')) {
-    customElements.define('outbook-button-default', ComponentButtonDefault);
-  }
-}
-
-RegisterButtonDefault();
+customElements.define('outbook-button-default', ComponentButtonDefault);
 
 /**
- * Wrapper function.
- * Returns a DOM Node (HTMLElement) to satisfy Storybook and prevent HTML escaping.
+ * Wrapper function
  *
  * @param {Object} props
  * @param {string} props.text
