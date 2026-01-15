@@ -79,32 +79,20 @@ customElements.define('outbook-button-default', ComponentButtonDefault);
  * @param {string} props.text
  * @param {string} [props.icon]
  * @param {boolean} [props.isDisabled]
+ * @param {string} [props.extraClasses]
  * @param {function} [props.eventFn] - event listener for button-interaction
  */
 export function ButtonDefault(props) {
-  const { text, label, icon, isDisabled, eventFn } = props;
+  const { text, label, icon, isDisabled, extraClasses, eventFn } = props;
 
-  const el = document.createElement('outbook-button-default');
-
-  if (text) {
-    el.setAttribute('text', text);
-  }
-
-  if (label) {
-    el.setAttribute('label', label);
-  }
-
-  if (icon) {
-    el.setAttribute('icon', icon);
-  }
-
-  if (isDisabled) {
-    el.setAttribute('status', 'disabled');
-  }
-
-  if (eventFn && typeof eventFn === 'function') {
-    el.addEventListener('button-interaction', eventFn);
-  }
-
-  return el;
+  return html`<outbook-button-default
+    text="${ifDefined(text)}"
+    label="${ifDefined(label)}"
+    icon="${ifDefined(icon)}"
+    status="${ifDefined(isDisabled ? 'disabled' : undefined)}"
+    class="${ifDefined(extraClasses)}"
+    @button-interaction="${ifDefined(
+      eventFn && typeof eventFn === 'function' ? eventFn : undefined
+    )}"
+  ></outbook-button-default>`;
 }
