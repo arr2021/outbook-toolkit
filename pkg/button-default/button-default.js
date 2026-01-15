@@ -21,7 +21,7 @@ export class ComponentButtonDefault extends LitElement {
       new CustomEvent('button-interaction', {
         bubbles: true,
         composed: true,
-        originalEvent: ev
+        detail: { originalEvent: ev }
       })
     );
   }

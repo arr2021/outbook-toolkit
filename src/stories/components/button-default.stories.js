@@ -18,8 +18,8 @@ const defaultProps = {
   text: 'Button text',
   isDisabled: false,
   icon: 'login',
-  eventFn: () => {
-    alert('button interaction!');
+  eventFn: ({ detail }) => {
+    alert(`button interaction -> ${detail.originalEvent.type}!`);
   }
 };
 
