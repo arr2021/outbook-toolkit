@@ -14,9 +14,18 @@ $-baseline: measures.$baseline;
     $webcomponent-button-default-loaded: true !global;
 
     outbook-button-default {
-      --button-default-color: var(light-dark(var(--color-accent-50, #{color.$indigo_50}), var(--color-accent-950, #{color.$indigo_950})));
-      --button-default-background: var(light-dark(var(--color-accent-700, #{color.$indigo_700}), var(--color-accent-100, #{color.$indigo_100})));
-      --button-default-background--hover: var(light-dark(var(--color-accent-900, #{color.$indigo_900}), var(--color-accent-300, #{color.$indigo_300})));
+      --button-default-color: light-dark(
+          var(--color-accent-50, #{color.$indigo_50}),
+          var(--color-accent-950, #{color.$indigo_950})
+      );
+      --button-default-background: light-dark(
+          var(--color-accent-700, #{color.$indigo_700}),
+          var(--color-accent-100, #{color.$indigo_100})
+      );
+      --button-default-background--hover: light-dark(
+          var(--color-accent-900, #{color.$indigo_900}),
+          var(--color-accent-300, #{color.$indigo_300})
+      );
       display: inline-block;
 
       .button-default {
