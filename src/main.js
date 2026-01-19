@@ -2,7 +2,7 @@ import './style.scss';
 import javascriptLogo from './javascript.svg';
 import viteLogo from '/vite.svg';
 import { setupCounter } from './counter.js';
-import '../lib/button-default/button-default.js';
+import '@arr2019/webcomponents-button-default';
 
 document.querySelector('#app').innerHTML = `
   <div>
