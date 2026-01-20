@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-type-title",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "main": "type-title.js",
   "type": "module",
   "private": false,
@@ -21,7 +21,7 @@
   "license": "MIT",
   "description": "Web components type-title",
   "dependencies": {
-    "@arr2019/webcomponents-design-decisions": "*"
+    "@arr2019/webcomponents-design-decisions": ">=0.0.4"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
