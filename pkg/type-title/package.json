@@ -1,0 +1,30 @@
+{
+  "name": "@arr2019/webcomponents-type-title",
+  "version": "0.0.2",
+  "main": "type-title.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/type-title#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/type-title"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "Web components type-title",
+  "dependencies": {
+    "@arr2019/webcomponents-design-decisions": "*"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0"
+  }
+}

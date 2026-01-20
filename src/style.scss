@@ -4,6 +4,7 @@
 @use '@arr2019/webcomponents-button-default/button-default';
 @use '@arr2019/webcomponents-badge-file-extension/badge-file-extension';
 @use '@arr2019/webcomponents-type-icon/type-icon';
+@use '@arr2019/webcomponents-type-title/type-title';
 @use '@arr2019/webcomponents-form-input-text/form-input-text';
 
 @use './scss/icons/variables-webicon';
@@ -129,6 +130,7 @@ button:focus-visible {
 @include button-default.style();
 @include badge-file-extension.style();
 @include type-icon.style();
+@include type-title.style();
 @include form-input-text.style();
 
 @font-face {

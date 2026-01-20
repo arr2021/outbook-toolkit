@@ -33,7 +33,8 @@
     "pkg/design-decisions",
     "pkg/form-input-text",
     "pkg/notification-alert",
-    "pkg/type-icon"
+    "pkg/type-icon",
+    "pkg/type-title"
   ],
   "dependencies": {
     "@arr2019/colorful": "0.0.6",

@@ -1,0 +1,43 @@
+@use '@arr2019/webcomponents-design-decisions/measures';
+
+$webcomponent-type-title-loaded: false !default;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  @if not $webcomponent-type-title-loaded {
+    $webcomponent-type-title-loaded: true !global;
+    outbook-type-title {
+      display: inline-block;
+
+      .type-title {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: #{$-baseline};
+      }
+
+      .type-title__text-primary,
+      .type-title__text-secondary {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        overflow: hidden;
+      }
+
+      .type-title__text-primary {
+        font-size: #{$-baseline * 2};
+      }
+
+      .type-title__text-secondary {
+        font-size: #{$-baseline * 1.75};
+      }
+
+      @media (min-width: measures.$width-s) {
+        .type-title {
+          padding: #{$-baseline} 0;
+        }
+      }
+    }
+  }
+}
