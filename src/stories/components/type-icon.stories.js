@@ -2,6 +2,7 @@ import { fn } from 'storybook/test';
 import { TypeIcon } from '@arr2019/webcomponents-type-icon';
 import { html } from 'lit';
 import { defaultDecorator } from '../js/decorators.js';
+import { ICON_LIST } from '../js/icon-list.js';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 export default {
@@ -30,7 +31,8 @@ export default {
 
 const defaultArgs = {
   icon: 'audiotrack',
-  name: 'icon-story'
+  name: 'icon-story',
+  icons: null
 };
 
 const sizedDecorator = Story => html`
@@ -53,8 +55,9 @@ export const Default = {
 export const Svg = {
   args: {
     ...defaultArgs,
-    icon: 'info',
-    size: 'custom'
+    icon: 'water_drop',
+    size: 'custom',
+    icons: ICON_LIST
   },
   decorators: [sizedDecorator]
 };

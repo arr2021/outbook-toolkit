@@ -1,13 +1,13 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import '@arr2019/webcomponents-type-icon';
-import { ICON_LIST } from '@arr2019/webcomponents-type-icon/_lib/icon-list.js';
+import { ICON_LIST } from './js/icon-list.js';
 
 <Meta title="Icon list" />
 
 <ul class="icon-list">
   {Object.entries(ICON_LIST).map(([name]) => (
     <li class="icon-list__item">
-      <outbook-type-icon size="L" name={name}></outbook-type-icon>
+      <outbook-type-icon size="L" name={name} icons={ICON_LIST}></outbook-type-icon>
       <div class="icon-list__name">{name}</div>
     </li>
   ))}
