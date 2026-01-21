@@ -25,7 +25,7 @@
     "registry": "https://npm.digitalpapyrus.es/"
   },
   "author": "Antonio Rodríguez",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "Web components",
   "workspaces": [
     "pkg/badge-file-extension",
