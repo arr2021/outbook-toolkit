@@ -1,14 +1,12 @@
-import { ICON_LIST as _ICON_LIST } from './_lib/icon-list.js';
 import { svgElement } from './_lib/svg-element.js';
 import { LitElement, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-export const ICON_LIST = _ICON_LIST;
-
 export class ComponentTypeIcon extends LitElement {
   static properties = {
     name: { type: String },
-    size: { type: String }
+    size: { type: String },
+    icons: { type: Object }
   };
 
   createRenderRoot() {
@@ -16,7 +14,7 @@ export class ComponentTypeIcon extends LitElement {
   }
 
   render() {
-    const svgIcon = ICON_LIST[this.name] || null;
+    const svgIcon = this.icons ? this.icons[this.name] || null : null;
 
     return svgIcon
       ? html`<i class="type-icon type-icon--svg" aria-hidden="true"
@@ -44,13 +42,15 @@ RegisterTypeIcon();
  * @param {string} [props.extraClasses] - Classes to add to the host element
  * @param {string} props.icon - Maps to the 'name' attribute
  * @param {string} [props.size] - Maps to the 'size' attribute
+ * @param {Object} [props.icons] - Overrides the default icon list
  */
 export function TypeIcon(props) {
-  const { extraClasses, icon = 'warning', size } = props;
+  const { extraClasses, icon = 'warning', size, icons } = props;
 
   return html`<outbook-type-icon
     name="${icon}"
     size="${ifDefined(size || undefined)}"
     class="${ifDefined(extraClasses || undefined)}"
+    .icons=${ifDefined(icons)}
   ></outbook-type-icon>`;
 }

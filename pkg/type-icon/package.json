@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-type-icon",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "main": "type-icon.js",
   "type": "module",
   "private": false,
@@ -15,13 +15,13 @@
     "folder": "pkg/type-icon"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "Web components type-icon",
   "dependencies": {
-    "@arr2019/webcomponents-design-decisions": "*"
+    "@arr2019/webcomponents-design-decisions": "^0.0.4"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
