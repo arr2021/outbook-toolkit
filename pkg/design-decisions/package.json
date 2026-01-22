@@ -22,7 +22,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "Web components design decisions",
   "peerDependencies": {
     "sass": "^1.97.2"
