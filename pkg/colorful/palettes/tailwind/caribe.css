@@ -1,0 +1,13 @@
+@theme {
+  --color-caribe-50: oklch(0.971 0.023 210.33);
+  --color-caribe-100: oklch(0.943 0.049 209);
+  --color-caribe-200: oklch(0.895 0.096 207.07);
+  --color-caribe-300: oklch(0.841 0.133 205.82);
+  --color-caribe-400: oklch(0.738 0.117 205.58);
+  --color-caribe-500: oklch(0.636 0.101 206.06);
+  --color-caribe-600: oklch(0.535 0.085 205.59);
+  --color-caribe-700: oklch(0.442 0.07 205.71);
+  --color-caribe-800: oklch(0.341 0.054 204.32);
+  --color-caribe-900: oklch(0.239 0.038 203.7);
+  --color-caribe-950: oklch(0.184 0.03 206.8);
+}

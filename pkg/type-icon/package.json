@@ -1,5 +1,5 @@
 {
-  "name": "@arr2019/webcomponents-type-icon",
+  "name": "@outbook/webcomponents-type-icon",
   "version": "1.0.0",
   "main": "type-icon.js",
   "type": "module",
@@ -21,7 +21,7 @@
   "license": "Apache-2.0",
   "description": "Web components type-icon",
   "dependencies": {
-    "@arr2019/webcomponents-design-decisions": "^0.0.4"
+    "@outbook/design-decisions": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

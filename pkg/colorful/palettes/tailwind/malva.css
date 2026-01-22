@@ -1,0 +1,13 @@
+@theme {
+  --color-malva-50: oklch(0.951 0.027 299.61);
+  --color-malva-100: oklch(0.893 0.062 300.74);
+  --color-malva-200: oklch(0.796 0.122 300.44);
+  --color-malva-300: oklch(0.691 0.194 300.75);
+  --color-malva-400: oklch(0.623 0.244 300.96);
+  --color-malva-500: oklch(0.558 0.295 301.25);
+  --color-malva-600: oklch(0.475 0.251 301.32);
+  --color-malva-700: oklch(0.4 0.212 301.22);
+  --color-malva-800: oklch(0.316 0.168 300.94);
+  --color-malva-900: oklch(0.232 0.123 301.12);
+  --color-malva-950: oklch(0.176 0.094 300.97);
+}

@@ -4,8 +4,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
-import { NotificationAlert } from '@arr2019/webcomponents-notification-alert';
-import { TypeIcon } from '@arr2019/webcomponents-type-icon';
+import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 

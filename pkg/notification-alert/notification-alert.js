@@ -1,7 +1,7 @@
 import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIcon } from '@arr2019/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 
 export class ComponentNotificationAlert extends LitElement {
   static properties = {

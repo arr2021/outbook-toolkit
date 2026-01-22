@@ -1,0 +1,13 @@
+@theme {
+  --color-conifer-50: oklch(0.969 0.07 125.86);
+  --color-conifer-100: oklch(0.937 0.162 125.2);
+  --color-conifer-200: oklch(0.883 0.188 125.13);
+  --color-conifer-300: oklch(0.832 0.176 125.03);
+  --color-conifer-400: oklch(0.783 0.166 125.09);
+  --color-conifer-500: oklch(0.671 0.142 124.88);
+  --color-conifer-600: oklch(0.569 0.121 124.99);
+  --color-conifer-700: oklch(0.459 0.098 125.33);
+  --color-conifer-800: oklch(0.347 0.073 125);
+  --color-conifer-900: oklch(0.247 0.052 125.21);
+  --color-conifer-950: oklch(0.187 0.039 125.39);
+}

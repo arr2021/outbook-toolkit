@@ -1,4 +1,4 @@
-@use '@arr2019/webcomponents-design-decisions/measures';
+@use '@outbook/design-decisions/measures';
 
 $webcomponent-type-title-loaded: false !default;
 
@@ -14,7 +14,6 @@ $-baseline: measures.$baseline;
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: #{$-baseline};
       }
 
       .type-title__text-primary,
@@ -31,12 +30,6 @@ $-baseline: measures.$baseline;
 
       .type-title__text-secondary {
         font-size: #{$-baseline * 1.75};
-      }
-
-      @media (min-width: measures.$width-s) {
-        .type-title {
-          padding: #{$-baseline} 0;
-        }
       }
     }
   }

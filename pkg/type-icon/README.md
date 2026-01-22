@@ -7,7 +7,7 @@ A web component to display an icon. It can display either a font-based icon or a
 The component is registered automatically when the module is imported.
 
 ```javascript
-import '@arr2019/webcomponents-type-icon';
+import '@outbook/webcomponents-type-icon';
 ```
 
 ## Usage
@@ -23,7 +23,7 @@ There are two ways to use the component.
 ### 2. Using the `TypeIcon` helper function (for use in lit-html templates)
 
 ```javascript
-import { TypeIcon } from '@arr2019/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { html } from 'lit';
 
 // ...
