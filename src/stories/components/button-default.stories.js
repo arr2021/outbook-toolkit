@@ -1,5 +1,6 @@
 import { ButtonDefault } from '@outbook/webcomponents-button-default';
 import { defaultDecorator } from '../js/decorators.js';
+import { ICON_LIST } from '../js/icon-list.js';
 
 export default {
   title: 'WebComponents/ButtonDefault',
@@ -18,6 +19,7 @@ const defaultProps = {
   text: 'Button text',
   isDisabled: false,
   icon: 'login',
+  icons: {},
   eventFn: ({ detail }) => {
     alert(`button interaction -> ${detail.originalEvent.type}!`);
   }
@@ -41,6 +43,16 @@ export const IconFromFont = {
   args: {
     ...defaultProps,
     icon: 'audiotrack'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+export const IconFromSvg = {
+  args: {
+    ...defaultProps,
+    icon: 'water_drop',
+    icons: ICON_LIST
   },
   parameters: {
     ...defaultParams
