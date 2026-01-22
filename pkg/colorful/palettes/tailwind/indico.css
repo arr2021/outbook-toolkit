@@ -1,0 +1,13 @@
+@theme {
+  --color-indico-50: oklch(0.931 0.032 276.03);
+  --color-indico-100: oklch(0.864 0.064 274.25);
+  --color-indico-200: oklch(0.721 0.136 268.46);
+  --color-indico-300: oklch(0.586 0.207 259.81);
+  --color-indico-400: oklch(0.524 0.185 259.84);
+  --color-indico-500: oklch(0.463 0.163 259.67);
+  --color-indico-600: oklch(0.393 0.138 259.73);
+  --color-indico-700: oklch(0.333 0.117 259.78);
+  --color-indico-800: oklch(0.269 0.096 259.85);
+  --color-indico-900: oklch(0.2 0.07 259.41);
+  --color-indico-950: oklch(0.166 0.058 259.03);
+}

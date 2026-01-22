@@ -1,4 +1,4 @@
-import { BadgeFileExtension } from '@arr2019/webcomponents-badge-file-extension';
+import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
 import { defaultDecorator } from '../js/decorators.js';
 
 export default {

@@ -1,6 +1,6 @@
 {
-  "name": "@arr2019/webcomponents-design-decisions",
-  "version": "0.0.4",
+  "name": "@outbook/design-decisions",
+  "version": "1.0.0",
   "main": "index.scss",
   "exports": {
     ".": "./index.scss",
@@ -19,7 +19,7 @@
     "folder": "pkg/design-decisions"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",

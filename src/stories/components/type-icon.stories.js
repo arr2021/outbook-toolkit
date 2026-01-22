@@ -1,5 +1,5 @@
 import { fn } from 'storybook/test';
-import { TypeIcon } from '@arr2019/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { html } from 'lit';
 import { defaultDecorator } from '../js/decorators.js';
 import { ICON_LIST } from '../js/icon-list.js';

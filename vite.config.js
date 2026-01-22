@@ -14,7 +14,7 @@ export default defineConfig({
         /^lit\//,
         'haunted',
         'uuid',
-        '@arr2019/colorful',
+        '@outbook/colorful',
         'a11y-key-conjurer'
       ]
     }

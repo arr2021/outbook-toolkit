@@ -1,4 +1,4 @@
-import { NotificationAlert } from '@arr2019/webcomponents-notification-alert';
+import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 import { defaultDecorator } from '../js/decorators.js';
 
 export default {

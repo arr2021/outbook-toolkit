@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIcon } from '@arr2019/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
 export class ComponentButtonDefault extends LitElement {
@@ -9,6 +9,7 @@ export class ComponentButtonDefault extends LitElement {
     text: { type: String },
     label: { type: String },
     icon: { type: String },
+    icons: { type: Object },
     status: { type: String }
   };
 
@@ -60,7 +61,11 @@ export class ComponentButtonDefault extends LitElement {
         )}"
       >
         ${this.icon
-          ? TypeIcon({ icon: this.icon, extraClasses: 'button-default__icon' })
+          ? TypeIcon({
+              icon: this.icon,
+              icons: this.icons || {},
+              extraClasses: 'button-default__icon'
+            })
           : nothing}
         ${this.text
           ? html`<span class="button-default__text">${this.text}</span>`
@@ -83,12 +88,21 @@ customElements.define('outbook-button-default', ComponentButtonDefault);
  * @param {function} [props.eventFn] - event listener for button-interaction
  */
 export function ButtonDefault(props) {
-  const { text, label, icon, isDisabled, extraClasses, eventFn } = props;
+  const {
+    text,
+    label,
+    icon,
+    icons = {},
+    isDisabled,
+    extraClasses,
+    eventFn
+  } = props;
 
   return html`<outbook-button-default
     text="${ifDefined(text)}"
     label="${ifDefined(label)}"
     icon="${ifDefined(icon)}"
+    .icons=${ifDefined(icons)}
     status="${ifDefined(isDisabled ? 'disabled' : undefined)}"
     class="${ifDefined(extraClasses)}"
     @button-interaction="${ifDefined(

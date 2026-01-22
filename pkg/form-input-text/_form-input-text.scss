@@ -1,8 +1,8 @@
-@use '@arr2019/colorful/palettes-oklch' as colors;
-@use '@arr2019/webcomponents-design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use '@outbook/design-decisions/measures';
 //@use '../../scss/base/outline';
-@use '@arr2019/webcomponents-type-icon/type-icon';
-@use '@arr2019/webcomponents-notification-alert/notification-alert';
+@use '@outbook/webcomponents-type-icon/type-icon';
+@use '@outbook/webcomponents-notification-alert/notification-alert';
 
 $webcomponent-form-input-text-loaded: false !default;
 

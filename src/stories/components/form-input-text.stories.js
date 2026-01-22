@@ -1,5 +1,6 @@
-import { FormInputText } from '@arr2019/webcomponents-form-input-text';
+import { FormInputText } from '@outbook/webcomponents-form-input-text';
 import { defaultDecorator, externalLabelDecorator } from '../js/decorators.js';
+import { ICON_LIST } from '../js/icon-list.js';
 
 export default {
   title: 'WebComponents/FormInputText',
@@ -20,6 +21,7 @@ export default {
     label: String,
     id: String,
     icon: String,
+    icons: Object,
     isRequired: Boolean,
     isDisabled: Boolean,
     validateMessage: String,
@@ -32,6 +34,7 @@ const defaultProps = {
   name: 'default',
   label: 'Label text',
   icon: '',
+  icons: {},
   id: '',
   labelledby: null,
   inputValue: '',
@@ -103,6 +106,7 @@ export const Email = {
   args: {
     ...defaultProps,
     icon: 'login',
+    icons: ICON_LIST,
     name: 'email',
     id: 'input-email',
     type: 'email'
@@ -116,6 +120,7 @@ export const Password = {
   args: {
     ...defaultProps,
     icon: 'password',
+    icons: ICON_LIST,
     name: 'password',
     id: 'input-password',
     type: 'password'
@@ -129,6 +134,7 @@ export const PasswordDark = {
   args: {
     ...defaultProps,
     icon: 'password',
+    icons: ICON_LIST,
     name: 'password-dark',
     id: 'input-password-dark',
     type: 'password'

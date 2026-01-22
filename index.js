@@ -2,24 +2,24 @@ export {
   Alert,
   ComponentAlert,
   RegisterAlert
-} from '@arr2019/webcomponents-notification-alert';
+} from '@outbook/webcomponents-notification-alert';
 export {
   ButtonDefault,
   ComponentButtonDefault,
   RegisterButtonDefault
-} from '@arr2019/webcomponents-button-default';
+} from '@outbook/webcomponents-button-default';
 export {
   FileExtension,
   ComponentFileExtension,
   RegisterFileExtension
-} from '@arr2019/webcomponents-badge-file-extension.js';
+} from '@outbook/webcomponents-badge-file-extension.js';
 export {
   Icon,
   ComponentIcon,
   RegisterIcon,
   ICON_LIST
-} from '@arr2019/webcomponents-type-icon';
+} from '@outbook/webcomponents-type-icon';
 export {
   InputText,
   RegisterInputText
-} from '@arr2019/webcomponents-input-text';
+} from '@outbook/webcomponents-input-text';
