@@ -1,6 +1,6 @@
 {
-  "name": "@arr2019/webcomponents-type-title",
-  "version": "0.0.3",
+  "name": "@outbook/webcomponents-type-title",
+  "version": "1.0.0",
   "main": "type-title.js",
   "type": "module",
   "private": false,
@@ -15,13 +15,13 @@
     "folder": "pkg/type-title"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",
   "description": "Web components type-title",
   "dependencies": {
-    "@arr2019/webcomponents-design-decisions": ">=0.0.4"
+    "@outbook/design-decisions": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

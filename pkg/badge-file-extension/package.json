@@ -1,5 +1,5 @@
 {
-  "name": "@arr2019/webcomponents-badge-file-extension",
+  "name": "@outbook/webcomponents-badge-file-extension",
   "version": "0.0.2",
   "main": "badge-file-extension.js",
   "type": "module",
@@ -15,13 +15,14 @@
     "folder": "pkg/badge-file-extension"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",
   "description": "Web components badge-file-extension",
   "dependencies": {
-    "@arr2019/colorful": "0.0.6"
+    "@outbook/colorful": ">=1.0.0",
+    "@outbook/design-decisions": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

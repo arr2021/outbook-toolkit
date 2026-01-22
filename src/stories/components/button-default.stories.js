@@ -1,4 +1,4 @@
-import { ButtonDefault } from '@arr2019/webcomponents-button-default';
+import { ButtonDefault } from '@outbook/webcomponents-button-default';
 import { defaultDecorator } from '../js/decorators.js';
 
 export default {

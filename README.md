@@ -1,12 +1,6 @@
-# @arr2019/web-components
+# web-components
 
 This package contains a collection of reusable web components.
-
-## Installation
-
-```bash
-npm install @arr2019/web-components
-```
 
 ## Usage
 
@@ -17,7 +11,7 @@ Import the component you want to use and register it.
 To use the `outbook-alert` component, import its registration function:
 
 ```javascript
-import { RegisterAlert } from '@arr2019/web-components/alert';
+import { RegisterAlert } from '@outbook/web-components/alert';
 
 // Register the custom element
 RegisterAlert();
@@ -40,7 +34,7 @@ Then you can use it in your HTML:
 To use the `outbook-button-default` component, import its registration function:
 
 ```javascript
-import { RegisterButtonDefault } from '@arr2019/web-components/button-default';
+import { RegisterButtonDefault } from '@outbook/web-components/button-default';
 
 // Register the custom element
 RegisterButtonDefault();
@@ -73,7 +67,7 @@ Then you can use it in your HTML:
 To use the `outbook-icon` component, import its registration function:
 
 ```javascript
-import { RegisterIcon } from '@arr2019/web-components/icon';
+import { RegisterIcon } from '@outbook/web-components/icon';
 
 // Register the custom element
 RegisterIcon();
@@ -95,7 +89,7 @@ Then you can use it in your HTML:
 To use the `outbook-file-extension` component, import its registration function:
 
 ```javascript
-import { RegisterFileExtension } from '@arr2019/web-components/file-extension';
+import { RegisterFileExtension } from '@outbook/web-components/file-extension';
 
 // Register the custom element
 RegisterFileExtension();
@@ -116,7 +110,7 @@ Then you can use it in your HTML:
 To use the `outbook-input` component, import its registration function:
 
 ```javascript
-import { RegisterInputText } from '@arr2019/web-components/input-text';
+import { RegisterInputText } from '@outbook/web-components/input-text';
 
 // Register the custom element
 RegisterInputText();

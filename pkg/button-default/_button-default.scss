@@ -1,6 +1,6 @@
-@use '@arr2019/webcomponents-design-decisions/measures';
-@use '@arr2019/webcomponents-type-icon/type-icon.scss' as type-icon;
-@use '@arr2019/colorful/palettes-oklch' as color;
+@use '@outbook/design-decisions/measures';
+@use '@outbook/webcomponents-type-icon/type-icon.scss' as type-icon;
+@use '@outbook/colorful/palettes-oklch' as color;
 
 $webcomponent-button-default-loaded: false !default;
 

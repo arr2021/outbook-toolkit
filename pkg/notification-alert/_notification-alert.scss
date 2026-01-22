@@ -1,6 +1,6 @@
-@use '@arr2019/webcomponents-design-decisions/measures';
-@use '@arr2019/colorful/palettes-oklch' as colors;
-@use '@arr2019/webcomponents-type-icon/type-icon';
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use '@outbook/webcomponents-type-icon/type-icon';
 
 $webcomponent-notification-alert-loaded: false !default;
 

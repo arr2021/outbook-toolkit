@@ -1,5 +1,5 @@
 {
-  "name": "@arr2019/webcomponents-form-input-text",
+  "name": "@outbook/webcomponents-form-input-text",
   "version": "0.0.4",
   "main": "form-input-text.js",
   "type": "module",
@@ -15,15 +15,15 @@
     "folder": "pkg/form-input-text"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",
   "description": "Web components form-input-text",
   "dependencies": {
-    "@arr2019/colorful": "0.0.6",
-    "@arr2019/webcomponents-design-decisions": "*",
-    "@arr2019/webcomponents-type-icon": "*",
+    "@outbook/colorful": ">=1.0.0",
+    "@outbook/design-decisions": ">=1.0.0",
+    "@outbook/webcomponents-type-icon": ">=1.0.0",
     "a11y-key-conjurer": "1.1.2"
   },
   "peerDependencies": {

@@ -1,4 +1,4 @@
-import { FormInputText } from '@arr2019/webcomponents-form-input-text';
+import { FormInputText } from '@outbook/webcomponents-form-input-text';
 import { defaultDecorator, externalLabelDecorator } from '../js/decorators.js';
 
 export default {

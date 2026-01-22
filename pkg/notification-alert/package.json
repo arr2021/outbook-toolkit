@@ -1,5 +1,5 @@
 {
-  "name": "@arr2019/webcomponents-notification-alert",
+  "name": "@outbook/webcomponents-notification-alert",
   "version": "0.0.3",
   "main": "notification-alert.js",
   "type": "module",
@@ -15,15 +15,15 @@
     "folder": "pkg/notification-alert"
   },
   "publishConfig": {
-    "registry": "https://npm.digitalpapyrus.es/"
+    "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",
   "description": "Web components notification-alert",
   "dependencies": {
-    "@arr2019/colorful": "0.0.6",
-    "@arr2019/webcomponents-design-decisions": "*",
-    "@arr2019/webcomponents-type-icon": "*"
+    "@outbook/colorful": ">=1.0.0",
+    "@outbook/design-decisions": ">=1.0.0",
+    "@outbook/webcomponents-type-icon": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

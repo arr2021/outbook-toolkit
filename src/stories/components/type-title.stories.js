@@ -1,4 +1,4 @@
-import { TypeTitle } from '@arr2019/webcomponents-type-title';
+import { TypeTitle } from '@outbook/webcomponents-type-title';
 import { defaultDecorator } from '../js/decorators.js';
 
 export default {
