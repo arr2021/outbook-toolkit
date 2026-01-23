@@ -238,26 +238,28 @@ function ComponentFormInputText(element) {
   `;
 }
 
-customElements.define(
-  'outbook-form-input-text',
-  component(ComponentFormInputText, {
-    observedAttributes: [
-      'type',
-      'input-name',
-      'label',
-      'labelledby',
-      'placeholder',
-      'input-id',
-      'icon',
-      'input-value',
-      'required',
-      'validate-message',
-      'disabled',
-      'lang'
-    ],
-    useShadowDOM: false
-  })
-);
+if (!customElements.get('outbook-form-input-text')) {
+  customElements.define(
+    'outbook-form-input-text',
+    component(ComponentFormInputText, {
+      observedAttributes: [
+        'type',
+        'input-name',
+        'label',
+        'labelledby',
+        'placeholder',
+        'input-id',
+        'icon',
+        'input-value',
+        'required',
+        'validate-message',
+        'disabled',
+        'lang'
+      ],
+      useShadowDOM: false
+    })
+  );
+}
 
 export function FormInputText(props) {
   const {

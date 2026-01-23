@@ -49,7 +49,12 @@ export class ComponentNotificationAlert extends LitElement {
   }
 }
 
-customElements.define('outbook-notification-alert', ComponentNotificationAlert);
+if (!customElements.get('outbook-notification-alert')) {
+  customElements.define(
+    'outbook-notification-alert',
+    ComponentNotificationAlert
+  );
+}
 
 /**
  * Wrapper function.
