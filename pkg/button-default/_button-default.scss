@@ -15,16 +15,16 @@ $-baseline: measures.$baseline;
 
     outbook-button-default {
       --button-default-color: light-dark(
-          var(--color-accent-50, #{color.$indigo_50}),
-          var(--color-accent-950, #{color.$indigo_950})
+          var(--color-accent-50, #{color.$neutral_50}),
+          var(--color-accent-950, #{color.$neutral_950})
       );
       --button-default-background: light-dark(
-          var(--color-accent-700, #{color.$indigo_700}),
-          var(--color-accent-100, #{color.$indigo_100})
+          var(--color-accent-700, #{color.$neutral_700}),
+          var(--color-accent-100, #{color.$neutral_100})
       );
       --button-default-background--hover: light-dark(
-          var(--color-accent-900, #{color.$indigo_900}),
-          var(--color-accent-300, #{color.$indigo_300})
+          var(--color-accent-900, #{color.$neutral_900}),
+          var(--color-accent-300, #{color.$neutral_300})
       );
       display: inline-block;
 
@@ -54,7 +54,7 @@ $-baseline: measures.$baseline;
 
           &,
           &:hover {
-            background-color: var(--button-default-background, light-dark(#{color.$indigo_700}, #{color.$indigo_100}));
+            background-color: var(--button-default-background, light-dark(#{color.$neutral_700}, #{color.$neutral_100}));
           }
         }
       }
