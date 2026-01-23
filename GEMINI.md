@@ -8,7 +8,7 @@ This project is a monorepo containing a collection of reusable web components. T
 
 ## Project Structure
 
--   Components are located in the `pkg` directory.
+-   Components are located in the `pkg` directory, as workspace packages.
 -   Storybook stories are located a component folder *.stories.js
 -   Each component has its own directory (e.g., `type-icon/`).
 -   Each component directory contains an `my-component.js` (for `my-component` component) file for the component's logic and an `_my-component.scss` file for its styles.
