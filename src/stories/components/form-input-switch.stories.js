@@ -103,3 +103,17 @@ export const SwitchCheckedDark = {
     isDark: true
   }
 };
+
+export const SwitchEvent = {
+  args: {
+    ...defaultProps,
+    eventFn: ({ detail }) => {
+      alert(
+        `switch interaction -> ${detail.originalEvent.type} -> ${detail.originalEvent.currentTarget.checked}!`
+      );
+    }
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
