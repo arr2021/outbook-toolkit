@@ -5,6 +5,7 @@
 @use '@outbook/webcomponents-badge-file-extension/badge-file-extension';
 @use '@outbook/webcomponents-type-icon/type-icon';
 @use '@outbook/webcomponents-type-title/type-title';
+@use '@outbook/webcomponents-form-input-switch/form-input-switch';
 @use '@outbook/webcomponents-form-input-text/form-input-text';
 
 @use './scss/icons/variables-webicon';
@@ -28,6 +29,20 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  .accent-indigo {
+    --color-accent-50: #{color.$indigo_50};
+    --color-accent-100: #{color.$indigo_100};
+    --color-accent-200: #{color.$indigo_200};
+    --color-accent-300: #{color.$indigo_300};
+    --color-accent-400: #{color.$indigo_400};
+    --color-accent-500: #{color.$indigo_500};
+    --color-accent-600: #{color.$indigo_600};
+    --color-accent-700: #{color.$indigo_700};
+    --color-accent-800: #{color.$indigo_800};
+    --color-accent-900: #{color.$indigo_900};
+    --color-accent-950: #{color.$indigo_950};
+  }
 }
 
 .is-light {
@@ -132,6 +147,7 @@ button:focus-visible {
 @include type-icon.style();
 @include type-title.style();
 @include form-input-text.style();
+@include form-input-switch.style();
 
 @font-face {
   font-family: 'webicon';
