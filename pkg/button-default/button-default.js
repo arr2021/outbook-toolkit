@@ -74,8 +74,9 @@ export class ComponentButtonDefault extends LitElement {
     `;
   }
 }
-
-customElements.define('outbook-button-default', ComponentButtonDefault);
+if (!customElements.get('outbook-button-default')) {
+  customElements.define('outbook-button-default', ComponentButtonDefault);
+}
 
 /**
  * Wrapper function
