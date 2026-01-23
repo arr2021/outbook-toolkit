@@ -27,13 +27,9 @@ export class ComponentTypeIcon extends LitElement {
   }
 }
 
-export function RegisterTypeIcon() {
-  if (!customElements.get('outbook-type-icon')) {
-    customElements.define('outbook-type-icon', ComponentTypeIcon);
-  }
+if (!customElements.get('outbook-type-icon')) {
+  customElements.define('outbook-type-icon', ComponentTypeIcon);
 }
-
-RegisterTypeIcon();
 
 /**
  * Wrapper function
