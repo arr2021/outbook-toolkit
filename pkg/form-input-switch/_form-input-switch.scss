@@ -86,7 +86,8 @@ $-baseline: measures.$baseline;
   }
 
   .switch__track {
-    background: $track-background;
+    background: var(--form-input-switch--background-color);
+    transition: background-color #{$speed};
     border: 1px solid $track-border;
     border-radius: 100px;
     cursor: pointer;
@@ -108,7 +109,7 @@ $-baseline: measures.$baseline;
     left: 2px;
     outline: $highContrastModeSupport;
     position: absolute;
-    transition: $speed;
+    transition: transform #{$speed}, background-color #{$speed};
     width: $switch__indicator-size;
   }
 
