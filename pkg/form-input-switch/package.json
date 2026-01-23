@@ -1,0 +1,35 @@
+{
+  "name": "@outbook/webcomponents-form-input-switch",
+  "version": "1.0.0",
+  "main": "form-input-switch.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/form-input-switch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/form-input-switch"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components form-input-switch",
+  "dependencies": {
+    "@outbook/colorful": ">=1.0.0",
+    "@outbook/design-decisions": ">=1.0.0",
+    "@outbook/webcomponents-type-icon": ">=1.0.0",
+    "a11y-key-conjurer": "1.1.2"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0",
+    "haunted": "^5.0.0 || ^6.0.0",
+    "uuid": "^12.0.0 || ^13.0.0"
+  }
+}
