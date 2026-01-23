@@ -68,22 +68,24 @@ function FormInputSwitchComponent(element) {
   `;
 }
 
-customElements.define(
-  'outbook-form-input-switch',
-  component(FormInputSwitchComponent, {
-    observedAttributes: [
-      'icon',
-      'label',
-      'value',
-      'name',
-      'input-id',
-      'test-id',
-      'status',
-      'checked'
-    ],
-    useShadowDOM: false
-  })
-);
+if (!customElements.get('outbook-form-input-switch')) {
+  customElements.define(
+    'outbook-form-input-switch',
+    component(FormInputSwitchComponent, {
+      observedAttributes: [
+        'icon',
+        'label',
+        'value',
+        'name',
+        'input-id',
+        'test-id',
+        'status',
+        'checked'
+      ],
+      useShadowDOM: false
+    })
+  );
+}
 
 export function FormInputSwitch(props) {
   const {
