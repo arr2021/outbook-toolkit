@@ -32,6 +32,7 @@
     "pkg/button-default",
     "pkg/colorful",
     "pkg/design-decisions",
+    "pkg/form-input-switch",
     "pkg/form-input-text",
     "pkg/notification-alert",
     "pkg/type-icon",
