@@ -50,6 +50,9 @@ $-baseline: measures.$baseline;
 
   .form-input-switch {
     padding: #{$-baseline * 0.5};
+    &.is-disabled {
+      opacity: 0.4;
+    }
   }
 
   .form-input-switch__inner {
@@ -78,7 +81,6 @@ $-baseline: measures.$baseline;
 
     &:disabled + .form-input-switch__track {
       cursor: not-allowed;
-      opacity: 0.4;
     }
     &:focus-visible + .form-input-switch__track {
       //@include outline.default();
@@ -119,7 +121,7 @@ $-baseline: measures.$baseline;
     height: #{$iconSize};
     opacity: 0;
     transition: opacity $speed ease-in-out;
-    color: colors.$white;
+    color: #{colors.$white};
   }
 
   .form-input-switch__input:checked + .form-input-switch__track .form-input-switch__indicator {
@@ -128,7 +130,7 @@ $-baseline: measures.$baseline;
 
     .form-input-switch__icon {
       opacity: 1;
-      transition: opacity $speed ease-in-out;
+      transition: opacity #{$speed} ease-in-out;
     }
   }
 
