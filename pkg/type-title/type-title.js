@@ -27,7 +27,9 @@ class TypeTitleComponent extends LitElement {
   }
 }
 
-customElements.define('outbook-type-title', TypeTitleComponent);
+if (!customElements.get('outbook-type-title')) {
+  customElements.define('outbook-type-title', TypeTitleComponent);
+}
 
 export function TypeTitle(props) {
   const { primary, secondary } = props;
