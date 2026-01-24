@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
-export class ComponentButtonDefault extends LitElement {
+class ComponentButtonDefault extends LitElement {
   static properties = {
     text: { type: String },
     label: { type: String },

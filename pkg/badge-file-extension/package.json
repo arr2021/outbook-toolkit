@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-badge-file-extension",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "badge-file-extension.js",
   "type": "module",
   "private": false,

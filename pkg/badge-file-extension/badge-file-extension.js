@@ -1,7 +1,7 @@
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-export class ComponentBadgeFileExtension extends LitElement {
+class ComponentBadgeFileExtension extends LitElement {
   static properties = {
     text: { type: String }
   };
