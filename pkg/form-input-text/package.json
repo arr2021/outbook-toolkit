@@ -24,7 +24,7 @@
     "@outbook/colorful": ">=1.0.0",
     "@outbook/design-decisions": ">=1.0.0",
     "@outbook/webcomponents-notification-alert": ">=1.0.0",
-    "@outbook/webcomponents-type-icon": ">=1.0.0",
+    "@outbook/webcomponents-type-icon": ">=1.1.0",
     "a11y-key-conjurer": "1.1.2"
   },
   "peerDependencies": {

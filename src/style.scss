@@ -3,7 +3,7 @@
 @use '@outbook/webcomponents-notification-alert/notification-alert';
 @use '@outbook/webcomponents-button-default/button-default';
 @use '@outbook/webcomponents-badge-file-extension/badge-file-extension';
-@use '@outbook/webcomponents-type-icon/type-icon';
+@use '@outbook/webcomponents-type-icon/styles' as type-icon;
 @use '@outbook/webcomponents-type-title/type-title';
 @use '@outbook/webcomponents-form-input-switch/form-input-switch';
 @use '@outbook/webcomponents-form-input-text/form-input-text';

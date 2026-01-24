@@ -30,9 +30,9 @@ export default {
 };
 
 const defaultArgs = {
-  icon: 'audiotrack',
-  name: 'icon-story',
-  icons: null
+  icon: 'water_drop',
+  icons: ICON_LIST,
+  name: 'icon-story'
 };
 
 const sizedDecorator = Story => html`
@@ -48,16 +48,6 @@ export const Default = {
   args: {
     ...defaultArgs,
     size: 'custom'
-  },
-  decorators: [sizedDecorator]
-};
-
-export const Svg = {
-  args: {
-    ...defaultArgs,
-    icon: 'water_drop',
-    size: 'custom',
-    icons: ICON_LIST
   },
   decorators: [sizedDecorator]
 };
@@ -106,7 +96,7 @@ export const SizeXL = {
 
 export const SizeXXL = {
   args: {
-    icon: 'audiotrack',
+    ...defaultArgs,
     size: 'XXL'
   }
 };

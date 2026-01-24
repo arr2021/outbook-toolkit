@@ -1,7 +1,7 @@
 import { html, LitElement, svg } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 
 const SIZE_LIST = ['small', 'medium'];
 const ICON_LIST = {

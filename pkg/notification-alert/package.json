@@ -23,7 +23,7 @@
   "dependencies": {
     "@outbook/colorful": ">=1.0.0",
     "@outbook/design-decisions": ">=1.0.0",
-    "@outbook/webcomponents-type-icon": ">=1.0.0"
+    "@outbook/webcomponents-type-icon": ">=1.1.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

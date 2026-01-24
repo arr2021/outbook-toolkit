@@ -1,6 +1,7 @@
 import { svgElement } from './_lib/svg-element.js';
 import { LitElement, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import styles from './scss/_type-icon-shadow.scss?inline';
 
 class ComponentTypeIcon extends LitElement {
   static properties = {
@@ -9,21 +10,14 @@ class ComponentTypeIcon extends LitElement {
     icons: { type: Object }
   };
 
-  createRenderRoot() {
-    return this;
-  }
-
   render() {
     const svgIcon = this.icons ? this.icons[this.name] || null : null;
 
-    return svgIcon
-      ? html`<i class="type-icon type-icon--svg" aria-hidden="true"
-          >${svgElement({ svg: svgIcon })}</i
-        >`
-      : html`<i
-          class="type-icon type-icon--font type-icon-${this.name}"
-          aria-hidden="true"
-        ></i>`;
+    return html`
+      <i class="type-icon type-icon--svg" aria-hidden="true">
+        ${svgElement({ svg: svgIcon })}
+      </i>
+    `;
   }
 }
 

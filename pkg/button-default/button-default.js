@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { TypeIconOpen as TypeIcon } from '@outbook/webcomponents-type-icon/open';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
 class ComponentButtonDefault extends LitElement {
