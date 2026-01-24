@@ -2,7 +2,7 @@ import { svgElement } from './_lib/svg-element.js';
 import { LitElement, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 
-export class ComponentTypeIcon extends LitElement {
+class ComponentTypeIcon extends LitElement {
   static properties = {
     name: { type: String },
     size: { type: String },
