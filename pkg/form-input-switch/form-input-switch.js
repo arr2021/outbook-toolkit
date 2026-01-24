@@ -1,25 +1,26 @@
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { component, useMemo } from 'haunted';
+import { component, useMemo, useState, useEffect } from 'haunted';
 import { v4 as uuid } from 'uuid';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { SWITCH_ICONS } from './_lib/list-icons.js';
 
 function FormInputSwitchComponent(element) {
   const {
     name,
-    icons = SWITCH_ICONS,
     value = '',
     label = '',
-    icon = 'checkmark',
     inputId: id = null,
     status = 'enabled',
     checked = 'false',
     testId = null
   } = element;
+  const [isChecked, setIsChecked] = useState(checked === 'true');
+  useEffect(() => {
+    setIsChecked(checked === 'true');
+  }, [checked]);
   const isDisabled = useMemo(() => status === 'disabled', [status]);
-  const isChecked = useMemo(() => checked === 'true', [checked]);
   const mainClasses = useMemo(() => {
     return classMap({
       'form-input-switch': true,
@@ -28,11 +29,13 @@ function FormInputSwitchComponent(element) {
   }, [isDisabled]);
   const baseId = id || `switch-${uuid()}`;
   function handleChange(ev) {
+    const newChecked = ev.target.checked;
+    setIsChecked(newChecked);
     this.dispatchEvent(
       new CustomEvent('input-change', {
         bubbles: true,
         composed: true,
-        detail: { originalEvent: ev }
+        detail: { originalEvent: ev, checked: newChecked }
       })
     );
   }
@@ -56,8 +59,8 @@ function FormInputSwitchComponent(element) {
         <span class="form-input-switch__track" data-test-id="switch-track">
           <span class="form-input-switch__indicator">
             ${TypeIcon({
-              icon,
-              icons,
+              icon: isChecked ? 'done' : 'close',
+              icons: SWITCH_ICONS,
               extraClasses: 'form-input-switch__icon'
             })}
           </span>
@@ -73,7 +76,6 @@ if (!customElements.get('outbook-form-input-switch')) {
     'outbook-form-input-switch',
     component(FormInputSwitchComponent, {
       observedAttributes: [
-        'icon',
         'label',
         'value',
         'name',
@@ -89,8 +91,6 @@ if (!customElements.get('outbook-form-input-switch')) {
 
 export function FormInputSwitch(props) {
   const {
-    icon,
-    icons,
     label,
     value,
     name,
@@ -105,8 +105,6 @@ export function FormInputSwitch(props) {
   return html`
     <outbook-form-input-switch
       input-id="${ifDefined(id || undefined)}"
-      icon="${ifDefined(icon || undefined)}"
-      .icons="${ifDefined(icons || undefined)}"
       label="${ifDefined(label || undefined)}"
       value="${ifDefined(value || undefined)}"
       name="${ifDefined(name || undefined)}"

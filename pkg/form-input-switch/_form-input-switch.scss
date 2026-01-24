@@ -119,19 +119,13 @@ $-baseline: measures.$baseline;
     font-size: #{$iconSize};
     width: #{$iconSize};
     height: #{$iconSize};
-    opacity: 0;
-    transition: opacity $speed ease-in-out;
+    transition: all #{$speed} ease-in-out;
     color: #{colors.$white};
   }
 
   .form-input-switch__input:checked + .form-input-switch__track .form-input-switch__indicator {
     background: $indicator;
     transform: translateX($track-width - $track-height);
-
-    .form-input-switch__icon {
-      opacity: 1;
-      transition: opacity #{$speed} ease-in-out;
-    }
   }
 
   @media screen and (-ms-high-contrast: active) {

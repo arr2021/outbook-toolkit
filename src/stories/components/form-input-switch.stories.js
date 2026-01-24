@@ -10,7 +10,6 @@ export default {
     name: String,
     value: String,
     label: String,
-    icon: String,
     inputId: String,
     isChecked: Boolean,
     isDisabled: Boolean
@@ -21,7 +20,6 @@ const defaultProps = {
   name: 'switch-default',
   value: '1',
   label: 'Example switch',
-  icon: 'done',
   inputId: 'switch-default-id',
   isChecked: false,
   isDisabled: false
@@ -95,7 +93,6 @@ export const SwitchCheckedDark = {
     ...defaultProps,
     name: 'switch-checked-dark',
     inputId: 'switch-checked-dark-id',
-    icon: 'done',
     isChecked: true
   },
   parameters: {
