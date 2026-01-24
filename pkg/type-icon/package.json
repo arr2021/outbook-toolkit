@@ -35,7 +35,7 @@
   "license": "Apache-2.0",
   "description": "Web components type-icon",
   "dependencies": {
-    "@outbook/design-decisions": ">=1.0.0"
+    "@outbook/design-decisions": ">=1.1.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
