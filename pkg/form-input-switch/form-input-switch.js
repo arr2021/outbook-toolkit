@@ -20,12 +20,12 @@ function FormInputSwitchComponent(element) {
   } = element;
   const isDisabled = useMemo(() => status === 'disabled', [status]);
   const isChecked = useMemo(() => checked === 'true', [checked]);
-  const mainClasses = useMemo(() =>  {
+  const mainClasses = useMemo(() => {
     return classMap({
       'form-input-switch': true,
       'is-disabled': isDisabled
     });
-  }, [checked]);
+  }, [isDisabled]);
   const baseId = id || `switch-${uuid()}`;
   function handleChange(ev) {
     this.dispatchEvent(
@@ -49,8 +49,8 @@ function FormInputSwitchComponent(element) {
           id="${baseId}"
           name="${name}"
           value="${value}"
-          checked="${ifDefined(isChecked ? 'checked' : undefined)}"
-          disabled="${ifDefined(isDisabled ? 'disabled' : undefined)}"
+          ?checked="${isChecked}"
+          ?disabled="${isDisabled}"
           @change="${handleChange}"
         />
         <span class="form-input-switch__track" data-test-id="switch-track">
