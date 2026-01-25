@@ -21,8 +21,8 @@
   "license": "Apache-2.0",
   "description": "Web components badge-file-extension",
   "dependencies": {
-    "@outbook/colorful": ">=1.0.0",
-    "@outbook/design-decisions": ">=1.0.0"
+    "@outbook/colorful": ">=1.1.0",
+    "@outbook/design-decisions": ">=1.1.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
