@@ -1,7 +1,7 @@
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use '@outbook/design-decisions/measures';
 //@use '../../scss/base/outline';
-@use '@outbook/webcomponents-type-icon/styles' as type-icon;
+@use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
 @use '@outbook/webcomponents-notification-alert/notification-alert';
 
 $webcomponent-form-input-text-loaded: false !default;

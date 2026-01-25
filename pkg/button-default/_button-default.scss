@@ -1,5 +1,5 @@
 @use '@outbook/design-decisions/measures';
-@use '@outbook/webcomponents-type-icon/styles' as type-icon;
+@use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
 @use '@outbook/colorful/palettes-oklch' as color;
 
 $webcomponent-button-default-loaded: false !default;

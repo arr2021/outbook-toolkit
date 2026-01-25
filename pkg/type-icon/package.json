@@ -11,9 +11,6 @@
     },
     "./open": {
       "import": "./type-icon-open.js"
-    },
-    "./styles": {
-      "import": "./_type-icon-open.scss"
     }
   },
   "type": "module",

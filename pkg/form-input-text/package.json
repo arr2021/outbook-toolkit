@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-input-text",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "main": "form-input-text.js",
   "type": "module",
   "private": false,

@@ -5,7 +5,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { TypeIcon, TypeIconOpen } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
@@ -186,7 +186,7 @@ function ComponentFormInputText(element) {
               @blur="${handleBlur}"
             />
             ${icon
-              ? TypeIcon({
+              ? TypeIconOpen({
                   icon,
                   icons,
                   extraClasses:
