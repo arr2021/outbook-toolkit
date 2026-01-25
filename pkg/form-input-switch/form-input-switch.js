@@ -1,10 +1,11 @@
-import { html } from 'lit';
+import { html, adoptStyles } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { component, useMemo, useState, useEffect } from 'haunted';
 import { v4 as uuid } from 'uuid';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { SWITCH_ICONS } from './_lib/list-icons.js';
+import styles from './_lib/styles.js';
 
 function FormInputSwitchComponent(element) {
   const {
@@ -16,18 +17,30 @@ function FormInputSwitchComponent(element) {
     checked = 'false',
     testId = null
   } = element;
+
   const [isChecked, setIsChecked] = useState(checked === 'true');
+
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styles]);
+    }
+  }, []);
+
   useEffect(() => {
     setIsChecked(checked === 'true');
   }, [checked]);
+
   const isDisabled = useMemo(() => status === 'disabled', [status]);
+
   const mainClasses = useMemo(() => {
     return classMap({
       'form-input-switch': true,
       'is-disabled': isDisabled
     });
   }, [isDisabled]);
+
   const baseId = id || `switch-${uuid()}`;
+
   function handleChange(ev) {
     const newChecked = ev.target.checked;
     setIsChecked(newChecked);
@@ -39,6 +52,7 @@ function FormInputSwitchComponent(element) {
       })
     );
   }
+
   return html`
     <div class="${mainClasses}">
       <label
@@ -84,7 +98,7 @@ if (!customElements.get('outbook-form-input-switch')) {
         'status',
         'checked'
       ],
-      useShadowDOM: false
+      useShadowDOM: true
     })
   );
 }

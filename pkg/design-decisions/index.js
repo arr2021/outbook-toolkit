@@ -1,6 +1,3 @@
-/* eslint-disable prettier/prettier */
-import { css } from 'lit';
-
 const baseline = 0.5;
 
 export const decisions = {
