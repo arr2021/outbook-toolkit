@@ -32,8 +32,8 @@
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "description": "Web components type-icon",
-  "dependencies": {
-    "@outbook/design-decisions": ">=1.1.0"
+  "devDependencies": {
+    "@outbook/design-decisions": ">=1.1.1"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

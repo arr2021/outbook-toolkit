@@ -1,0 +1,4 @@
+/* eslint-disable */
+import { css } from 'lit';
+
+export default css`:host{display:flex;align-items:center;width:var(--icon--dimensions, auto);height:var(--icon--dimensions, auto);aspect-ratio:1/1}:host([size=XXS]){--icon--dimensions: 1rem}:host([size=XS]){--icon--dimensions: 1.25rem}:host([size=S]){--icon--dimensions: 1.5rem}:host([size=M]){--icon--dimensions: 2rem}:host([size=L]){--icon--dimensions: 3rem}:host([size=XL]){--icon--dimensions: 4rem}:host([size=XXL]){--icon--dimensions: 6rem}:host([size=XXS]){--icon--dimensions: 1rem}:host([size=XS]){--icon--dimensions: 1.25rem}:host([size=S]){--icon--dimensions: 1.5rem}:host([size=M]){--icon--dimensions: 2rem}:host([size=L]){--icon--dimensions: 3rem}:host([size=XL]){--icon--dimensions: 4rem}:host([size=XXL]){--icon--dimensions: 6rem}.type-icon,svg{width:100%;height:100%}svg{display:block}`;
