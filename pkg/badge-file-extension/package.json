@@ -20,7 +20,7 @@
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "description": "Web components badge-file-extension",
-  "dependencies": {
+  "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
     "@outbook/design-decisions": ">=1.1.1"
   },
