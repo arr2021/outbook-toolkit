@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { scssToJs } from './vite-plugin-scss-to-lit.js';
 
 export default defineConfig({
   build: {
@@ -18,5 +19,6 @@ export default defineConfig({
         'a11y-key-conjurer'
       ]
     }
-  }
+  },
+  plugins: [scssToJs()]
 });
