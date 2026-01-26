@@ -2,7 +2,6 @@
 @use '@outbook/design-decisions/measures';
 //@use '../../scss/base/outline';
 @use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
-@use '@outbook/webcomponents-notification-alert/notification-alert';
 
 $webcomponent-form-input-text-loaded: false !default;
 
@@ -14,7 +13,6 @@ $input-padding: $-baseline * 2;
     $webcomponent-form-input-text-loaded: true !global;
 
     @include type-icon.style();
-    @include notification-alert.style();
 
     .form-input-text {
       --input-input-padding-left: #{$input-padding};
