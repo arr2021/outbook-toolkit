@@ -1,6 +1,6 @@
 {
   "name": "@outbook/colorful",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": false,
   "main": "index.js",
   "files": [
@@ -21,12 +21,9 @@
     "./palettes-hex": {
       "import": "./_palettes-hex.scss"
     },
-    "./palettes/oklch/basic": {
-      "import": "./palettes/oklch/basic.js"
-    },
-    "./palettes/oklch/tw-neutral": {
-      "import": "./palettes/oklch/tw-neutral.js"
-    }
+    "./palettes-*": "./_palettes-*.scss",
+    "./palettes/oklch/*": "./palettes/oklch/*.js",
+    "./palettes/hex/*": "./palettes/hex/*.js"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
