@@ -1,14 +1,13 @@
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import styleComponent from './_lib/style.js';
 
 class ComponentBadgeFileExtension extends LitElement {
   static properties = {
     text: { type: String }
   };
 
-  createRenderRoot() {
-    return this;
-  }
+  static styles = styleComponent;
 
   render() {
     return html`<div class="badge-file-extension">${this.text}</div>`;

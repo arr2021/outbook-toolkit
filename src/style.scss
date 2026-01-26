@@ -2,7 +2,6 @@
 
 @use '@outbook/webcomponents-notification-alert/notification-alert';
 @use '@outbook/webcomponents-button-default/button-default';
-@use '@outbook/webcomponents-badge-file-extension/badge-file-extension';
 @use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
 @use '@outbook/webcomponents-type-title/type-title';
 @use '@outbook/webcomponents-form-input-text/form-input-text';
@@ -142,7 +141,6 @@ button:focus-visible {
 
 @include notification-alert.style();
 @include button-default.style();
-@include badge-file-extension.style();
 @include type-icon.style();
 @include type-title.style();
 @include form-input-text.style();
