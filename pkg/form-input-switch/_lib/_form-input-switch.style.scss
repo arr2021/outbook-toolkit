@@ -26,7 +26,6 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
         #{color.$neutral_700},
         #{color.$neutral_700}
     );
-    @include outline.color-properties();
   }
 
   * {
