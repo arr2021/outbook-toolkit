@@ -21,9 +21,11 @@
   "license": "Apache-2.0",
   "description": "Web components notification-alert",
   "dependencies": {
+    "@outbook/webcomponents-type-icon": ">=1.1.1"
+  },
+  "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.1",
-    "@outbook/webcomponents-type-icon": ">=1.1.0"
+    "@outbook/design-decisions": ">=1.1.1"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
