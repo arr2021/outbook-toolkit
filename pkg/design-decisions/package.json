@@ -4,7 +4,8 @@
   "main": "index.js",
   "exports": {
     ".": "./index.js",
-    "./measures": "./_measures.scss"
+    "./measures": "./_measures.scss",
+    "./outline": "./_outline.scss"
   },
   "type": "module",
   "private": false,

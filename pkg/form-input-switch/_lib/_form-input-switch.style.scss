@@ -1,4 +1,5 @@
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
 @use '@outbook/colorful/palettes-oklch' as color;
 
 $-baseline: measures.$baseline;
@@ -82,6 +83,11 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
   .form-input-switch__input:disabled + .form-input-switch__track {
     cursor: not-allowed;
   }
+
+  .form-input-switch__input:focus-visible + .form-input-switch__track {
+    @include outline.default();
+  }
+
 
   .form-input-switch__track {
     background: var(--form-input-switch--background-color);

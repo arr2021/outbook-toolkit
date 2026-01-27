@@ -1,6 +1,6 @@
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use '@outbook/design-decisions/measures';
-//@use '../../scss/base/outline';
+@use '@outbook/design-decisions/outline';
 @use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
 
 $webcomponent-form-input-text-loaded: false !default;
@@ -81,7 +81,7 @@ $input-padding: $-baseline * 2;
       line-height: #{$-baseline * 3.5};
 
       &:focus-visible {
-        //@include outline.outside();
+        @include outline.outside();
       }
 
       &::-ms-reveal {
