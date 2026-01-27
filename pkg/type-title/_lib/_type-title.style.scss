@@ -1,0 +1,48 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/color';
+
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: inline-block;
+  }
+
+  .type-title {
+    --default-text-color: light-dark(
+      #{color.$text--light},
+      #{color.$text--dark}
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .type-title__text-primary,
+  .type-title__text-secondary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+
+  .type-title__text-primary {
+    color: var(
+        --outbook-type-title--text-primary-color,
+        var(--default-text-color)
+    );
+    font-size: #{$-baseline * 2};
+  }
+
+  .type-title__text-secondary {
+    color: var(
+        --outbook-type-title--text-secondary-color,
+        var(--default-text-color)
+    );
+    font-size: #{$-baseline * 1.75};
+  }
+}
+
+@include style();

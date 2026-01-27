@@ -1,5 +1,8 @@
 @use '@outbook/colorful/palettes-oklch' as color;
 
+$text--light: color.$neutral_950;
+$text--dark: color.$white;
+
 $link--light: color.$blue_700;
 $link--dark: color.$blue_200;
 
