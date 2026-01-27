@@ -44,25 +44,6 @@ export function iconFont() {
     buildStart() {
       // Generate all files on start
       generateIconFont();
-    },
-
-    configureServer(server) {
-      // Watch files manually
-      server.watcher.add('src/icons/svg/*.svg');
-      server.watcher.add('src/icons/icon-list.svg');
-
-      // Listen for changes
-      server.watcher.on('change', file => {
-        if (file.endsWith('.svg') || file.endsWith('.json')) {
-          generateIconFont();
-        }
-      });
-
-      server.watcher.on('add', file => {
-        if (file.endsWith('.svg') || file.endsWith('.json')) {
-          generateIconFont();
-        }
-      });
     }
   };
 }
