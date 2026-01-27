@@ -69,6 +69,7 @@ function FormInputSwitchComponent(element) {
           ?checked="${isChecked}"
           ?disabled="${isDisabled}"
           @change="${handleChange}"
+          role="switch"
         />
         <span class="form-input-switch__track" data-test-id="switch-track">
           <span class="form-input-switch__indicator">
