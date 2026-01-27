@@ -1,5 +1,6 @@
 import { html, nothing, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import styleComponent from './_lib/_type-title.style.js';
 
 class TypeTitleComponent extends LitElement {
   static properties = {
@@ -7,18 +8,16 @@ class TypeTitleComponent extends LitElement {
     secondary: { type: String }
   };
 
-  createRenderRoot() {
-    return this;
-  }
+  static styles = styleComponent;
 
   render() {
     return html`
       <span class="type-title">
         ${this.primary
-          ? html`<span class="type-title__text-primary">${this.primary}</span>`
+          ? html`<span class="type-title__text-primary" part="primary-text">${this.primary}</span>`
           : nothing}
         ${this.secondary
-          ? html`<span class="type-title__text-secondary"
+          ? html`<span class="type-title__text-secondary" part="secondary-text"
               >${this.secondary}</span
             >`
           : nothing}
@@ -32,12 +31,13 @@ if (!customElements.get('outbook-type-title')) {
 }
 
 export function TypeTitle(props) {
-  const { primary, secondary } = props;
+  const { primary, secondary, extraClasses } = props;
 
   return html`
     <outbook-type-title
       primary="${ifDefined(primary || undefined)}"
       secondary="${ifDefined(secondary || undefined)}"
+      class="${ifDefined(extraClasses || undefined)}"
     ></outbook-type-title>
   `;
 }

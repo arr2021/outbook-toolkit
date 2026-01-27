@@ -2,7 +2,6 @@
 
 @use '@outbook/webcomponents-button-default/button-default';
 @use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
-@use '@outbook/webcomponents-type-title/type-title';
 @use '@outbook/webcomponents-form-input-text/form-input-text';
 
 @use './scss/icons/variables-webicon';
@@ -140,7 +139,6 @@ button:focus-visible {
 
 @include button-default.style();
 @include type-icon.style();
-@include type-title.style();
 @include form-input-text.style();
 
 @font-face {

@@ -51,15 +51,41 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Styling
 
-This component does not use Shadow DOM, so its internal elements can be styled directly using global stylesheets.
+This component uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) for style encapsulation. You can customize its appearance using CSS custom properties or by targeting its shadow parts.
 
-You need to include the component's SCSS file in your project's main stylesheet.
+**CSS Custom Properties:**
 
-```scss
-@use '@outbook/webcomponents-type-title/type-title' as type-title;
+This component exposes the following CSS custom properties:
 
-@include type-title.style();
+| Custom Property                              | Description                          |
+|----------------------------------------------|--------------------------------------|
+| `--outbook-type-title--text-primary-color`   | Color for the primary title text.    |
+| `--outbook-type-title--text-secondary-color` | Color for the secondary title text.  |
+
+**Styling with Shadow Parts:**
+
+You can use the `::part()` pseudo-element to style specific parts of the component from outside the Shadow DOM.
+
+| Part Name          | Description                      |
+|--------------------|----------------------------------|
+| `primary-text`     | The `span` element displaying the primary title. |
+| `secondary-text`   | The `span` element displaying the secondary title. |
+
+Example:
+
+```css
+outbook-type-title::part(primary-text) {
+  color: blue;
+  font-weight: bold;
+}
+
+outbook-type-title::part(secondary-text) {
+  color: gray;
+  font-style: italic;
+}
 ```
+
+The SCSS file at `_type-title.scss` should be included in your project's main stylesheet if you are using the SCSS directly, but it's primarily intended for use with the component's encapsulated styles.
 
 ## License
 
