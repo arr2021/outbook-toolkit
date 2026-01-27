@@ -1,33 +1,29 @@
-import { css, unsafeCSS } from 'lit';
-import { twNeutral } from '@outbook/colorful/palettes/oklch/tw-neutral';
-import { basic as colorBasic } from '@outbook/colorful/palettes/oklch/basic';
-import { getBaselineRem, decisions } from '@outbook/design-decisions';
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as color;
 
-const { measures } = decisions;
-const { baseline } = measures;
+$-baseline: measures.$baseline;
+$-speed: 0.25s;
 
-const switchIndicatorSize = baseline * 3;
-const trackHeight = switchIndicatorSize + baseline * 0.75;
-const trackWidth = switchIndicatorSize * 2.5;
-const iconSize = switchIndicatorSize - baseline * 0.5;
-const speed = unsafeCSS('250ms');
+$-switchIndicatorSize: $-baseline * 3;
+$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75);
+$-trackWidth: $-switchIndicatorSize * 2.5;
+$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
 
-// prettier-ignore
-export default css`
+@mixin style() {
   :host {
     display: block;
     color-scheme: inherit;
     --form-input-switch--background-color: light-dark(
-      ${unsafeCSS(twNeutral[300])},
-      ${unsafeCSS(twNeutral[300])}
+        #{color.$neutral_300},
+        #{color.$neutral_300}
     );
     --form-input-switch--track-border-color: light-dark(
-      ${unsafeCSS(twNeutral[600])},
-      ${unsafeCSS(twNeutral[200])}
+        #{color.$neutral_600},
+        #{color.$neutral_200}
     );
     --form-input-switch--indicator-color: light-dark(
-      ${unsafeCSS(twNeutral[700])},
-      ${unsafeCSS(twNeutral[700])}
+        #{color.$neutral_700},
+        #{color.$neutral_700}
     );
   }
 
@@ -37,21 +33,21 @@ export default css`
 
   .form-input-switch__input:checked + .form-input-switch__track {
     --form-input-switch--background-color: light-dark(
-      var(--color-accent-100, ${unsafeCSS(twNeutral[100])}),
-      var(--color-accent-300, ${unsafeCSS(twNeutral[100])})
+        var(--color-accent-100, #{color.$neutral_100}),
+        var(--color-accent-300, #{color.$neutral_300})
     );
     --form-input-switch--track-border-color: light-dark(
-      var(--color-accent-600, ${unsafeCSS(twNeutral[600])}),
-      var(--color-accent-200, ${unsafeCSS(twNeutral[200])})
+        var(--color-accent-600, #{color.$neutral_600}),
+        var(--color-accent-200, #{color.$neutral_200})
     );
     --form-input-switch--indicator-color: light-dark(
-      var(--color-accent-900, ${unsafeCSS(twNeutral[900])}),
-      var(--color-accent-900, ${unsafeCSS(twNeutral[900])})
+        var(--color-accent-900, #{color.$neutral_900}),
+        var(--color-accent-900, #{color.$neutral_900})
     );
   }
 
   .form-input-switch {
-    padding: ${unsafeCSS(getBaselineRem(0.5))};
+    padding: #{$-baseline * 0.5};
   }
 
   .form-input-switch.is-disabled {
@@ -65,8 +61,7 @@ export default css`
   }
 
   .form-input-switch__label-text {
-    font-size: ${unsafeCSS(getBaselineRem(2.5))};
-    font-size: ${unsafeCSS(getBaselineRem(2.5))};
+    font-size: #{$-baseline * 2.5};
   }
 
   .form-input-switch__input {
@@ -90,42 +85,42 @@ export default css`
 
   .form-input-switch__track {
     background: var(--form-input-switch--background-color);
-    transition: background-color ${speed};
+    transition: background-color #{$-speed};
     border: 1px solid var(--form-input-switch--track-border-color);
     border-radius: 100px;
     cursor: pointer;
     display: flex;
-    height: ${trackHeight}rem;
+    height: #{$-trackHeight};
     margin-right: 12px;
     position: relative;
-    width: ${trackWidth}rem;
+    width: #{$-trackWidth};
   }
 
   .form-input-switch__indicator {
     align-items: center;
     background: var(--form-input-switch--indicator-color);
-    border-radius: ${switchIndicatorSize}rem;
+    border-radius: #{$-switchIndicatorSize};
     bottom: 2px;
     display: flex;
-    height: ${switchIndicatorSize}rem;
+    height: #{$-switchIndicatorSize};
     justify-content: center;
     left: 2px;
     outline: solid 2px transparent;
     position: absolute;
-    transition: transform ${speed}, background-color ${speed};
-    width: ${switchIndicatorSize}rem;
+    transition: transform #{$_speed}, background-color #{$-speed};
+    width: #{$-switchIndicatorSize};
   }
 
   .form-input-switch__icon {
-    font-size: ${iconSize}rem;
-    width: ${iconSize}rem;
-    height: ${iconSize}rem;
-    transition: all ${speed} ease-in-out;
-    color: ${unsafeCSS(colorBasic.white)};
+    font-size: #{$-iconSize};
+    width: #{$-iconSize};
+    height: #{$-iconSize};
+    transition: all #{$-speed} ease-in-out;
+    color: #{color.$white};
   }
 
   .form-input-switch__input:checked + .form-input-switch__track .form-input-switch__indicator {
-    transform: translateX(${trackWidth - trackHeight}rem);
+    transform: translateX(#{$-trackWidth - $-trackHeight});
   }
 
   @media screen and (-ms-high-contrast: active) {
@@ -133,4 +128,6 @@ export default css`
       border-radius: 0;
     }
   }
-`;
+}
+
+@include style();

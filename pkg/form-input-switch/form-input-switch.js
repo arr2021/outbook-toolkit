@@ -5,7 +5,7 @@ import { component, useMemo, useState, useEffect } from 'haunted';
 import { v4 as uuid } from 'uuid';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { SWITCH_ICONS } from './_lib/list-icons.js';
-import styles from './_lib/styles.js';
+import styleComponent from './_lib/_form-input-switch.style.js';
 
 function FormInputSwitchComponent(element) {
   const {
@@ -22,7 +22,7 @@ function FormInputSwitchComponent(element) {
 
   useEffect(() => {
     if (element.shadowRoot) {
-      adoptStyles(element.shadowRoot, [styles]);
+      adoptStyles(element.shadowRoot, [styleComponent]);
     }
   }, []);
 
