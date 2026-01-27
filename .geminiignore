@@ -1,0 +1,32 @@
+# .geminiignore - Stop the Agent from over-analyzing
+# -------------------------------------------------
+
+# 1. THE BIG ONES: Never let the agent crawl these
+node_modules/
+.git/
+dist/
+build/
+out/
+
+# 2. LOCK FILES: Huge files that the AI doesn't need for "simple requests"
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# 3. GENERATED TYPES: If you have 7 packages, these are often redundant
+*.d.ts
+*.map
+
+# 4. MEDIA & LOGS
+*.log
+*.png
+*.jpg
+*.svg
+*.pdf
+
+# 5. PROJECT SENSITIVITY
+.env
+.env.*
+
+
+*.style.js
