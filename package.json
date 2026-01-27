@@ -5,13 +5,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "npm run build:icons && vite",
-    "build": "npm run build:icons && vite build",
-    "build:icons": "node build-assets.icon-font.js",
+    "dev": "vite",
+    "build": "vite build",
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "storybook": "npm run build:icons && storybook dev -p 9001 --disable-telemetry --no-open",
-    "build-storybook": "npm run build:icons && storybook build"
+    "storybook": "storybook dev -p 9001 --disable-telemetry --no-open",
+    "build-storybook": "storybook build"
   },
   "bugs": {
     "url": "https://gitlab.com/arr2019/web-components/issues"
