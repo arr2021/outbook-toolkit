@@ -1,15 +1,29 @@
+@use '@outbook/colorful/palettes-oklch' as color;
+
+@mixin color-properties() {
+  --outline-color: light-dark(
+      var(--color-accent-500, #{color.$blue_500}),
+      var(--color-accent-200, #{color.$blue_200})
+  );
+}
+
+@mixin outside-alt() {
+  outline: 2px solid var(--outline-color);
+  outline-offset: 4px;
+}
+
 @mixin outside() {
-  outline: 2px solid var(--link-color);
+  outline: 2px solid var(--outline-color);
   outline-offset: 2px;
 }
 
 @mixin inside-alt() {
-  outline: 2px solid var(--link-color);
+  outline: 2px solid var(--outline-color);
   outline-offset: -6px;
 }
 
 @mixin inside() {
-  outline: 2px solid var(--background-color);
+  outline: 2px solid var(--outline-background-color);
   outline-offset: -4px;
 }
 

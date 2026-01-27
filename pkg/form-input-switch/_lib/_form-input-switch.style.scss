@@ -26,6 +26,7 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
         #{color.$neutral_700},
         #{color.$neutral_700}
     );
+    @include outline.color-properties();
   }
 
   * {
@@ -73,19 +74,12 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     position: absolute;
     white-space: nowrap;
     width: 1px;
-  }
-
-  .form-input-switch__input:not([disabled]):focus-visible + .form-input-switch__track {
-    border: 1px solid transparent;
-    box-shadow: 0 0 0 2px var(--form-input-switch--indicator-color);
-  }
-
-  .form-input-switch__input:disabled + .form-input-switch__track {
-    cursor: not-allowed;
-  }
-
-  .form-input-switch__input:focus-visible + .form-input-switch__track {
-    @include outline.default();
+    &:not([disabled]):focus-visible + .form-input-switch__track {
+      @include outline.outside-alt();
+    }
+    &:disabled + .form-input-switch__track {
+      cursor: not-allowed;
+    }
   }
 
 
@@ -115,6 +109,9 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     position: absolute;
     transition: transform #{$_speed}, background-color #{$-speed};
     width: #{$-switchIndicatorSize};
+    .form-input-switch__input:checked + .form-input-switch__track & {
+      transform: translateX(#{$-trackWidth - $-trackHeight});
+    }
   }
 
   .form-input-switch__icon {
@@ -123,10 +120,6 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     height: #{$-iconSize};
     transition: all #{$-speed} ease-in-out;
     color: #{color.$white};
-  }
-
-  .form-input-switch__input:checked + .form-input-switch__track .form-input-switch__indicator {
-    transform: translateX(#{$-trackWidth - $-trackHeight});
   }
 
   @media screen and (-ms-high-contrast: active) {
