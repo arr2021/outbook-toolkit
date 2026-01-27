@@ -1,74 +1,124 @@
-# outbook-type-icon
+# @outbook/webcomponents-type-icon
 
-A web component to display an icon. It can display either a font-based icon or an SVG icon from a provided list.
+This package provides two web components for displaying icons: `outbook-type-icon` (using Shadow DOM) and `outbook-type-icon-open` (using Open DOM). Both components allow displaying icons either from a font-based icon set or from a provided list of SVG icons.
 
 ## Installation
 
-The component is registered automatically when the module is imported.
-
-```javascript
-import '@outbook/webcomponents-type-icon';
+```bash
+npm install @outbook/webcomponents-type-icon
 ```
 
 ## Usage
 
-There are two ways to use the component.
+This package provides two components for different use cases.
 
-### 1. Directly using the custom element
+### `outbook-type-icon` (Shadow DOM)
 
-```html
-<outbook-type-icon name="warning" size="XS"></outbook-type-icon>
-```
+This component encapsulates its styles within a Shadow DOM.
 
-### 2. Using the `TypeIcon` helper function (for use in lit-html templates)
+#### Direct HTML Usage
 
 ```javascript
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
-import { html } from 'lit';
+import '@outbook/webcomponents-type-icon/shadow';
+```
 
-// ...
-render() {
+```html
+<outbook-type-icon name="star" size="M"></outbook-type-icon>
+```
+
+#### Using the `TypeIcon` helper function (for Lit templates)
+
+```javascript
+import { html } from 'lit';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+
+function render() {
   return html`
-    ${TypeIcon({ icon: 'warning', size: 'XS' })}
+    ${TypeIcon({ icon: 'star', size: 'M' })}
   `;
 }
 ```
 
-## Properties
+#### Properties
 
 | Property | Attribute | Type     | Description                                              |
 | -------- | --------- | -------- |----------------------------------------------------------|
-| `name`   | `name`    | `String` | The name of the icon to display.                         |
-| `size`   | `size`    | `String` | The size of the icon (e.g., 'XS', 'S').                  |
+| `icon`   | `name`    | `String` | The name of the icon to display.                         |
+| `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
 | `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default. |
 
-## Custom Icons
+#### Custom Icons
 
 You can provide your own set of SVG icons by passing an object to the `icons` property. The object should have icon names as keys and SVG content as values.
 
-### With the custom element
-
-This is more complex as you need to get a reference to the element and set the property in JavaScript.
-
-```html
-<outbook-type-icon name="custom-icon" id="my-icon"></outbook-type-icon>
-
-<script>
-  const customIcons = {
-    'custom-icon': svg`<path>...</path>`
-  };
-  document.getElementById('my-icon').icons = customIcons;
-</script>
-```
-
-### With the `TypeIcon` helper
-
 ```javascript
+import { html } from 'lit';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+
 const customIcons = {
-  'custom-icon': svg`<path>...</path>`
+  'custom-icon': `<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`
 };
 
-html`
-  ${TypeIcon({ icon: 'custom-icon', icons: customIcons })}
-`;
+function render() {
+  return html`
+    ${TypeIcon({ icon: 'custom-icon', icons: customIcons, size: 'L' })}
+  `;
+}
 ```
+
+#### Styling
+
+This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
+
+---
+
+### `outbook-type-icon-open` (Open DOM)
+
+This component does NOT use Shadow DOM, allowing its internal elements to be styled directly using global stylesheets.
+
+#### Direct HTML Usage
+
+```javascript
+import '@outbook/webcomponents-type-icon/open';
+```
+
+```html
+<outbook-type-icon-open name="star" size="M"></outbook-type-icon-open>
+```
+
+#### Using the `TypeIconOpen` helper function (for Lit templates)
+
+```javascript
+import { html } from 'lit';
+import { TypeIconOpen } from '@outbook/webcomponents-type-icon/open';
+
+function render() {
+  return html`
+    ${TypeIconOpen({ icon: 'star', size: 'M' })}
+  `;
+}
+```
+
+#### Properties
+
+| Property | Attribute | Type     | Description                                              |
+| -------- | --------- | -------- |----------------------------------------------------------|
+| `icon`   | `name`    | `String` | The name of the icon to display.                         |
+| `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
+| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default. |
+
+#### Styling
+
+This component does not use Shadow DOM, so its internal elements can be styled directly using global stylesheets.
+
+You need to include the component's SCSS file in your project's main stylesheet.
+
+```scss
+@use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon-open;
+
+@include type-icon-open.style();
+```
+
+## License
+
+This package is licensed under the Apache-2.0 License.

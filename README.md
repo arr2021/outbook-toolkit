@@ -1,157 +1,29 @@
 # web-components
 
-This package contains a collection of reusable web components.
+This monorepo contains a collection of reusable web components and helpers.
+
+## Available Packages
+
+This project is a monorepo that contains the following packages:
+
+### Components
+
+-   [`@outbook/webcomponents-badge-file-extension`](./pkg/badge-file-extension/README.md)
+-   [`@outbook/webcomponents-button-default`](./pkg/button-default/README.md)
+-   [`@outbook/webcomponents-form-input-switch`](./pkg/form-input-switch/README.md)
+-   [`@outbook/webcomponents-form-input-text`](./pkg/form-input-text/README.md)
+-   [`@outbook/webcomponents-notification-alert`](./pkg/notification-alert/README.md)
+-   [`@outbook/webcomponents-type-icon`](./pkg/type-icon/README.md)
+-   [`@outbook/webcomponents-type-title`](./pkg/type-title/README.md)
+
+### Helpers
+
+-   [`@outbook/colorful`](./pkg/colorful/README.md)
+-   [`@outbook/design-decisions`](./pkg/design-decisions/README.md)
 
 ## Usage
 
-Import the component you want to use and register it.
-
-### outbook-alert
-
-To use the `outbook-alert` component, import its registration function:
-
-```javascript
-import { RegisterAlert } from '@outbook/web-components/alert';
-
-// Register the custom element
-RegisterAlert();
-```
-
-Then you can use it in your HTML:
-
-```html
-<outbook-alert type="info" text="This is an informational message."></outbook-alert>
-```
-
-#### Attributes
-
--   `type`: The type of the alert. Possible values are `info`, `success`, `error`, `warning`. Default is `info`.
--   `text`: The text to display in the alert.
--   `size`: The size of the alert. Possible values are `medium`, `small`. Default is `medium`.
-
-### outbook-button-default
-
-To use the `outbook-button-default` component, import its registration function:
-
-```javascript
-import { RegisterButtonDefault } from '@outbook/web-components/button-default';
-
-// Register the custom element
-RegisterButtonDefault();
-```
-
-Then you can use it in your HTML:
-
-```html
-<outbook-button-default text="Click me"></outbook-button-default>
-```
-
-#### Attributes
-
--   `text`: The text to display in the button.
--   `icon`: The name of the icon to display in the button.
--   `status`: Set to `disabled` to disable the button.
-
-#### Events
-
--   `outbook-button-default-click`: Dispatched when the button is clicked. The event `detail` object contains the original click event.
-
-    ```javascript
-    document.querySelector('outbook-button-default').addEventListener('outbook-button-default-click', (ev) => {
-      console.log('Button clicked!', ev.detail.originalEvent);
-    });
-    ```
-
-### outbook-icon
-
-To use the `outbook-icon` component, import its registration function:
-
-```javascript
-import { RegisterIcon } from '@outbook/web-components/icon';
-
-// Register the custom element
-RegisterIcon();
-```
-
-Then you can use it in your HTML:
-
-```html
-<outbook-icon name="icon-name" size="M"></outbook-icon>
-```
-
-#### Attributes
-
--   `name`: The name of the icon to display.
--   `size`: The size of the icon. Possible values are `XXS`, `XS`, `S`, `M`, `L`, `XL`, `XXL`.
-
-### outbook-file-extension
-
-To use the `outbook-file-extension` component, import its registration function:
-
-```javascript
-import { RegisterFileExtension } from '@outbook/web-components/file-extension';
-
-// Register the custom element
-RegisterFileExtension();
-```
-
-Then you can use it in your HTML:
-
-```html
-<outbook-file-extension text="pdf"></outbook-file-extension>
-```
-
-#### Attributes
-
--   `text`: The text to display in the file extension badge.
-
-### outbook-input
-
-To use the `outbook-input` component, import its registration function:
-
-```javascript
-import { RegisterInputText } from '@outbook/web-components/input-text';
-
-// Register the custom element
-RegisterInputText();
-```
-
-Then you can use it in your HTML:
-
-```html
-<outbook-input type="email" label="Email Address" required="required"></outbook-input>
-```
-
-#### Attributes
-
--   `lang`: Sets the language for localization (e.g., "en", "es").
--   `type`: The input type, e.g., `text`, `email`, `password`. Default is `text`.
--   `input-name`: The `name` for the internal `<input>` element.
--   `label`: The text for the input's label.
--   `input-id`: The `id` for the internal `<input>` element. A unique ID is generated if not provided.
--   `icon`: The name of an icon to display inside the input.
--   `value`: The initial value of the input.
--   `required`: Set to `required` to make the field mandatory.
--   `validate-message`: A custom error message to display on validation failure.
--   `test-id`: A test identifier for testing purposes.
-
-#### Events
-
--   `validated`: Dispatched whenever the input's validity changes. The event `detail` object is `{ isValid: boolean }`.
-
-    ```javascript
-    document.querySelector('outbook-input').addEventListener('validated', (ev) => {
-      console.log('Input validity is:', ev.detail.isValid);
-    });
-    ```
-
--   `input-keyup`: Dispatched on every `keyup` event inside the input. The event `detail` object contains the original keyup event.
-
-    ```javascript
-    document.querySelector('outbook-input').addEventListener('input-keyup', (ev) => {
-      console.log('Original keyup event:', ev.detail.originalEvent);
-    });
-    ```
+For more information on how to use a specific component or helper, please refer to its `README.md` file.
 
 ---
 

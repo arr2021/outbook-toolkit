@@ -14,7 +14,10 @@ You can import the desired color palette into your SCSS files. The palettes are 
 
 ### Available Palettes
 
+*   **Caribe**: A vibrant palette inspired by the Caribbean sea.
 *   **Conifer**: A palette inspired by the colors of a conifer forest.
+*   **Indico**: A palette based on indigo tones.
+*   **Malva**: A soft palette inspired by the mallow flower.
 
 ### Example
 
@@ -45,3 +48,7 @@ To use palette with `oklch` values for modern browsers that support this color f
 ```
 
 By importing these files, you can access the color variables defined within them and use them throughout your project's stylesheets.
+
+## License
+
+This package is licensed under the MIT License.

@@ -4,13 +4,13 @@ This document provides instructions for the Gemini agent to effectively contribu
 
 ## Project Overview
 
-This project is a monorepo containing a collection of reusable web components. The goal is to create a library of components that can be used in any web project.
+This project is a monorepo containing a collection of reusable web components and helpers. The goal is to create a library of components that can be used in any web project.
 
 ## Project Structure
 
--   Components are located in the `pkg` directory, as workspace packages.
+-   Components and helpers are located in the `pkg` directory, as workspace packages.
 -   Storybook stories are located a component folder *.stories.js
--   Each component has its own directory (e.g., `type-icon/`).
+-   Each component has its own directory (e.g., `my-component/`).
 -   Each component directory contains an `my-component.js` (for `my-component` component) file for the component's logic and an `_my-component.scss` file for its styles.
 -   If component does not have shadow root, its scss must be included in the scss file of project or whatever the component is being used.
 
@@ -21,22 +21,24 @@ See workspaces in root package.json
 ## Conventions
 
 -   Web components are written in vanilla JavaScript, lit element and haunted.
--   Styles are written in SCSS.
+-   Styles are written in SCSS and later a vite plugin turns in js with css for lit (shadowroot components).
 -   Follow the existing coding style and patterns when adding new features or fixing bugs. Including eslint and prettier.
 -   New components should be self-contained in their own directory.
--   The `README.md` file should be updated when new components are added.
+-   The `README.md` file should be updated when new packages are added.
+-   The `README.md` of workspaces should be oriented to be seen in a npm repo page, must contain one example using the component tag, and another example using the wrapper function.
 
 ## Common Tasks
 
 ### Adding a new component
 
-1.  Create a new directory for the component (e.g., `my-component/`).
+1.  Create a new directory for the component (e.g., `pkg/my-component/`).
 2.  Create an `my-component.js` file for the component's logic.
 3.  Create an `_my-component.scss` file for the component's styles.
-4.  Export the component's registration function from main `index.js`.
+4.  Export the component's registration function from main `my-component.js`.
 5.  Add the new component to the main `index.js` file.
 6.  Update `README.md` to include documentation for the new component.
 7. Add license Apache 2.0
+8. Not al packages are components, some are helpers.
 
 ---
 
