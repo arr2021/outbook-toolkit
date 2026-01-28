@@ -1,6 +1,6 @@
-import { FormInputText } from '@outbook/webcomponents-form-input-text';
-import { defaultDecorator, externalLabelDecorator } from '../js/decorators.js';
-import { ICON_LIST } from '../js/icon-list.js';
+import { FormInputText } from 'pkg/form-input-text/form-input-text.js';
+import { defaultDecorator, externalLabelDecorator } from '../../../src/stories/js/decorators.js';
+import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 export default {
   title: 'WebComponents/FormInputText',

@@ -1,6 +1,6 @@
-import { ButtonDefault } from '@outbook/webcomponents-button-default';
-import { defaultDecorator } from '../js/decorators.js';
-import { ICON_LIST } from '../js/icon-list.js';
+import { ButtonDefault } from 'pkg/button-default/button-default.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
+import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 export default {
   title: 'WebComponents/ButtonDefault',

@@ -1,5 +1,5 @@
-import { FormInputSwitch } from '../../../pkg/form-input-switch/form-input-switch.js';
-import { defaultDecorator } from '../js/decorators.js';
+import { FormInputSwitch } from '../form-input-switch.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
   title: 'WebComponents/FormInputSwitch',

@@ -1,5 +1,5 @@
-import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
-import { defaultDecorator } from '../js/decorators.js';
+import { BadgeFileExtension } from 'pkg/badge-file-extension/badge-file-extension.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
   title: 'WebComponents/BadgeFileExtension',

@@ -1,5 +1,5 @@
-import { TypeTitle } from '@outbook/webcomponents-type-title';
-import { defaultDecorator } from '../js/decorators.js';
+import { TypeTitle } from 'pkg/type-title/type-title.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
   title: 'WebComponents/TypeTitle',

@@ -1,6 +1,6 @@
-import { ClipFlag } from '@outbook/webcomponents-clip-flag';
+import { ClipFlag } from 'pkg/clip-flag/clip-flag.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
-import { flags } from './list-flags.js';
+import { flags } from '../_lib/list-flags.js';
 
 const flagCodes = Object.keys(flags).concat(['error']);
 

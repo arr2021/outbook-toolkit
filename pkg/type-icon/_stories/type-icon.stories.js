@@ -1,8 +1,8 @@
 import { fn } from 'storybook/test';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { TypeIcon } from 'pkg/type-icon/index.js';
 import { html } from 'lit';
-import { defaultDecorator } from '../js/decorators.js';
-import { ICON_LIST } from '../js/icon-list.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
+import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 export default {

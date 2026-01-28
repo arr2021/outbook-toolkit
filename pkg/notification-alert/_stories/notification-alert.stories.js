@@ -1,5 +1,5 @@
-import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
-import { defaultDecorator } from '../js/decorators.js';
+import { NotificationAlert } from 'pkg/notification-alert/notification-alert.js';
+import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
   title: 'WebComponents/NotificationAlert',
