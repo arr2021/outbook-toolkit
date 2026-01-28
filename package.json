@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 9001 --disable-telemetry --no-open",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "flags:optimize": "svgo -f src/flags -r"
   },
   "bugs": {
     "url": "https://gitlab.com/arr2019/web-components/issues"
@@ -29,6 +30,7 @@
   "workspaces": [
     "pkg/badge-file-extension",
     "pkg/button-default",
+    "pkg/clip-flag",
     "pkg/colorful",
     "pkg/design-decisions",
     "pkg/form-input-switch",
@@ -58,7 +60,7 @@
     "sass": "^1.97.1",
     "storybook": "10.1.11",
     "svg-font-conjurer": "1.4.0",
-    "svgo": "4.0.0",
+    "svgo": "^4.0.0",
     "vite": "7.3.1"
   }
 }
