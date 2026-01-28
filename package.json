@@ -11,7 +11,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 9001 --disable-telemetry --no-open",
     "build-storybook": "storybook build",
-    "flags:optimize": "svgo -f src/flags -r"
+    "flags:optimize": "svgo -f src/flags -r",
+    "check-versions": "node check-versions.js"
   },
   "bugs": {
     "url": "https://gitlab.com/arr2019/web-components/issues"
