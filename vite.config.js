@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { scssToJs } from './vite-plugin-scss-to-lit.js';
 import { iconFont } from './vite-plugin-icon-font.js';
+import { flags } from './vite-plugin-flags.js';
 
 export default defineConfig({
   build: {
@@ -21,5 +22,5 @@ export default defineConfig({
       ]
     }
   },
-  plugins: [iconFont(), scssToJs()]
+  plugins: [iconFont(), scssToJs(), flags()]
 });
