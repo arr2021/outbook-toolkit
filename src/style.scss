@@ -39,6 +39,28 @@
     --color-accent-900: #{color.$indigo_900};
     --color-accent-950: #{color.$indigo_950};
   }
+  .accent-emerald {
+    --color-accent-50: #{color.$emerald_50};
+    --color-accent-100: #{color.$emerald_100};
+    --color-accent-200: #{color.$emerald_200};
+    --color-accent-300: #{color.$emerald_300};
+    --color-accent-400: #{color.$emerald_400};
+    --color-accent-500: #{color.$emerald_500};
+    --color-accent-600: #{color.$emerald_600};
+    --color-accent-700: #{color.$emerald_700};
+    --color-accent-800: #{color.$emerald_800};
+    --color-accent-900: #{color.$emerald_900};
+    --color-accent-950: #{color.$emerald_950};
+
+    --outbook-type-title--text-primary-color: light-dark(
+        var(--color-accent-900),
+        var(--color-accent-400)
+    );
+    --outbook-type-title--text-secondary-color: light-dark(
+        var(--color-accent-700),
+        var(--color-accent-200)
+    );
+  }
 }
 
 .is-light {

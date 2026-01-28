@@ -7,7 +7,8 @@ export default {
   decorators: [defaultDecorator],
   render: args => TypeTitle(args),
   argTypes: {
-    text: String
+    primary: String,
+    secondary: String
   }
 };
 
@@ -37,5 +38,26 @@ export const TypeTitleDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const TypeTitleCustomProperties = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
+  }
+};
+
+export const TypeTitleDarkCustomProperties = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true,
+    accent: 'emerald'
   }
 };
