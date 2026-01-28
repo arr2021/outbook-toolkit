@@ -1,0 +1,14 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import '@outbook/webcomponents-clip-flag';
+import { flags as FLAG_LIST } from '../../pkg/clip-flag/_lib/list-flags.js';
+
+<Meta title="Flag list" />
+
+<ul class="items-list">
+  {Object.entries(FLAG_LIST).map(([code]) => (
+    <li class="items-list__item">
+      <outbook-clip-flag size="L" code={code}></outbook-clip-flag>
+      <div class="items-list__name">{code}</div>
+    </li>
+  ))}
+</ul>

@@ -4,11 +4,11 @@ import { ICON_LIST } from './js/icon-list.js';
 
 <Meta title="Icon list" />
 
-<ul class="icon-list">
+<ul class="items-list">
   {Object.entries(ICON_LIST).map(([name]) => (
-    <li class="icon-list__item">
+    <li class="items-list__item">
       <outbook-type-icon size="L" name={name} icons={ICON_LIST}></outbook-type-icon>
-      <div class="icon-list__name">{name}</div>
+      <div class="items-list__name">{name}</div>
     </li>
   ))}
 </ul>
