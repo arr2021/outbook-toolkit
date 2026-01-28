@@ -1,4 +1,4 @@
-import { BadgeFileExtension } from 'pkg/badge-file-extension/badge-file-extension.js';
+import { BadgeFileExtension } from '../badge-file-extension.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {

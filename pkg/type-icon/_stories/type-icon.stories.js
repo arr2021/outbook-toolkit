@@ -1,5 +1,5 @@
 import { fn } from 'storybook/test';
-import { TypeIcon } from 'pkg/type-icon/index.js';
+import { TypeIcon } from '../type-icon.js';
 import { html } from 'lit';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../src/stories/js/icon-list.js';

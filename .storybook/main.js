@@ -6,8 +6,7 @@ import { mergeConfig } from 'vite';
 const config = {
   stories: [
     '../src/**/*.mdx',
-    '../pkg/**/*.stories.@(js|jsx|mjs|ts|tsx)',
-    '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'
+    '../pkg/**/*.stories.@(js|jsx|mjs|ts|tsx)'
   ],
   addons: [
     getAbsolutePath('@chromatic-com/storybook'),

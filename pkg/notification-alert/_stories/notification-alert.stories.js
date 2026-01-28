@@ -1,4 +1,4 @@
-import { NotificationAlert } from 'pkg/notification-alert/notification-alert.js';
+import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
