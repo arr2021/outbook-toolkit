@@ -3,7 +3,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { component, useEffect, useState, useMemo } from 'haunted';
 import { adoptStyles } from 'lit';
-import styleComponent from './_lib/styleComponent.js';
+import styleComponent from './_lib/_form-group-radio.style.js';
 import { FormInputRadio } from './_components/form-input-radio/form-input-radio.js';
 
 function FormGroupRadioComponent(element) {

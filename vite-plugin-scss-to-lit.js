@@ -37,7 +37,7 @@ export default css\`${result.css}\`;
 
     configureServer(server) {
       // Watch SCSS files manually
-      server.watcher.add('pkg/**/*.style.scss');
+      server.watcher.add(['pkg/**/*.style.scss', 'pkg/**/*.lib.scss']);
 
       // Listen for changes
       server.watcher.on('change', file => {

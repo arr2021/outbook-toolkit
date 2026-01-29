@@ -1,4 +1,5 @@
 @use '@outbook/design-decisions/measures';
+@use '../_components/form-input-radio/_lib/form-input-radio.lib' as form-input-radio;
 
 $-baseline: measures.$baseline;
 
@@ -6,6 +7,8 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: block;
+    container-name: group-radio;
+    container-type: inline-size;
     --radio-group--flex-direction: column;
     --radio-group--flex-justify: unset;
     --radio-group--item-border-width: 1px 0 0 0;
@@ -14,8 +17,16 @@ $-baseline: measures.$baseline;
     --radio-group--columns-gap: 0;
   }
 
+  @container productCard (min-width: 280px) {
+
+  }
+
   ul, li {
     list-style: none;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
   }
 
   .radio-group {
@@ -45,6 +56,8 @@ $-baseline: measures.$baseline;
     width: 100%;
     display: block;
   }
+
+  @include form-input-radio.style();
 }
 
 @include style();
