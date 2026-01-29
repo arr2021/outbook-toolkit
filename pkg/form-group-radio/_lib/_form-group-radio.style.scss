@@ -1,4 +1,5 @@
 @use '@outbook/design-decisions/measures';
+@use './variables.lib' as variables;
 @use '../_components/form-input-radio/_lib/form-input-radio.lib' as form-input-radio;
 
 $-baseline: measures.$baseline;
@@ -7,7 +8,7 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: block;
-    container-name: group-radio;
+    container-name: groupRadio;
     container-type: inline-size;
     --radio-group--flex-direction: column;
     --radio-group--flex-justify: unset;
@@ -17,8 +18,29 @@ $-baseline: measures.$baseline;
     --radio-group--columns-gap: 0;
   }
 
-  @container productCard (min-width: 280px) {
-
+  @container groupRadio (min-width: #{variables.$width-xs}) {
+    .radio-group {
+      --radio-group--flex-direction: row;
+      --radio-group--item-border-width: 0 0 0 1px;
+      --radio-group--item-margin: #{measures.$baseline};
+      --radio-group--columns-gap: #{measures.$baseline};
+      --radio-group--column-width: 50%;
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-s}) {
+    .radio-group {
+      --radio-group--columns-gap: #{measures.$baseline * 1.5};
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-m}) {
+    .radio-group {
+      --radio-group--columns-gap: #{measures.$baseline * 2};
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-l}) {
+    .radio-group {
+      --radio-group--column-width: 33.3333%;
+    }
   }
 
   ul, li {

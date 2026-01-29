@@ -1,6 +1,7 @@
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/outline';
 @use '@outbook/colorful/palettes-oklch' as colors;
+@use '../../../_lib/variables.lib' as variables;
 
 $-baseline: measures.$baseline;
 
@@ -34,12 +35,50 @@ $-baseline: measures.$baseline;
         #{colors.$neutral_400},
         #{colors.$neutral_400}
     );
-    --radio-input--padding: #{$-baseline} #{$-baseline};
+    --radio-input--padding: #{$-baseline} #{$-baseline * 2};
     --radio-input--text-size: #{$-baseline * 1.5};
-    --radio-input--text-line-height: #{$-baseline * 4};
+    --radio-input--text-line-height: #{$-baseline * 2};
     --radio-input--icon-size: #{$-baseline * 2};
     --radio-input--label-body-direction: row;
     --radio-input--image-width: #{$-baseline * 16};
+    --radio-input--color-size: #{$-baseline * 4};
+  }
+
+  @container groupRadio (min-width: #{variables.$width-xs}) {
+    outbook-form-input-radio {
+
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-s}) {
+    outbook-form-input-radio {
+      --radio-input--padding: #{measures.$baseline * 1.5} #{measures.$baseline * 2};
+      --radio-input--text-size: #{measures.$baseline * 2};
+      --radio-input--text-line-height: #{measures.$baseline * 2.5};
+      --radio-input--icon-size: #{measures.$baseline * 2.5};
+      --radio-input--color-size: #{$-baseline * 6.5};
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-m}) {
+    outbook-form-input-radio {
+      --radio-input--padding: #{measures.$baseline * 1.75} #{measures.$baseline * 2.25};
+      --radio-input--text-size: #{measures.$baseline * 2.25};
+      --radio-input--text-line-height: #{measures.$baseline * 2.75};
+      --radio-input--icon-size: #{measures.$baseline * 2.75};
+      --radio-input--image-width: 100%;
+      --radio-input--color-size: #{$-baseline * 6.25};
+      .radio-input--image-selection {
+        --radio-input--label-body-direction: column;
+      }
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-l}) {
+    outbook-form-input-radio {
+      --radio-input--padding: #{measures.$baseline * 2} #{measures.$baseline * 3};
+      --radio-input--text-size: #{measures.$baseline * 2.5};
+      --radio-input--text-line-height: #{measures.$baseline * 3};
+      --radio-input--icon-size: #{measures.$baseline * 3};
+      --radio-input--color-size: #{$-baseline * 7};
+    }
   }
 
   .radio-input,
@@ -111,7 +150,7 @@ $-baseline: measures.$baseline;
   }
 
   .radio-input__color {
-    height: #{$-baseline * 5};
+    height: var(--radio-input--color-size);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     margin-right: #{$-baseline * 2};
