@@ -1,14 +1,27 @@
 import * as sass from 'sass';
 import { writeFileSync } from 'node:fs';
 import { glob } from 'glob';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
 export function scssToJs() {
+  // Map<LibPath, Set<ParentPath>> - Used to know WHAT to recompile
+  const dependencyGraph = new Map();
+
+  // Map<ParentPath, Set<LibPath>> - Used to clean up old connections
+  const parentGraph = new Map();
+
   function compileScssFile(file) {
+    const absoluteFilePath = path.resolve(file);
+
     try {
       const result = sass.compile(file, {
         loadPaths: ['node_modules'],
-        style: 'compressed' // This minifies the CSS
+        style: 'compressed'
       });
+
+      updateGraph(absoluteFilePath, result.loadedUrls);
+
       const jsPath = file.replace(/\.scss$/, '.js');
       const jsContent = `/* eslint-disable */
 import { css } from 'lit';
@@ -22,6 +35,40 @@ export default css\`${result.css}\`;
     }
   }
 
+  function updateGraph(parentFile, loadedUrls) {
+    // 1. CLEANUP: Remove this parent from its *previous* dependencies
+    if (parentGraph.has(parentFile)) {
+      const oldDeps = parentGraph.get(parentFile);
+      oldDeps.forEach(depPath => {
+        const parents = dependencyGraph.get(depPath);
+        if (parents) {
+          parents.delete(parentFile);
+          // Optional: If no one uses this lib anymore, delete the set to save memory
+          if (parents.size === 0) dependencyGraph.delete(depPath);
+        }
+      });
+    }
+
+    // 2. SETUP: Identify new dependencies
+    const newDeps = new Set();
+
+    loadedUrls.forEach(url => {
+      const depPath = fileURLToPath(url);
+      if (depPath === parentFile) return; // Ignore self-reference
+
+      newDeps.add(depPath);
+
+      // Add 'parentFile' to the dependency's list of subscribers
+      if (!dependencyGraph.has(depPath)) {
+        dependencyGraph.set(depPath, new Set());
+      }
+      dependencyGraph.get(depPath).add(parentFile);
+    });
+
+    // 3. STORE: Save the new list so we can clean it up next time
+    parentGraph.set(parentFile, newDeps);
+  }
+
   function compileAllScss() {
     const files = glob.sync('pkg/**/*.style.scss');
     files.forEach(compileScssFile);
@@ -31,18 +78,31 @@ export default css\`${result.css}\`;
     name: 'vite-plugin-scss-to-lit',
 
     buildStart() {
-      // Generate all files on start
       compileAllScss();
     },
 
     configureServer(server) {
-      // Watch SCSS files manually
       server.watcher.add(['pkg/**/*.style.scss', 'pkg/**/*.lib.scss']);
 
-      // Listen for changes
       server.watcher.on('change', file => {
+        const absoluteFile = path.resolve(file);
+
+        // 1. If main style file changes, compile it
         if (file.endsWith('.style.scss')) {
           compileScssFile(file);
+        }
+
+        // 2. If a dependency changes, find who uses it
+        if (dependencyGraph.has(absoluteFile)) {
+          const dependents = dependencyGraph.get(absoluteFile);
+
+          // Convert Set to Array to avoid iteration issues if the Set changes during compile
+          [...dependents].forEach(dependent => {
+            console.log(
+              `⟳ Lib changed (${path.basename(file)}). Recompiling: ${path.basename(dependent)}`
+            );
+            compileScssFile(dependent);
+          });
         }
       });
 
