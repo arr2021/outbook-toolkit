@@ -1,0 +1,33 @@
+{
+  "name": "@outbook/icons",
+  "version": "1.0.0",
+  "private": false,
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js"
+    },
+    "./material": {
+      "import": "./material/index.js"
+    },
+    "./material/*": "./material/*.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/icons#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "directory": "pkg/icons"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "MIT",
+  "description": "A collection of icons."
+}

@@ -1,0 +1,132 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
+@use '@outbook/colorful/palettes-oklch' as colors;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  outbook-form-input-radio {
+    color-scheme: inherit;
+    display: inline-block;
+    --radio-input--background-color: light-dark(
+        #{colors.$neutral_200},
+        #{colors.$neutral_600}
+    );
+    --radio-input--text-color: light-dark(
+        #{colors.$neutral_900},
+        #{colors.$white}
+    );
+    --radio-input--checked-background-color: light-dark(
+        var(
+            --color-accent-700,
+            #{colors.$neutral_700}
+        ),
+        var(
+            --color-accent-300,
+            #{colors.$neutral_300}
+        )
+    );
+    --radio-input--checked-text-color: light-dark(
+        #{colors.$white},
+        #{colors.$black}
+    );
+    --radio-input--border-color: light-dark(
+        #{colors.$neutral_400},
+        #{colors.$neutral_400}
+    );
+    --radio-input--padding: #{$-baseline} #{$-baseline};
+    --radio-input--text-size: #{$-baseline * 1.5};
+    --radio-input--text-line-height: #{$-baseline * 4};
+    --radio-input--icon-size: #{$-baseline * 2};
+    --radio-input--label-body-direction: row;
+    --radio-input--image-width: #{$-baseline * 16};
+  }
+
+  .radio-input,
+  .radio-input__label {
+    width: 100%;
+  }
+  .radio-input {
+    display: flex;
+  }
+  .radio-input__input {
+    position: absolute;
+    left: -9999px;
+    &:focus-visible + .radio-input__label .radio-input__label-body {
+      @include outline.inside();
+    }
+  }
+
+  .radio-input__label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .radio-input__media {
+    width: var(--radio-input--image-width);
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin-right: #{$-baseline};
+    border-radius: #{measures.$radius-s}
+  }
+  .radio-input__media-image {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .radio-input__label-body {
+    display: flex;
+    flex-direction: var(--radio-input--label-body-direction);
+    flex: 1 0 0;
+    align-items: center;
+    padding: var(--radio-input--padding);
+    background-color: var(--radio-input--background-color);
+    color: var(--radio-input--text-color);
+    border-radius: #{measures.$radius-s};
+    overflow: hidden;
+    .radio-input--checked & {
+      background-color: var(--radio-input--checked-background-color);
+      color: var(--radio-input--checked-text-color);
+    }
+  }
+
+  .radio-input__icon, .radio-input__flag {
+    font-size: var(--radio-input--icon-size);
+    height: var(--radio-input--icon-size);
+    margin-right: #{$-baseline};
+  }
+
+  .radio-input__icon {
+    width: var(--radio-input--icon-size);
+  }
+
+  .radio-input__text {
+    font-size: var(--radio-input--text-size);
+    line-height: var(--radio-input--text-line-height);
+  }
+
+  .radio-input__color {
+    height: #{$-baseline * 5};
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    margin-right: #{$-baseline * 2};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .radio-input__color-checked-icon {
+    color: #{colors.$white};
+    display: none;
+    .radio-input--checked & {
+      display: block;
+    }
+  }
+}
+
+@include style();

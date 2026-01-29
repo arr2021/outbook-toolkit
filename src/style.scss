@@ -163,6 +163,13 @@ button:focus-visible {
   width: #{measures.$baseline * 10};
 }
 
+outbook-form-group-radio::part(color-blue) {
+  background-color: #{color.$blue_500};
+}
+outbook-form-group-radio::part(color-purple) {
+  background-color: #{color.$purple_500};
+}
+
 @include button-default.style();
 @include type-icon.style();
 @include form-input-text.style();

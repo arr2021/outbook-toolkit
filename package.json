@@ -12,7 +12,8 @@
     "storybook": "storybook dev -p 9001 --disable-telemetry --no-open",
     "build-storybook": "storybook build",
     "flags:optimize": "svgo -f src/flags -r",
-    "check-versions": "node check-versions.js"
+    "icons:material": "node run-icons-material.js",
+    "check-versions": "node run-check-versions.js"
   },
   "bugs": {
     "url": "https://gitlab.com/arr2019/web-components/issues"
@@ -34,6 +35,8 @@
     "pkg/clip-flag",
     "pkg/colorful",
     "pkg/design-decisions",
+    "pkg/icons",
+    "pkg/form-input-group-radio",
     "pkg/form-input-switch",
     "pkg/form-input-text",
     "pkg/notification-alert",
