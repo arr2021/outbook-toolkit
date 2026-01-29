@@ -4,10 +4,7 @@ import { mergeConfig } from 'vite';
 
 /** @type { import('@storybook/web-components-vite').StorybookConfig } */
 const config = {
-  stories: [
-    '../src/**/*.mdx',
-    '../pkg/**/*.stories.@(js|jsx|mjs|ts|tsx)'
-  ],
+  stories: ['../src/**/*.mdx', '../pkg/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
     getAbsolutePath('@chromatic-com/storybook'),
     getAbsolutePath('@storybook/addon-a11y'),
@@ -17,6 +14,7 @@ const config = {
     name: getAbsolutePath('@storybook/web-components-vite'),
     options: {}
   },
+  staticDirs: [{ from: '../src/images', to: '/assets/images' }],
   async viteFinal(config) {
     return mergeConfig(config, {});
   }

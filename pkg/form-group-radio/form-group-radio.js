@@ -1,0 +1,84 @@
+import { html } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
+import { ifDefined } from 'lit/directives/if-defined.js';
+import { component, useEffect, useState, useMemo } from 'haunted';
+import { adoptStyles } from 'lit';
+import styleComponent from './_lib/_form-group-radio.style.js';
+import { FormInputRadio } from './_components/form-input-radio/form-input-radio.js';
+
+function FormGroupRadioComponent(element) {
+  const { props, labelledby, name, icons = {} } = element;
+  const {
+    items = [],
+    currentValue: _currentValue = null,
+    isVertical = false,
+    isColorSelection = false,
+    isImageSelection = false
+  } = props;
+  const mainClasses = useMemo(() => {
+    return classMap({
+      'radio-group': true,
+      'radio-group--vertical': isVertical,
+      'radio-group--color-selection': isColorSelection,
+      'radio-group--image-selection': isImageSelection
+    });
+  }, [isVertical, isColorSelection, isImageSelection]);
+  const [currentValue, setCurrentValue] = useState(_currentValue);
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
+  return html`
+    <ul
+      class="${mainClasses}"
+      role="radiogroup"
+      aria-labelledby="${ifDefined(labelledby || undefined)}"
+    >
+      ${items.map(itemProps => {
+        return html`
+          <li class="radio-group__item">
+            ${FormInputRadio({
+              extraClasses: 'radio-group__item-radio',
+              ...itemProps,
+              isChecked: itemProps.value === currentValue,
+              eventFn: ev => {
+                setCurrentValue(ev.currentTarget.value);
+                if (typeof itemProps.eventFn === 'function') {
+                  itemProps.eventFn(ev);
+                }
+              },
+              isColorSelection,
+              isImageSelection,
+              icons: itemProps.icons || icons,
+              name
+            })}
+          </li>
+        `;
+      })}
+    </ul>
+  `;
+}
+
+if (!customElements.get('outbook-form-group-radio')) {
+  customElements.define(
+    'outbook-form-group-radio',
+    component(FormGroupRadioComponent, {
+      observedAttributes: ['labelledby', 'name'],
+      useShadowDOM: true
+    })
+  );
+}
+
+export function FormGroupRadio(props) {
+  const { labelledby, name, icons = {} } = props;
+
+  return html`
+    <outbook-form-group-radio
+      labelledby="${ifDefined(labelledby || undefined)}"
+      name="${ifDefined(name || undefined)}"
+      .icons="${icons}"
+      .props="${props}"
+    ></outbook-form-group-radio>
+  `;
+}

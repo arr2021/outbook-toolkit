@@ -1,0 +1,53 @@
+@use '@outbook/design-decisions/measures';
+@use '../_components/form-input-radio/_lib/form-input-radio';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: block;
+    --radio-group--flex-direction: column;
+    --radio-group--flex-justify: unset;
+    --radio-group--item-border-width: 1px 0 0 0;
+    --radio-group--item-margin: 0;
+    --radio-group--column-width: 100%;
+    --radio-group--columns-gap: 0;
+  }
+
+  ul, li {
+    list-style: none;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: var(--radio-group--flex-direction);
+    justify-content: var(--radio-group--flex-justify);
+  }
+
+  .radio-group__item {
+    margin-bottom: #{$-baseline};
+    margin-right: var(--radio-group--item-margin);
+    padding-left: var(--radio-group--label-padding);
+    &:first-child {
+      border-width: 0 0 0 0;
+    }
+    .radio-group--color-selection & {
+      width: calc(var(--radio-group--column-width) - #{$-baseline * 2});
+      margin-bottom: #{$-baseline};
+    }
+    .radio-group--image-selection & {
+      width: calc(var(--radio-group--column-width) - var(--radio-group--item-margin));
+    }
+  }
+
+  .radio-group__item-radio {
+    width: 100%;
+    display: block;
+  }
+
+  @include form-input-radio.style();
+}
+
+@include style();

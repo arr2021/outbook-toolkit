@@ -14,7 +14,9 @@ class TypeTitleComponent extends LitElement {
     return html`
       <span class="type-title">
         ${this.primary
-          ? html`<span class="type-title__text-primary" part="primary-text">${this.primary}</span>`
+          ? html`<span class="type-title__text-primary" part="primary-text"
+              >${this.primary}</span
+            >`
           : nothing}
         ${this.secondary
           ? html`<span class="type-title__text-secondary" part="secondary-text"

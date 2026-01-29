@@ -3,6 +3,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { flags } from './_lib/list-flags.js';
 import styleComponent from './_lib/_clip-flag.style.js';
 
+const LIST_FLAGS = { ...flags, en: flags.gb };
+
 class ComponentClipFlag extends LitElement {
   static get properties() {
     return {
@@ -28,9 +30,8 @@ class ComponentClipFlag extends LitElement {
   _fetchFlag(code) {
     const safeCode = code.toLowerCase().trim();
 
-    // Check if the flag exists in the imported object
-    if (flags[safeCode]) {
-      this._svgContent = flags[safeCode];
+    if (LIST_FLAGS[safeCode]) {
+      this._svgContent = LIST_FLAGS[safeCode];
     } else {
       console.warn(`Flag not found: ${code}`);
       this._svgContent = '';
@@ -55,8 +56,7 @@ if (!customElements.get('outbook-clip-flag')) {
 /**
  * Wrapper function
  *
- * @param {Object} props
- * @param {string} props.text - Maps to the 'text' attribute
+ * @param {{code: *, extraClasses: string}} props
  * @param {string} [props.extraClasses] - Classes to add to the host element
  */
 export function ClipFlag(props) {

@@ -1,0 +1,19 @@
+export default [
+  'brightness_auto',
+  'close',
+  'check',
+  'content_copy',
+  'dark_mode',
+  'delete',
+  'error',
+  'info',
+  'light_mode',
+  'login',
+  'password',
+  'send',
+  'sync',
+  'visibility',
+  'visibility_off',
+  'warning',
+  'water_drop'
+];
