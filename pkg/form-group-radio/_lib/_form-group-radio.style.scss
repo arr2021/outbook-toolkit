@@ -1,5 +1,4 @@
 @use '@outbook/design-decisions/measures';
-@use '../_components/form-input-radio/_lib/form-input-radio';
 
 $-baseline: measures.$baseline;
 
@@ -46,8 +45,6 @@ $-baseline: measures.$baseline;
     width: 100%;
     display: block;
   }
-
-  @include form-input-radio.style();
 }
 
 @include style();
