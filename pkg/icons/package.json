@@ -28,6 +28,6 @@
     "registry": "https://registry.npmjs.org/"
   },
   "author": "Antonio Rodríguez",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "A collection of icons."
 }
