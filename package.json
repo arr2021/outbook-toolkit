@@ -36,7 +36,7 @@
     "pkg/colorful",
     "pkg/design-decisions",
     "pkg/icons",
-    "pkg/form-input-group-radio",
+    "pkg/form-group-radio",
     "pkg/form-input-switch",
     "pkg/form-input-text",
     "pkg/notification-alert",
