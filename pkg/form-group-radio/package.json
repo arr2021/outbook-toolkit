@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-group-radio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "form-group-radio.js",
   "type": "module",
   "private": false,
