@@ -1,6 +1,6 @@
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import styleComponent from './_lib/_badge-file-extension.style.js';
+import styleComponent from './_style/_badge-file-extension.style.js';
 
 class ComponentBadgeFileExtension extends LitElement {
   static properties = {

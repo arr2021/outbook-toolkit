@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { ICON_LIST } from './_lib/icon-list.js';
 import { SIZE_LIST } from './_lib/constants.js';
-import styleComponent from './_lib/_notification-alert.style.js';
+import styleComponent from './_style/_notification-alert.style.js';
 
 class ComponentNotificationAlert extends LitElement {
   static properties = {
