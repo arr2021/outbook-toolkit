@@ -74,7 +74,7 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     white-space: nowrap;
     width: 1px;
     &:not([disabled]):focus-visible + .form-input-switch__track {
-      @include outline.outside-alt();
+      @include outline.outside-m();
     }
     &:disabled + .form-input-switch__track {
       cursor: not-allowed;
