@@ -123,6 +123,7 @@ export const ErrorDark = {
 export const ErrorSquare = {
   args: {
     ...defaultProps,
+    ratio: 'square',
     code: null
   },
   parameters: {

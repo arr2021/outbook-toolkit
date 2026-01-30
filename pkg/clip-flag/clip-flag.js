@@ -45,9 +45,9 @@ class ComponentClipFlag extends LitElement {
   render() {
     return html`
       <span class="flag" aria-hidden="true">
-        ${this._svgContent
-          ? html`<span class="flag__svg">${this._svgContent}</span>`
-          : html`<span class="flag__placeholder">?</span>`}
+        <span class="flag__svg">
+          ${this._svgContent || html`<span class="flag__placeholder">?</span>`}
+        </span>
       </span>
     `;
   }
