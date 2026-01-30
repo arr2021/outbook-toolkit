@@ -82,7 +82,7 @@ export default css\`${result.css}\`;
     },
 
     configureServer(server) {
-      server.watcher.add(['pkg/**/*.style.scss', 'pkg/**/*.lib.scss']);
+      server.watcher.add(['pkg/**/*.scss']);
 
       server.watcher.on('change', file => {
         const absoluteFile = path.resolve(file);
