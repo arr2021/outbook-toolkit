@@ -1,0 +1,64 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as color;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host([size="XS"]) {
+    --clip-flag--width: #{$-baseline * 2.75};
+  }
+  :host([size="S"]) {
+    --clip-flag--width: #{$-baseline * 4};
+  }
+  :host([size="M"]) {
+    --clip-flag--width: #{$-baseline * 7};
+  }
+  :host([size="L"]) {
+    --clip-flag--width: #{$-baseline * 10};
+  }
+  :host([size="XL"]) {
+    --clip-flag--width: #{$-baseline * 16};
+  }
+  :host([ratio="square"]) {
+    --clip-flag--ratio: 1 / 1;
+  }
+  :host {
+    color-scheme: inherit;
+    display: inline-block;
+    aspect-ratio: var(--clip-flag--ratio, 4 / 3);
+    width: var(--clip-flag--width, 100%);
+  }
+  .flag, .flag__svg {
+    display: block;
+    width: inherit;
+    height: 100%;
+  }
+  .flag__svg {
+    position: relative;
+    overflow: hidden;
+  }
+  svg {
+    display: block;
+    min-height: 100%;
+    position: absolute;
+    height: 100%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .flag__placeholder {
+    width: 100%;
+    height: 100%;
+    background: light-dark(
+      #{color.$neutral_200},
+      #{color.$neutral_700},
+    );
+    color: light-dark(
+        #{color.$red_800},
+        #{color.$red_200},
+    );
+    font-weight: bold;
+  }
+}
+
+@include style();

@@ -1,15 +1,18 @@
 import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { flags } from './_lib/list-flags.js';
-import styleComponent from './_lib/_clip-flag.style.js';
+import styleComponent from './_style/clip-flag.style.js';
+import { RATIO_DEFAULT, SIZE_DEFAULT } from './_lib/constants.js';
 
 const LIST_FLAGS = { ...flags, en: flags.gb };
 
 class ComponentClipFlag extends LitElement {
   static get properties() {
     return {
-      code: { type: String }, // public attr
-      _svgContent: { state: true } // internal state
+      code: { type: String },
+      size: { type: String, reflect: true },
+      ratio: { type: String, reflect: true },
+      _svgContent: { state: true }
     };
   }
 
@@ -18,6 +21,8 @@ class ComponentClipFlag extends LitElement {
   constructor() {
     super();
     this.code = '';
+    this.size = SIZE_DEFAULT;
+    this.ratio = RATIO_DEFAULT;
     this._svgContent = '';
   }
 
@@ -29,7 +34,6 @@ class ComponentClipFlag extends LitElement {
 
   _fetchFlag(code) {
     const safeCode = code.toLowerCase().trim();
-
     if (LIST_FLAGS[safeCode]) {
       this._svgContent = LIST_FLAGS[safeCode];
     } else {
@@ -56,14 +60,16 @@ if (!customElements.get('outbook-clip-flag')) {
 /**
  * Wrapper function
  *
- * @param {{code: *, extraClasses: string}} props
+ * @param {{code: *, extraClasses: string, ratio: string}} props
  * @param {string} [props.extraClasses] - Classes to add to the host element
  */
 export function ClipFlag(props) {
-  const { code, extraClasses } = props;
+  const { code, ratio = 'natural', size = SIZE_DEFAULT, extraClasses } = props;
 
   return html`<outbook-clip-flag
     code="${code}"
+    ratio="${ratio}"
+    size="${size}"
     class="${ifDefined(extraClasses || undefined)}"
   ></outbook-clip-flag>`;
 }

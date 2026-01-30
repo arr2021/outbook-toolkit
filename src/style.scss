@@ -159,8 +159,8 @@ button:focus-visible {
   }
 }
 
-.w-20 {
-  width: #{measures.$baseline * 10};
+.w-40 {
+  width: #{measures.$baseline * 20};
 }
 
 outbook-form-group-radio::part(color-blue) {

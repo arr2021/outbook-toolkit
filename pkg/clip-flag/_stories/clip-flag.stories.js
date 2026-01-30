@@ -1,6 +1,7 @@
 import { ClipFlag } from '../clip-flag.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 import { flags } from '../_lib/list-flags.js';
+import { RATIOS, SIZES } from '../_lib/constants.js';
 
 const flagCodes = Object.keys(flags).concat(['error']);
 
@@ -13,13 +14,25 @@ export default {
     code: {
       control: 'select',
       options: flagCodes,
-      description: 'Select a country code to display its flag'
+      description: 'Flag country codes'
+    },
+    ratio: {
+      control: 'radio',
+      options: RATIOS,
+      description: 'Ratios'
+    },
+    size: {
+      control: 'radio',
+      options: SIZES,
+      description: 'Sizes'
     }
   }
 };
 
 const defaultProps = {
-  code: 'es'
+  code: 'es',
+  size: 'S',
+  ratio: 'natural'
 };
 
 const defaultParams = {
@@ -27,9 +40,49 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const Default = {
+export const DefaultXs = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    size: 'XS'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SizeS = {
+  args: {
+    ...defaultProps,
+    size: 'S'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SizeM = {
+  args: {
+    ...defaultProps,
+    size: 'M'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SizeL = {
+  args: {
+    ...defaultProps,
+    size: 'L'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+export const SizeXl = {
+  args: {
+    ...defaultProps,
+    size: 'XL'
   },
   parameters: {
     ...defaultParams
@@ -67,10 +120,33 @@ export const ErrorDark = {
   }
 };
 
-export const CustomClasses = {
+export const ErrorSquare = {
   args: {
     ...defaultProps,
-    extraClasses: 'w-20'
+    code: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Custom = {
+  args: {
+    ...defaultProps,
+    size: 'CUSTOM',
+    extraClasses: 'w-40'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const CustomSquare = {
+  args: {
+    ...defaultProps,
+    size: 'CUSTOM',
+    ratio: 'square',
+    extraClasses: 'w-40'
   },
   parameters: {
     ...defaultParams

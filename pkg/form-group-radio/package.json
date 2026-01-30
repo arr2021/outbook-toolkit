@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-group-radio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "form-group-radio.js",
   "type": "module",
   "private": false,
@@ -29,7 +29,7 @@
     "@outbook/design-decisions": ">=1.1.2",
     "@outbook/icons": ">=1.0.0",
     "@outbook/webcomponents-type-icon": ">=1.1.1",
-    "@outbook/webcomponents-clip-flag": ">=1.0.0"
+    "@outbook/webcomponents-clip-flag": ">=1.0.1"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

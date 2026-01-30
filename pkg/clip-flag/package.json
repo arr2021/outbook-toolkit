@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-clip-flag",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "clip-flag.js",
   "type": "module",
   "private": false,
