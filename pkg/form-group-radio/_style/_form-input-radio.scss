@@ -1,7 +1,7 @@
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/outline';
 @use '@outbook/colorful/palettes-oklch' as colors;
-@use '../../../_lib/variables.lib' as variables;
+@use 'variables';
 
 $-baseline: measures.$baseline;
 
@@ -42,6 +42,7 @@ $-baseline: measures.$baseline;
     --radio-input--label-body-direction: row;
     --radio-input--image-width: #{$-baseline * 16};
     --radio-input--color-size: #{$-baseline * 4};
+    --radio-input--media-margin: 0 #{$-baseline} 0 0;
   }
 
   @container groupRadio (min-width: #{variables.$width-xs}) {
@@ -68,6 +69,7 @@ $-baseline: measures.$baseline;
       --radio-input--color-size: #{$-baseline * 6.25};
       .radio-input--image-selection {
         --radio-input--label-body-direction: column;
+        --radio-input--media-margin: 0 0 #{$-baseline} 0;
       }
     }
   }
@@ -107,7 +109,7 @@ $-baseline: measures.$baseline;
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    margin-right: #{$-baseline};
+    margin: var(--radio-input--media-margin);
     border-radius: #{measures.$radius-s}
   }
   .radio-input__media-image {
@@ -135,7 +137,7 @@ $-baseline: measures.$baseline;
   }
 
   .radio-input__icon, .radio-input__flag {
-    font-size: var(--radio-input--icon-size);
+    width: var(--radio-input--icon-size);
     height: var(--radio-input--icon-size);
     margin-right: #{$-baseline};
   }
@@ -167,5 +169,3 @@ $-baseline: measures.$baseline;
     }
   }
 }
-
-@include style();

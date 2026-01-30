@@ -1,6 +1,6 @@
 @use '@outbook/design-decisions/measures';
-@use './variables.lib' as variables;
-@use '../_components/form-input-radio/_lib/form-input-radio.lib' as form-input-radio;
+@use 'variables';
+@use 'form-input-radio';
 
 $-baseline: measures.$baseline;
 
