@@ -8,8 +8,12 @@ $large-offset: 4px;
 // Centralized logic
 @mixin -apply-outline($offset, $invert-colors: false) {
   // Swap colors
-  $light: if($invert-colors, color.$outline--dark, color.$outline--light);
-  $dark:  if($invert-colors, color.$outline--light, color.$outline--dark);
+  $light: color.$outline--light;
+  $dark:  color.$outline--dark;
+  @if $invert-colors {
+    $light: color.$outline--dark;
+    $dark:  color.$outline--light;
+  }
 
   outline: light-dark(#{$light}, #{$dark}) solid $width;
   outline-offset: $offset;
