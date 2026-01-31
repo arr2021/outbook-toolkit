@@ -11,11 +11,22 @@
 
 $-baseline: measures.$baseline;
 
+@mixin -type-title-properties() {
+  --outbook-type-title--text-primary-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-400)
+  );
+  --outbook-type-title--text-secondary-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-200)
+  );
+}
+
 * {
   box-sizing: border-box;
 }
 
-:root {
+html {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -29,6 +40,20 @@ $-baseline: measures.$baseline;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  --color-accent-50: #{color.$neutral_50};
+  --color-accent-100: #{color.$neutral_100};
+  --color-accent-200: #{color.$neutral_200};
+  --color-accent-300: #{color.$neutral_300};
+  --color-accent-400: #{color.$neutral_400};
+  --color-accent-500: #{color.$neutral_500};
+  --color-accent-600: #{color.$neutral_600};
+  --color-accent-700: #{color.$neutral_700};
+  --color-accent-800: #{color.$neutral_800};
+  --color-accent-900: #{color.$neutral_500};
+  --color-accent-950: #{color.$neutral_950};
+
+  @include -type-title-properties();
+
   .accent-indigo {
     --color-accent-50: #{color.$indigo_50};
     --color-accent-100: #{color.$indigo_100};
@@ -41,6 +66,7 @@ $-baseline: measures.$baseline;
     --color-accent-800: #{color.$indigo_800};
     --color-accent-900: #{color.$indigo_900};
     --color-accent-950: #{color.$indigo_950};
+    @include -type-title-properties();
   }
   .accent-emerald {
     --color-accent-50: #{color.$emerald_50};
@@ -54,15 +80,7 @@ $-baseline: measures.$baseline;
     --color-accent-800: #{color.$emerald_800};
     --color-accent-900: #{color.$emerald_900};
     --color-accent-950: #{color.$emerald_950};
-
-    --outbook-type-title--text-primary-color: light-dark(
-        var(--color-accent-900),
-        var(--color-accent-400)
-    );
-    --outbook-type-title--text-secondary-color: light-dark(
-        var(--color-accent-700),
-        var(--color-accent-200)
-    );
+    @include -type-title-properties();
   }
 }
 
