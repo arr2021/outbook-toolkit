@@ -1,5 +1,4 @@
 import { html, LitElement } from 'lit';
-import { ifDefined } from 'lit/directives/if-defined.js';
 import styleComponent from './_style/_badge-file-extension.style.js';
 
 class ComponentBadgeFileExtension extends LitElement {
@@ -33,6 +32,6 @@ export function BadgeFileExtension(props) {
 
   return html`<outbook-badge-file-extension
     text="${text}"
-    class="${ifDefined(extraClasses || undefined)}"
+    class="${extraClasses ?? ''}"
   ></outbook-badge-file-extension>`;
 }

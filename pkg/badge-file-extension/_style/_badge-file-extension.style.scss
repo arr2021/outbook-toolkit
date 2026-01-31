@@ -24,6 +24,7 @@ $-baseline: measures.$baseline;
     border-radius: #{measures.$radius-xs};
     padding: 0 #{$-baseline * 0.5};
     height: #{$-baseline * 2.5};
+    line-height: #{$-baseline * 2.25};
     display: inline-block;
     text-align: center;
     width: #{$-baseline * 5};
