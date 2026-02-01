@@ -1,8 +1,8 @@
-import { html } from 'lit';
+import { adoptStyles, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
-import { useState, useRef, component } from 'haunted';
+import { useState, useRef, component, useEffect } from 'haunted';
 import {
   isEventClick,
   isKeyArrowLeft,
@@ -10,10 +10,15 @@ import {
   isKeyEnterOrKeySpace
 } from 'a11y-key-conjurer';
 //import { Scrollable } from '../scrollable/scrollable.js';
+import styleComponent from './_style/tabs.style.js';
 
 // https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/
 
-function TabsComponent(element) {
+function Scrollable() {
+  return html`Scroll`;
+}
+
+function ComponentTabs(element) {
   const { props } = element;
   const {
     items,
@@ -24,6 +29,12 @@ function TabsComponent(element) {
   const baseIdRef = useRef(`tabs-${uuid()}`);
   const baseId = baseIdRef.current;
   const [currentTabIndex, setCurrentTabIndex] = useState(_currentTabIndex);
+
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
 
   const handleTab = index => ev => {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
@@ -112,7 +123,6 @@ function TabsComponent(element) {
   };
 
   return html`
-    ${componentStyle({ name: 'tabs' })}
     <div class="${mainClasses}">
       <div class="tabs__list">
         <div class="tabs__list-inner">
@@ -126,13 +136,17 @@ function TabsComponent(element) {
   `;
 }
 
-export function Tabs(props) {
-  createComponent({
-    name: 'outbook-tabs',
-    fnComponent: TabsComponent,
-    useShadowDOM: true
-  });
+if (!customElements.get('outbook-tabs')) {
+  customElements.define(
+    'outbook-tabs',
+    component(ComponentTabs, {
+      observedAttributes: [],
+      useShadowDOM: true
+    })
+  );
+}
 
+export function Tabs(props) {
   const { extraClasses, items } = props;
 
   return html`

@@ -5,24 +5,26 @@ const contentTab1 = html`<p>This is Tab 1</p>`;
 const contentTab2 = html`<p>This is Tab 2</p>`;
 const contentTab3 = html`<p>This is Tab 3</p>`;
 
+const tabsDecorator = (Story, { parameters }) => {
+  const { accent = 'indigo', isDark = false } = parameters;
+  return html` <div
+    class="storybook-decorator ${isDark
+      ? 'is-dark'
+      : 'is-light'} accent-${accent}"
+  >
+    <div
+      class="storybook-decorator__inner"
+      style="min-height: 400px; max-height: 400px; display: flex; flex-direction: column;"
+    >
+      ${Story()}
+    </div>
+  </div>`;
+};
+
 export default {
   title: 'WebComponents/Tabs',
   tags: ['autodocs'],
-  decorators: [
-    (Story, { parameters }) => {
-      const { accent, isDark } = parameters;
-      return html`<div
-        style="padding: 32px; background-color: var(--background-color); color: var(--text-color);"
-        class="${isDark ? 'is-dark' : 'is-light'} accent-${accent}"
-      >
-        <div
-          style="min-height: 400px; max-height: 400px; display: flex; flex-direction: column;"
-        >
-          ${Story()}
-        </div>
-      </div>`;
-    }
-  ],
+  decorators: [tabsDecorator],
   render: args => Tabs(args),
   args: {
     items: Array
