@@ -1,11 +1,11 @@
 @use 'sass:color';
 @use '@outbook/colorful/palettes-oklch' as colors;
-@use '../../scss/base/measures';
+@use '@outbook/design-decisions/measures';
 
 $-indicator-height: measures.$baseline;
 
 :host {
-  --scrollable--indicator-max-widht: #{measures.$max-width};
+  //--scrollable--indicator-max-widht: #{measures.$max-width};
   --scrollable--indicator-color: light-dark(
       var(--color-accent-900, #{colors.$neutral_900}),
       var(--color-accent-200, #{colors.$neutral_200})
@@ -16,7 +16,7 @@ $-indicator-height: measures.$baseline;
 }
 :host(.dialog__content-scroll),
 :host(.tabs__scrollable) {
-  --scrollable--indicator-max-widht: #{measures.$max-width-dialog};
+  //--scrollable--indicator-max-widht: #{measures.$max-width-dialog};
 }
 :host(.scrollable--default) {
   flex: 1 0 0;

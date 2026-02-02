@@ -1,4 +1,4 @@
-import { html } from '@arr2019/app-libs';
+import { html } from 'lit';
 
 function tmplIndicator({ position }) {
   return html`
