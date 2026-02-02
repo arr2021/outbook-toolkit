@@ -40,6 +40,7 @@
     "pkg/form-input-switch",
     "pkg/form-input-text",
     "pkg/notification-alert",
+    "pkg/scrollable",
     "pkg/tabs",
     "pkg/type-icon",
     "pkg/type-title"
