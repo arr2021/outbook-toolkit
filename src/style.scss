@@ -32,9 +32,14 @@ html {
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color: light-dark(
+      #{color.$neutral_950},
+      #{color.$white}
+  );
+  background-color: light-dark(
+      #{color.$neutral_800},
+      #{color.$white}
+  );
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -94,8 +99,22 @@ html {
 
 .storybook-decorator__inner {
   padding: 1rem;
-  color: light-dark(color.$neutral_900, color.$white);
-  background-color: light-dark(color.$white, color.$neutral_900);
+  color: light-dark(
+      #{color.$neutral_900},
+      #{color.$white}
+  );
+  background-color: light-dark(
+      #{color.$white},
+      #{color.$neutral_900}
+  );
+}
+
+.link {
+  cursor: pointer;
+  color: light-dark(
+      #{color.$blue_700},
+      #{color.$blue_200}
+  );
 }
 
 a {
