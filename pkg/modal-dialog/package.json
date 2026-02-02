@@ -25,6 +25,8 @@
     "@outbook/design-decisions": ">=1.1.3"
   },
   "dependencies": {
+    "@outbook/icons": "1.0.0",
+    "@outbook/webcomponents-type-icon": "1.1.1",
     "a11y-key-conjurer": "1.1.2"
   },
   "peerDependencies": {

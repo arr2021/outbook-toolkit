@@ -59,11 +59,12 @@ $header-height-total: $-header-margin + $-header-height;
   .dialog__close-button {
     display: flex;
     align-items: center;
+    cursor: pointer;
   }
 
   .dialog__close-button-icon {
-    font-size: #{$-baseline * 3};
-    line-height: #{$-baseline * 3};
+    width: #{$-baseline * 3};
+    height: #{$-baseline * 3};
   }
   .dialog__close-button-text {
     display: var(--dialog--button-close-text-display);

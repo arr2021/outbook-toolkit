@@ -2,7 +2,8 @@ import { adoptStyles, html, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { useEffect, useState, component } from 'haunted';
 //import { Scrollable } from '../scrollable/scrollable.js';
-import { TypeIconOpen as TypeIcon } from '@outbook/webcomponents-type-icon/open';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+import { close } from '@outbook/icons';
 import { DialogBase } from './_lib/dialog-base.js';
 import { tmplSlot } from './_lib/tmpl-slot.js';
 import { Tabs } from '../tabs/tabs.js';
@@ -128,6 +129,7 @@ function DialogUiComponent(element) {
             >
               ${TypeIcon({
                 icon: 'close',
+                icons: { close },
                 extraClasses: 'dialog__close-button-icon'
               })}
               <span class="dialog__close-button-text" aria-hidden="true">
