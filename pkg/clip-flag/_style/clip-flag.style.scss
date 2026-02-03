@@ -5,28 +5,28 @@ $-baseline: measures.$baseline;
 
 @mixin style() {
   :host([size="XS"]) {
-    --clip-flag--width: #{$-baseline * 2.75};
+    --_width: #{$-baseline * 2.75};
   }
   :host([size="S"]) {
-    --clip-flag--width: #{$-baseline * 4};
+    --_width: #{$-baseline * 4};
   }
   :host([size="M"]) {
-    --clip-flag--width: #{$-baseline * 7};
+    --_width: #{$-baseline * 7};
   }
   :host([size="L"]) {
-    --clip-flag--width: #{$-baseline * 10};
+    --_width: #{$-baseline * 10};
   }
   :host([size="XL"]) {
-    --clip-flag--width: #{$-baseline * 16};
+    --_width: #{$-baseline * 16};
   }
   :host([ratio="square"]) {
-    --clip-flag--ratio: 1 / 1;
+    --_ratio: 1 / 1;
   }
   :host {
     color-scheme: inherit;
     display: inline-block;
-    aspect-ratio: var(--clip-flag--ratio, 4 / 3);
-    width: var(--clip-flag--width, 100%);
+    aspect-ratio: var(--_ratio, 4 / 3);
+    width: var(--_width, 100%);
   }
   .flag, .flag__svg {
     display: block;
