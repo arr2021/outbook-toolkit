@@ -30,7 +30,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const SwitchDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -39,7 +39,7 @@ export const SwitchDefault = {
   }
 };
 
-export const SwitchDark = {
+export const Dark = {
   args: {
     ...defaultProps,
     name: 'switch-dark',
@@ -51,7 +51,7 @@ export const SwitchDark = {
   }
 };
 
-export const SwitchDisabled = {
+export const Disabled = {
   args: {
     ...defaultProps,
     name: 'switch-disabled',
@@ -63,7 +63,7 @@ export const SwitchDisabled = {
   }
 };
 
-export const SwitchDisabledDark = {
+export const DisabledDark = {
   args: {
     ...defaultProps,
     name: 'switch-disabled-dark',
@@ -76,7 +76,7 @@ export const SwitchDisabledDark = {
   }
 };
 
-export const SwitchChecked = {
+export const Checked = {
   args: {
     ...defaultProps,
     name: 'switch-checked',
@@ -88,7 +88,7 @@ export const SwitchChecked = {
   }
 };
 
-export const SwitchCheckedDark = {
+export const CheckedDark = {
   args: {
     ...defaultProps,
     name: 'switch-checked-dark',
@@ -101,7 +101,7 @@ export const SwitchCheckedDark = {
   }
 };
 
-export const SwitchEvent = {
+export const Event = {
   args: {
     ...defaultProps,
     eventFn: ({ detail }) => {
@@ -112,5 +112,15 @@ export const SwitchEvent = {
   },
   parameters: {
     ...defaultParams
+  }
+};
+
+export const AccentColor = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };
