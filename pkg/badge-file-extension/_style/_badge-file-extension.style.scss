@@ -7,20 +7,26 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: inline-block;
-    --file-extension--border-color: light-dark(
-        #{color.$gray_400},
-        #{color.$gray_300}
+    --_border-color: var(
+        --outbook-badge-file-extension--border-color,
+        light-dark(
+          #{color.$neutral_400},
+          #{color.$neutral_300}
+        )
     );
-    --file-extension--text-color: light-dark(
-        #{color.$gray_700},
-        #{color.$white}
+    --_text-color: var(
+        --outbook-badge-file-extension--text-color,
+        light-dark(
+          #{color.$neutral_700},
+          #{color.$white}
+        )
     );
   }
   .badge-file-extension {
     box-sizing: border-box;
     font-size: #{$-baseline * 1.5};
-    color: var(--file-extension--text-color);
-    border: 1px solid var(--file-extension--border-color);
+    color: var(--_text-color);
+    border: 1px solid var(--_border-color);
     border-radius: #{measures.$radius-xs};
     padding: 0 #{$-baseline * 0.5};
     height: #{$-baseline * 2.5};

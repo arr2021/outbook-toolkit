@@ -22,6 +22,17 @@ $-baseline: measures.$baseline;
   );
 }
 
+@mixin -badge-file-extension-properties() {
+  --outbook-badge-file-extension--border-color: light-dark(
+      var(--color-accent-400),
+      var(--color-accent-300)
+  );
+  --outbook-badge-file-extension--text-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-0)
+  );
+}
+
 @mixin -form-input-switch-properties() {
   --outbook-form-input-switch--background-color--on: light-dark(
       var(--color-accent-100),
@@ -38,6 +49,7 @@ $-baseline: measures.$baseline;
 }
 
 @mixin -components-properties() {
+  @include -badge-file-extension-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();
 }
@@ -65,6 +77,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  --color-accent-0: #{color.$white};
   --color-accent-50: #{color.$neutral_50};
   --color-accent-100: #{color.$neutral_100};
   --color-accent-200: #{color.$neutral_200};
@@ -76,6 +89,7 @@ html {
   --color-accent-800: #{color.$neutral_800};
   --color-accent-900: #{color.$neutral_500};
   --color-accent-950: #{color.$neutral_950};
+  --color-accent-1000: #{color.$black};
 
   @include -components-properties();
 
