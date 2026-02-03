@@ -9,40 +9,40 @@ $-baseline: measures.$baseline;
   outbook-form-input-radio {
     color-scheme: inherit;
     display: inline-block;
-    --radio-input--background-color: light-dark(
-        #{colors.$neutral_200},
-        #{colors.$neutral_600}
+    --_item--background-color: var(
+        --outbook-form-group-radio--item-background-color,
+        light-dark(
+          #{colors.$neutral_200},
+          #{colors.$neutral_600}
+        )
     );
-    --radio-input--text-color: light-dark(
+    --_item--text-color: light-dark(
         #{colors.$neutral_900},
         #{colors.$white}
     );
-    --radio-input--checked-background-color: light-dark(
-        var(
-            --color-accent-700,
-            #{colors.$neutral_700}
-        ),
-        var(
-            --color-accent-300,
+    --_item--checked-background-color: var(
+        --outbook-form-group-radio--item-background-color--checked,
+        light-dark(
+            #{colors.$neutral_700},
             #{colors.$neutral_300}
         )
     );
-    --radio-input--checked-text-color: light-dark(
+    --_item--checked-text-color: light-dark(
         #{colors.$white},
         #{colors.$black}
     );
-    --radio-input--border-color: light-dark(
+    --_item--border-color: light-dark(
         #{colors.$neutral_400},
         #{colors.$neutral_400}
     );
-    --radio-input--padding: #{$-baseline} #{$-baseline * 2};
-    --radio-input--text-size: #{$-baseline * 1.5};
-    --radio-input--text-line-height: #{$-baseline * 2};
-    --radio-input--icon-size: #{$-baseline * 2};
-    --radio-input--label-body-direction: row;
-    --radio-input--image-width: #{$-baseline * 16};
-    --radio-input--color-size: #{$-baseline * 4};
-    --radio-input--media-margin: 0 #{$-baseline} 0 0;
+    --_item--padding: #{$-baseline} #{$-baseline * 2};
+    --_item--text-size: #{$-baseline * 1.5};
+    --_item--text-line-height: #{$-baseline * 2};
+    --_item--icon-size: #{$-baseline * 2};
+    --_item--label-body-direction: row;
+    --_item--image-width: #{$-baseline * 16};
+    --_item--color-size: #{$-baseline * 4};
+    --_item--media-margin: 0 #{$-baseline} 0 0;
   }
 
   @container groupRadio (min-width: #{variables.$width-xs}) {
@@ -52,34 +52,34 @@ $-baseline: measures.$baseline;
   }
   @container groupRadio (min-width: #{variables.$width-s}) {
     outbook-form-input-radio {
-      --radio-input--padding: #{measures.$baseline * 1.5} #{measures.$baseline * 2};
-      --radio-input--text-size: #{measures.$baseline * 2};
-      --radio-input--text-line-height: #{measures.$baseline * 2.5};
-      --radio-input--icon-size: #{measures.$baseline * 2.5};
-      --radio-input--color-size: #{$-baseline * 5.5};
+      --_item--padding: #{measures.$baseline * 1.5} #{measures.$baseline * 2};
+      --_item--text-size: #{measures.$baseline * 2};
+      --_item--text-line-height: #{measures.$baseline * 2.5};
+      --_item--icon-size: #{measures.$baseline * 2.5};
+      --_item--color-size: #{$-baseline * 5.5};
     }
   }
   @container groupRadio (min-width: #{variables.$width-m}) {
     outbook-form-input-radio {
-      --radio-input--padding: #{measures.$baseline * 1.75} #{measures.$baseline * 2.25};
-      --radio-input--text-size: #{measures.$baseline * 2.25};
-      --radio-input--text-line-height: #{measures.$baseline * 2.75};
-      --radio-input--icon-size: #{measures.$baseline * 2.75};
-      --radio-input--image-width: 100%;
-      --radio-input--color-size: #{$-baseline * 6.25};
+      --_item--padding: #{measures.$baseline * 1.75} #{measures.$baseline * 2.25};
+      --_item--text-size: #{measures.$baseline * 2.25};
+      --_item--text-line-height: #{measures.$baseline * 2.75};
+      --_item--icon-size: #{measures.$baseline * 2.75};
+      --_item--image-width: 100%;
+      --_item--color-size: #{$-baseline * 6.25};
       .radio-input--image-selection {
-        --radio-input--label-body-direction: column;
-        --radio-input--media-margin: 0 0 #{$-baseline} 0;
+        --_item--label-body-direction: column;
+        --_item--media-margin: 0 0 #{$-baseline} 0;
       }
     }
   }
   @container groupRadio (min-width: #{variables.$width-l}) {
     outbook-form-input-radio {
-      --radio-input--padding: #{measures.$baseline * 2} #{measures.$baseline * 3};
-      --radio-input--text-size: #{measures.$baseline * 2.5};
-      --radio-input--text-line-height: #{measures.$baseline * 3};
-      --radio-input--icon-size: #{measures.$baseline * 3};
-      --radio-input--color-size: #{$-baseline * 7};
+      --_item--padding: #{measures.$baseline * 2} #{measures.$baseline * 3};
+      --_item--text-size: #{measures.$baseline * 2.5};
+      --_item--text-line-height: #{measures.$baseline * 3};
+      --_item--icon-size: #{measures.$baseline * 3};
+      --_item--color-size: #{$-baseline * 7};
     }
   }
 
@@ -108,11 +108,11 @@ $-baseline: measures.$baseline;
   }
 
   .radio-input__media {
-    width: var(--radio-input--image-width);
+    width: var(--_item--image-width);
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    margin: var(--radio-input--media-margin);
+    margin: var(--_item--media-margin);
     border-radius: #{measures.$radius-s}
   }
   .radio-input__media-image {
@@ -125,37 +125,37 @@ $-baseline: measures.$baseline;
 
   .radio-input__label-body {
     display: flex;
-    flex-direction: var(--radio-input--label-body-direction);
+    flex-direction: var(--_item--label-body-direction);
     flex: 1 0 0;
     align-items: center;
-    padding: var(--radio-input--padding);
-    background-color: var(--radio-input--background-color);
-    color: var(--radio-input--text-color);
+    padding: var(--_item--padding);
+    background-color: var(--_item--background-color);
+    color: var(--_item--text-color);
     border-radius: #{measures.$radius-s};
     overflow: hidden;
     .radio-input--checked & {
-      background-color: var(--radio-input--checked-background-color);
-      color: var(--radio-input--checked-text-color);
+      background-color: var(--_item--checked-background-color);
+      color: var(--_item--checked-text-color);
     }
   }
 
   .radio-input__icon, .radio-input__flag {
-    width: var(--radio-input--icon-size);
-    height: var(--radio-input--icon-size);
+    width: var(--_item--icon-size);
+    height: var(--_item--icon-size);
     margin-right: #{$-baseline};
   }
 
   .radio-input__icon {
-    width: var(--radio-input--icon-size);
+    width: var(--_item--icon-size);
   }
 
   .radio-input__text {
-    font-size: var(--radio-input--text-size);
-    line-height: var(--radio-input--text-line-height);
+    font-size: var(--_item--text-size);
+    line-height: var(--_item--text-line-height);
   }
 
   .radio-input__color {
-    height: var(--radio-input--color-size);
+    height: var(--_item--color-size);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     margin-right: #{$-baseline * 2};

@@ -10,36 +10,36 @@ $-baseline: measures.$baseline;
     display: block;
     container-name: groupRadio;
     container-type: inline-size;
-    --radio-group--flex-direction: column;
-    --radio-group--flex-justify: unset;
-    --radio-group--item-border-width: 1px 0 0 0;
-    --radio-group--item-margin: 0;
-    --radio-group--column-width: 100%;
-    --radio-group--columns-gap: 0;
+    --_group--flex-direction: column;
+    --_group--flex-justify: unset;
+    --_group--item-border-width: 1px 0 0 0;
+    --_group--item-margin: 0;
+    --_group--column-width: 100%;
+    --_group--columns-gap: 0;
   }
 
   @container groupRadio (min-width: #{variables.$width-xs}) {
     .radio-group {
-      --radio-group--flex-direction: row;
-      --radio-group--item-border-width: 0 0 0 1px;
-      --radio-group--item-margin: #{measures.$baseline};
-      --radio-group--columns-gap: #{measures.$baseline};
-      --radio-group--column-width: 50%;
+      --_group--flex-direction: row;
+      --_group--item-border-width: 0 0 0 1px;
+      --_group--item-margin: #{measures.$baseline};
+      --_group--columns-gap: #{measures.$baseline};
+      --_group--column-width: 50%;
     }
   }
   @container groupRadio (min-width: #{variables.$width-s}) {
     .radio-group {
-      --radio-group--columns-gap: #{measures.$baseline * 1.5};
+      --_group--columns-gap: #{measures.$baseline * 1.5};
     }
   }
   @container groupRadio (min-width: #{variables.$width-m}) {
     .radio-group {
-      --radio-group--columns-gap: #{measures.$baseline * 2};
+      --_group--columns-gap: #{measures.$baseline * 2};
     }
   }
   @container groupRadio (min-width: #{variables.$width-l}) {
     .radio-group {
-      --radio-group--column-width: 33.3333%;
+      --_group--column-width: 33.3333%;
     }
   }
 
@@ -54,23 +54,23 @@ $-baseline: measures.$baseline;
   .radio-group {
     display: flex;
     flex-wrap: wrap;
-    flex-direction: var(--radio-group--flex-direction);
-    justify-content: var(--radio-group--flex-justify);
+    flex-direction: var(--_group--flex-direction);
+    justify-content: var(--_group--flex-justify);
   }
 
   .radio-group__item {
     margin-bottom: #{$-baseline};
-    margin-right: var(--radio-group--item-margin);
-    padding-left: var(--radio-group--label-padding);
+    margin-right: var(--_group--item-margin);
+    padding-left: var(--_group--label-padding);
     &:first-child {
       border-width: 0 0 0 0;
     }
     .radio-group--color-selection & {
-      width: calc(var(--radio-group--column-width) - #{$-baseline * 2});
+      width: calc(var(--_group--column-width) - #{$-baseline * 2});
       margin-bottom: #{$-baseline};
     }
     .radio-group--image-selection & {
-      width: calc(var(--radio-group--column-width) - var(--radio-group--item-margin));
+      width: calc(var(--_group--column-width) - var(--_group--item-margin));
     }
   }
 

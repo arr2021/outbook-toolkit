@@ -33,6 +33,13 @@ $-baseline: measures.$baseline;
   );
 }
 
+@mixin -form-group-radio-properties() {
+  --outbook-form-group-radio--item-background-color--checked: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-300)
+  );
+}
+
 @mixin -form-input-switch-properties() {
   --outbook-form-input-switch--background-color--on: light-dark(
       var(--color-accent-100),
@@ -52,6 +59,7 @@ $-baseline: measures.$baseline;
   @include -badge-file-extension-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();
+  @include -form-group-radio-properties();
 }
 
 * {
@@ -91,6 +99,11 @@ html {
   --color-accent-950: #{color.$neutral_950};
   --color-accent-1000: #{color.$black};
 
+  --outbook-form-group-radio--item-background-color: light-dark(
+      var(#{color.$zinc_200}),
+      var(#{color.$zinc_600}),
+      var(--color-accent-600)
+  );
   @include -components-properties();
 
   .accent-indigo {
