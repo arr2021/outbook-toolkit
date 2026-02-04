@@ -1,4 +1,4 @@
-import { html, nothing } from 'lit';
+import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import {
   useState,
@@ -9,6 +9,7 @@ import {
 } from 'haunted';
 import { v4 as uuid } from 'uuid';
 import { INDICATOR_TOP, INDICATOR_BOTTOM } from './_lib/indicators.js';
+import styleComponent from './_style/scrollable.style.js';
 
 function getScrollProperties(target) {
   if (!target) return {};
@@ -33,6 +34,12 @@ function ScrollableComponent(element) {
     }
     return scrollRef.current;
   };
+
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
 
   // Debounced indicator update
   const updateIndicators = () => {

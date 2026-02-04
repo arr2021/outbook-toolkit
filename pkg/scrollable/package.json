@@ -22,7 +22,7 @@
   "description": "Web components scrollable",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.3"
+    "@outbook/design-decisions": ">=1.1.4"
   },
   "dependencies": {
     "@outbook/icons": "1.0.0",

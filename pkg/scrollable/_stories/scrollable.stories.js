@@ -6,19 +6,20 @@ import {
 } from '../../../src/stories/js/story-content.js';
 
 export default {
-  title: 'WebComponents/Scrollable',
+  title: 'Components/Scrollable',
   tags: ['autodocs'],
   decorators: [
     (Story, { parameters }) => {
       const { accent, isDark } = parameters;
       return html`<div
-        style="padding: 32px; background-color: var(--background-color); color: var(--text-color);"
         class="${isDark ? 'is-dark' : 'is-light'} accent-${accent}"
       >
-        <div
-          style="min-height: 400px; max-height: 400px; display: flex; flex-direction: column;"
-        >
-          ${Story()}
+        <div class="storybook-decorator__inner">
+          <div
+            style="min-height: 360px; max-height: 360px; display: flex; flex-direction: column;"
+          >
+            ${Story()}
+          </div>
         </div>
       </div>`;
     }
@@ -39,7 +40,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const ScrollableDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -48,7 +49,7 @@ export const ScrollableDefault = {
   }
 };
 
-export const ScrollableDark = {
+export const Dark = {
   args: {
     ...defaultProps
   },
@@ -58,12 +59,22 @@ export const ScrollableDark = {
   }
 };
 
-export const ScrollableNoScroll = {
+export const NoScroll = {
   args: {
     ...defaultProps,
     content: () => contentShort
   },
   parameters: {
     ...defaultParams
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };
