@@ -40,6 +40,10 @@ $header-height-total: $-header-margin + $-header-height;
     }
   }
 
+  * {
+    box-sizing: border-box;
+  }
+
   @container groupRadio (min-width: #{variables.$width-s}) {
     .dialog {
       --_button-close-text-display: inline-block;
