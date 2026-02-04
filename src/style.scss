@@ -33,6 +33,13 @@ $-baseline: measures.$baseline;
   );
 }
 
+@mixin -scrollable-properties() {
+  --outbook-scrollable--indicator-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-200)
+  );
+}
+
 @mixin -form-group-radio-properties() {
   --outbook-form-group-radio--item-background-color--checked: light-dark(
       var(--color-accent-700),
@@ -60,6 +67,7 @@ $-baseline: measures.$baseline;
   @include -type-title-properties();
   @include -form-input-switch-properties();
   @include -form-group-radio-properties();
+  @include -scrollable-properties();
 }
 
 * {
