@@ -36,7 +36,7 @@ function handleModal({
 }
 
 export default {
-  title: 'WebComponents/ModalDialog',
+  title: 'Components/ModalDialog',
   tags: ['autodocs'],
   decorators: [
     (Story, { parameters, args }) => {
