@@ -6,7 +6,7 @@ import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 export default {
-  title: 'WebComponents/TypeIconOpen',
+  title: 'Components/TypeIconOpen',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => TypeIconOpen(args),

@@ -7,37 +7,37 @@ $-baseline: measures.$baseline;
   :host {
     display: flex;
     align-items: center;
-    width: var(--icon--dimensions, auto);
-    height: var(--icon--dimensions, auto);
+    width: var(--_size, auto);
+    height: var(--_size, auto);
     aspect-ratio: 1 / 1;
   }
 
   @each $size, $multiplier in variables.$sizes {
     :host([size="#{$size}"]) {
-      --icon--dimensions: #{$-baseline * $multiplier};
+      --_size: #{$-baseline * $multiplier};
     }
   }
 
   :host([size="XXS"]) {
-    --icon--dimensions: #{$-baseline * 2};
+    --_size: #{$-baseline * 2};
   }
   :host([size="XS"]) {
-    --icon--dimensions: #{$-baseline * 2.5};
+    --_size: #{$-baseline * 2.5};
   }
   :host([size="S"]) {
-    --icon--dimensions: #{$-baseline * 3};
+    --_size: #{$-baseline * 3};
   }
   :host([size="M"]) {
-    --icon--dimensions: #{$-baseline * 4};
+    --_size: #{$-baseline * 4};
   }
   :host([size="L"]) {
-    --icon--dimensions: #{$-baseline * 6};
+    --_size: #{$-baseline * 6};
   }
   :host([size="XL"]) {
-    --icon--dimensions: #{$-baseline * 8};
+    --_size: #{$-baseline * 8};
   }
   :host([size="XXL"]) {
-    --icon--dimensions: #{$-baseline * 12};
+    --_size: #{$-baseline * 12};
   }
 
   .type-icon,

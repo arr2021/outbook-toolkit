@@ -1,7 +1,7 @@
 import { svgElement } from './_lib/svg-element.js';
 import { LitElement, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import styleComponent from './_style/_type-icon.style.js';
+import styleComponent from './_style/type-icon.style.js';
 
 class ComponentTypeIcon extends LitElement {
   static properties = {
