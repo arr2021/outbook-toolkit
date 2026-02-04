@@ -1,7 +1,7 @@
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/container';
 @use '@outbook/design-decisions/transition';
 @use '@outbook/colorful/palettes-oklch' as colors;
-//@use '../../scss/base/container';
 
 $-baseline: measures.$baseline;
 
@@ -16,6 +16,7 @@ $header-height-total: $-header-margin + $-header-height;
   :host {
     display: block;
     color-scheme: inherit;
+    --_container-max-width: #{measures.$modal-dialog-max-width};
     --_height: 100dvh;
     --_button-close-text-display: none;
     --_main-text-color: light-dark(
@@ -81,7 +82,7 @@ $header-height-total: $-header-margin + $-header-height;
   }
 
   .dialog__header {
-    //@include container.mixin(measures.$max-width-dialog);
+    @include container.default();
     & {
       margin-bottom: #{$-header-margin};
       background-color: var(--_header-background-color);
@@ -104,7 +105,7 @@ $header-height-total: $-header-margin + $-header-height;
   }
 
   .dialog--scroll .dialog__content-wrapper {
-    //@include container.mixin(measures.$max-width-dialog);
+    @include container.default();
   }
 
   .dialog__content-scroll {
