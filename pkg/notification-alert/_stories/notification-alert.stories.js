@@ -2,7 +2,7 @@ import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'WebComponents/NotificationAlert',
+  title: 'Components/NotificationAlert',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => NotificationAlert(args),

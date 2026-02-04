@@ -26,10 +26,10 @@ $-baseline: measures.$baseline;
 @mixin style() {
   :host {
     display: block;
-    --alert--font-size: #{$-baseline * 2.5};
-    --alert--line-height: #{$-baseline * 4};
-    --alert--icon-size: #{$-baseline * 4};
-    --alert--color: light-dark(
+    --_font-size: #{$-baseline * 2.5};
+    --_line-height: #{$-baseline * 4};
+    --_icon-size: #{$-baseline * 4};
+    --_color: light-dark(
         #{color.$neutral_900},
         #{color.$neutral_200}
     );
@@ -37,7 +37,7 @@ $-baseline: measures.$baseline;
 
   @each $type, $scheme in $-type-list {
     :host([type="#{$type}"]) {
-      --alert--color: light-dark(
+      --_color: light-dark(
         #{map.get($scheme, "light")},
         #{map.get($scheme, "dark")}
       );
@@ -45,9 +45,9 @@ $-baseline: measures.$baseline;
   }
 
   :host([size="small"]) {
-    --alert--font-size: #{$-baseline * 2};
-    --alert--line-height: #{$-baseline * 3};
-    --alert--icon-size: #{$-baseline * 3};
+    --_font-size: #{$-baseline * 2};
+    --_line-height: #{$-baseline * 3};
+    --_icon-size: #{$-baseline * 3};
   }
 
   .notification-alert {
@@ -56,20 +56,20 @@ $-baseline: measures.$baseline;
   }
 
   .notification-alert__icon {
-    width: var(--alert--icon-size);
-    height: var(--alert--icon-size);
+    width: var(--_icon-size);
+    height: var(--_icon-size);
     margin-right: #{$-baseline};
   }
 
   .notification-alert__text {
-    font-size: var(--alert--font-size);
-    line-height: var(--alert--line-height);
+    font-size: var(--_font-size);
+    line-height: var(--_line-height);
     margin: 0;
   }
 
   .notification-alert__icon,
   .notification-alert__text {
-    color: var(--alert--color);
+    color: var(--_color);
   }
 }
 
