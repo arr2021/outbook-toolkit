@@ -12,27 +12,27 @@ $-dialog-header-height-total: dialog.$header-height-total;
 $-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2) + $-dialog-header-height-total;
 
 @mixin style() {
-
   :host {
-    --tabs--color-background: light-dark(
-        var(--color-accent-100, #{colors.$neutral_100}),
-        var(--color-accent-900, #{colors.$neutral_900})
+    --_color-background: var(
+        --outbook-tabs--color-background,
+        light-dark(
+            #{colors.$neutral_100},
+            #{colors.$neutral_700}
+        )
     );
-    --tabs--color-border: light-dark(
-        var(--color-accent-600, #{colors.$neutral_600}),
-        var(--color-accent-200, #{colors.$neutral_200})
+    --_color-border: var(
+        --outbook-tabs--color-border,
+        light-dark(
+            #{colors.$neutral_600},
+            #{colors.$neutral_200}
+        )
     );
-    --tabs--color-text: light-dark(
-        var(--color-accent-700, #{colors.$neutral_700}),
-        var(--color-accent-100, #{colors.$neutral_100})
-    );
-    --link-color: light-dark(
-        var(--color-accent-700, #{colors.$neutral_700}),
-        var(--color-accent-100, #{colors.$neutral_100})
-    );
-    --background-color: light-dark(
-        var(--color-accent-100, #{colors.$neutral_100}),
-        var(--color-accent-700, #{colors.$neutral_700})
+    --_color-text: var(
+        --outbook-tabs--color-text,
+        light-dark(
+            #{colors.$neutral_700},
+            #{colors.$neutral_100}
+        )
     );
     color-scheme: inherit;
     display: block;
@@ -47,7 +47,7 @@ $-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2
   }
 
   .tabs__border {
-    border-bottom: #{$-border-width} solid var(--tabs--color-border);
+    border-bottom: #{$-border-width} solid var(--_color-border);
   }
 
   .tabs__border--first {
@@ -63,15 +63,15 @@ $-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2
 
     &:after {
       content: "";
-      border-bottom: #{$-border-width} solid var(--tabs--color-border);
+      border-bottom: #{$-border-width} solid var(--_color-border);
       width: #{$-baseline * 1.5};
     }
   }
 
   .tabs__tab-inner {
-    background-color: var(--tabs--color-background);
-    color: var(--tabs--color-text);
-    border: #{$-border-width} solid var(--tabs--color-border);
+    background-color: var(--_color-background);
+    color: var(--_color-text);
+    border: #{$-border-width} solid var(--_color-border);
     border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
     overflow: hidden;
     padding: #{$-baseline} #{$-baseline * 1.5};

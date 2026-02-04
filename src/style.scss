@@ -12,13 +12,17 @@
 $-baseline: measures.$baseline;
 
 @mixin -tabs-properties() {
-  --outbook-type-title--text-primary-color: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-400)
+  --outbook-tabs--color-background: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-700)
   );
-  --outbook-type-title--text-secondary-color: light-dark(
-      var(--color-accent-700),
+  --outbook-tabs--color-border: light-dark(
+      var(--color-accent-600),
       var(--color-accent-200)
+  );
+  --outbook-tabs--color-text: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-100)
   );
 }
 
@@ -79,6 +83,7 @@ $-baseline: measures.$baseline;
   @include -form-input-switch-properties();
   @include -form-group-radio-properties();
   @include -scrollable-properties();
+  @include -tabs-properties();
 }
 
 * {
@@ -114,7 +119,7 @@ html {
   --color-accent-600: #{color.$neutral_600};
   --color-accent-700: #{color.$neutral_700};
   --color-accent-800: #{color.$neutral_800};
-  --color-accent-900: #{color.$neutral_500};
+  --color-accent-900: #{color.$neutral_900};
   --color-accent-950: #{color.$neutral_950};
   --color-accent-1000: #{color.$black};
 

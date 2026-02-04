@@ -52,10 +52,10 @@ const defaultProps = {
 
 const defaultParams = {
   isDark: false,
-  accent: 'indigo'
+  accent: 'no-accent'
 };
 
-export const TabsDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -64,12 +64,22 @@ export const TabsDefault = {
   }
 };
 
-export const TabsDark = {
+export const Dark = {
   args: {
     ...defaultProps
   },
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };
