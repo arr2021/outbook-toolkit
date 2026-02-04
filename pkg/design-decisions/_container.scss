@@ -1,0 +1,12 @@
+@use './measures';
+
+@mixin default($maxWidth: var(--_container-max-width, #{measures.$container-max-width})) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  &>* {
+    width: 100%;
+    max-width: $maxWidth;
+  }
+}
