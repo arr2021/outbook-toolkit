@@ -42,20 +42,21 @@ import '@outbook/webcomponents-type-title';
 
 This is the underlying web component. It can be used directly in HTML or in any framework.
 
-### Attributes and Properties
+### Properties
 
 | Attribute   | Property    | Type     | Default     | Description                      |
 |-------------|-------------|----------|-------------|----------------------------------|
 | `primary`   | `primary`   | `String` | `''`        | The main title text.             |
 | `secondary` | `secondary` | `String` | `undefined` | The optional subtitle text.      |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                             |
 
 ### Styling
 
-This component uses [Shadow DOM](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM) for style encapsulation. You can customize its appearance using CSS custom properties or by targeting its shadow parts.
+This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
-**CSS Custom Properties:**
+### Custom Properties
 
-This component exposes the following CSS custom properties:
+Can be used with css `light-dark` function.
 
 | Custom Property                              | Description                          |
 |----------------------------------------------|--------------------------------------|
@@ -84,8 +85,6 @@ outbook-type-title::part(secondary-text) {
   font-style: italic;
 }
 ```
-
-The SCSS file at `_type-title.scss` should be included in your project's main stylesheet if you are using the SCSS directly, but it's primarily intended for use with the component's encapsulated styles.
 
 ## License
 

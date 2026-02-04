@@ -1,20 +1,29 @@
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/color';
 
-
 $-baseline: measures.$baseline;
 
 @mixin style() {
   :host {
     color-scheme: inherit;
     display: inline-block;
+    --_primary-color: var(
+        --outbook-type-title--text-primary-color,
+        light-dark(
+            #{color.$text--light},
+            #{color.$text--dark}
+        )
+    );
+    --_secondary-color: var(
+        --outbook-type-title--text-secondary-color,
+        light-dark(
+            #{color.$text--light},
+            #{color.$text--dark}
+        )
+    );
   }
 
   .type-title {
-    --default-text-color: light-dark(
-      #{color.$text--light},
-      #{color.$text--dark}
-    );
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -29,18 +38,12 @@ $-baseline: measures.$baseline;
   }
 
   .type-title__text-primary {
-    color: var(
-        --outbook-type-title--text-primary-color,
-        var(--default-text-color)
-    );
+    color: var(--_primary-color);
     font-size: #{$-baseline * 2};
   }
 
   .type-title__text-secondary {
-    color: var(
-        --outbook-type-title--text-secondary-color,
-        var(--default-text-color)
-    );
+    color: var(--_secondary-color);
     font-size: #{$-baseline * 1.75};
   }
 }
