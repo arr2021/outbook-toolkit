@@ -84,7 +84,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const DialogDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -93,7 +93,7 @@ export const DialogDefault = {
   }
 };
 
-export const DialogShortContent = {
+export const ShortContent = {
   args: {
     ...defaultProps,
     view: virtual(() => {
@@ -105,12 +105,22 @@ export const DialogShortContent = {
   }
 };
 
-export const DialogDark = {
+export const Dark = {
   args: {
     ...defaultProps
   },
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };

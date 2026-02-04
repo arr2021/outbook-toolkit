@@ -1,7 +1,7 @@
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/transition';
 @use '@outbook/colorful/palettes-oklch' as colors;
 //@use '../../scss/base/container';
-//@use '../../scss/base/transition';
 
 $-baseline: measures.$baseline;
 
@@ -16,44 +16,42 @@ $header-height-total: $-header-margin + $-header-height;
   :host {
     display: block;
     color-scheme: inherit;
-    --dialog--height: 100dvh;
-    --dialog--button-close-text-display: none;
-    --modal-dialog--text-color: light-dark(
+    --_height: 100dvh;
+    --_button-close-text-display: none;
+    --_main-text-color: light-dark(
         #{colors.$neutral_900},
         #{colors.$neutral_50}
     );
-    --modal-dialog--background-color: light-dark(
+    --_main-background-color: light-dark(
         #{colors.$white},
         #{colors.$neutral_950}
     );
-    --modal-dialog--header-background-color: light-dark(
+    --_header-background-color: light-dark(
         #{colors.$neutral_200},
         #{colors.$neutral_600}
     );
     @media (min-width: 720px) {
-      --dialog--button-close-text-display: inline-block;
+      --_button-close-text-display: inline-block;
     }
 
     .dialog--in-element {
-      --dialog--height: 100%;
+      --_height: 100%;
     }
   }
-
-
 
   .dialog {
     position: fixed;
     width: 100%;
-    height: var(--dialog--height);
+    height: var(--_height);
     top: 0;
     left: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: var(--background-color);
-    color: var(--modal-dialog--text-color);
+    color: var(--_main-text-color);
     z-index: 2;
-    //@include transition.body();
+    @include transition.main();
   }
 
   .dialog__close-button {
@@ -67,14 +65,14 @@ $header-height-total: $-header-margin + $-header-height;
     height: #{$-baseline * 3};
   }
   .dialog__close-button-text {
-    display: var(--dialog--button-close-text-display);
+    display: var(--_button-close-text-display);
     font-size: #{$-baseline * 2};
     line-height: #{$-baseline * 3};
     margin-left: #{$-baseline * 0.5};
   }
 
   .dialog__inner {
-    background-color: var(--modal-dialog--background-color);
+    background-color: var(--_main-background-color);
     height: 100%;
     position: relative;
     display: flex;
@@ -86,7 +84,7 @@ $header-height-total: $-header-margin + $-header-height;
     //@include container.mixin(measures.$max-width-dialog);
     & {
       margin-bottom: #{$-header-margin};
-      background-color: var(--modal-dialog--header-background-color);
+      background-color: var(--_header-background-color);
       padding: #{$-header-vertical-padding} $-baseline;
     }
   }

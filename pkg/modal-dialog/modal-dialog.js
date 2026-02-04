@@ -1,7 +1,7 @@
 import { adoptStyles, html, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { useEffect, useState, component } from 'haunted';
-//import { Scrollable } from '../scrollable/scrollable.js';
+import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { close } from '@outbook/icons';
 import { DialogBase } from './_lib/dialog-base.js';
@@ -9,10 +9,6 @@ import { tmplSlot } from './_lib/tmpl-slot.js';
 import { Tabs } from '../tabs/tabs.js';
 import { getI18n } from './_i18n/i18n.js';
 import styleComponent from './_style/modal-dialog.style.js';
-
-function Scrollable() {
-  return html`Scroll`;
-}
 
 export function ModalDialog(props) {
   DialogBase({
@@ -74,17 +70,17 @@ function DialogUiComponent(element) {
   }, []);
 
   function refocusStart() {
-    document.getElementById(`${dialogId}-main`).focus();
+    element.shadowRoot.getElementById(`${dialogId}-main`).focus();
   }
 
   function refocusEnd() {
-    document.getElementById(`${dialogId}-close`).focus();
+    element.shadowRoot.getElementById(`${dialogId}-close`).focus();
   }
 
   useEffect(() => {
     if (!initialized) {
       setInitialized(true);
-      document.getElementById(`${dialogId}-main`).focus();
+      element.shadowRoot.getElementById(`${dialogId}-main`).focus();
     }
   }, [initialized]);
 
