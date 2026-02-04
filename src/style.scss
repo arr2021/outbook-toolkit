@@ -11,6 +11,17 @@
 
 $-baseline: measures.$baseline;
 
+@mixin -tabs-properties() {
+  --outbook-type-title--text-primary-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-400)
+  );
+  --outbook-type-title--text-secondary-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-200)
+  );
+}
+
 @mixin -type-title-properties() {
   --outbook-type-title--text-primary-color: light-dark(
       var(--color-accent-900),

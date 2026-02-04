@@ -1,7 +1,8 @@
 import { Tabs } from '../tabs.js';
 import { html } from 'lit';
+import { contentLong } from '../../../src/stories/js/story-content.js';
 
-const contentTab1 = html`<p>This is Tab 1</p>`;
+const contentTab1 = contentLong;
 const contentTab2 = html`<p>This is Tab 2</p>`;
 const contentTab3 = html`<p>This is Tab 3</p>`;
 

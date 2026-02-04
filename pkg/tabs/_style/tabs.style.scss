@@ -1,8 +1,15 @@
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/outline';
+@use '@outbook/design-decisions/dialog';
+@use '@outbook/design-decisions/container';
 @use '@outbook/colorful/palettes-oklch' as colors;
 
-$-border-width: measures.$baseline * 0.125;
+$-baseline: measures.$baseline;
+
+$-border-width: $-baseline * 0.125;
+
+$-dialog-header-height-total: dialog.$header-height-total;
+$-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2) + $-dialog-header-height-total;
 
 @mixin style() {
 
@@ -44,7 +51,7 @@ $-border-width: measures.$baseline * 0.125;
   }
 
   .tabs__border--first {
-    width: #{measures.$baseline * 1.5};
+    width: #{$-baseline * 1.5};
   }
   .tabs__border--last {
     flex: 1 0 0;
@@ -57,7 +64,7 @@ $-border-width: measures.$baseline * 0.125;
     &:after {
       content: "";
       border-bottom: #{$-border-width} solid var(--tabs--color-border);
-      width: #{measures.$baseline * 1.5};
+      width: #{$-baseline * 1.5};
     }
   }
 
@@ -67,14 +74,14 @@ $-border-width: measures.$baseline * 0.125;
     border: #{$-border-width} solid var(--tabs--color-border);
     border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
     overflow: hidden;
-    padding: #{measures.$baseline} #{measures.$baseline * 1.5};
-    font-size: #{measures.$baseline * 2};
+    padding: #{$-baseline} #{$-baseline * 1.5};
+    font-size: #{$-baseline * 2};
     cursor: pointer;
 
     &[aria-selected="true"] {
       background-color: transparent;
       border-bottom: 0;
-      padding-bottom: #{measures.$baseline + $-border-width};
+      padding-bottom: #{$-baseline + $-border-width};
     }
 
     &:focus-visible {
@@ -83,10 +90,24 @@ $-border-width: measures.$baseline * 0.125;
   }
 
   .tabs__content {
-    padding: #{measures.$baseline * 2} #{measures.$baseline * 0.5};
+    padding: #{$-baseline * 2} #{$-baseline * 0.5};
 
     &.is-hidden {
       display: none;
+    }
+  }
+
+  .tabs--in-dialog {
+    max-height: calc(100dvh - #{$-dialog-header-height-total});
+    .tabs__list,
+    .tabs__content-inner {
+      @include container.default();
+    }
+    .tabs__content-inner slot {
+      display: block;
+    }
+    .tabs__scrollable {
+      height: calc(100dvh - #{$-header-height-total});
     }
   }
 }
