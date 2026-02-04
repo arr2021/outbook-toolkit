@@ -23,7 +23,7 @@ const tabsDecorator = (Story, { parameters }) => {
 };
 
 export default {
-  title: 'WebComponents/Tabs',
+  title: 'Components/Tabs',
   tags: ['autodocs'],
   decorators: [tabsDecorator],
   render: args => Tabs(args),
