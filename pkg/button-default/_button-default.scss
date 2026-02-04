@@ -29,7 +29,7 @@ $-baseline: measures.$baseline;
       display: inline-block;
 
       .button-default {
-        font-size: $-baseline * 2.5;
+        font-size: #{$-baseline * 2.5};
         padding: #{$-baseline * 2} #{$-baseline * 3};
         color: var(--button-default-color);
         background-color: var(--button-default-background);
