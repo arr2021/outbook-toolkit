@@ -6,7 +6,7 @@ import {
 import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 export default {
-  title: 'WebComponents/FormInputText',
+  title: 'ComponentsOpen/FormInputText',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => FormInputText(args),
