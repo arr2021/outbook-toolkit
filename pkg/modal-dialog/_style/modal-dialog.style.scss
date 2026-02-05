@@ -128,7 +128,7 @@ $-header-height-total: dialog.$header-height-total;
     padding: #{$-baseline} #{$-baseline} 0 #{$-baseline};
     .dialog--no-scroll &,
     .dialog--no-scroll & slot {
-      max-height: calc(100dvh - #{$header-height-total});
+      max-height: calc(100dvh - #{$-header-height-total});
       overflow: hidden;
       display: block;
     }
