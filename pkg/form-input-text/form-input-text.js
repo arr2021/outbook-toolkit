@@ -1,14 +1,15 @@
 import { useState, useEffect, component } from 'haunted';
-import { html, nothing } from 'lit';
+import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
-import { TypeIcon, TypeIconOpen } from '@outbook/webcomponents-type-icon';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
+import styleComponent from './_style/form-input-text.style.js';
 
 function getValidateMessage({ literals, type, isRequired }) {
   return type === 'email'
@@ -48,6 +49,12 @@ function ComponentFormInputText(element) {
       getValidateMessage({ literals: _literals, type, isRequired })
   );
   const [literals, setLiterals] = useState(_literals);
+
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
 
   useEffect(() => {
     const input = element.querySelector('input');
@@ -186,7 +193,7 @@ function ComponentFormInputText(element) {
               @blur="${handleBlur}"
             />
             ${icon
-              ? TypeIconOpen({
+              ? TypeIcon({
                   icon,
                   icons,
                   extraClasses:
@@ -252,7 +259,7 @@ if (!customElements.get('outbook-form-input-text')) {
         'disabled',
         'lang'
       ],
-      useShadowDOM: false
+      useShadowDOM: true
     })
   );
 }

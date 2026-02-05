@@ -3,7 +3,6 @@
 
 @use '@outbook/webcomponents-button-default/button-default';
 @use '@outbook/webcomponents-type-icon/type-icon-open' as type-icon;
-@use '@outbook/webcomponents-form-input-text/form-input-text';
 
 @use './scss/icons/variables-webicon';
 @use './scss/icons/unicode';
@@ -280,7 +279,6 @@ outbook-form-group-radio::part(color-purple) {
 
 @include button-default.style();
 @include type-icon.style();
-@include form-input-text.style();
 
 @font-face {
   font-family: 'webicon';
