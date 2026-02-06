@@ -50,5 +50,8 @@
     "colors",
     "palette",
     "styles"
-  ]
+  ],
+  "peerDependencies": {
+    "sass": "^1.97.2"
+  }
 }
