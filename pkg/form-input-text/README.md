@@ -10,7 +10,7 @@ npm install @outbook/webcomponents-form-input-text
 
 ## Usage
 
-### As a Lit Element (using the wrapper function)
+### As a Lit Element
 
 ```javascript
 import { html, useState } from 'lit';
@@ -94,7 +94,7 @@ import '@outbook/webcomponents-form-input-text';
 
 This is the underlying web component. It can be used directly in HTML or in any framework.
 
-### Attributes and Properties
+### Properties
 
 | Attribute       | Property        | Type      | Default        | Description                                                                     |
 |-----------------|-----------------|-----------|----------------|---------------------------------------------------------------------------------|
