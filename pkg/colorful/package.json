@@ -35,7 +35,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/web-components.git",
-    "directory": "pkg/colorful"
+    "folder": "pkg/colorful"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
