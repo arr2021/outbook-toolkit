@@ -39,6 +39,7 @@
     "pkg/form-group-radio",
     "pkg/form-input-switch",
     "pkg/form-input-text",
+    "pkg/modal-dialog",
     "pkg/notification-alert",
     "pkg/scrollable",
     "pkg/tabs",
