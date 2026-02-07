@@ -2,7 +2,7 @@ import { BadgeFileExtension } from '../badge-file-extension.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'WebComponents/BadgeFileExtension',
+  title: 'Components/BadgeFileExtension',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => BadgeFileExtension(args),

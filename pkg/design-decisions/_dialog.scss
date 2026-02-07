@@ -1,0 +1,7 @@
+@use './measures';
+
+$header-height: measures.$baseline * 6;
+$header-margin: measures.$baseline;
+$header-line-height: $header-height * 0.5;
+$header-vertical-padding: $header-height * 0.25;
+$header-height-total: $header-margin + $header-height;

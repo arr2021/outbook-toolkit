@@ -69,6 +69,19 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
+### Custom Properties
+
+Can be used with css `light-dark` function.
+
+| Custom Property                                       | Description                                                 |
+|-------------------------------------------------------|-------------------------------------------------------------|
+| `--outbook-form-input-switch--background-color`       | The background color of the switch track when not checked.  |
+| `--outbook-form-input-switch--background-color--on`   | The background color of the switch track when checked.      |
+| `--outbook-form-input-switch--track-border-color`     | The border color of the switch track when not checked.      |
+| `--outbook-form-input-switch--track-border-color--on` | The border color of the switch track when checked.          |
+| `--outbook-form-input-switch--indicator-color`        | The color of the switch indicator (thumb) when not checked. |
+| `--outbook-form-input-switch--indicator-color--on`    | The color of the switch indicator (thumb) when checked.     |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

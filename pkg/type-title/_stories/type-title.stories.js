@@ -2,7 +2,7 @@ import { TypeTitle } from '../type-title.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'WebComponents/TypeTitle',
+  title: 'Components/TypeTitle',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => TypeTitle(args),

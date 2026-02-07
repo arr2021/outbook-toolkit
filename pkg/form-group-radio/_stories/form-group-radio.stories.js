@@ -34,7 +34,7 @@ const wallpapers = [
 ];
 
 export default {
-  title: 'WebComponents/FormGroupRadio',
+  title: 'Components/FormGroupRadio',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => FormGroupRadio(args),

@@ -52,6 +52,15 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
+### Custom Properties
+
+Can be used with css `light-dark` function.
+
+| Custom Property                                       | Description       |
+|-------------------------------------------------------|-------------------|
+| `--outbook-badge-file-extension--border-color`        | The border color. |
+| `--outbook-badge-file-extension--text-color`          | The text color.   |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

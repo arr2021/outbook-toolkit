@@ -1,0 +1,150 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
+@use '@outbook/colorful/palettes-oklch' as color;
+
+$-baseline: measures.$baseline;
+$-speed: 0.25s;
+
+$-switchIndicatorSize: $-baseline * 3;
+$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75);
+$-trackWidth: $-switchIndicatorSize * 2.5;
+$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
+
+@mixin style() {
+  :host {
+    display: block;
+    color-scheme: inherit;
+
+    --_background-color: var(
+        --outbook-form-input-switch--background-color,
+        light-dark(
+            #{color.$neutral_300},
+            #{color.$neutral_300}
+        )
+    );
+    --_track-border-color: var(
+        --outbook-form-input-switch--track-border-color,
+        light-dark(
+            #{color.$neutral_600},
+            #{color.$neutral_200}
+        )
+    );
+    --_indicator-color: var(
+        --outbook-form-input-switch--indicator-color,
+        light-dark(
+            #{color.$neutral_700},
+            #{color.$neutral_700}
+        )
+    );
+  }
+
+  .form-input-switch__input:checked + .form-input-switch__track {
+    --_background-color: var(
+        --outbook-form-input-switch--background-color--on,
+        light-dark(
+          #{color.$neutral_100},
+          #{color.$neutral_300}
+        )
+    );
+    --_track-border-color: var(
+        --outbook-form-input-switch--track-border-color--on,
+        light-dark(
+            #{color.$neutral_600},
+            #{color.$neutral_200}
+        )
+    );
+    --_indicator-color: var(
+        --outbook-form-input-switch--indicator-color--on,
+        light-dark(
+            #{color.$neutral_900},
+            #{color.$neutral_900}
+        )
+    );
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .form-input-switch {
+    padding: #{$-baseline * 0.5};
+  }
+
+  .form-input-switch.is-disabled {
+    opacity: 0.4;
+  }
+
+  .form-input-switch__inner {
+    display: flex;
+    align-items: center;
+    border-radius: 100px;
+  }
+
+  .form-input-switch__label-text {
+    font-size: #{$-baseline * 2.5};
+  }
+
+  .form-input-switch__input {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+    &:not([disabled]):focus-visible + .form-input-switch__track {
+      @include outline.outside-m();
+    }
+    &:disabled + .form-input-switch__track {
+      cursor: not-allowed;
+    }
+  }
+
+
+  .form-input-switch__track {
+    background: var(--_background-color);
+    transition: background-color #{$-speed};
+    border: 1px solid var(--_track-border-color);
+    border-radius: 100px;
+    cursor: pointer;
+    display: flex;
+    height: #{$-trackHeight};
+    margin-right: 12px;
+    position: relative;
+    width: #{$-trackWidth};
+  }
+
+  .form-input-switch__indicator {
+    align-items: center;
+    background: var(--_indicator-color);
+    border-radius: #{$-switchIndicatorSize};
+    bottom: 2px;
+    display: flex;
+    height: #{$-switchIndicatorSize};
+    justify-content: center;
+    left: 2px;
+    outline: solid 2px transparent;
+    position: absolute;
+    transition: transform #{$-speed}, background-color #{$-speed};
+    width: #{$-switchIndicatorSize};
+    .form-input-switch__input:checked + .form-input-switch__track & {
+      transform: translateX(#{$-trackWidth - $-trackHeight});
+    }
+  }
+
+  .form-input-switch__icon {
+    font-size: #{$-iconSize};
+    width: #{$-iconSize};
+    height: #{$-iconSize};
+    transition: all #{$-speed} ease-in-out;
+    color: #{color.$white};
+  }
+
+  @media screen and (-ms-high-contrast: active) {
+    .form-input-switch__track {
+      border-radius: 0;
+    }
+  }
+}
+
+@include style();

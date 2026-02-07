@@ -1,0 +1,36 @@
+{
+  "name": "@outbook/webcomponents-tabs",
+  "version": "1.0.0",
+  "main": "tabs.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/tabs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/tabs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components tabs",
+  "dependencies": {
+    "@outbook/webcomponents-scrollable": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@outbook/colorful": ">=1.1.2",
+    "@outbook/design-decisions": ">=1.1.4"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0",
+    "haunted": "^5.0.0 || ^6.0.0",
+    "uuid": "^12.0.0 || ^13.0.0"
+  }
+}

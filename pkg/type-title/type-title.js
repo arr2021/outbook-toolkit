@@ -1,6 +1,6 @@
 import { html, nothing, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import styleComponent from './_style/_type-title.style.js';
+import styleComponent from './_style/type-title.style.js';
 
 class TypeTitleComponent extends LitElement {
   static properties = {

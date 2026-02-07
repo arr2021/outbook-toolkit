@@ -1,0 +1,85 @@
+@use '@outbook/design-decisions/measures';
+@use 'variables';
+@use 'form-input-radio';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: block;
+    container-name: groupRadio;
+    container-type: inline-size;
+    --_group--flex-direction: column;
+    --_group--flex-justify: unset;
+    --_group--item-border-width: 1px 0 0 0;
+    --_group--item-margin: 0;
+    --_group--column-width: 100%;
+    --_group--columns-gap: 0;
+  }
+
+  @container groupRadio (min-width: #{variables.$width-xs}) {
+    .radio-group {
+      --_group--flex-direction: row;
+      --_group--item-border-width: 0 0 0 1px;
+      --_group--item-margin: #{measures.$baseline};
+      --_group--columns-gap: #{measures.$baseline};
+      --_group--column-width: 50%;
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-s}) {
+    .radio-group {
+      --_group--columns-gap: #{measures.$baseline * 1.5};
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-m}) {
+    .radio-group {
+      --_group--columns-gap: #{measures.$baseline * 2};
+    }
+  }
+  @container groupRadio (min-width: #{variables.$width-l}) {
+    .radio-group {
+      --_group--column-width: 33.3333%;
+    }
+  }
+
+  ul, li {
+    list-style: none;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  .radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: var(--_group--flex-direction);
+    justify-content: var(--_group--flex-justify);
+  }
+
+  .radio-group__item {
+    margin-bottom: #{$-baseline};
+    margin-right: var(--_group--item-margin);
+    padding-left: var(--_group--label-padding);
+    &:first-child {
+      border-width: 0 0 0 0;
+    }
+    .radio-group--color-selection & {
+      width: calc(var(--_group--column-width) - #{$-baseline * 2});
+      margin-bottom: #{$-baseline};
+    }
+    .radio-group--image-selection & {
+      width: calc(var(--_group--column-width) - var(--_group--item-margin));
+    }
+  }
+
+  .radio-group__item-radio {
+    width: 100%;
+    display: block;
+  }
+
+  @include form-input-radio.style();
+}
+
+@include style();

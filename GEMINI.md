@@ -40,7 +40,7 @@ See workspaces in root package.json
 4.  Export the component's registration function from main `my-component.js`.
 5.  Add the new component to the main `index.js` file.
 6.  Update `README.md` to include documentation for the new component.
-7. Add license Apache 2.0
+7. Add license Apache 2.0 by default. Some packages require MIT license: colorful (color palettes from Tailwind CSS), icons (svg from Google Font Icons).
 8. Not al packages are components, some are helpers.
 
 ---

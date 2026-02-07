@@ -1,5 +1,5 @@
 import { html, LitElement } from 'lit';
-import styleComponent from './_style/_badge-file-extension.style.js';
+import styleComponent from './_style/badge-file-extension.style.js';
 
 class ComponentBadgeFileExtension extends LitElement {
   static properties = {

@@ -3,18 +3,24 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { component, useEffect, useState, useMemo } from 'haunted';
 import { adoptStyles } from 'lit';
-import styleComponent from './_style/_form-group-radio.style.js';
+import styleComponent from './_style/form-group-radio.style.js';
 import { FormInputRadio } from './_lib/form-input-radio.js';
 
 function FormGroupRadioComponent(element) {
-  const { props, labelledby, name, icons = {} } = element;
+  const {
+    props,
+    labelledby,
+    name,
+    icons = {},
+    orientation = 'horizontal'
+  } = element;
   const {
     items = [],
     currentValue: _currentValue = null,
-    isVertical = false,
     isColorSelection = false,
     isImageSelection = false
   } = props;
+  const isVertical = orientation === 'vertical';
   const mainClasses = useMemo(() => {
     return classMap({
       'radio-group': true,
@@ -64,19 +70,20 @@ if (!customElements.get('outbook-form-group-radio')) {
   customElements.define(
     'outbook-form-group-radio',
     component(FormGroupRadioComponent, {
-      observedAttributes: ['labelledby', 'name'],
+      observedAttributes: ['labelledby', 'name', 'orientation'],
       useShadowDOM: true
     })
   );
 }
 
 export function FormGroupRadio(props) {
-  const { labelledby, name, icons = {} } = props;
+  const { labelledby, name, icons = {}, isVertical = false } = props;
 
   return html`
     <outbook-form-group-radio
       labelledby="${ifDefined(labelledby || undefined)}"
       name="${ifDefined(name || undefined)}"
+      orientation="${isVertical ? 'vertical' : 'horizontal'}"
       .icons="${icons}"
       .props="${props}"
     ></outbook-form-group-radio>

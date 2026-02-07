@@ -1,0 +1,127 @@
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
+
+$-baseline: measures.$baseline;
+$-input-padding: $-baseline * 2;
+
+@mixin style() {
+  :host {
+    display: block;
+    color-scheme: inherit;
+    --_input-padding-left: #{$-input-padding};
+    --_input-padding-right: #{$-input-padding};
+    --_input-border-color: light-dark(
+        #{colors.$gray_400},
+        #{colors.$gray_400}
+    );
+    --_input-background-color: light-dark(
+        #{colors.$gray_100},
+        #{colors.$gray_600}
+    );
+    --_input-text-color: light-dark(
+        #{colors.$gray_700},
+        #{colors.$white}
+    );
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .form-input-text {
+    padding-left: #{$-baseline * 0.25};
+    padding-right: #{$-baseline * 0.25};
+    &.has-icon {
+      --_input-padding-left: #{$-baseline * 7};
+    }
+    &.has-password {
+      --_input-padding-right: #{$-baseline * 7};
+    }
+    &.is-invalid {
+      --_input-border-color: light-dark(#{colors.$red_400}, #{colors.$red_400});
+      --_input-background-color: light-dark(#{colors.$red_100}, #{colors.$red_100});
+      --_input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
+    }
+    &.is-disabled {
+      opacity: 0.4;
+    }
+  }
+
+  .form-input-text__main {
+    position: relative;
+  }
+
+  .form-input-text__label,
+  .form-input-text__label-text {
+    display: block;
+  }
+
+  .form-input-text__label-text {
+    font-size: #{$-baseline * 2.5};
+    margin-bottom: #{$-baseline};
+  }
+
+  .form-input-text__inner,
+  .form-input-text__input {
+    width: 100%;
+  }
+
+  .form-input-text__inner {
+    display: block;
+    position: relative;
+  }
+
+  .form-input-text__input {
+    border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
+    border-style: solid;
+    border-color: var(--_input-border-color);
+    border-width: 0 0 1px 0;
+    color: var(--_input-text-color);
+    background-color: var(--_input-background-color);
+    padding: #{$-input-padding - 0.1rem} var(--_input-padding-right) #{$-input-padding} var(--_input-padding-left);
+    font-size: #{$-baseline * 2.5};
+    line-height: #{$-baseline * 3.5};
+
+    &:focus-visible {
+      @include outline.outside();
+    }
+
+    &::-ms-reveal {
+      display: none;
+    }
+  }
+
+  .form-input-text__icon {
+    color: var(--_input-text-color);
+    left: #{$-input-padding};
+    font-size: #{$-baseline * 2.5};
+    height: #{$-baseline * 2.5};
+    width: #{$-baseline * 2.5};
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .form-input-text__toggle-password-visibility-icon {
+    font-size: #{$-baseline * 4};
+    color: var(--_input-text-color);
+  }
+
+  .form-input-text__toggle-password-visibility {
+    display: block;
+    position: absolute;
+    right: $-input-padding;
+    bottom: #{$-baseline * 3.875};
+    transform: translateY(50%);
+    width: #{$-baseline * 4};
+    height: #{$-baseline * 4};
+  }
+
+  .form-input-text__error {
+    padding-left: #{$-baseline * 1.75};
+    margin-top: #{$-baseline}
+  }
+}
+
+@include style();

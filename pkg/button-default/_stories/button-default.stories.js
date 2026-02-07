@@ -3,7 +3,7 @@ import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 export default {
-  title: 'WebComponents/ButtonDefault',
+  title: 'ComponentsOpen/ButtonDefault',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => ButtonDefault(args),

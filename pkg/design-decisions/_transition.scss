@@ -1,0 +1,6 @@
+$-time-long: 0.3s;
+$-time-medium: 0.2s;
+
+@mixin main() {
+  transition: background-color #{$-time-long}, color #{$-time-long};
+}
