@@ -5,8 +5,16 @@ import ICON_LIST from './config/icons-material.js';
 
 // 2. Configuration
 const OUTPUT_DIR = './pkg/icons/material';
-const BASE_URL = name =>
-  `https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/${name}/default/24px.svg`;
+const BASE_URL = (name, style = 'outlined', filled = false) => {
+  const styleMap = {
+    outlined: 'materialsymbolsoutlined',
+    rounded: 'materialsymbolsrounded',
+    sharp: 'materialsymbolssharp',
+    filled: 'materialsymbolsfilled'
+  };
+  const stylePath = styleMap[style] || styleMap.outlined;
+  return `https://fonts.gstatic.com/s/i/short-term/release/${stylePath}/${name}/${filled ? 'fill1' : 'default'}/24px.svg`;
+};
 
 // List of JS reserved words that cannot be used as variable names
 const RESERVED_WORDS = [
@@ -69,12 +77,18 @@ async function generate() {
   // Array to hold the lines for index.js
   const indexExports = [];
 
-  for (const name of ICON_LIST) {
+  for (const icon of ICON_LIST) {
+    const { name, style, export: exportProp, aliases, filled } = icon;
+    const iconNameForFile = exportProp || name;
+    const iconNameForExport = exportProp || name;
+
     try {
-      const response = await fetch(BASE_URL(name));
+      const response = await fetch(BASE_URL(name, style, filled));
 
       if (!response.ok) {
-        console.error(`❌ Failed to fetch: ${name}`);
+        console.error(
+          `❌ Failed to fetch: ${name} (style: ${style || 'outlined'})`
+        );
         continue;
       }
 
@@ -85,27 +99,41 @@ async function generate() {
         .replace(/<svg[^>]*>/, '')
         .replace('</svg>', '')
         .trim();
+      const defaultNameForExport = RESERVED_WORDS.includes(iconNameForExport)
+        ? `${iconNameForExport}_`
+        : iconNameForExport;
 
       // 3. Construct the specific file content requested
-      const fileContent = `import { svg } from 'lit';
+      let fileContent = `import { svg } from 'lit';
 
-export default svg\`${innerContent}\`;
+export const ${defaultNameForExport} = svg\`${innerContent}\`;
 `;
 
+      // Add aliases directly to the file content
+      if (aliases && aliases.length > 0) {
+        aliases.forEach(alias => {
+          const aliasExportName = RESERVED_WORDS.includes(alias)
+            ? `${alias}_`
+            : alias;
+          fileContent += `export const ${aliasExportName} = ${defaultNameForExport};\n`;
+        });
+      }
+
       // 4. Write individual file (e.g. icons/check.js)
-      const filePath = path.join(OUTPUT_DIR, `${name}.js`);
+      const filePath = path.join(OUTPUT_DIR, `${iconNameForFile}.js`);
       fs.writeFileSync(filePath, fileContent);
 
-      // 5. Prepare export statement for index.js
-      // Handle reserved words (e.g. 'delete' -> 'delete_')
-      const exportName = RESERVED_WORDS.includes(name) ? `${name}_` : name;
-      indexExports.push(
-        `export { default as ${exportName} } from './${name}.js';`
-      );
+      // 5. Prepare export statement for index.js - now uses export *
+      indexExports.push(`export * from './${iconNameForFile}.js';`);
 
-      console.log(`✅ Created: ${name}.js`);
+      console.log(
+        `✅ Created: ${iconNameForFile}.js (style: ${style || 'outlined'}, exports: ${iconNameForExport}${aliases && aliases.length > 0 ? ', ' + aliases.join(', ') : ''})`
+      );
     } catch (error) {
-      console.error(`Error processing ${name}:`, error);
+      console.error(
+        `Error processing ${name} (style: ${style || 'outlined'}):`,
+        error
+      );
     }
   }
 
