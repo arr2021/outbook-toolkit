@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-clip-flag",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "clip-flag.js",
   "type": "module",
   "private": false,
@@ -22,7 +22,7 @@
   "description": "Web components clip-flag",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.2"
+    "@outbook/design-decisions": ">=1.1.4"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
