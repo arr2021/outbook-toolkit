@@ -25,6 +25,7 @@ export default [
   { name: 'library_music', style: 'rounded' },
   { name: 'light_mode', style: 'rounded' },
   { name: 'link', style: 'rounded' },
+  { name: 'live_tv', style: 'rounded', aliases: ['on_demand_video'] },
   { name: 'login', style: 'rounded' },
   { name: 'logout', style: 'rounded' },
   { name: 'lyrics', style: 'rounded' },
@@ -57,6 +58,8 @@ export default [
   { name: 'shuffle_on', style: 'rounded' },
   { name: 'skip_next', style: 'rounded' },
   { name: 'skip_previous', style: 'rounded' },
+  { name: 'star', style: 'rounded', filled: true },
+  { name: 'star', export: 'star_outline', style: 'rounded' },
   { name: 'stop', style: 'rounded' },
   { name: 'subtitles', style: 'rounded' },
   { name: 'subtitles_off', style: 'rounded' },
@@ -69,6 +72,10 @@ export default [
   { name: 'video_library', style: 'rounded' },
   { name: 'visibility', style: 'rounded' },
   { name: 'visibility_off', style: 'rounded' },
+  { name: 'volume_down', style: 'rounded' },
+  { name: 'volume_mute', style: 'rounded' },
+  { name: 'volume_off', style: 'rounded' },
+  { name: 'volume_up', style: 'rounded' },
   { name: 'warning', style: 'rounded' },
   { name: 'water_drop', style: 'rounded' }
 ];
