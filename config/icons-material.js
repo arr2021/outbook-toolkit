@@ -30,7 +30,17 @@ export default [
   { name: 'lyrics', style: 'rounded' },
   { name: 'more_vert', style: 'rounded' },
   { name: 'music_note', style: 'rounded', aliases: ['audiotrack'] },
+  { name: 'open_in_browser', style: 'rounded', aliases: ['open_detail'] },
+  { name: 'open_in_new', style: 'rounded' },
   { name: 'password', style: 'rounded' },
+  { name: 'play_arrow', style: 'rounded' },
+  {
+    name: 'play_arrow',
+    export: 'play_arrow_filled',
+    filled: true,
+    style: 'rounded'
+  },
+  { name: 'segment', style: 'rounded' },
   { name: 'send', style: 'rounded' },
   { name: 'subtitles', style: 'rounded' },
   { name: 'subtitles_off', style: 'rounded' },
