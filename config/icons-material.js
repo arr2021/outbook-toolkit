@@ -33,6 +33,7 @@ export default [
   { name: 'open_in_browser', style: 'rounded', aliases: ['open_detail'] },
   { name: 'open_in_new', style: 'rounded' },
   { name: 'password', style: 'rounded' },
+  { name: 'picture_in_picture', style: 'rounded' },
   { name: 'play_arrow', style: 'rounded' },
   {
     name: 'play_arrow',
@@ -40,8 +41,10 @@ export default [
     filled: true,
     style: 'rounded'
   },
+  { name: 'search', style: 'rounded' },
   { name: 'segment', style: 'rounded' },
   { name: 'send', style: 'rounded' },
+  { name: 'settings', style: 'rounded' },
   { name: 'subtitles', style: 'rounded' },
   { name: 'subtitles_off', style: 'rounded' },
   { name: 'swap_vert', style: 'rounded', aliases: ['import_export'] },
@@ -50,6 +53,7 @@ export default [
   { name: 'tv_off', style: 'rounded' },
   { name: 'unfold_less', style: 'rounded' },
   { name: 'unfold_more', style: 'rounded' },
+  { name: 'video_library', style: 'rounded' },
   { name: 'visibility', style: 'rounded' },
   { name: 'visibility_off', style: 'rounded' },
   { name: 'warning', style: 'rounded' },
