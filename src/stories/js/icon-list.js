@@ -58,8 +58,13 @@ import {
   visibility,
   visibility_off,
   warning,
-  water_drop
-} from '@outbook/icons/material';
+  water_drop,
+  bandcamp as web_bandcamp,
+  discogs as web_discogs,
+  soundcloud as web_soundcloud,
+  wikipedia as web_wikipedia,
+  youtube as web_youtube
+} from '@outbook/icons';
 
 export const ICON_LIST = {
   account_circle,
@@ -126,5 +131,10 @@ export const ICON_LIST = {
   visibility,
   visibility_off,
   warning,
-  water_drop
+  water_drop,
+  web_bandcamp,
+  web_discogs,
+  web_soundcloud,
+  web_wikipedia,
+  web_youtube
 };
