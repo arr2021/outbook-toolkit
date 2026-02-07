@@ -27,7 +27,7 @@
   "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
     "@outbook/design-decisions": ">=1.1.2",
-    "@outbook/icons": ">=1.0.0",
+    "@outbook/icons": ">=1.1.0",
     "@outbook/webcomponents-type-icon": ">=1.1.1",
     "@outbook/webcomponents-clip-flag": ">=1.0.1"
   },

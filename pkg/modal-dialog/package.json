@@ -25,7 +25,7 @@
     "@outbook/design-decisions": ">=1.1.4"
   },
   "dependencies": {
-    "@outbook/icons": ">=1.0.0",
+    "@outbook/icons": ">=1.1.0",
     "@outbook/webcomponents-type-icon": ">=1.1.1",
     "@outbook/webcomponents-scrollable": ">=1.0.0",
     "a11y-key-conjurer": "1.1.2"
