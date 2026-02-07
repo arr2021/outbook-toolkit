@@ -4,11 +4,11 @@ import { flags as FLAG_LIST } from '../../pkg/clip-flag/_lib/list-flags.js';
 
 <Meta title="Flag list" />
 
-<ul class="items-list">
+<ul className="items-list">
   {Object.entries(FLAG_LIST).map(([code]) => (
-    <li class="items-list__item">
+    <li key={code} className="items-list__item">
       <outbook-clip-flag size="L" code={code}></outbook-clip-flag>
-      <div class="items-list__name">{code}</div>
+      <div className="items-list__name">{code}</div>
     </li>
   ))}
 </ul>
