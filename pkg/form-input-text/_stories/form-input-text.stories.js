@@ -4,6 +4,7 @@ import {
   externalLabelDecorator
 } from '../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
+import { availableLanguages } from '../../../config/available_translations.js';
 
 export default {
   title: 'Components/FormInputText',
@@ -20,6 +21,10 @@ export default {
       control: { type: 'radio' }
     },
     labelledby: String,
+    lang: {
+      options: Object.keys(availableLanguages),
+      control: { type: 'select', labels: availableLanguages }
+    },
     name: String,
     label: String,
     id: String,
@@ -33,6 +38,7 @@ export default {
 };
 
 const defaultProps = {
+  lang: 'en',
   type: 'text',
   name: 'default',
   label: 'Label text',

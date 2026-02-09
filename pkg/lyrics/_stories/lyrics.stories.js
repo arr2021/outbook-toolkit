@@ -1,5 +1,6 @@
 import { Lyrics } from '../lyrics.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
+import { availableLanguages } from '../../../config/available_translations.js';
 
 const demoLrc = `[ti: Demo Song Title]
 [ar: Demo Artist]
@@ -29,14 +30,19 @@ export default {
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => Lyrics(args),
-  args: {
+  argTypes: {
     currentTime: Number,
+    lang: {
+      options: Object.keys(availableLanguages),
+      control: { type: 'select', labels: availableLanguages }
+    },
     route: String
   }
 };
 
 const defaultProps = {
   currentTime: 32,
+  lang: 'en',
   route: '/assets/lyrics/example.lrc',
   text: demoLrc
 };
