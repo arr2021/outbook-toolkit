@@ -10,6 +10,17 @@
 
 $-baseline: measures.$baseline;
 
+@mixin -lyrics-properties() {
+  --outbook-lyrics--color-text: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-100)
+  );
+  --outbook-lyrics--color-shadow: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-900)
+  );
+}
+
 @mixin -tabs-properties() {
   --outbook-tabs--color-background: light-dark(
       var(--color-accent-100),
@@ -83,6 +94,7 @@ $-baseline: measures.$baseline;
   @include -form-group-radio-properties();
   @include -scrollable-properties();
   @include -tabs-properties();
+  @include -lyrics-properties();
 }
 
 * {

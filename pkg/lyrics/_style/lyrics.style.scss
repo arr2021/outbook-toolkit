@@ -1,0 +1,100 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use './variables';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    display: block;
+    color-scheme: inherit;
+    container-name: lyricsBox;
+    container-type: inline-size;
+    --_text-size: #{$-baseline * 2.5};
+    --_text-color: var(
+        --outbook-lyrics--color-text,
+        light-dark(
+            #{colors.$black},
+            #{colors.$white}
+        )
+    );
+    --_shadow-color: var(
+        --outbook-lyrics--color-shadow,
+        light-dark(
+            #{colors.$white},
+            #{colors.$black}
+        )
+    );
+  }
+  * {
+    box-sizing: border-box;
+  }
+
+  .lyrics {
+    @container lyricsBox (min-width: #{variables.$width-xs}) {
+      --_text-size: #{$-baseline * 2.75};
+    }
+    @container lyricsBox (min-width: #{variables.$width-s}) {
+      --_text-size: #{$-baseline * 3};
+    }
+    @container lyricsBox (min-width: #{variables.$width-m}) {
+      --_text-size: #{$-baseline * 4};
+    }
+  }
+  .lyrics__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: #{$-baseline * 18};
+    padding: #{$-baseline * 4} #{$-baseline} #{$-baseline} #{$-baseline};
+    position: relative;
+  }
+
+  .lyrics__title {
+    position: absolute;
+    top: #{$-baseline * 0.5};
+    left: #{$-baseline};
+    display: flex;
+    align-items: center;
+  }
+
+  .lyrics__title-icon {
+    margin-right: #{$-baseline * 0.5};
+    height: #{$-baseline * 3};
+    width: #{$-baseline * 3};
+  }
+
+  .lyrics__title-text {
+    font-size: #{measures.$baseline * 2};
+    line-height: #{measures.$baseline * 3};
+    font-weight: 500;
+  }
+
+  .lyrics__text,
+  .lyrics__icon {
+    color: var(--_text-color);
+    text-shadow: 0 0 12px var(--_shadow-color);
+  }
+  .lyrics__text {
+    font-size: var(--_text-size);
+  }
+  .lyrics__icon {
+    width: var(--_text-size);
+    height: var(--_text-size);
+  }
+  .lyrics__text {
+    text-align: center;
+  }
+
+  .lyrics__icons {
+    display: flex;
+  }
+  .lyrics__icon {
+    margin-left: #{$-baseline};
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+@include style();

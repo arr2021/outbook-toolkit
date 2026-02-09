@@ -1,10 +1,5 @@
 import { svg } from 'lit';
 
-const vn = svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85.333 512 341.333">
-  <path fill="#d80027" d="M196.641 85.337H0v341.326h512V85.337z"/>
-  <path fill="#ffda44" d="m256 157.279 22.663 69.747H352l-59.332 43.106 22.664 69.749L256 296.774l-59.332 43.107 22.664-69.749L160 227.026h73.337z"/>
-</svg>`;
-
 export const flags = {
   es: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.5 15">
   <path fill="#d03433" d="M0 0h22.5v4H0zm0 11h22.5v4H0z"/>
@@ -21,6 +16,8 @@ export const flags = {
     <path d="M311.7 230 513 341.3v-31.5L369.3 230zm-168 0L0 309.9v31.5L200.3 230zm56.6-118.7L0 0v31.5l143.7 79.8zm168 0L513 31.5V0L311.7 111.3z"/>
   </g>
 </svg>`,
-  vi: vn,
-  vn
+  vn: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85.333 512 341.333">
+  <path fill="#d80027" d="M196.641 85.337H0v341.326h512V85.337z"/>
+  <path fill="#ffda44" d="m256 157.279 22.663 69.747H352l-59.332 43.106 22.664 69.749L256 296.774l-59.332 43.107 22.664-69.749L160 227.026h73.337z"/>
+</svg>`
 };
