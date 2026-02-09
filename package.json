@@ -35,6 +35,7 @@
     "pkg/clip-flag",
     "pkg/colorful",
     "pkg/design-decisions",
+    "pkg/hooks",
     "pkg/icons",
     "pkg/form-group-radio",
     "pkg/form-input-switch",
