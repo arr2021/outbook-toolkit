@@ -68,6 +68,16 @@ export const Default = {
   }
 };
 
+export const ValidateMessageNotSet = {
+  args: {
+    ...defaultProps,
+    validateMessage: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Dark = {
   args: {
     ...defaultProps,

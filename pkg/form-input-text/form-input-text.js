@@ -10,6 +10,7 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
 import styleComponent from './_style/form-input-text.style.js';
+import { useLangObserver } from '@outbook/hooks';
 
 function getValidateMessage({ literals, type, isRequired }) {
   return type === 'email'
@@ -31,7 +32,6 @@ function ComponentFormInputText(element) {
     required = 'optional',
     disabled,
     validateMessage: _validateMessage = null,
-    lang = 'en',
     testId = null
   } = element;
 
@@ -42,6 +42,7 @@ function ComponentFormInputText(element) {
   const isDisabled = disabled === 'disabled';
   const isRequired = required === 'required';
 
+  const currentLang = useLangObserver(element);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [inputInvalid, setInputInvalid] = useState(false);
   const [validateMessage, setValidateMessage] = useState(
@@ -84,11 +85,11 @@ function ComponentFormInputText(element) {
     return () => clearTimeout(timer);
   }, [isRequired]);
 
-  // Load literals
+  // Load literals when language changes
   useEffect(() => {
     let isMounted = true;
 
-    loadLiterals(lang).then(data => {
+    loadLiterals(currentLang).then(data => {
       if (isMounted) {
         setLiterals(data);
         setValidateMessage(
@@ -101,7 +102,7 @@ function ComponentFormInputText(element) {
     return () => {
       isMounted = false;
     };
-  }, [lang, _validateMessage, type, isRequired]);
+  }, [currentLang, _validateMessage, type, isRequired]);
 
   function handlePasswordVisibility(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {

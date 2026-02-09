@@ -9,6 +9,7 @@ import { audiotrack, lyrics } from '@outbook/icons';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import styleComponent from './_style/lyrics.style.js';
+import { useLangObserver } from '@outbook/hooks';
 
 const TITLE_ICON_PROPS = {
   icon: 'lyrics',
@@ -27,12 +28,28 @@ const PLACEHOLDER_ICONS = [...Array(3).keys()].map(() => {
 });
 
 function ComponentLyrics(element) {
-  const { lang = 'en', text = null, route, currentTime = 0 } = element;
+  const { text = null, route, currentTime = 0 } = element;
+  const currentLang = useLangObserver(element);
   const [lyricsLoaded, setLyricsLoaded] = useState(false);
   const [lyricsModel, setLyricsModel] = useState(null);
   const [lyricsDisplay, setLyricsDisplay] = useState(null);
   const [literals, setLiterals] = useState(_literals);
   const [error, setError] = useState(null);
+
+  // Load literals when language changes
+  useEffect(() => {
+    let isMounted = true;
+
+    loadLiterals(currentLang).then(data => {
+      if (isMounted) {
+        setLiterals(data);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [currentLang]);
 
   const loadLyrics = useCallback(async () => {
     // If text is provided, parse it directly
@@ -57,7 +74,9 @@ function ComponentLyrics(element) {
     }
 
     // Otherwise, fetch from route
-    if (!route) return;
+    if (!route) {
+      return;
+    }
 
     const controller = new AbortController();
 
@@ -87,35 +106,25 @@ function ComponentLyrics(element) {
       }
     }
 
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+    };
   }, [text, route]);
 
+  // Adopt styles once
   useEffect(() => {
     if (element.shadowRoot) {
       adoptStyles(element.shadowRoot, [styleComponent]);
     }
   }, []);
 
-  // Load literals
-  useEffect(() => {
-    let isMounted = true;
-
-    loadLiterals(lang).then(data => {
-      if (isMounted) {
-        setLiterals(data);
-      }
-    });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [lang]);
-
+  // Load lyrics when text or route changes
   useEffect(() => {
     const cleanup = loadLyrics();
     return () => cleanup?.then(fn => fn?.());
   }, [loadLyrics]);
 
+  // Sync lyrics with current time
   useEffect(() => {
     if (lyricsLoaded && lyricsModel && lyricsModel.length > 0) {
       const indexLyric = syncLyric(lyricsModel, currentTime);
