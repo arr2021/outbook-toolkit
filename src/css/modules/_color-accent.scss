@@ -1,0 +1,54 @@
+@use '@outbook/colorful/palettes-oklch' as color;
+@use './components-properties';
+
+@mixin style() {
+  --color-accent-0: #{color.$white};
+  --color-accent-50: #{color.$neutral_50};
+  --color-accent-100: #{color.$neutral_100};
+  --color-accent-200: #{color.$neutral_200};
+  --color-accent-300: #{color.$neutral_300};
+  --color-accent-400: #{color.$neutral_400};
+  --color-accent-500: #{color.$neutral_500};
+  --color-accent-600: #{color.$neutral_600};
+  --color-accent-700: #{color.$neutral_700};
+  --color-accent-800: #{color.$neutral_800};
+  --color-accent-900: #{color.$neutral_900};
+  --color-accent-950: #{color.$neutral_950};
+  --color-accent-1000: #{color.$black};
+
+  --outbook-form-group-radio--item-background-color: light-dark(
+      var(#{color.$zinc_200}),
+      var(#{color.$zinc_600}),
+      var(--color-accent-600)
+  );
+  @include components-properties.mixin();
+
+  .accent-indigo {
+    --color-accent-50: #{color.$indigo_50};
+    --color-accent-100: #{color.$indigo_100};
+    --color-accent-200: #{color.$indigo_200};
+    --color-accent-300: #{color.$indigo_300};
+    --color-accent-400: #{color.$indigo_400};
+    --color-accent-500: #{color.$indigo_500};
+    --color-accent-600: #{color.$indigo_600};
+    --color-accent-700: #{color.$indigo_700};
+    --color-accent-800: #{color.$indigo_800};
+    --color-accent-900: #{color.$indigo_900};
+    --color-accent-950: #{color.$indigo_950};
+    @include components-properties.mixin();
+  }
+  .accent-emerald {
+    --color-accent-50: #{color.$emerald_50};
+    --color-accent-100: #{color.$emerald_100};
+    --color-accent-200: #{color.$emerald_200};
+    --color-accent-300: #{color.$emerald_300};
+    --color-accent-400: #{color.$emerald_400};
+    --color-accent-500: #{color.$emerald_500};
+    --color-accent-600: #{color.$emerald_600};
+    --color-accent-700: #{color.$emerald_700};
+    --color-accent-800: #{color.$emerald_800};
+    --color-accent-900: #{color.$emerald_900};
+    --color-accent-950: #{color.$emerald_950};
+    @include components-properties.mixin();
+  }
+}

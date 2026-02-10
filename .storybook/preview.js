@@ -1,4 +1,4 @@
-import '../src/style.scss';
+import '../src/css/style.scss';
 
 /** @type { import('@storybook/web-components-vite').Preview } */
 const preview = {
