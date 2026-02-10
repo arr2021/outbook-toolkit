@@ -27,7 +27,7 @@ export function iconFont() {
         icons: './src/icons/svg',
         fonts: './src',
         scss: {
-          path: './src/scss/icons',
+          path: './src/css/icons',
           name: {
             variables: 'variables-webicon',
             mixinItem: 'icon-item',

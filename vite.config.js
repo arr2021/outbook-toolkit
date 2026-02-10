@@ -3,11 +3,12 @@ import { resolve } from 'path';
 import { scssToJs } from './vite-plugin-scss-to-lit.js';
 import { iconFont } from './vite-plugin-icon-font.js';
 import { flags } from './vite-plugin-flags.js';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
+      entry: resolve(__dirname, 'index.js'),
       formats: ['es'],
       fileName: 'index'
     },
@@ -18,9 +19,11 @@ export default defineConfig({
         'haunted',
         'uuid',
         '@outbook/colorful',
+        '@outbook/design-decisions',
+        '@outbook/webcomponents-button-default',
         'a11y-key-conjurer'
       ]
     }
   },
-  plugins: [iconFont(), scssToJs(), flags()]
+  plugins: [tailwindcss(), iconFont(), scssToJs(), flags()]
 });

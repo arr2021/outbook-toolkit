@@ -14,7 +14,10 @@ const config = {
     name: getAbsolutePath('@storybook/web-components-vite'),
     options: {}
   },
-  staticDirs: [{ from: '../src/images', to: '/assets/images' }],
+  staticDirs: [
+    { from: '../src/images', to: '/assets/images' },
+    { from: '../src/lyrics', to: '/assets/lyrics' }
+  ],
   async viteFinal(config) {
     return mergeConfig(config, {});
   }

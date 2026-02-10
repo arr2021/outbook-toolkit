@@ -1,0 +1,86 @@
+@mixin -lyrics-properties() {
+  --outbook-lyrics--color-text: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-100)
+  );
+  --outbook-lyrics--color-shadow: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-900)
+  );
+}
+
+@mixin -tabs-properties() {
+  --outbook-tabs--color-background: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-700)
+  );
+  --outbook-tabs--color-border: light-dark(
+      var(--color-accent-600),
+      var(--color-accent-200)
+  );
+  --outbook-tabs--color-text: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-100)
+  );
+}
+
+@mixin -type-title-properties() {
+  --outbook-type-title--text-primary-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-400)
+  );
+  --outbook-type-title--text-secondary-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-200)
+  );
+}
+
+@mixin -badge-file-extension-properties() {
+  --outbook-badge-file-extension--border-color: light-dark(
+      var(--color-accent-400),
+      var(--color-accent-300)
+  );
+  --outbook-badge-file-extension--text-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-0)
+  );
+}
+
+@mixin -scrollable-properties() {
+  --outbook-scrollable--indicator-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-200)
+  );
+}
+
+@mixin -form-group-radio-properties() {
+  --outbook-form-group-radio--item-background-color--checked: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-300)
+  );
+}
+
+@mixin -form-input-switch-properties() {
+  --outbook-form-input-switch--background-color--on: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-300)
+  );
+  --outbook-form-input-switch--track-border-color--on: light-dark(
+      var(--color-accent-600),
+      var(--color-accent-200)
+  );
+  --outbook-form-input-switch--indicator-color--on: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-900)
+  );
+}
+
+@mixin mixin() {
+  @include -badge-file-extension-properties();
+  @include -type-title-properties();
+  @include -form-input-switch-properties();
+  @include -form-group-radio-properties();
+  @include -scrollable-properties();
+  @include -tabs-properties();
+  @include -lyrics-properties();
+}

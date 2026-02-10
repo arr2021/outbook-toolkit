@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-input-text",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "form-input-text.js",
   "type": "module",
   "private": false,
@@ -23,6 +23,7 @@
   "dependencies": {
     "@outbook/colorful": ">=1.1.2",
     "@outbook/design-decisions": ">=1.1.4",
+    "@outbook/hooks": ">=1.0.0",
     "@outbook/icons": ">=1.1.0",
     "@outbook/webcomponents-notification-alert": ">=1.1.1",
     "@outbook/webcomponents-type-icon": ">=1.1.1",
