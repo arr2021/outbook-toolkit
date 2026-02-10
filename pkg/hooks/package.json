@@ -20,9 +20,8 @@
   },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
-  "description": "A collection of hooks.",
+  "description": "A collection of hooks for Haunted web components.",
   "peerDependencies": {
-    "lit": "^3.0.0",
     "haunted": "^5.0.0 || ^6.0.0"
   }
 }
