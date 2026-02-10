@@ -9,7 +9,7 @@ document.querySelector('#app').innerHTML = `
     <h1 class="flex items-center">
       <img src="${outbookLogo}" class="w-24" alt="" />
       <span class="text-2xl flex">Outbook<br>Web Components</span>
-    </h1>aaañ5uuuuu6
+    </h1>
     <div class="card">
       <outbook-button-default id="counter"></outbook-button-default>
     </div>
