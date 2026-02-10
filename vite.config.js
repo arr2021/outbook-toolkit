@@ -7,7 +7,7 @@ import { flags } from './vite-plugin-flags.js';
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.js'),
+      entry: resolve(__dirname, 'index.js'),
       formats: ['es'],
       fileName: 'index'
     },
