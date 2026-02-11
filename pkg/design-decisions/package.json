@@ -1,11 +1,13 @@
 {
   "name": "@outbook/design-decisions",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./breakpoints": "./_breakpoints.scss",
     "./measures": "./_measures.scss",
-    "./outline": "./_outline.scss"
+    "./outline": "./_outline.scss",
+    "./transition": "./_transition.scss"
   },
   "type": "module",
   "private": false,
