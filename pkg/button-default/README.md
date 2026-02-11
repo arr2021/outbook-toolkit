@@ -68,15 +68,17 @@ The `ButtonDefault` wrapper function has these additional properties:
 
 ### Styling
 
-This component does not use Shadow DOM, so its internal elements can be styled directly using global stylesheets.
+This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
-You need to include the component's SCSS file in your project's main stylesheet.
+### Custom Properties
 
-```scss
-@use '@outbook/webcomponents-button-default/button-default' as button-default;
+Can be used with css `light-dark` function.
 
-@include button-default.style();
-```
+| Custom Property                                      | Description            |
+|------------------------------------------------------|------------------------|
+| `--outbook-button-default--text-color`         | The text color.        |
+| `--outbook-button-default--background-color`   | The background color.  |
+| `--outbook-button-default--background-color-hover` | The background color on hover. |
 
 ## License
 
