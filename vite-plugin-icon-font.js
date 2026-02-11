@@ -25,7 +25,7 @@ export function iconFont() {
       cb: () => console.log('Created icon font'),
       routes: {
         icons: './src/icons/svg',
-        fonts: './src',
+        fonts: './public',
         scss: {
           path: './src/css/icons',
           name: {
