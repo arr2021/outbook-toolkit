@@ -8,7 +8,7 @@ function makePathSync(dir) {
 
 export function iconFont() {
   function generateIconFont() {
-    makePathSync(join('src', 'scss', 'icons'));
+    makePathSync(join('src', 'css', 'icons'));
 
     svgFontConjurer({
       createExample: false,
