@@ -1,3 +1,18 @@
+@mixin -button-default-properties() {
+  --outbook-button-default--text-color: light-dark(
+      var(--color-accent-50),
+      var(--color-accent-950)
+  );
+  --outbook-button-default--background-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-100)
+  );
+  --outbook-button-default--background-color-hover: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-300)
+  );
+}
+
 @mixin -lyrics-properties() {
   --outbook-lyrics--color-text: light-dark(
       var(--color-accent-900),
@@ -76,6 +91,7 @@
 }
 
 @mixin mixin() {
+ @include -button-default-properties();
   @include -badge-file-extension-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();

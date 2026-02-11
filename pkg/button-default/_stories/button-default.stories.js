@@ -3,7 +3,7 @@ import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../src/stories/js/icon-list.js';
 
 export default {
-  title: 'ComponentsOpen/ButtonDefault',
+  title: 'Components/ButtonDefault',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => ButtonDefault(args),
@@ -19,7 +19,7 @@ const defaultProps = {
   text: 'Button text',
   isDisabled: false,
   icon: 'login',
-  icons: {},
+  icons: ICON_LIST,
   eventFn: ({ detail }) => {
     alert(`button interaction -> ${detail.originalEvent.type}!`);
   }
@@ -33,26 +33,6 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
-  },
-  parameters: {
-    ...defaultParams
-  }
-};
-
-export const IconFromFont = {
-  args: {
-    ...defaultProps,
-    icon: 'audiotrack'
-  },
-  parameters: {
-    ...defaultParams
-  }
-};
-export const IconFromSvg = {
-  args: {
-    ...defaultProps,
-    icon: 'water_drop',
-    icons: ICON_LIST
   },
   parameters: {
     ...defaultParams
@@ -73,6 +53,7 @@ export const OnlyIcon = {
   args: {
     ...defaultProps,
     text: null,
+    icon: 'search',
     label: 'Button label'
   },
   parameters: {
@@ -97,5 +78,15 @@ export const Dark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };

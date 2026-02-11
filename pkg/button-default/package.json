@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-button-default",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "main": "button-default.js",
   "type": "module",
   "private": false,
