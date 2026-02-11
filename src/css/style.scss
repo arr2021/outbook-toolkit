@@ -1,5 +1,7 @@
 @use '@outbook/colorful/palettes-oklch' as color;
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/transition';
+@use '@outbook/design-decisions/breakpoints';
 
 @use 'storybook/decorator';
 @use 'storybook/list' as storybook-list;
@@ -8,76 +10,103 @@
 
 $-baseline: measures.$baseline;
 
-* {
-  box-sizing: border-box;
-}
+@layer outbook {
 
-html {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: light-dark(
-      #{color.$neutral_950},
-      #{color.$white}
-  );
-  background-color: light-dark(
-      #{color.$white},
-      #{color.$neutral_800}
-  );
-
-  @include color-accent.style();
-}
-
-@media (prefers-color-scheme: light) {
-  html {
-    color-scheme: light;
+  :root {
+    color-scheme: light dark;
+    @include color-accent.style();
   }
-}
 
-@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    min-height: 100dvh;
+  }
+
+  html {
+    box-sizing: border-box;
+    color: light-dark(
+        #{color.$neutral_950},
+        #{color.$white}
+    );
+    background-color: light-dark(
+        #{color.$white},
+        #{color.$neutral_800}
+    );
+  }
+
+  body {
+    @include transition.main();
+  }
+
+  @media (prefers-color-scheme: light) {
+    html {
+      color-scheme: light;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
     html {
       color-scheme: dark;
     }
+  }
+
+  .is-light {
+    color-scheme: light;
+  }
+
+  .is-dark {
+    color-scheme: dark;
+  }
+
+  .page {
+    height: 100dvh;
+  }
+
+  .page__row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .page__row-inner {
+    width: 100%;
+    min-width: #{measures.$baseline * 56};
+    max-width: #{measures.$baseline * 120};
+  }
+
+  .ambient-toggle__icon {
+    --icon--dimensions: #{measures.$baseline * 3};
+    @media (min-width: #{breakpoints.$default-s}) {
+      --icon--dimensions: #{measures.$baseline * 4};
+    }
+  }
+
+
+  // Storybook
+  @include decorator.style();
+  @include storybook-list.style();
+  .w-40 {
+    width: #{measures.$baseline * 20};
+  }
+
+
+  // Styles main
+  .link {
+    cursor: pointer;
+    color: light-dark(
+        #{color.$blue_700},
+        #{color.$blue_200}
+    );
+  }
+
+  // style components shadow
+  outbook-form-group-radio::part(color-blue) {
+    background-color: #{color.$blue_500};
+  }
+
+  outbook-form-group-radio::part(color-purple) {
+    background-color: #{color.$purple_500};
+  }
+
+  // style components open
+  @include components-open.style();
 }
-
-.is-light {
-  color-scheme: light;
-}
-
-.is-dark {
-  color-scheme: dark;
-}
-
-
-// Storybook
-@include decorator.style();
-@include storybook-list.style();
-.w-40 {
-  width: #{measures.$baseline * 20};
-}
-
-
-// Styles main
-
-.link {
-  cursor: pointer;
-  color: light-dark(
-      #{color.$blue_700},
-      #{color.$blue_200}
-  );
-}
-
-// style components shadow
-
-outbook-form-group-radio::part(color-blue) {
-  background-color: #{color.$blue_500};
-}
-outbook-form-group-radio::part(color-purple) {
-  background-color: #{color.$purple_500};
-}
-
-// style components open
-
-@include components-open.style();

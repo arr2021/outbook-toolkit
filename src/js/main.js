@@ -1,19 +1,34 @@
 import '../css/tw.css';
 import '../css/style.scss';
-import outbookLogo from '/logo.svg';
-import { setupCounter } from './modules/counter.js';
+import { html, render } from 'lit';
+import { Header } from './views/header/index.js';
+import { Footer } from './views/footer/index.js';
 import '@outbook/webcomponents-button-default';
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <h1 class="flex items-center">
-      <img src="${outbookLogo}" class="w-24" alt="" />
-      <span class="text-2xl flex">Outbook<br>Web Components</span>
-    </h1>
-    <div class="card">
-      <outbook-button-default id="counter"></outbook-button-default>
+function mainTemplate() {
+  let counter = 0;
+  const setCounter = (count, element) => {
+    counter = count;
+    element.setAttribute('text', `Counter ${counter}`);
+  };
+  const addToCounter = ev => {
+    setCounter(counter + 1, ev.currentTarget);
+  };
+  return html`
+    <div class="page__row">${Header()}</div>
+    <div class="page__row grow pr-2">
+      <div class="page__row-inner px-6">
+        <outbook-button-default
+          id="counter"
+          text="Counter ${counter}"
+          @button-interaction="${addToCounter}"
+        ></outbook-button-default>
+      </div>
     </div>
-  </div>
-`;
+    <div class="page__row">
+      ${Footer()}
+    </div>
+  `;
+}
 
-setupCounter(document.querySelector('#counter'));
+render(mainTemplate(), document.getElementById('app'));
