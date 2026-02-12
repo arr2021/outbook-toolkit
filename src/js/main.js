@@ -3,32 +3,52 @@ import '../css/style.scss';
 import { html, render } from 'lit';
 import { Header } from './views/header/index.js';
 import { Footer } from './views/footer/index.js';
-import '@outbook/webcomponents-button-default';
+import { MythicalRouter } from 'mythical-router';
+import { ViewDashboard } from './views/dashboard/index.js';
+import { ViewComponentPlayer } from './views/components/player/index.js';
+
+const router = new MythicalRouter({ historyMode: true });
+
+document.addEventListener('goToRoute', ev => {
+  router.goTo(ev.detail.url);
+});
+
+let currentView = html`Loading...`;
 
 function mainTemplate() {
-  let counter = 0;
-  const setCounter = (count, element) => {
-    counter = count;
-    element.setAttribute('text', `Counter ${counter}`);
-  };
-  const addToCounter = ev => {
-    setCounter(counter + 1, ev.currentTarget);
-  };
   return html`
     <div class="page__row">${Header()}</div>
     <div class="page__row grow pr-2">
-      <div class="page__row-inner px-6">
-        <outbook-button-default
-          id="counter"
-          text="Counter ${counter}"
-          @button-interaction="${addToCounter}"
-        ></outbook-button-default>
-      </div>
+      <div class="page__row-inner px-6" id="view">${currentView}</div>
     </div>
-    <div class="page__row">
-      ${Footer()}
-    </div>
+    <div class="page__row">${Footer()}</div>
   `;
 }
 
-render(mainTemplate(), document.getElementById('app'));
+const appContainer = document.getElementById('app');
+if (appContainer) {
+  appContainer.replaceChildren();
+}
+
+function updateView(templateResult) {
+  currentView = templateResult;
+  render(mainTemplate(), appContainer);
+}
+
+router
+  .get(`/`, (req, router) => {
+    updateView(ViewDashboard());
+  })
+  .setName('dashboard');
+
+router
+  .get(`/components/player`, (req, router) => {
+    updateView(ViewComponentPlayer());
+  })
+  .setName('component');
+
+router.notFoundHandler(() => {
+  console.log('page not found');
+});
+
+router.init();

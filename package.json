@@ -50,6 +50,10 @@
   ],
   "dependencies": {
     "a11y-key-conjurer": "1.1.2",
+    "haunted": "^6.1.0",
+    "lit": "^3.3.2",
+    "mythical-router": "1.0.1",
+    "sass": "^1.97.3",
     "uuid": "13.0.0"
   },
   "devDependencies": {
@@ -65,9 +69,6 @@
     "eslint-plugin-storybook": "10.1.11",
     "glob": "13.0.2",
     "globals": "17.3.0",
-    "haunted": "^6.1.0",
-    "lit": "^3.3.2",
-    "sass": "^1.97.3",
     "storybook": "10.1.11",
     "svg-font-conjurer": "1.4.0",
     "svgo": "^4.0.0",
