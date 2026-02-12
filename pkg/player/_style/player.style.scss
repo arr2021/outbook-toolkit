@@ -47,6 +47,11 @@ $-baseline: measures.$baseline;
         #{colors.$white}
     );
 
+    --outbook-scrollable--indicator-color: light-dark(
+        var(--_accent-900),
+        var(--_accent-200)
+    );
+
     --_text-color: light-dark(#{colors.$neutral_900}, #{colors.$white});
     --_background-color: light-dark(#{colors.$neutral_50}, #{colors.$neutral_900});
     --_separator-color: light-dark(#{colors.$neutral_200}, #{colors.$neutral_600});
