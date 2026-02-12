@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "آهنگ بعدی",
+    "pause": "مکث",
+    "play": "پخش",
+    "previousTrack": "آهنگ قبلی",
+    "stop": "توقف"
+  },
+  "trackInfo": {
+    "noPlaying": "آهنگی در حال پخش نیست"
+  }
+}

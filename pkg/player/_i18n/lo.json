@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "ເພງຕໍ່ໄປ",
+    "pause": "ຢຸດຊົ່ວຄາວ",
+    "play": "ຫຼິ້ນ",
+    "previousTrack": "ເພງກ່ອນໜ້າ",
+    "stop": "ຢຸດ"
+  },
+  "trackInfo": {
+    "noPlaying": "ບໍ່ມີເພງກຳລັງຫຼິ້ນ"
+  }
+}

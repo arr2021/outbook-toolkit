@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Neste spor",
+    "pause": "Pause",
+    "play": "Spill av",
+    "previousTrack": "Forrige spor",
+    "stop": "Stopp"
+  },
+  "trackInfo": {
+    "noPlaying": "Ingen spor spilles av"
+  }
+}

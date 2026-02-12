@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Ingoma elandelayo",
+    "pause": "Yimisa okwesikhashana",
+    "play": "Dlala",
+    "previousTrack": "Ingoma edlule",
+    "stop": "Ima"
+  },
+  "trackInfo": {
+    "noPlaying": "Ayikho ingoma edlalayo"
+  }
+}

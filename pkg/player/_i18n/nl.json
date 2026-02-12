@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Volgend nummer",
+    "pause": "Pauzeren",
+    "play": "Afspelen",
+    "previousTrack": "Vorig nummer",
+    "stop": "Stoppen"
+  },
+  "trackInfo": {
+    "noPlaying": "Geen spelend nummer"
+  }
+}

@@ -42,6 +42,7 @@
     "pkg/lyrics",
     "pkg/modal-dialog",
     "pkg/notification-alert",
+    "pkg/player",
     "pkg/scrollable",
     "pkg/tabs",
     "pkg/type-icon",

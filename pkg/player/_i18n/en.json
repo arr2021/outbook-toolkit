@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Next track",
+    "pause": "Pause",
+    "play": "Play",
+    "previousTrack": "Previous track",
+    "stop": "Stop"
+  },
+  "trackInfo": {
+    "noPlaying": "No playing track"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Piste suivante",
+    "pause": "Pause",
+    "play": "Lecture",
+    "previousTrack": "Piste précédente",
+    "stop": "Arrêter"
+  },
+  "trackInfo": {
+    "noPlaying": "Aucune piste en cours de lecture"
+  }
+}

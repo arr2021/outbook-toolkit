@@ -1,3 +1,17 @@
+@mixin -player-properties {
+  --outbook-player--color-accent-50: var(--color-accent-50);
+  --outbook-player--color-accent-100: var(--color-accent-100);
+  --outbook-player--color-accent-200: var(--color-accent-200);
+  --outbook-player--color-accent-300: var(--color-accent-300);
+  --outbook-player--color-accent-400: var(--color-accent-400);
+  --outbook-player--color-accent-500: var(--color-accent-500);
+  --outbook-player--color-accent-600: var(--color-accent-600);
+  --outbook-player--color-accent-700: var(--color-accent-700);
+  --outbook-player--color-accent-800: var(--color-accent-800);
+  --outbook-player--color-accent-900: var(--color-accent-900);
+  --outbook-player--color-accent-950: var(--color-accent-950);
+}
+
 @mixin -button-default-properties() {
   --outbook-button-default--text-color: light-dark(
       var(--color-accent-50),
@@ -91,7 +105,8 @@
 }
 
 @mixin mixin() {
- @include -button-default-properties();
+  @include -player-properties();
+  @include -button-default-properties();
   @include -badge-file-extension-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();

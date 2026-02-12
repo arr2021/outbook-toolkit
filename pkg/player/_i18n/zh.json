@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "下一曲",
+    "pause": "暂停",
+    "play": "播放",
+    "previousTrack": "上一曲",
+    "stop": "停止"
+  },
+  "trackInfo": {
+    "noPlaying": "没有正在播放的曲目"
+  }
+}

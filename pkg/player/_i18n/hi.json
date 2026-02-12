@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "अगला ट्रैक",
+    "pause": "रोकें",
+    "play": "चलाएं",
+    "previousTrack": "पिछला ट्रैक",
+    "stop": "बंद करें"
+  },
+  "trackInfo": {
+    "noPlaying": "कोई ट्रैक नहीं चल रहा है"
+  }
+}

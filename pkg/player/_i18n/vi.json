@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Bài hát tiếp theo",
+    "pause": "Tạm dừng",
+    "play": "Phát",
+    "previousTrack": "Bài hát trước",
+    "stop": "Dừng"
+  },
+  "trackInfo": {
+    "noPlaying": "Không có bài hát nào đang phát"
+  }
+}

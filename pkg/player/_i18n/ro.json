@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Următoarea piesă",
+    "pause": "Pauză",
+    "play": "Redare",
+    "previousTrack": "Piesa anterioară",
+    "stop": "Oprește"
+  },
+  "trackInfo": {
+    "noPlaying": "Nicio piesă în redare"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Ďalšia skladba",
+    "pause": "Pozastaviť",
+    "play": "Prehrať",
+    "previousTrack": "Predchádzajúca skladba",
+    "stop": "Zastaviť"
+  },
+  "trackInfo": {
+    "noPlaying": "Neprehráva sa žiadna skladba"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Wimbo unaofuata",
+    "pause": "Sitisha",
+    "play": "Cheza",
+    "previousTrack": "Wimbo uliopita",
+    "stop": "Acha"
+  },
+  "trackInfo": {
+    "noPlaying": "Hakuna wimbo unaocheza"
+  }
+}
