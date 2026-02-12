@@ -1,7 +1,7 @@
 import { Player } from '../player.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 import { availableLanguages } from '../../../config/available_translations.js';
-import { defaultPlaylist } from './_lib/playlists.js';
+import {defaultPlaylist, longPlaylist} from './_lib/playlists.js';
 
 export default {
   title: 'Components/Player',
@@ -43,9 +43,22 @@ export const Dark = {
     ...defaultParams,
     isDark: true
   }
-};export const Accent = {
+};
+
+export const LongPlaylist = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    playlist: longPlaylist
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps,
+    playlist: longPlaylist
   },
   parameters: {
     ...defaultParams,
