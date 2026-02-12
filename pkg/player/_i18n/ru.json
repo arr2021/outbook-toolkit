@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Следующий трек",
+    "pause": "Пауза",
+    "play": "Играть",
+    "previousTrack": "Предыдущий трек",
+    "stop": "Стоп"
+  },
+  "trackInfo": {
+    "noPlaying": "Нет воспроизводимого трека"
+  }
+}

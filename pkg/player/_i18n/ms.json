@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Lagu seterusnya",
+    "pause": "Jeda",
+    "play": "Main",
+    "previousTrack": "Lagu sebelumnya",
+    "stop": "Berhenti"
+  },
+  "trackInfo": {
+    "noPlaying": "Tiada lagu dimainkan"
+  }
+}

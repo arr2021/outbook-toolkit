@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "المسار التالي",
+    "pause": "إيقاف مؤقت",
+    "play": "تشغيل",
+    "previousTrack": "المسار السابق",
+    "stop": "إيقاف"
+  },
+  "trackInfo": {
+    "noPlaying": "لا يوجد مسار قيد التشغيل"
+  }
+}

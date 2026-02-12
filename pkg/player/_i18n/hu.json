@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Következő szám",
+    "pause": "Szünet",
+    "play": "Lejátszás",
+    "previousTrack": "Előző szám",
+    "stop": "Leállítás"
+  },
+  "trackInfo": {
+    "noPlaying": "Nincs lejátszott szám"
+  }
+}

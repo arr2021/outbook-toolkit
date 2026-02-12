@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "បទបន្ទាប់",
+    "pause": "ផ្អាក",
+    "play": "លេង",
+    "previousTrack": "បទមុន",
+    "stop": "បញ្ឈប់"
+  },
+  "trackInfo": {
+    "noPlaying": "មិនមានបទចាក់"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "পরবর্তী ট্র্যাক",
+    "pause": "বিরতি",
+    "play": "চালান",
+    "previousTrack": "পূর্ববর্তী ট্র্যাক",
+    "stop": "বন্ধ করুন"
+  },
+  "trackInfo": {
+    "noPlaying": "কোনো ট্র্যাক বাজছে না"
+  }
+}

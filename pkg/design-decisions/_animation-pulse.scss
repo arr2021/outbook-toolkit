@@ -1,0 +1,16 @@
+@mixin background() {
+  @keyframes colorPulse {
+    from { background-color: var(--pulse-bg-start); }
+    to { background-color: var(--pulse-bg-end); }
+  }
+  background-color: var(--pulse-bg-start);
+  animation: colorPulse 3.2s ease infinite alternate-reverse;
+  opacity: 0.3;
+}
+
+// Example Usage:
+.skeleton-loader {
+  --pulse-bg-start: blue;
+  --pulse-bg-end: red;
+  @include background();
+}

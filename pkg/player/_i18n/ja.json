@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "次のトラック",
+    "pause": "一時停止",
+    "play": "再生",
+    "previousTrack": "前のトラック",
+    "stop": "停止"
+  },
+  "trackInfo": {
+    "noPlaying": "再生中のトラックはありません"
+  }
+}

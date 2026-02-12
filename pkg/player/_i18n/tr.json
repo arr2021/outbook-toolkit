@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Sonraki parça",
+    "pause": "Duraklat",
+    "play": "Oynat",
+    "previousTrack": "Önceki parça",
+    "stop": "Durdur"
+  },
+  "trackInfo": {
+    "noPlaying": "Çalan parça yok"
+  }
+}

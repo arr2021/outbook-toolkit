@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Volgende snit",
+    "pause": "Onderbreek",
+    "play": "Speel",
+    "previousTrack": "Vorige snit",
+    "stop": "Stop"
+  },
+  "trackInfo": {
+    "noPlaying": "Geen snit speel tans nie"
+  }
+}

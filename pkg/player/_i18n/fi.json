@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Seuraava kappale",
+    "pause": "Tauko",
+    "play": "Toista",
+    "previousTrack": "Edellinen kappale",
+    "stop": "Pysäytä"
+  },
+  "trackInfo": {
+    "noPlaying": "Ei toistettavaa kappaletta"
+  }
+}

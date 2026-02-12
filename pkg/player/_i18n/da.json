@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Næste nummer",
+    "pause": "Pause",
+    "play": "Afspil",
+    "previousTrack": "Forrige nummer",
+    "stop": "Stop"
+  },
+  "trackInfo": {
+    "noPlaying": "Intet nummer afspilles"
+  }
+}

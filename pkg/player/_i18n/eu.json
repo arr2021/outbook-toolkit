@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Hurrengo pista",
+    "pause": "Pausa",
+    "play": "Erreproduzitu",
+    "previousTrack": "Aurreko pista",
+    "stop": "Gelditu"
+  },
+  "trackInfo": {
+    "noPlaying": "Ez dago pistarik erreproduzitzen"
+  }
+}

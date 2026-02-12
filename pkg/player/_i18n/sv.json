@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Nästa spår",
+    "pause": "Pausa",
+    "play": "Spela",
+    "previousTrack": "Föregående spår",
+    "stop": "Stoppa"
+  },
+  "trackInfo": {
+    "noPlaying": "Inget spår spelas"
+  }
+}

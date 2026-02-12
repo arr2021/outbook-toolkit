@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Susunod na track",
+    "pause": "I-pause",
+    "play": "I-play",
+    "previousTrack": "Nakaraang track",
+    "stop": "Ihinto"
+  },
+  "trackInfo": {
+    "noPlaying": "Walang tumutugtog na track"
+  }
+}

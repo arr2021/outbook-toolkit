@@ -16,6 +16,9 @@
   --color-accent-950: #{color.$neutral_950};
   --color-accent-1000: #{color.$black};
 
+  --outbook-player--color-accent-0: var(--color-accent-0);
+  --outbook-player--color-accent-1000: var(--color-accent-1000);
+
   --outbook-form-group-radio--item-background-color: light-dark(
       var(#{color.$zinc_200}),
       var(#{color.$zinc_600}),

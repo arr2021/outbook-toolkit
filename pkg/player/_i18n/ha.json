@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Waƙa ta gaba",
+    "pause": "Dakata",
+    "play": "Kunna",
+    "previousTrack": "Waƙa ta baya",
+    "stop": "Tsaya"
+  },
+  "trackInfo": {
+    "noPlaying": "Babu waƙa mai kunnawa"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "controls": {
+    "nextTrack": "Следваща песен",
+    "pause": "Пауза",
+    "play": "Пусни",
+    "previousTrack": "Предишна песен",
+    "stop": "Спри"
+  },
+  "trackInfo": {
+    "noPlaying": "Няма пусната песен"
+  }
+}
