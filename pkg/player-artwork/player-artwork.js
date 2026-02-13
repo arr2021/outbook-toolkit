@@ -1,12 +1,10 @@
-import { html } from 'lit';
+import { LitElement, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { component } from 'haunted';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { music_note } from '@outbook/icons';
+import styleComponent from './_style/player-artwork.style.js';
 
-function ComponentCoverFallback(element) {
-  const { icon = music_note } = element;
-
+function renderCoverFallback({ icon = music_note }) {
   return html`
     <div class="player-artwork player-artwork--fallback">
       ${TypeIcon({
@@ -18,27 +16,40 @@ function ComponentCoverFallback(element) {
   `;
 }
 
-function ComponentPlayerArtwork(element) {
-  const { src1x, src2x, icon } = element;
+class ComponentPlayerArtwork extends LitElement {
+  static properties = {
+    src1x: { type: String },
+    src2x: { type: String },
+    icon: { type: Object }
+  };
 
-  return src1x
-    ? html`
+  constructor() {
+    super();
+    this.icon = music_note;
+  }
+
+  static styles = styleComponent;
+
+  render() {
+    if (this.src1x) {
+      const srcSet = this.src2x
+        ? `${this.src1x} 1x, ${this.src2x} 2x`
+        : `${this.src1x} 1x`;
+
+      return html`
         <picture class="player-artwork player-artwork--image">
-          <source media="(min-width: 0px)" srcset="${src1x} 1x, ${src2x} 2x" />
-          <img src="${src1x}" alt="" aria-hidden="true" loading="lazy" />
+          <source media="(min-width: 0px)" srcset="${srcSet}" />
+          <img src="${this.src1x}" alt="" aria-hidden="true" loading="lazy" />
         </picture>
-      `
-    : ComponentCoverFallback({ icon });
+      `;
+    }
+
+    return renderCoverFallback({ icon: this.icon });
+  }
 }
 
 if (!customElements.get('outbook-player-artwork')) {
-  customElements.define(
-    'outbook-player-artwork',
-    component(ComponentPlayerArtwork, {
-      observedAttributes: ['src1x', 'src2x', 'icon'],
-      useShadowDOM: true
-    })
-  );
+  customElements.define('outbook-player-artwork', ComponentPlayerArtwork);
 }
 
 export function PlayerArtwork(props) {
@@ -47,8 +58,8 @@ export function PlayerArtwork(props) {
   return html`
     <outbook-player-artwork
       class="${ifDefined(extraClasses)}"
-      src1x="${src1x}"
-      src2x="${src2x}"
+      src1x="${ifDefined(src1x)}"
+      src2x="${ifDefined(src2x)}"
       .icon="${icon}"
     ></outbook-player-artwork>
   `;
