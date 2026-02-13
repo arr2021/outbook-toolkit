@@ -2,20 +2,21 @@ import { PlayerArtwork } from '../player-artwork.js';
 import { defaultDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'Components/Player',
+  title: 'Components/PlayerArtwork',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => Player(args),
+  render: args => PlayerArtwork(args),
   argTypes: {
-    lang: {
-      options: Object.keys(availableLanguages),
-      control: { type: 'select', labels: availableLanguages }
-    },
-    playlist: Array
+    src1x: String,
+    src2x: String,
+    icon: Object
   }
 };
 
-const defaultProps = {};
+const defaultProps = {
+  src1x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+  src2x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+};
 
 const defaultParams = {
   isDark: false,
@@ -31,9 +32,22 @@ export const Default = {
   }
 };
 
-export const Dark = {
+export const Fallback = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    src1x: null,
+    src2x: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const FallbackDark = {
+  args: {
+    ...defaultProps,
+    src1x: null,
+    src2x: null
   },
   parameters: {
     ...defaultParams,
