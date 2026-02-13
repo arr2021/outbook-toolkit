@@ -1,10 +1,10 @@
 import { PlayerArtwork } from '../player-artwork.js';
-import { defaultDecorator } from '../../../src/stories/js/decorators.js';
+import { artworkDecorator as mainDecorator } from '../../../src/stories/js/decorators.js';
 
 export default {
   title: 'Components/PlayerArtwork',
   tags: ['autodocs'],
-  decorators: [defaultDecorator],
+  decorators: [mainDecorator],
   render: args => PlayerArtwork(args),
   argTypes: {
     src1x: String,
