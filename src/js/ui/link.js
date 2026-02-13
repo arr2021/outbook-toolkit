@@ -16,14 +16,14 @@ function navigate({ url, cb = () => true }) {
   };
 }
 
-export function Link({ text, url, cb: _cb = () => true }) {
+export function Link({ text, url, cb: _cb = () => true, extraClasses = '' }) {
   const callback = function () {
     _cb();
   };
   const navigateFn = navigate({ url, cb: callback });
   return html`
     <span
-      class="link"
+      class="link ${extraClasses}"
       tabindex="0"
       role="link"
       @click="${navigateFn}"

@@ -15,9 +15,9 @@ document.addEventListener('goToRoute', ev => {
 
 let currentView = html`Loading...`;
 
-function mainTemplate() {
+function mainTemplate({ isDashboard }) {
   return html`
-    <div class="page__row">${Header()}</div>
+    <div class="page__row">${Header({ isDashboard })}</div>
     <div class="page__row grow pr-2">
       <div class="page__row-inner px-6" id="view">${currentView}</div>
     </div>
@@ -30,20 +30,20 @@ if (appContainer) {
   appContainer.replaceChildren();
 }
 
-function updateView(templateResult) {
+function updateView(templateResult, { isDashboard = false }) {
   currentView = templateResult;
-  render(mainTemplate(), appContainer);
+  render(mainTemplate({ isDashboard }), appContainer);
 }
 
 router
   .get(`/`, (req, router) => {
-    updateView(ViewDashboard());
+    updateView(ViewDashboard(), { isDashboard: true });
   })
   .setName('dashboard');
 
 router
   .get(`/components/player`, (req, router) => {
-    updateView(ViewComponentPlayer());
+    updateView(ViewComponentPlayer(), {});
   })
   .setName('component');
 

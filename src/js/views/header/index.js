@@ -1,13 +1,14 @@
 import { virtual } from 'haunted';
 import { html } from 'lit';
 import imgLogo from '/logo.svg';
+import { Link } from '../../ui/link.js';
 //import {AmbientToggle} from "../manage-ambient/index.js";
 
 function AmbientToggle() {
   return html``;
 }
 
-export const Header = virtual(() => {
+export const Header = virtual(({ isDashboard }) => {
   return html`
     <div
       class="page__row-inner flex flex-col s:flex-row items-center pb-2 px-6"
@@ -16,7 +17,13 @@ export const Header = virtual(() => {
         <img src="${imgLogo}" alt="" class="w-12 s:w-16">
         <div class="flex flex-col ml-4">
           <h1 class="flex">
-            <span class="text-lg s:text-2xl font-bold">Outbook</span>
+            ${isDashboard
+              ? html`<span class="text-lg s:text-2xl font-bold">Outbook</span>`
+              : Link({
+                  text: 'Outbook',
+                  extraClasses: 'text-lg s:text-2xl font-bold',
+                  url: '/'
+                })}
           </h1>
           <p class="text-sm s:text-lg">Components</p>
         </div>
