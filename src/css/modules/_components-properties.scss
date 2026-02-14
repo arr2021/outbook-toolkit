@@ -10,6 +10,21 @@
   --outbook-player--color-accent-800: var(--color-accent-800);
   --outbook-player--color-accent-900: var(--color-accent-900);
   --outbook-player--color-accent-950: var(--color-accent-950);
+
+  --outbook-player-artwork--background-color: light-dark(
+      var(--color-accent-200),
+      var(--color-accent-700)
+  );
+  --outbook-player-artwork--text-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-50)
+  );--outbook-player-artwork--crystal-background: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-900)
+  );--outbook-player-artwork--crystal-border: light-dark(
+      var(--color-accent-200),
+      var(--color-accent-600)
+  );
 }
 
 @mixin -button-default-properties() {
