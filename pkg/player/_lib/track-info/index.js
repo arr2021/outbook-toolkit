@@ -1,9 +1,8 @@
 import { virtual } from 'haunted';
 import { html } from 'lit';
-import { CoverFallback } from '../cover-fallback/index.js';
 import { TrackText } from '../track-text/index.js';
-import { getCover } from '../../_lib/get-cover.js';
-import {PlayerArtwork} from "@outbook/webcomponents-player-artwork";
+import { getCover } from '../get-cover.js';
+import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 
 export const TrackInfo = virtual(
   ({ track = {}, indexSelected, literals = {} }) => {
