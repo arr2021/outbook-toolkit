@@ -38,8 +38,13 @@ class ComponentPlayerArtwork extends LitElement {
 
       return html`
         <picture class="player-artwork player-artwork--image">
-          <source media="(min-width: 0px)" srcset="${srcSet}" />
-          <img src="${this.src1x}" alt="" aria-hidden="true" loading="lazy" />
+          <img
+            srcset="${srcSet}"
+            src="${this.src1x}"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
         </picture>
       `;
     }
