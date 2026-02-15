@@ -20,7 +20,7 @@ export const artworkDecorator = (Story, { parameters }) => {
       : 'is-light'} accent-${accent}"
   >
     <div class="storybook-decorator__inner">
-      <div class="w-sm">${Story()}</div>
+      <div class="w-48">${Story()}</div>
       <div class="m-8">Pixel ratio: ${pixelDensity}x</div>
     </div>
   </div>`;
