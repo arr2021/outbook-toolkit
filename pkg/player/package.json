@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "main": "player.js",
   "type": "module",
   "private": false,
@@ -34,6 +34,7 @@
     "@outbook/webcomponents-scrollable": ">=1.0.0",
     "@outbook/webcomponents-type-icon": ">=1.1.2",
     "@outbook/webcomponents-badge-file-extension": ">=1.2.0",
+    "@outbook/webcomponents-player-artwork": ">=1.0.0",
     "@outbook/icons": ">=1.3.0"
   },
   "devDependencies": {

@@ -85,24 +85,15 @@
     }
   }
 
-  .myth-playlist__item-group {
-    display: flex;
-    align-items: center;
-  }
-
   .myth-playlist__item-image {
     width: var(--_playlist-item-image-size);
     height: var(--_playlist-item-image-size);
-    position: relative;
-    overflow: hidden;
     flex-shrink: 0;
-    img {
-      height: 100%;
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-    }
+  }
+
+  .myth-playlist__item-group {
+    display: flex;
+    align-items: center;
   }
 
   .myth-playlist__item-playing-icon {

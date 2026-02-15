@@ -3,7 +3,6 @@
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use './_lib/variables';
 @use './_modules/controls';
-@use './_modules/cover-fallback';
 @use './_modules/playlist';
 @use './_modules/timeline';
 @use './_modules/track-info';
@@ -170,7 +169,6 @@ $-baseline: measures.$baseline;
     position: relative;
   }
 
-  @include cover-fallback.style();
   @include controls.style();
   @include playlist.style();
   @include timeline.style();
