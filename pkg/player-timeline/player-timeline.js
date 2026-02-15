@@ -1,15 +1,36 @@
-import { html, nothing } from 'lit';
+import { adoptStyles, html, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { component, useState, useMemo } from 'haunted';
-import {
-  handleTimeline,
-  handleTimelinePosition,
-  handleTimelinePositionTouch
-} from './_lib/handle-timeline.js';
+import { component, useState, useMemo, useEffect } from 'haunted';
 import { readable as formatTime } from 'mystic-format-time';
 import { a11yTime } from './_lib/a11y-time.js';
-import { getI18n } from './_i18n/i18n.js';
+import { loadLiterals } from './_i18n/i18n.js';
+import _literals from './_i18n/en.json' with { type: 'json' };
+import { useLangObserver } from '@outbook/hooks';
+import styleComponent from './_style/player-timeline.style.js';
+import {
+  isEventClick,
+  isKeyArrowLeft,
+  isKeyArrowRight
+} from 'a11y-key-conjurer';
+
+const SKIP_TIME = 10;
+
+function handleTimelinePositionBase({ ev, isTouchEvent }) {
+  const clientX = isTouchEvent ? ev.changedTouches[0].clientX : ev.clientX;
+  const target = ev.currentTarget;
+  const rect = target.getBoundingClientRect();
+  const x = clientX - rect.left;
+  return (100 * x) / target.offsetWidth;
+}
+
+function handleTimelinePosition(ev) {
+  return handleTimelinePositionBase({ ev, isTouchEvent: false });
+}
+
+function handleTimelinePositionTouch(ev) {
+  return handleTimelinePositionBase({ ev, isTouchEvent: true });
+}
 
 function isTouch() {
   return 'ontouchstart' in window;
@@ -26,19 +47,50 @@ function getChapter({ targetTime, chapters }) {
 function ComponentPlayerTimeline(element) {
   const { props, duration: totalTime } = element;
   const { currentTime, currentItem } = props;
+
+  const currentLang = useLangObserver(element);
+  const [literals, setLiterals] = useState(_literals);
   const [timePosition, setTimePosition] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
-  const literals = useMemo(() => getI18n(), []);
   const chapters = currentItem?.metadata?.chapters || [];
+
   const progress = useMemo(() => {
     return (100 / totalTime) * currentTime;
   }, [totalTime, currentTime]);
+
   const progressVisible = useMemo(() => {
     return (
       (100 / totalTime) *
       (timePosition?.number ? timePosition.number : currentTime)
     );
   }, [totalTime, currentTime, timePosition]);
+
+  function dispatchReposition(newTime) {
+    // Ensure to not dispatch times outside bounds of media
+    const safeTime = Math.max(0, Math.min(newTime, totalTime));
+
+    element.dispatchEvent(
+      new CustomEvent('reposition', {
+        bubbles: true,
+        composed: true,
+        detail: { currentTime: safeTime }
+      })
+    );
+  }
+
+  function handleTimeline(ev) {
+    if (isEventClick(ev)) {
+      const percent = handleTimelinePosition(ev);
+      const targetTime = (totalTime / 100) * percent;
+      dispatchReposition(targetTime);
+    } else if (isKeyArrowLeft(ev)) {
+      ev.preventDefault();
+      dispatchReposition(currentTime - SKIP_TIME);
+    } else if (isKeyArrowRight(ev)) {
+      ev.preventDefault();
+      dispatchReposition(currentTime + SKIP_TIME);
+    }
+  }
 
   function handleTimelineIn(ev) {
     const target = ev.currentTarget;
@@ -96,25 +148,41 @@ function ComponentPlayerTimeline(element) {
 
   function handleThumbTouchEnd(ev) {
     const percent = handleTimelinePositionTouch(ev);
-    element.dispatchEvent(
-      new CustomEvent('reposition', {
-        bubbles: true,
-        composed: true,
-        detail: { currentTime: (totalTime / 100) * percent }
-      })
-    );
+    const targetTime = (totalTime / 100) * percent;
+    dispatchReposition(targetTime);
+
     handleTimelineOut();
     handleThumbMouseUp();
   }
 
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    loadLiterals(currentLang).then(data => {
+      if (isMounted) {
+        setLiterals(data);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [currentLang]);
+
   return html`
-    <div class="timeline">
-      <div class="timeline__track">
-        <div class="timeline__track-fake">
+    <div class="player-timeline">
+      <div class="player-timeline__track">
+        <div class="player-timeline__track-fake">
           ${chapters.map(chapter => {
             const limitClasses = {
-              'timeline__chapter-limit': true,
-              'timeline__chapter-limit--played':
+              'player-timeline__chapter-limit': true,
+              'player-timeline__chapter-limit--played':
                 (timePosition?.number || currentTime) > chapter.start / 1000
             };
             const position = (100 / totalTime) * (chapter.start / 1000);
@@ -126,14 +194,14 @@ function ComponentPlayerTimeline(element) {
             `;
           })}
           <div
-            class="timeline__completed"
+            class="player-timeline__completed"
             style="width:${isDragging ? progressVisible : progress}%;"
           >
-            <div class="timeline__thumb"></div>
+            <div class="player-timeline__thumb"></div>
           </div>
         </div>
         <div
-          class="timeline__track-real"
+          class="player-timeline__track-real"
           @click="${handleTimeline}"
           @keydown="${handleTimeline}"
           @mousemove="${handleThumbMouseMove}"
@@ -155,7 +223,7 @@ function ComponentPlayerTimeline(element) {
           tabindex="0"
         ></div>
       </div>
-      <div class="timeline__numbers">
+      <div class="player-timeline__numbers">
         <div>${formatTime(currentTime)}</div>
         <div>${formatTime(totalTime)}</div>
       </div>
@@ -163,18 +231,18 @@ function ComponentPlayerTimeline(element) {
         ? nothing
         : html`
             <div
-              class="timeline__tooltip"
+              class="player-timeline__tooltip"
               style="--timeline-tooltip-position: ${timePosition.left}px;"
             >
-              <div class="timeline__tooltip-inner">
+              <div class="player-timeline__tooltip-inner">
                 ${timePosition.chapter
                   ? html`
-                      <span class="timeline__tooltip-chapter-title">
+                      <span class="player-timeline__tooltip-chapter-title">
                         ${timePosition.chapter}
                       </span>
                     `
                   : nothing}
-                <span class="timeline__tooltip-time">
+                <span class="player-timeline__tooltip-time">
                   ${timePosition.visual}
                 </span>
               </div>
@@ -186,7 +254,7 @@ function ComponentPlayerTimeline(element) {
 
 if (!customElements.get('outbook-player-timeline')) {
   customElements.define(
-    'outbook-player',
+    'outbook-player-timeline',
     component(ComponentPlayerTimeline, {
       observedAttributes: ['lang', 'duration'],
       useShadowDOM: true
@@ -201,6 +269,7 @@ export function PlayerTimeline(props) {
       duration=${duration}
       lang="${lang}"
       class="${extraClasses}"
+      .props="${props}"
     ></outbook-player-timeline>
   `;
 }

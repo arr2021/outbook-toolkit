@@ -23,7 +23,8 @@
   "description": "Web component player-timeline",
   "dependencies": {
     "@outbook/webcomponents-type-icon": ">=1.1.2",
-    "@outbook/icons": ">=1.3.0"
+    "@outbook/icons": ">=1.3.0",
+    "@outbook/hooks": ">=1.0.0"
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.2",

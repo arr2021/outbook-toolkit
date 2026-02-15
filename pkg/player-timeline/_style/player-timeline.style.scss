@@ -1,5 +1,175 @@
-@mixin style() {
+@use 'sass:math';
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/breakpoints';
+@use '@outbook/design-decisions/outline';
+@use '@outbook/colorful/palettes-oklch' as colors;
 
+$-baseline: measures.$baseline;
+
+$-track-height: $-baseline * 0.5;
+$-thumb-size: $-track-height * 2.5;
+$-thumb-position: math.div($-thumb-size - $-track-height, -2);
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: block;
+    width: 100%;
+    container-name: player-timeline;
+    container-type: inline-size;
+    --_background: var(
+        --outbook-player-timeline--background,
+        light-dark(
+            var(--color-accent-200),
+            var(--color-accent-800)
+        )
+    );
+    --_background-completed: var(
+        --outbook-player-timeline--background-completed,
+        light-dark(
+            var(--color-accent-800),
+            var(--color-accent-200)
+        )
+    );
+    --_chapter-mark-color: var(
+        --outbook-player-timeline--chapter-mark-color,
+        light-dark(
+            #{colors.$neutral_950},
+            #{colors.$neutral_50}
+        )
+    );
+    --_text-size: #{$-baseline * 1.5};
+    --_numbers-spacing: #{$-baseline * 0.25};
+
+    .player-timeline__chapter-limit--played {
+      --_chapter-mark-color: var(
+          --outbook-player-timeline--chapter-played-mark-color,
+          light-dark(
+              #{colors.$neutral_50},
+              #{colors.$neutral_950}
+          )
+      );
+    }
+  }
+
+  @container player (width < #{breakpoints.$default-xs}) {
+    --_text-size: #{$-baseline * 2};
+    --_numbers-spacing: #{$-baseline};
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .player-timeline {
+    position: relative;
+  }
+
+  .player-timeline__track {
+    position: relative;
+    height: #{$-baseline * 2};
+    display: flex;
+    align-items: center;
+  }
+  .player-timeline__track-real {
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    &:focus-visible {
+      @include outline.outside();
+    }
+  }
+
+  .player-timeline__track-fake {
+    height: #{$-track-height};
+    background-color: var(--_background);
+    width: 100%;
+    position: relative;
+    border-radius: #{measures.$radius-xs};
+  }
+
+  .player-timeline__completed {
+    height: 100%;
+    position: relative;
+    background-color: var(--_background-completed);
+    border-radius: #{measures.$radius-xs} 0 0 #{measures.$radius-xs};
+  }
+
+  .player-timeline__thumb {
+    height: #{$-thumb-size};
+    width: #{$-thumb-size};
+    border-radius: 50%;
+    background-color: var(--_background-completed);
+    position: absolute;
+    top: #{$-thumb-position};
+    right: #{$-thumb-position};
+    z-index: 3;
+  }
+
+  .player-timeline__numbers {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--_numbers-spacing);
+    font-size: var(--_text-size);
+  }
+
+  .player-timeline__tooltip {
+    position: absolute;
+    top: 0;
+    transform: translate(-50%, -100%);
+    left: var(--timeline-tooltip-position);
+    padding-bottom: #{$-baseline};
+    z-index: 999;
+  }
+
+  .player-timeline__tooltip-inner {
+    background-color: #{colors.$white};
+    color: #{colors.$neutral_700};
+    padding: #{$-baseline * 0.5};
+    position: relative;
+    border-width: 1px 1px 0 1px;
+    border-color: colors.$neutral_200;
+    border-style: solid;
+    max-width: #{$-baseline * 16};
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    &:after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 4px 6.9px 4px;
+      border-color: transparent transparent #{colors.$white} transparent;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) rotate(180deg);
+    }
+  }
+
+  .player-timeline__tooltip-time {
+    font-size: #{$-baseline * 2};
+  }
+  .player-timeline__tooltip-chapter-title {
+    font-size: #{$-baseline * 1.5};
+    margin-bottom: #{$-baseline * 0.5};
+  }
+
+  .player-timeline__chapter-limit {
+    width: 1px;
+    height: #{$-track-height};
+    background-color: var(--_chapter-mark-color);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: var(--timeline--chapter-limit-position);
+    z-index: 2;
+  }
 }
 
 @include style();
