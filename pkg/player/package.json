@@ -39,7 +39,9 @@
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.5"
+    "@outbook/design-decisions": ">=1.1.5",
+    "@outbook/webcomponents-player-artwork": ">=1.0.0",
+    "@outbook/webcomponents-player-timeline": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

@@ -11,7 +11,7 @@ import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { Playlist as ComponentPlaylist } from './_lib/playlist/index.js';
 import { TrackInfo } from './_lib/track-info/index.js';
 import { Controls } from './_lib/controls/index.js';
-import { Timeline } from './_lib/timeline/index.js';
+import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import { readable as formatTime } from 'mystic-format-time';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
@@ -37,12 +37,13 @@ function ComponentPlayer(element) {
   const [indexSelected, setIndexSelected] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [totalTime, setTotalTime] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0); // Added state
   const [prominentColors, setProminentColors] = useState('');
   const [hasProminentColors, setHasProminentColors] = useState(false);
   const [coverUrl, setCoverUrl] = useState(null);
 
   useEffect(() => {
-    let isActive = true; // 1. Flag to track if component is alive
+    let isActive = true;
 
     if (coverUrl) {
       setHasProminentColors(true);
@@ -144,6 +145,7 @@ function ComponentPlayer(element) {
     }
 
     setTotalTime(0);
+    setCurrentTime(0); // Set zero on stop
     setHasProminentColors(false);
 
     if (navigator.mediaSession) {
@@ -194,6 +196,7 @@ function ComponentPlayer(element) {
         return;
       }
       mediaElement.currentTime = 0;
+      setCurrentTime(0); // Set zero initial time
 
       mediaElement
         .play()
@@ -219,20 +222,16 @@ function ComponentPlayer(element) {
 
   function handleTimeUpdate(ev) {
     const media = ev.currentTarget;
-    const currentSecs = media.currentTime;
-    const duration = media.duration || totalTime; // fallback to state totalTime
+    setCurrentTime(media.currentTime);
+  }
 
-    const bar = element.shadowRoot.getElementById(`bar-${timelineUniqueId}`);
-    const txt = element.shadowRoot.getElementById(`txt-${timelineUniqueId}`);
-
-    if (bar && duration > 0) {
-      const percent = (currentSecs / duration) * 100;
-      bar.style.width = `${percent}%`;
+  function handleReposition(ev) {
+    const newTime = ev.detail.currentTime;
+    const media = getMediaElement();
+    if (media) {
+      media.currentTime = newTime;
     }
-
-    if (txt) {
-      txt.textContent = formatTime(currentSecs);
-    }
+    setCurrentTime(newTime);
   }
 
   const mainClasses = classMap({
@@ -271,12 +270,13 @@ function ComponentPlayer(element) {
                 })}
               </div>
             </div>
-            <div class="mythical-player__timeline">
-              ${Timeline({
-                totalTime,
-                currentTime: 0,
-                getMediaElement,
-                id: timelineUniqueId
+            <div
+              class="mythical-player__timeline"
+              @reposition="${handleReposition}"
+            >
+              ${PlayerTimeline({
+                duration: totalTime,
+                currentTime
               })}
             </div>
             <div class="mythical-player__controls">

@@ -44,6 +44,7 @@
     "pkg/notification-alert",
     "pkg/player",
     "pkg/player-artwork",
+    "pkg/player-timeline",
     "pkg/scrollable",
     "pkg/tabs",
     "pkg/type-icon",

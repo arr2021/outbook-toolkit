@@ -56,7 +56,11 @@ $-tooltip-border-color: colors.$neutral_950;
     }
   }
 
-  @container player (width < #{breakpoints.$default-xs}) {
+  @container player (width >= #{breakpoints.$default-s}) {
+    --_text-size: #{$-baseline * 1.75};
+    --_numbers-spacing: #{$-baseline * 0.5};
+  }
+  @container player (width >= #{breakpoints.$default-m}) {
     --_text-size: #{$-baseline * 2};
     --_numbers-spacing: #{$-baseline};
   }

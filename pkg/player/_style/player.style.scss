@@ -4,7 +4,6 @@
 @use './_lib/variables';
 @use './_modules/controls';
 @use './_modules/playlist';
-@use './_modules/timeline';
 @use './_modules/track-info';
 
 $-baseline: measures.$baseline;
@@ -49,6 +48,23 @@ $-baseline: measures.$baseline;
     --outbook-scrollable--indicator-color: light-dark(
         var(--_accent-900),
         var(--_accent-200)
+    );
+
+    --outbook-player-timeline--background: light-dark(
+        var(--_accent-200),
+        var(--_accent-800)
+    );
+    --outbook-player-timeline--background-completed: light-dark(
+        var(--_accent-800),
+        var(--_accent-200)
+    );
+    --outbook-player-timeline--chapter--mark-color: light-dark(
+        #{colors.$neutral_950},
+        #{colors.$neutral_50}
+    );
+    --outbook-player-timeline--chapter-played-mark-color: light-dark(
+        #{colors.$neutral_50},
+        #{colors.$neutral_950}
     );
 
     --_text-color: light-dark(#{colors.$neutral_900}, #{colors.$white});
@@ -169,9 +185,12 @@ $-baseline: measures.$baseline;
     position: relative;
   }
 
+  .mythical-player__timeline {
+    padding: 0 #{$-baseline};
+  }
+
   @include controls.style();
   @include playlist.style();
-  @include timeline.style();
   @include track-info.style();
 }
 
