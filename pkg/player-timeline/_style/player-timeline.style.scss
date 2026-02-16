@@ -10,6 +10,10 @@ $-track-height: $-baseline * 0.5;
 $-thumb-size: $-track-height * 2.5;
 $-thumb-position: math.div($-thumb-size - $-track-height, -2);
 
+$-tooltip-pinnacle-size: measures.$baseline * 1.5;
+$-tooltip-pinnacle-position-bottom: $-tooltip-pinnacle-size * -0.5;
+$-tooltip-border-color: colors.$neutral_950;
+
 @mixin style() {
   :host {
     color-scheme: inherit;
@@ -131,24 +135,20 @@ $-thumb-position: math.div($-thumb-size - $-track-height, -2);
     color: #{colors.$neutral_700};
     padding: #{$-baseline * 0.5};
     position: relative;
-    border-width: 1px 1px 0 1px;
-    border-color: colors.$neutral_200;
-    border-style: solid;
     max-width: #{$-baseline * 16};
     display: flex;
     flex-direction: column;
     align-items: center;
+    filter: drop-shadow(0 0 1px #{$-tooltip-border-color});
     &:after {
       content: "";
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 4px 6.9px 4px;
-      border-color: transparent transparent #{colors.$white} transparent;
       position: absolute;
-      top: 100%;
+      background-color: #{colors.$white};
+      width: #{$-tooltip-pinnacle-size};
+      height: #{$-tooltip-pinnacle-size};
+      bottom: #{$-tooltip-pinnacle-position-bottom};
       left: 50%;
-      transform: translateX(-50%) rotate(180deg);
+      transform: translateX(-50%) rotate(45deg);
     }
   }
 
