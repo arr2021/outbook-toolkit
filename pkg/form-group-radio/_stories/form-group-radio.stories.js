@@ -210,7 +210,7 @@ export const Image = {
         ...defaultItem,
         value: item.value,
         label: item.name,
-        image: `/assets/images/${item.value}.jpg`
+        image: `/images/${item.value}.jpg`
       };
     })
   },
