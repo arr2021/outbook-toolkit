@@ -13,28 +13,12 @@ import {
   isKeyArrowLeft,
   isKeyArrowRight
 } from 'a11y-key-conjurer';
-
-const SKIP_TIME = 10;
-
-function handleTimelinePositionBase({ ev, isTouchEvent }) {
-  const clientX = isTouchEvent ? ev.changedTouches[0].clientX : ev.clientX;
-  const target = ev.currentTarget;
-  const rect = target.getBoundingClientRect();
-  const x = clientX - rect.left;
-  return (100 * x) / target.offsetWidth;
-}
-
-function handleTimelinePosition(ev) {
-  return handleTimelinePositionBase({ ev, isTouchEvent: false });
-}
-
-function handleTimelinePositionTouch(ev) {
-  return handleTimelinePositionBase({ ev, isTouchEvent: true });
-}
-
-function isTouch() {
-  return 'ontouchstart' in window;
-}
+import {
+  handleTimelinePosition,
+  handleTimelinePositionTouch
+} from './_lib/handle-timeline-position.js';
+import { isTouch } from './_lib/is-touch.js';
+import { SKIP_TIME } from './_lib/constants.js';
 
 function getChapter({ targetTime, chapters }) {
   const selected = chapters.find(
