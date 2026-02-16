@@ -159,7 +159,6 @@ $-baseline: measures.$baseline;
     flex-direction: var(--player--flex-direction);
     flex: 1 0 0;
     overflow: hidden;
-    padding: #{$-baseline} 0;
   }
 
   .mythical-player__playlist {
