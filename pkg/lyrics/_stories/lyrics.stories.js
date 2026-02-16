@@ -43,7 +43,7 @@ export default {
 const defaultProps = {
   currentTime: 32,
   lang: 'en',
-  route: '/assets/lyrics/example.lrc',
+  route: '/lyrics/example.lrc',
   text: demoLrc
 };
 
