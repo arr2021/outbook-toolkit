@@ -12,7 +12,6 @@ import { Playlist as ComponentPlaylist } from './_lib/playlist/index.js';
 import { TrackInfo } from './_lib/track-info/index.js';
 import { Controls } from './_lib/controls/index.js';
 import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
-import { readable as formatTime } from 'mystic-format-time';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import { useLangObserver } from '@outbook/hooks';
@@ -22,7 +21,6 @@ function ComponentPlayer(element) {
   const mediaId = 'mythical-media-element';
   const listId = 'mythical-list';
   const playlistScrollId = 'mythical-playlist-scroll';
-  const timelineUniqueId = 'mythical-timeline';
 
   function getMediaElement() {
     const el = element.shadowRoot.getElementById(mediaId);
