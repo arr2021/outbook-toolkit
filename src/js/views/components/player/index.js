@@ -1,5 +1,5 @@
 import { html } from 'lit';
-import 'pkg/web-components/player';
+import '@outbook/webcomponents-player';
 import { defaultPlaylist } from '../../../../../pkg/web-components/player/_stories/_lib/playlists.js';
 
 export function ViewComponentPlayer() {

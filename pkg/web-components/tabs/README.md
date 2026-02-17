@@ -34,7 +34,7 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. When using direct HTML, you will need to manually manage the `slot` attributes for content.
 
 ```javascript
-import 'pkg/web-components/tabs';
+import '@outbook/webcomponents-tabs';
 ```
 
 ```html

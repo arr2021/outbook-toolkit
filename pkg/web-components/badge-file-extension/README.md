@@ -31,7 +31,7 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined.
 
 ```javascript
-import 'pkg/web-components/badge-file-extension';
+import '@outbook/webcomponents-badge-file-extension';
 ```
 
 ```html

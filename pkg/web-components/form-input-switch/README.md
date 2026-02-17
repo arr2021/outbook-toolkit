@@ -34,7 +34,7 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined.
 
 ```javascript
-import 'pkg/web-components/form-input-switch';
+import '@outbook/webcomponents-form-input-switch';
 ```
 
 ```html

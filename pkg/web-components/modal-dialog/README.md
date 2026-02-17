@@ -38,7 +38,7 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. Note that direct HTML usage for `outbook-modal-dialog` is primarily for rendering by the `ModalDialog` wrapper function.
 
 ```javascript
-import 'pkg/web-components/modal-dialog';
+import '@outbook/webcomponents-modal-dialog';
 ```
 
 ```html
