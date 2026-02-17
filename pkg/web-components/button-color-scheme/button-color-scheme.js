@@ -1,16 +1,16 @@
 import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { ref, createRef } from 'lit/directives/ref.js';
-import { LuminMystic } from '@outbook/lumin-mystic';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { light_mode, dark_mode } from '@outbook/icons';
 import styleComponent from './_style/button-color-scheme.style.js';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { LuminMystic } from '@outbook/lumin-mystic';
 
 class ComponentButtonColorScheme extends LitElement {
   static properties = {
-    isDark: { type: Boolean }
+    isDark: { type: Boolean },
+    themeManager: { attribute: false } // passed as a property, not an attribute
   };
 
   static styles = styleComponent;
@@ -18,27 +18,42 @@ class ComponentButtonColorScheme extends LitElement {
   constructor() {
     super();
     this.isDark = false;
+    this.themeManager = null;
+    this._onThemeChange = null;
   }
 
-  get state() {
-    return this.isDark;
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.themeManager) return;
+
+    this._onThemeChange = mode => {
+      const isDarkResolved =
+        mode === this.themeManager.AMBIENT_DARK ||
+        (mode === this.themeManager.AMBIENT_AUTO &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+      this.isDark = isDarkResolved;
+    };
+
+    this.themeManager.setEventFn(this._onThemeChange);
+    this.themeManager.init();
   }
 
-  set state(value) {
-    this.isDark = value;
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    // Reset eventFn to a no-op so stale references don't linger
+    if (this.themeManager) {
+      this.themeManager.setEventFn(() => {});
+    }
   }
 
   _handleClick(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
-      this.dispatchEvent(
-        new CustomEvent('toggle', { bubbles: true, composed: true })
-      );
+      this.themeManager?.toggleAmbient();
     }
   }
 
   render() {
-    // Using the imported classMap for cleaner conditional class binding
     const buttonClasses = {
       'button-color-scheme': true,
       'is-checked': this.isDark
@@ -72,38 +87,21 @@ if (!customElements.get('outbook-button-color-scheme')) {
   );
 }
 
-const toggleElement = createRef();
-
-const themeManager = new LuminMystic({
-  eventFn: mode => {
-    let isDarkResolved = mode === themeManager.AMBIENT_DARK;
-    if (mode === 'auto') {
-      isDarkResolved = document.documentElement.classList.contains('is-dark');
-    }
-
-    if (toggleElement.value) {
-      toggleElement.value.state = isDarkResolved;
-    }
-  }
-});
-
-themeManager.init();
-
-function handleToggle() {
-  themeManager.toggleAmbient();
-}
-
 export function ButtonColorScheme(props) {
-  const { extraClasses } = props;
-  const initialState =
-    themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_DARK ||
-    (themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_AUTO &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const {
+    extraClasses,
+    classDark = 'is-dark',
+    classLight = 'is-light',
+    storageContext = 'session'
+  } = props;
+  const themeManager = new LuminMystic({
+    classDark,
+    classLight,
+    storageContext
+  });
 
   return html`<outbook-button-color-scheme
-    ${ref(toggleElement)}
     class="${ifDefined(extraClasses)}"
-    .state="${initialState}"
-    @toggle="${handleToggle}"
+    .themeManager="${themeManager}"
   ></outbook-button-color-scheme>`;
 }
