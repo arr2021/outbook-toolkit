@@ -1,5 +1,5 @@
 @use "sass:map";
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 @use '@outbook/colorful/palettes-oklch' as color;
 
 $-type-list: (

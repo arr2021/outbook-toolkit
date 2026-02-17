@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-type-title
 
 ```javascript
 import {html} from 'lit';
-import {TypeTitle} from 'pkg/web-components/type-title/type-title';
+import {TypeTitle} from '@outbook/webcomponents-type-title';
 
 function render() {
   return html`

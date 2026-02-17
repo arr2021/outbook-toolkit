@@ -1,6 +1,6 @@
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/animation-pulse';
-@use 'outline';
+@use '@outbook/design-decisions/outline';
 @use '../_lib/variables';
 
 @mixin style() {

@@ -1,6 +1,6 @@
 @use 'sass:color';
 @use '@outbook/colorful/palettes-oklch' as colors;
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 
 $-baseline: measures.$baseline;
 $-indicator-height: $-baseline;

@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-lyrics
 
 ```javascript
 import {html} from 'lit';
-import {Lyrics} from 'pkg/web-components/lyrics/lyrics';
+import {Lyrics} from '@outbook/webcomponents-lyrics';
 
 function render() {
   const exampleLyrics = `

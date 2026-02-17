@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-form-input-switch
 
 ```javascript
 import {html} from 'lit';
-import {FormInputSwitch} from 'pkg/web-components/form-input-switch/form-input-switch';
+import {FormInputSwitch} from '@outbook/webcomponents-form-input-switch';
 
 function render() {
   return html`

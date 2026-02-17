@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-form-input-text
 
 ```javascript
 import {html, useState} from 'lit';
-import {FormInputText} from 'pkg/web-components/form-input-text/form-input-text';
+import {FormInputText} from '@outbook/webcomponents-form-input-text';
 
 function MyForm() {
   const [email, setEmail] = useState('');

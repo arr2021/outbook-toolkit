@@ -1,6 +1,6 @@
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 @use '@outbook/colorful/palettes-oklch' as colors;
-@use 'variables';
+@use './variables';
 
 $-baseline: measures.$baseline;
 

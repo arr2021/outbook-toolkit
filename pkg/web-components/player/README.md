@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-player
 
 ```javascript
 import {html} from 'lit';
-import {Player} from 'pkg/web-components/player/player';
+import {Player} from '@outbook/webcomponents-player';
 
 const myPlaylist = [
   {

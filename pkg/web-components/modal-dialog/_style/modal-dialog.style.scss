@@ -1,7 +1,7 @@
-@use 'measures';
-@use '../../../../node_modules/@outbook/design-decisions/dialog';
-@use '../../../../node_modules/@outbook/design-decisions/container';
-@use 'transition';
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/dialog';
+@use '@outbook/design-decisions/container';
+@use '@outbook/design-decisions/transition';
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use 'variables';
 

@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-modal-dialog
 
 ```javascript
 import {html} from 'lit';
-import {ModalDialog} from 'pkg/web-components/modal-dialog/modal-dialog';
+import {ModalDialog} from '@outbook/webcomponents-modal-dialog';
 
 function openExampleModal() {
   ModalDialog({

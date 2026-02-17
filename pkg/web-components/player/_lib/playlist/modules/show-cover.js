@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { getCover } from '../../get-cover.js';
-import { PlayerArtwork } from 'pkg/web-components/player-artwork/player-artwork.js';
+import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 
 export const ShowCover = ({ cover }) => {
   return html`

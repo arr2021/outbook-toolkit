@@ -1,7 +1,7 @@
 import { adoptStyles, html, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { useEffect, useState, component } from 'haunted';
-import { Scrollable } from 'pkg/web-components/scrollable/scrollable.js';
+import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { close } from '@outbook/icons';
 import { DialogBase } from './_lib/dialog-base.js';

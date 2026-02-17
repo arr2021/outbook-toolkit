@@ -14,9 +14,10 @@ npm install @outbook/webcomponents-badge-file-extension
 
 ```javascript
 import {html} from 'lit';
-import {BadgeFileExtension} from 'pkg/web-components/badge-file-extension/badge-file-extension';
+import {BadgeFileExtension} from '@outbook/webcomponents-badge-file-extension';
 
 function render() {
+  return html`
   return html`
     ${BadgeFileExtension({
     text: 'pdf'

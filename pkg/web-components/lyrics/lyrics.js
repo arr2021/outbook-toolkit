@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo, useCallback, component } from 'haunted';
 import { parseLyric } from './_lib/parse-lyric.js';
 import { syncLyric } from './_lib/sync-lyric.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
-import { NotificationAlert } from 'pkg/web-components/notification-alert/notification-alert.js';
+import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 import { audiotrack, lyrics } from '@outbook/icons';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };

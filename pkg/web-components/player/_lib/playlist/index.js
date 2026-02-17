@@ -5,7 +5,7 @@ import { classMap } from 'lit/directives/class-map.js';
 import { TrackText } from '../track-text/index.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { play_arrow, pause } from '@outbook/icons';
-import { BadgeFileExtension } from 'pkg/web-components/badge-file-extension';
+import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
 import { ItemDuration } from './modules/item-duration.js';
 import { ShowCover } from './modules/show-cover.js';
 

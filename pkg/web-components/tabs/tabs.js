@@ -9,7 +9,7 @@ import {
   isKeyArrowRight,
   isKeyEnterOrKeySpace
 } from 'a11y-key-conjurer';
-import { Scrollable } from 'pkg/web-components/scrollable/scrollable.js';
+import { Scrollable } from '@outbook/webcomponents-scrollable';
 import styleComponent from './_style/tabs.style.js';
 
 // https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/

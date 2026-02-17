@@ -2,7 +2,7 @@ import { html, nothing } from 'lit';
 import { v4 as uuid } from 'uuid';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
-import { ClipFlag } from 'pkg/web-components/clip-flag/clip-flag.js';
+import { ClipFlag } from '@outbook/webcomponents-clip-flag';
 import { component } from 'haunted';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { check } from '@outbook/icons/material';

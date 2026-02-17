@@ -1,10 +1,10 @@
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/animation-pulse';
 @use '@outbook/colorful/palettes-oklch' as colors;
-@use '_lib/variables';
-@use '_modules/controls';
-@use '_modules/playlist';
-@use '_modules/track-info';
+@use './_lib/variables';
+@use './_modules/controls';
+@use './_modules/playlist';
+@use './_modules/track-info';
 
 $-baseline: measures.$baseline;
 

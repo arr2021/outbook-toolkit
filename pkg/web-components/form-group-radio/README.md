@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-form-group-radio
 
 ```javascript
 import {html} from 'lit';
-import {FormGroupRadio} from 'pkg/web-components/form-group-radio/form-group-radio';
+import {FormGroupRadio} from '@outbook/webcomponents-form-group-radio';
 
 function render() {
   const radioItems = [

@@ -1,7 +1,7 @@
-@use 'measures';
-@use 'outline';
-@use '../../../../node_modules/@outbook/design-decisions/dialog';
-@use '../../../../node_modules/@outbook/design-decisions/container';
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
+@use '@outbook/design-decisions/dialog';
+@use '@outbook/design-decisions/container';
 @use '@outbook/colorful/palettes-oklch' as colors;
 
 $-baseline: measures.$baseline;

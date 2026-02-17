@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-button-default
 
 ```javascript
 import {html} from 'lit';
-import {ButtonDefault} from 'pkg/web-components/button-default/button-default';
+import {ButtonDefault} from '@outbook/webcomponents-button-default';
 
 function render() {
   return html`

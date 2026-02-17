@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-scrollable
 
 ```javascript
 import {html} from 'lit';
-import {Scrollable} from 'pkg/web-components/scrollable/scrollable';
+import {Scrollable} from '@outbook/webcomponents-scrollable';
 
 function render() {
   return html`

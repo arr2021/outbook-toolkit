@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-notification-alert
 
 ```javascript
 import {html} from 'lit';
-import {NotificationAlert} from 'pkg/web-components/notification-alert/notification-alert';
+import {NotificationAlert} from '@outbook/webcomponents-notification-alert';
 
 function render() {
   return html`

@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-tabs
 
 ```javascript
 import {html} from 'lit';
-import {Tabs} from 'pkg/web-components/tabs/tabs';
+import {Tabs} from '@outbook/webcomponents-tabs';
 
 function render() {
   return html`

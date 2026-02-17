@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-clip-flag
 
 ```javascript
 import {html} from 'lit';
-import {ClipFlag} from 'pkg/web-components/clip-flag/clip-flag';
+import {ClipFlag} from '@outbook/webcomponents-clip-flag';
 
 function render() {
   return html`

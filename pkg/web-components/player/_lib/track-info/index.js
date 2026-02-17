@@ -2,7 +2,7 @@ import { virtual } from 'haunted';
 import { html } from 'lit';
 import { TrackText } from '../track-text/index.js';
 import { getCover } from '../get-cover.js';
-import { PlayerArtwork } from 'pkg/web-components/player-artwork/player-artwork.js';
+import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 
 export const TrackInfo = virtual(
   ({ track = {}, indexSelected, literals = {} }) => {

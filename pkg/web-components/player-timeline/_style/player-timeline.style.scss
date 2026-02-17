@@ -1,7 +1,7 @@
 @use 'sass:math';
-@use 'measures';
+@use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/breakpoints';
-@use 'outline';
+@use '@outbook/design-decisions/outline';
 @use '@outbook/colorful/palettes-oklch' as colors;
 
 $-baseline: measures.$baseline;
