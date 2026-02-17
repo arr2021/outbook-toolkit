@@ -48,7 +48,9 @@ class ComponentButtonColorScheme extends LitElement {
       <div
         role="button"
         tabindex="0"
-        aria-label="Toggle light/dark mode"
+        aria-label="${this.isDark
+          ? 'Switch to light mode'
+          : 'Switch to dark mode'}"
         class="${classMap(buttonClasses)}"
         @click="${this._handleClick}"
         @keydown="${this._handleClick}"
@@ -85,6 +87,8 @@ const themeManager = new LuminMystic({
   }
 });
 
+themeManager.init();
+
 function handleToggle() {
   themeManager.toggleAmbient();
 }
@@ -92,9 +96,9 @@ function handleToggle() {
 export function ButtonColorScheme(props) {
   const { extraClasses } = props;
   const initialState =
-    themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_DARK
-      ? true
-      : window.matchMedia('(prefers-color-scheme: dark)');
+    themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_DARK ||
+    (themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_AUTO &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   return html`<outbook-button-color-scheme
     ${ref(toggleElement)}
