@@ -1,0 +1,54 @@
+@use 'measures';
+@use '../_lib/variables';
+
+@mixin style() {
+  $height-xs: measures.$baseline * 8;
+
+  .myth-track-info {
+    --track-info--flex-direction: row;
+    --track-info--image-width: #{measures.$baseline * 8};
+    --track-info--image-separation-horizontal: #{measures.$baseline * 2};
+    --track-info--image-separation-vertical: 0;
+    --track-info--height: #{$height-xs};
+  }
+  @container player (width >= #{variables.$player-widht-m}) {
+    .myth-track-info {
+      --track-info--flex-direction: column;
+      --track-info--image-width: 100%;
+      --track-info--image-separation-horizontal: 0;
+      --track-info--image-separation-vertical: #{measures.$baseline * 2};
+      --track-info--height: auto;
+    }
+  }
+
+
+  .myth-track-info__inner {
+    display: flex;
+    flex-direction: var(--track-info--flex-direction);
+    height: var(--track-info--height);
+    .myth-item-text {
+      font-size: #{measures.$baseline * 2};
+      line-height: 150%;
+      &.size-small {
+        font-size: #{measures.$baseline * 1.5}
+      }
+    }
+  }
+
+  .myth-track-info__image {
+    width: var(--track-info--image-width);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-right: var(--track-info--image-separation-horizontal);
+    margin-bottom: var(--track-info--image-separation-vertical);
+    & > * {
+      width: 100%;
+    }
+  }
+
+  .myth-track-info__data {
+    display: flex;
+    align-items: center;
+  }
+}

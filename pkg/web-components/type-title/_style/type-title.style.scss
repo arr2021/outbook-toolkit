@@ -1,0 +1,51 @@
+@use 'measures';
+@use '../../../../node_modules/@outbook/design-decisions/color';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: inline-block;
+    --_primary-color: var(
+        --outbook-type-title--text-primary-color,
+        light-dark(
+            #{color.$text--light},
+            #{color.$text--dark}
+        )
+    );
+    --_secondary-color: var(
+        --outbook-type-title--text-secondary-color,
+        light-dark(
+            #{color.$text--light},
+            #{color.$text--dark}
+        )
+    );
+  }
+
+  .type-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .type-title__text-primary,
+  .type-title__text-secondary {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+
+  .type-title__text-primary {
+    color: var(--_primary-color);
+    font-size: #{$-baseline * 2};
+  }
+
+  .type-title__text-secondary {
+    color: var(--_secondary-color);
+    font-size: #{$-baseline * 1.75};
+  }
+}
+
+@include style();

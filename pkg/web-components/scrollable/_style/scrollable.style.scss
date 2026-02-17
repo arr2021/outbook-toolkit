@@ -1,0 +1,103 @@
+@use 'sass:color';
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use 'measures';
+
+$-baseline: measures.$baseline;
+$-indicator-height: $-baseline;
+
+:host {
+  --_indicator-max-width: var(--outbook-scrollable--indicator-max-width, 100%);
+  --_indicator-color: var(
+      --outbook-scrollable--indicator-color,
+      light-dark(
+          #{colors.$neutral_900},
+          #{colors.$neutral_200}
+      )
+  );
+  overflow: auto;
+  display: block;
+  color-scheme: inherit;
+}
+
+:host(.scrollable--default) {
+  flex: 1 0 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.scrollable {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: #{$-indicator-height} 0
+}
+
+.scrollable__indicator-inner,
+.scrollable__indicator-pinnacle {
+  opacity: 0.6;
+}
+
+.scrollable__indicator-inner {
+  border-color: var(--_indicator-color);
+  border-style: solid;
+}
+
+.scrollable__indicator {
+  position: absolute;
+  display: flex;
+  z-index: 2;
+  height: #{$-indicator-height};
+  width: 100%;
+  max-width: var(--_indicator-max-width);
+  left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.scrollable__indicator-inner {
+  height: 100%;
+  width: calc(50% - 11px);
+}
+
+.scrollable__indicator-pinnacle {
+  width: 0;
+  height: 0;
+  border-left: #{$-indicator-height} solid transparent;
+  border-right: #{$-indicator-height} solid transparent;
+}
+
+.scrollable__indicator--top {
+  top: 0;
+  .scrollable__indicator-inner {
+    border-width: 0 0 1px 0;
+  }
+  .scrollable__indicator-pinnacle {
+
+    border-bottom: #{$-indicator-height} solid var(--_indicator-color);
+  }
+}
+.scrollable__indicator--bottom {
+  bottom: 0;
+  .scrollable__indicator-inner {
+    border-width: 1px 0 0 0;
+  }
+  .scrollable__indicator-pinnacle {
+    border-top: #{$-indicator-height} solid var(--_indicator-color);
+  }
+}
+
+.scrollable__inner {
+  width: 100%;
+  height: 100%;
+  padding: 0 #{$-baseline} 0 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  z-index: 1;
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: #{$-baseline * 0.5};
+  }
+}

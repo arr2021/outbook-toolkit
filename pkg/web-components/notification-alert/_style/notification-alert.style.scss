@@ -1,0 +1,76 @@
+@use "sass:map";
+@use 'measures';
+@use '@outbook/colorful/palettes-oklch' as color;
+
+$-type-list: (
+  "info": (
+    "light": color.$sky_900,
+    "dark": color.$sky_200
+  ),
+  "success": (
+    "light": color.$green_900,
+    "dark": color.$green_200
+  ),
+  "error": (
+    "light": color.$red_900,
+    "dark": color.$red_200
+  ),
+  "warning": (
+    "light": color.$amber_900,
+    "dark": color.$amber_200
+  )
+);
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    display: block;
+    --_font-size: #{$-baseline * 2.5};
+    --_line-height: #{$-baseline * 4};
+    --_icon-size: #{$-baseline * 4};
+    --_color: light-dark(
+        #{color.$neutral_900},
+        #{color.$neutral_200}
+    );
+  }
+
+  @each $type, $scheme in $-type-list {
+    :host([type="#{$type}"]) {
+      --_color: light-dark(
+        #{map.get($scheme, "light")},
+        #{map.get($scheme, "dark")}
+      );
+    }
+  }
+
+  :host([size="small"]) {
+    --_font-size: #{$-baseline * 2};
+    --_line-height: #{$-baseline * 3};
+    --_icon-size: #{$-baseline * 3};
+  }
+
+  .notification-alert {
+    display: flex;
+    box-sizing: border-box;
+  }
+
+  .notification-alert__icon {
+    width: var(--_icon-size);
+    height: var(--_icon-size);
+    margin-right: #{$-baseline};
+  }
+
+  .notification-alert__text {
+    font-size: var(--_font-size);
+    line-height: var(--_line-height);
+    margin: 0;
+  }
+
+  .notification-alert__icon,
+  .notification-alert__text {
+    color: var(--_color);
+  }
+}
+
+@include style();

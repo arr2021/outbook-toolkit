@@ -1,0 +1,56 @@
+import { PlayerArtwork } from '../player-artwork.js';
+import { artworkDecorator as mainDecorator } from '../../../../src/stories/js/decorators.js';
+
+export default {
+  title: 'Components/PlayerArtwork',
+  tags: ['autodocs'],
+  decorators: [mainDecorator],
+  render: args => PlayerArtwork(args),
+  argTypes: {
+    src1x: String,
+    src2x: String,
+    icon: Object
+  }
+};
+
+const defaultProps = {
+  src1x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+  src2x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+};
+
+const defaultParams = {
+  isDark: false,
+  accent: 'indigo'
+};
+
+export const Default = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Fallback = {
+  args: {
+    ...defaultProps,
+    src1x: null,
+    src2x: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const FallbackDark = {
+  args: {
+    ...defaultProps,
+    src1x: null,
+    src2x: null
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};

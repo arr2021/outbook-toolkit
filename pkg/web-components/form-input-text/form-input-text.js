@@ -1,0 +1,310 @@
+import { useState, useEffect, component } from 'haunted';
+import { adoptStyles, html, nothing } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
+import { classMap } from 'lit/directives/class-map.js';
+import { v4 as uuid } from 'uuid';
+import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { NotificationAlert } from 'pkg/web-components/notification-alert/notification-alert.js';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { loadLiterals } from './_i18n/i18n.js';
+import _literals from './_i18n/en.json' with { type: 'json' };
+import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
+import styleComponent from './_style/form-input-text.style.js';
+import { useLangObserver } from '@outbook/hooks';
+
+function getValidateMessage({ literals, type, isRequired }) {
+  return type === 'email'
+    ? literals.validation.invalidEmail
+    : isRequired
+      ? literals.validation.fieldMandatory
+      : '';
+}
+
+function ComponentFormInputText(element) {
+  const {
+    type,
+    inputName,
+    label,
+    labelledby,
+    placeholder,
+    inputId,
+    icon = null,
+    required = 'optional',
+    disabled,
+    validateMessage: _validateMessage = null,
+    testId = null
+  } = element;
+
+  const inputValue = element.getAttribute('input-value') || '';
+  const icons = element.icons || {};
+
+  const _inputId = inputId || `input-${uuid()}`;
+  const isDisabled = disabled === 'disabled';
+  const isRequired = required === 'required';
+
+  const currentLang = useLangObserver(element);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const [inputInvalid, setInputInvalid] = useState(false);
+  const [validateMessage, setValidateMessage] = useState(
+    _validateMessage ||
+      getValidateMessage({ literals: _literals, type, isRequired })
+  );
+  const [literals, setLiterals] = useState(_literals);
+
+  useEffect(() => {
+    if (element.shadowRoot) {
+      adoptStyles(element.shadowRoot, [styleComponent]);
+    }
+  }, []);
+
+  useEffect(() => {
+    const input = element.querySelector('input');
+    if (!input) return;
+
+    // Expose methods in element
+    element.reset = () => {
+      input.value = '';
+      element.setAttribute('input-value', '');
+      setInputInvalid(false);
+      element.dispatchEvent(
+        new CustomEvent('validated', {
+          bubbles: true,
+          composed: true,
+          detail: { isValid: !isRequired }
+        })
+      );
+    };
+
+    element.getValue = () => input.value;
+
+    // Initial validation
+    const timer = setTimeout(() => {
+      handleSoftValidation(null);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [isRequired]);
+
+  // Load literals when language changes
+  useEffect(() => {
+    let isMounted = true;
+
+    loadLiterals(currentLang).then(data => {
+      if (isMounted) {
+        setLiterals(data);
+        setValidateMessage(
+          _validateMessage ||
+            getValidateMessage({ literals: data, type, isRequired })
+        );
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [currentLang, _validateMessage, type, isRequired]);
+
+  function handlePasswordVisibility(ev) {
+    if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+      setPasswordVisible(prev => !prev);
+    }
+  }
+
+  function handleSoftValidation(ev) {
+    const target =
+      ev?.currentTarget || element.querySelector(`[name="${inputName}"]`);
+    if (!target) return null;
+
+    const isValid = target.validity.valid;
+    element.dispatchEvent(
+      new CustomEvent('validated', {
+        bubbles: true,
+        composed: true,
+        detail: { isValid }
+      })
+    );
+
+    return isValid;
+  }
+
+  function handleValidation(ev) {
+    const isValid = handleSoftValidation(ev);
+    if (isValid !== null) {
+      setInputInvalid(!isValid);
+    }
+  }
+
+  function handleKeyup(ev) {
+    if (inputInvalid) {
+      handleValidation(ev);
+    } else {
+      handleSoftValidation(ev);
+    }
+
+    element.dispatchEvent(
+      new CustomEvent('input-keyup', {
+        bubbles: true,
+        composed: true,
+        detail: { originalEvent: ev }
+      })
+    );
+  }
+
+  function handleBlur(ev) {
+    handleValidation(ev);
+  }
+
+  const mainClasses = classMap({
+    'form-input-text': true,
+    'has-icon': icon !== null,
+    'has-password': type === 'password',
+    'is-invalid': inputInvalid,
+    'is-disabled': isDisabled
+  });
+
+  const descriptionId = `description-${_inputId}`;
+
+  return html`
+    <div class="${mainClasses}">
+      <div class="form-input-text__main">
+        <label
+          class="form-input-text__label"
+          for="${_inputId}"
+          data-test-id="${ifDefined(testId ? `label-${testId}` : undefined)}"
+        >
+          ${label
+            ? html`<span class="form-input-text__label-text">${label}</span>`
+            : nothing}
+          <span class="form-input-text__inner">
+            <input
+              class="form-input-text__input"
+              type="${passwordVisible ? 'text' : type}"
+              name="${inputName}"
+              id="${_inputId}"
+              aria-labelledby="${ifDefined(labelledby || undefined)}"
+              ?required="${isRequired}"
+              ?disabled="${isDisabled}"
+              .value="${inputValue}"
+              placeholder="${ifDefined(placeholder || undefined)}"
+              aria-invalid="${inputInvalid ? 'true' : 'false'}"
+              aria-describedby="${ifDefined(
+                inputInvalid ? descriptionId : undefined
+              )}"
+              @keyup="${handleKeyup}"
+              @blur="${handleBlur}"
+            />
+            ${icon
+              ? TypeIcon({
+                  icon,
+                  icons,
+                  extraClasses:
+                    'form-input-text__icon form-input-text__icon--default'
+                })
+              : nothing}
+          </span>
+        </label>
+        ${type === 'password'
+          ? html`
+              <span
+                class="form-input-text__toggle-password-visibility"
+                tabindex="0"
+                role="button"
+                aria-label="${passwordVisible
+                  ? literals?.password.visible
+                  : literals?.password.invisible}"
+                @click="${handlePasswordVisibility}"
+                @keydown="${handlePasswordVisibility}"
+              >
+                ${TypeIcon({
+                  icon: passwordVisible ? 'visibility_off' : 'visibility',
+                  icons: ICON_LIST_PASSWORD,
+                  extraClasses:
+                    'form-input-text__toggle-password-visibility-icon'
+                })}
+              </span>
+            `
+          : nothing}
+      </div>
+      ${inputInvalid
+        ? html`
+            <div class="form-input-text__error">
+              ${NotificationAlert({
+                text: validateMessage,
+                type: 'error',
+                size: 'small',
+                descriptionId,
+                testId: testId ? `validation-error-${testId}` : null
+              })}
+            </div>
+          `
+        : nothing}
+    </div>
+  `;
+}
+
+if (!customElements.get('outbook-form-input-text')) {
+  customElements.define(
+    'outbook-form-input-text',
+    component(ComponentFormInputText, {
+      observedAttributes: [
+        'type',
+        'input-name',
+        'label',
+        'labelledby',
+        'placeholder',
+        'input-id',
+        'icon',
+        'input-value',
+        'required',
+        'validate-message',
+        'disabled',
+        'lang'
+      ],
+      useShadowDOM: true
+    })
+  );
+}
+
+export function FormInputText(props) {
+  const {
+    type,
+    inputName,
+    label,
+    labelledby,
+    placeholder,
+    inputValue = '',
+    id,
+    icon,
+    icons = {},
+    isRequired,
+    validateMessage,
+    isDisabled = false,
+    lang = 'en',
+    testId,
+    theme = 'default',
+    validateFn = () => true,
+    onKeyup = () => true
+  } = props;
+
+  return html`
+    <outbook-form-input-text
+      type="${type || 'text'}"
+      input-name="${inputName}"
+      label="${ifDefined(label || undefined)}"
+      labelledby="${ifDefined(labelledby || undefined)}"
+      placeholder="${ifDefined(placeholder || undefined)}"
+      input-id="${ifDefined(id || undefined)}"
+      icon="${ifDefined(icon || undefined)}"
+      .icons="${icons}"
+      required="${isRequired ? 'required' : 'optional'}"
+      ?disabled="${isDisabled}"
+      validate-message="${ifDefined(validateMessage || undefined)}"
+      test-id="${ifDefined(testId || undefined)}"
+      lang="${lang}"
+      theme="${theme}"
+      input-value="${inputValue}"
+      @validated="${validateFn}"
+      @input-keyup="${onKeyup}"
+    ></outbook-form-input-text>
+  `;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@outbook/webcomponents-type-icon",
+  "version": "1.1.2",
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js"
+    },
+    "./shadow": {
+      "import": "./type-icon.js"
+    },
+    "./open": {
+      "import": "./type-icon-open.js"
+    },
+    "./type-icon-open": "./type-icon-open.scss"
+  },
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/web-components/web-components/type-icon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/web-components/web-components/type-icon"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components type-icon",
+  "devDependencies": {
+    "@outbook/design-decisions": ">=1.1.1"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0"
+  }
+}

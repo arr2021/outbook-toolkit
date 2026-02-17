@@ -1,0 +1,115 @@
+@use 'measures';
+@use 'outline';
+@use '../../../../node_modules/@outbook/design-decisions/dialog';
+@use '../../../../node_modules/@outbook/design-decisions/container';
+@use '@outbook/colorful/palettes-oklch' as colors;
+
+$-baseline: measures.$baseline;
+
+$-border-width: $-baseline * 0.125;
+
+$-dialog-header-height-total: dialog.$header-height-total;
+$-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2) + $-dialog-header-height-total;
+
+@mixin style() {
+  :host {
+    --_color-background: var(
+        --outbook-tabs--color-background,
+        light-dark(
+            #{colors.$neutral_100},
+            #{colors.$neutral_700}
+        )
+    );
+    --_color-border: var(
+        --outbook-tabs--color-border,
+        light-dark(
+            #{colors.$neutral_600},
+            #{colors.$neutral_200}
+        )
+    );
+    --_color-text: var(
+        --outbook-tabs--color-text,
+        light-dark(
+            #{colors.$neutral_700},
+            #{colors.$neutral_100}
+        )
+    );
+    color-scheme: inherit;
+    display: block;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .tabs__list-inner {
+    display: flex;
+  }
+
+  .tabs__border {
+    border-bottom: #{$-border-width} solid var(--_color-border);
+  }
+
+  .tabs__border--first {
+    width: #{$-baseline * 1.5};
+  }
+  .tabs__border--last {
+    flex: 1 0 0;
+  }
+
+  .tabs__tab {
+    display: flex;
+    flex-wrap: nowrap;
+
+    &:after {
+      content: "";
+      border-bottom: #{$-border-width} solid var(--_color-border);
+      width: #{$-baseline * 1.5};
+    }
+  }
+
+  .tabs__tab-inner {
+    background-color: var(--_color-background);
+    color: var(--_color-text);
+    border: #{$-border-width} solid var(--_color-border);
+    border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
+    overflow: hidden;
+    padding: #{$-baseline} #{$-baseline * 1.5};
+    font-size: #{$-baseline * 2};
+    cursor: pointer;
+
+    &[aria-selected="true"] {
+      background-color: transparent;
+      border-bottom: 0;
+      padding-bottom: #{$-baseline + $-border-width};
+    }
+
+    &:focus-visible {
+      @include outline.inside-m();
+    }
+  }
+
+  .tabs__content {
+    padding: #{$-baseline * 2} #{$-baseline * 0.5};
+
+    &.is-hidden {
+      display: none;
+    }
+  }
+
+  .tabs--in-dialog {
+    max-height: calc(100dvh - #{$-dialog-header-height-total});
+    .tabs__list,
+    .tabs__content-inner {
+      @include container.default();
+    }
+    .tabs__content-inner slot {
+      display: block;
+    }
+    .tabs__scrollable {
+      height: calc(100dvh - #{$-header-height-total});
+    }
+  }
+}
+
+@include style();
