@@ -1,5 +1,47 @@
-@mixin style() {
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as colors;
 
+$-baseline: measures.$baseline;
+
+$-size: $-baseline * 3;
+
+@mixin style() {
+  :host {
+    display: inline-block;
+    color-scheme: inherit;
+    width: #{$-size};
+    height: #{$-size};
+    --_color: var(
+        --outbook-button-color-scheme--color,
+        light-dark(
+          #{colors.$blue_700},
+          #{colors.$blue_200}
+        )
+    );
+    --_color-hover: var(
+        --outbook-button-color-scheme--color-hover,
+        light-dark(
+          #{colors.$amber_700},
+          #{colors.$amber_200}
+        )
+    );
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .button-color-scheme {
+    cursor: pointer;
+    .button-color-scheme__icon {
+      color: var(--_color);
+    }
+    &:hover {
+      .button-color-scheme__icon {
+        color: var(--_color-hover);
+      }
+    }
+  }
 }
 
 @include style();

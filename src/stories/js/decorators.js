@@ -11,6 +11,13 @@ export const defaultDecorator = (Story, { parameters }) => {
   </div>`;
 };
 
+export const themeToggleDecorator = (Story, { parameters }) => {
+  const { accent = 'indigo' } = parameters;
+  return html` <div class="storybook-decorator accent-${accent}">
+    <div class="storybook-decorator__inner">${Story()}</div>
+  </div>`;
+};
+
 export const artworkDecorator = (Story, { parameters }) => {
   const { accent = 'indigo', isDark = false } = parameters;
   const pixelDensity = window.devicePixelRatio;

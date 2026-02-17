@@ -1,70 +1,68 @@
-import { html, LitElement, nothing } from 'lit';
+import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIconOpen as TypeIcon } from '@outbook/webcomponents-type-icon/open';
-import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { ref, createRef } from 'lit/directives/ref.js';
+import { LuminMystic } from '@outbook/lumin-mystic';
+import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+import { light_mode, dark_mode } from '@outbook/icons';
 import styleComponent from './_style/button-color-scheme.style.js';
+import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 
 class ComponentButtonColorScheme extends LitElement {
   static properties = {
-
+    isDark: { type: Boolean }
   };
 
   static styles = styleComponent;
 
-  _handleButtonInteraction(ev) {
-    this.dispatchEvent(
-      new CustomEvent('button-interaction', {
-        bubbles: true,
-        composed: true,
-        detail: { originalEvent: ev }
-      })
-    );
+  constructor() {
+    super();
+    this.isDark = false;
   }
 
-  _handleButtonClick(ev) {
-    if (isEventClick(ev)) {
-      this._handleButtonInteraction(ev);
-    }
+  get state() {
+    return this.isDark;
   }
 
-  _handleButtonKeyDown(ev) {
-    if (isKeyEnterOrKeySpace(ev)) {
+  set state(value) {
+    this.isDark = value;
+  }
+
+  _handleClick(ev) {
+    if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
-      this._handleButtonInteraction(ev);
+      this.dispatchEvent(
+        new CustomEvent('toggle', { bubbles: true, composed: true })
+      );
     }
   }
 
   render() {
-    const mainClasses = classMap({
-      'button-color-scheme': true
-    });
+    // Using the imported classMap for cleaner conditional class binding
+    const buttonClasses = {
+      'button-color-scheme': true,
+      'is-checked': this.isDark
+    };
+
     return html`
-      <span
-        tabindex="${isDisabled ? '-1' : '0'}"
-        aria-label="${ifDefined(this.label)}"
+      <div
         role="button"
-        class="${mainClasses}"
-        aria-disabled="${ifDefined(isDisabled ? 'true' : undefined)}"
-        @click="${ifDefined(isDisabled ? undefined : this._handleButtonClick)}"
-        @keydown="${ifDefined(
-      isDisabled ? undefined : this._handleButtonKeyDown
-    )}"
+        tabindex="0"
+        aria-label="Toggle light/dark mode"
+        class="${classMap(buttonClasses)}"
+        @click="${this._handleClick}"
+        @keydown="${this._handleClick}"
       >
-        ${this.icon
-      ? TypeIcon({
-        icon: this.icon,
-        icons: this.icons || {},
-        extraClasses: 'button-default__icon'
-      })
-      : nothing}
-        ${this.text
-      ? html`<span class="button-default__text">${this.text}</span>`
-      : nothing}
-      </span>
+        ${TypeIcon({
+          extraClasses: 'button-color-scheme__icon',
+          icon: 'current',
+          icons: { current: this.isDark ? dark_mode : light_mode }
+        })}
+      </div>
     `;
   }
 }
+
 if (!customElements.get('outbook-button-color-scheme')) {
   customElements.define(
     'outbook-button-color-scheme',
@@ -72,13 +70,36 @@ if (!customElements.get('outbook-button-color-scheme')) {
   );
 }
 
+const toggleElement = createRef();
+
+const themeManager = new LuminMystic({
+  eventFn: mode => {
+    let isDarkResolved = mode === themeManager.AMBIENT_DARK;
+    if (mode === 'auto') {
+      isDarkResolved = document.documentElement.classList.contains('is-dark');
+    }
+
+    if (toggleElement.value) {
+      toggleElement.value.state = isDarkResolved;
+    }
+  }
+});
+
+function handleToggle() {
+  themeManager.toggleAmbient();
+}
+
 export function ButtonColorScheme(props) {
-  const { extraClasses, eventFn } = props;
+  const { extraClasses } = props;
+  const initialState =
+    themeManager.AMBIENT_SELECTED === themeManager.AMBIENT_DARK
+      ? true
+      : window.matchMedia('(prefers-color-scheme: dark)');
 
   return html`<outbook-button-color-scheme
+    ${ref(toggleElement)}
     class="${ifDefined(extraClasses)}"
-    @button-interaction="${ifDefined(
-      eventFn && typeof eventFn === 'function' ? eventFn : undefined
-    )}"
+    .state="${initialState}"
+    @toggle="${handleToggle}"
   ></outbook-button-color-scheme>`;
 }
