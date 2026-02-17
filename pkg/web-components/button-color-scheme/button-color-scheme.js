@@ -56,7 +56,7 @@ class ComponentButtonColorScheme extends LitElement {
         ${TypeIcon({
           extraClasses: 'button-color-scheme__icon',
           icon: 'current',
-          icons: { current: this.isDark ? dark_mode : light_mode }
+          icons: { current: this.isDark ? light_mode : dark_mode }
         })}
       </div>
     `;
