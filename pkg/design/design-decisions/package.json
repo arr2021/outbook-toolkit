@@ -1,0 +1,37 @@
+{
+  "name": "@outbook/design-decisions",
+  "version": "1.1.6",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./a11y": "./_a11y.scss",
+    "./animation-pulse": "./_animation-pulse.scss",
+    "./breakpoints": "./_breakpoints.scss",
+    "./crystal": "./_crystal.scss",
+    "./measures": "./_measures.scss",
+    "./outline": "./_outline.scss",
+    "./transition": "./_transition.scss"
+  },
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/web-components/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/web-components/pkg/design-decisions#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "folder": "pkg/design-decisions"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components design decisions",
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0"
+  }
+}

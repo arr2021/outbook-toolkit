@@ -8,13 +8,13 @@ This project is a monorepo that contains the following packages:
 
 ### Components
 
--   [`@outbook/webcomponents-badge-file-extension`](./pkg/badge-file-extension/README.md)
--   [`@outbook/webcomponents-button-default`](./pkg/button-default/README.md)
--   [`@outbook/webcomponents-form-input-switch`](./pkg/form-input-switch/README.md)
--   [`@outbook/webcomponents-form-input-text`](./pkg/form-input-text/README.md)
--   [`@outbook/webcomponents-notification-alert`](./pkg/notification-alert/README.md)
--   [`@outbook/webcomponents-type-icon`](./pkg/type-icon/README.md)
--   [`@outbook/webcomponents-type-title`](./pkg/type-title/README.md)
+-   [`@outbook/webcomponents-badge-file-extension`](pkg/web-components/badge-file-extension/README.md)
+-   [`@outbook/webcomponents-button-default`](pkg/web-components/button-default/README.md)
+-   [`@outbook/webcomponents-form-input-switch`](pkg/web-components/form-input-switch/README.md)
+-   [`@outbook/webcomponents-form-input-text`](pkg/web-components/form-input-text/README.md)
+-   [`@outbook/webcomponents-notification-alert`](pkg/web-components/notification-alert/README.md)
+-   [`@outbook/webcomponents-type-icon`](pkg/web-components/type-icon/README.md)
+-   [`@outbook/webcomponents-type-title`](pkg/web-components/type-title/README.md)
 
 ### Helpers
 
