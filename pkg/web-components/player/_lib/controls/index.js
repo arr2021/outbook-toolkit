@@ -1,12 +1,17 @@
-import { virtual } from 'haunted';
 import { html } from 'lit';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
-import { skip_next, skip_previous, play_arrow, pause, stop } from '@outbook/icons';
+import {
+  skip_next,
+  skip_previous,
+  play_arrow,
+  pause,
+  stop
+} from '@outbook/icons';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { classMap } from 'lit/directives/class-map.js';
 
-export const Controls = virtual(({ props, handleAudio, literals = {} }) => {
+export function Controls({ props, handleAudio, literals = {} }) {
   const { isPlaying = false, playlist, indexSelected } = props;
   const controlsDisabled = !Number.isInteger(indexSelected);
   const controlItems = [
@@ -57,15 +62,15 @@ export const Controls = virtual(({ props, handleAudio, literals = {} }) => {
   }
 
   return html`
-    <div class="myth-controls">
-      <ul class="myth-controls__items">
+    <div class="player-controls">
+      <ul class="player-controls__items">
         ${controlItems.map(item => {
           const buttonClasses = classMap({
-            'myth-controls__button': true,
+            'player-controls__button': true,
             'is-disabled': item.isDisabled
           });
           return html`
-            <li class="myth-controls__item">
+            <li class="player-controls__item">
               <button
                 class="${buttonClasses}"
                 aria-label="${item.label}"
@@ -79,7 +84,7 @@ export const Controls = virtual(({ props, handleAudio, literals = {} }) => {
                 ${TypeIcon({
                   icon: item.icon,
                   icons: { skip_next, skip_previous, play_arrow, pause, stop },
-                  extraClasses: 'myth-controls__icon'
+                  extraClasses: 'player-controls__icon'
                 })}
               </button>
             </li>
@@ -88,4 +93,4 @@ export const Controls = virtual(({ props, handleAudio, literals = {} }) => {
       </ul>
     </div>
   `;
-});
+}

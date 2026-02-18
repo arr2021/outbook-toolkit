@@ -233,17 +233,16 @@ function ComponentPlayer(element) {
   }
 
   const mainClasses = classMap({
-    'mythical-player': true,
-    'root-container': true,
+    player: true,
     'has-gradient': hasProminentColors
   });
 
   return literals
     ? html`
         <div class="${mainClasses}" style="${prominentColors}">
-          <div class="mythical-player__inner">
-            <div class="mythical-player__body">
-              <div class="mythical-player__playlist">
+          <div class="player__inner">
+            <div class="player__body">
+              <div class="player__playlist">
                 ${Scrollable({
                   extraClasses: 'scrollable--default',
                   eventScrollToPlayingItem: true,
@@ -260,7 +259,7 @@ function ComponentPlayer(element) {
                   }
                 })}
               </div>
-              <div class="mythical-player__track-info">
+              <div class="player__track-info">
                 ${TrackInfo({
                   indexSelected,
                   track: playlist[indexSelected],
@@ -268,16 +267,13 @@ function ComponentPlayer(element) {
                 })}
               </div>
             </div>
-            <div
-              class="mythical-player__timeline"
-              @reposition="${handleReposition}"
-            >
+            <div class="player__timeline" @reposition="${handleReposition}">
               ${PlayerTimeline({
                 duration: totalTime,
                 currentTime
               })}
             </div>
-            <div class="mythical-player__controls">
+            <div class="player__controls">
               ${Controls({
                 props: { isPlaying, playlist, indexSelected },
                 handleAudio,

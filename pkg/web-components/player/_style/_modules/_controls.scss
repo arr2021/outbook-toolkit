@@ -3,7 +3,7 @@
 @use '../_lib/variables';
 
 @mixin style() {
-  .myth-controls {
+  .player-controls {
     --_controls-color: light-dark(
         var(--_accent-950),
         var(--_accent-100)
@@ -12,27 +12,27 @@
   }
 
   @container player (width >= #{variables.$player-widht-m}) {
-    .myth-controls {
+    .player-controls {
       --_controls-size: #{measures.$baseline * 7};
     }
   }
 
   @container player (width >= #{variables.$player-widht-l}) {
-    .myth-controls {
+    .player-controls {
       --_controls-size: #{measures.$baseline * 8};
     }
   }
 
-  .myth-controls,
-  .myth-controls__items {
+  .player-controls,
+  .player-controls__items {
     width: auto;
   }
 
-  .myth-controls__items {
+  .player-controls__items {
     display: flex;
   }
 
-  .myth-controls__button {
+  .player-controls__button {
     background: transparent;
     border: 0;
     color: var(--_controls-color);
@@ -43,7 +43,7 @@
       opacity: 0.4;
     }
   }
-  .myth-controls__icon {
+  .player-controls__icon {
     width: var(--_controls-size);
     height: var(--_controls-size);
   }

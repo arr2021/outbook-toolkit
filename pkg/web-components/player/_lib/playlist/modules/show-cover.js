@@ -6,7 +6,7 @@ export const ShowCover = ({ cover }) => {
   return html`
     ${PlayerArtwork({
       src1x: cover ? getCover(cover) : undefined,
-      extraClasses: 'myth-playlist__item-block myth-playlist__item-image'
+      extraClasses: 'player-playlist__item-block player-playlist__item-image'
     })}
   `;
 };

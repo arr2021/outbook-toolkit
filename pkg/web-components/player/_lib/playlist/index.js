@@ -32,18 +32,18 @@ export const Playlist = virtual(
       };
     }
     return html`
-      <div class="myth-playlist" id="${listId}">
-        <ul class="myth-playlist__items">
+      <div class="player-playlist" id="${listId}">
+        <ul class="player-playlist__items">
           ${_playlist.map((item, index) => {
             const isPlayingItem = indexSelected === index;
             const itemClasses = classMap({
-              'myth-playlist__item': true,
+              'player-playlist__item': true,
               'is-playing': isPlayingItem
             });
             return html`
               <li class="${itemClasses}" data-playlist-item="${index}">
                 <div
-                  class="myth-playlist__item-button"
+                  class="player-playlist__item-button"
                   tabindex="0"
                   role="button"
                   @click="${handleButton(index)}"
@@ -53,13 +53,13 @@ export const Playlist = virtual(
                   ${showIconIsPlaying && isPlayingItem
                     ? html`
                         <div
-                          class="myth-playlist__item-block myth-playlist__item-playing-icon"
+                          class="player-playlist__item-block player-playlist__item-playing-icon"
                         >
                           ${TypeIcon({
                             icon: isPlaying ? 'play_arrow' : 'pause',
                             icons: { play_arrow, pause },
                             extraClasses:
-                              'myth-playlist__item-playing-icon-inner'
+                              'player-playlist__item-playing-icon-inner'
                           })}
                         </div>
                       `
@@ -67,13 +67,13 @@ export const Playlist = virtual(
                   ${showTrackNumber
                     ? html`
                         <div
-                          class="myth-playlist__item-block myth-item-text size-small"
+                          class="player-playlist__item-block track-text__item size-small"
                         >
                           ${item.trackNumber || index + 1}
                         </div>
                       `
                     : nothing}
-                  <div class="myth-playlist__item-block">
+                  <div class="player-playlist__item-block">
                     ${TrackText({
                       title: item.title,
                       artist: item.artist,
@@ -82,11 +82,11 @@ export const Playlist = virtual(
                   </div>
                   ${item.duration || showFileExtension
                     ? html`
-                        <div class="myth-playlist__item-group is-last-right">
+                        <div class="player-playlist__item-group is-last-right">
                           ${ItemDuration({ duration: item.duration })}
                           ${showFileExtension
                             ? html`
-                                <div class="myth-playlist__item-block">
+                                <div class="player-playlist__item-block">
                                   ${BadgeFileExtension({ text: item.format })}
                                 </div>
                               `

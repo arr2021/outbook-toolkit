@@ -4,7 +4,7 @@
 @use '../_lib/variables';
 
 @mixin style() {
-  .myth-playlist {
+  .player-playlist {
     --_playlist-font-weight: normal;
     --_playlist-font-size: #{measures.$baseline * 1.5};
     --_playlist-font-size-small: #{measures.$baseline * 1.25};
@@ -19,16 +19,22 @@
     }
   }
 
-  @container player (width >= #{variables.$player-widht-l}) {
-    .myth-playlist {
-      --_playlist-font-size: #{measures.$baseline * 2};
+  @container player (width >= #{variables.$player-widht-m}) {
+    .player-playlist {
+      --_playlist-font-size: #{measures.$baseline * 1.75};
       --_playlist-font-size-small: #{measures.$baseline * 1.5};
+    }
+  }
+  @container player (width >= #{variables.$player-widht-l}) {
+    .player-playlist {
+      --_playlist-font-size: #{measures.$baseline * 2};
+      --_playlist-font-size-small: #{measures.$baseline * 1.75};
       --_playlist-item-image-size: #{measures.$baseline * 8};
     }
   }
 
-  .myth-playlist {
-    .myth-item-text {
+  .player-playlist {
+    .track-text__item {
       font-weight: var(--_playlist-font-weight);
       font-size: var(--_playlist-font-size);
       line-height: 150%;
@@ -38,12 +44,12 @@
     }
   }
 
-  .myth-playlist__items {
+  .player-playlist__items {
     padding: 0;
     position: relative;
   }
 
-  .myth-playlist__item {
+  .player-playlist__item {
     position: relative;
     border-bottom: 1px solid var(--_separator-color);
     &.is-playing {
@@ -63,7 +69,7 @@
     }
   }
 
-  .myth-playlist__item-button {
+  .player-playlist__item-button {
     display: flex;
     padding: #{measures.$baseline};
     position: relative;
@@ -73,9 +79,12 @@
     }
   }
 
-  .myth-playlist__item-group,
-  .myth-playlist__item-block {
+  .player-playlist__item-group,
+  .player-playlist__item-block {
+    display: flex;
+    align-items: center;
     margin-left: #{measures.$baseline * 2};
+    height: var(--_playlist-item-image-size);
     &:first-child {
       margin-left: 0;
     }
@@ -85,25 +94,20 @@
     }
   }
 
-  .myth-playlist__item-image {
+  .player-playlist__item-image {
     width: var(--_playlist-item-image-size);
     height: var(--_playlist-item-image-size);
     flex-shrink: 0;
   }
 
-  .myth-playlist__item-group {
-    display: flex;
-    align-items: center;
-  }
-
-  .myth-playlist__item-playing-icon {
+  .player-playlist__item-playing-icon {
     width: #{measures.$baseline * 2};
     height: #{measures.$baseline * 2};
     display: flex;
     align-items: center;
   }
 
-  .myth-playlist__item-playing-icon-inner {
+  .player-playlist__item-playing-icon-inner {
     width: 100%;
     aspect-ratio: 1 / 1;
   }

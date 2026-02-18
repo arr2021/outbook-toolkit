@@ -1,4 +1,3 @@
-import { virtual } from 'haunted';
 import { html } from 'lit';
 import { TrackText } from '../track-text/index.js';
 import { getCover } from '../get-cover.js';

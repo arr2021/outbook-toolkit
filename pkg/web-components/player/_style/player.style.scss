@@ -91,7 +91,7 @@ $-baseline: measures.$baseline;
     }
   }
 
-  .mythical-player {
+  .player {
     container-name: player;
     container-type: inline-size;
     height: var(--_main-height, 32rem);
@@ -131,21 +131,21 @@ $-baseline: measures.$baseline;
      }
   }
   @container player (width < #{variables.$player-widht-m}) {
-    .mythical-player__inner {
+    .player__inner {
       --player--flex-direction: column;
       --_secondary-block-width: unset;
       --_secondary-block-min-width: unset;
     }
   }
   @container player (width >= #{variables.$player-widht-m}) {
-    .mythical-player__inner {
+    .player__inner {
       --player--flex-direction: row;
       --_secondary-block-width: 25%;
       --_secondary-block-min-width: #{$-baseline * 40};
     }
   }
 
-  .mythical-player__inner {
+  .player__inner {
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -154,37 +154,37 @@ $-baseline: measures.$baseline;
     z-index: 2;
   }
 
-  .mythical-player__body {
+  .player__body {
     display: flex;
     flex-direction: var(--player--flex-direction);
     flex: 1 0 0;
     overflow: hidden;
   }
 
-  .mythical-player__playlist {
+  .player__playlist {
     overflow: hidden;
     padding: 0 0 0 #{$-baseline};
     display: flex;
     flex: 1 0 0;
   }
 
-  .mythical-player__track-info {
+  .player__track-info {
     width: var(--_secondary-block-width);
     min-width: var(--_secondary-block-min-width);
     padding: #{measures.$baseline};
   }
 
-  .mythical-player__controls {
+  .player__controls {
     display: flex;
     justify-content: center;
     margin-top: #{measures.$baseline * -2};
   }
-  .mythical-player__controls,
-  .mythical-player__timeline {
+  .player__controls,
+  .player__timeline {
     position: relative;
   }
 
-  .mythical-player__timeline {
+  .player__timeline {
     padding: 0 #{$-baseline};
   }
 
