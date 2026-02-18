@@ -32,11 +32,33 @@ class ComponentButtonColorScheme extends LitElement {
     if (!this.themeManager) return;
 
     this._onThemeChange = mode => {
-      this.isDark =
-        mode === this.themeManager.AMBIENT_DARK ||
-        (mode === this.themeManager.AMBIENT_AUTO &&
+      const isDarkResolved =
+        mode === this.themeManager?.AMBIENT_DARK ||
+        (mode === this.themeManager?.AMBIENT_AUTO &&
           window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      this._isBroadcasting = true;
+      this.isDark = isDarkResolved;
+
+      window.dispatchEvent(
+        new CustomEvent('lumin-mystic:change', {
+          detail: { isDark: isDarkResolved }
+        })
+      );
+
+      this._isBroadcasting = false;
     };
+    this._onExternalChange = ev => {
+      if (this._isBroadcasting) return; // skip own broadcast
+      this.isDark = ev.detail.isDark;
+    };
+
+    window.addEventListener('lumin-mystic:change', this._onExternalChange);
+
+    if (this.themeManager) {
+      this.themeManager.setEventFn(this._onThemeChange);
+      this.themeManager.init();
+    }
 
     this.themeManager.setEventFn(this._onThemeChange);
     this.themeManager.init();
