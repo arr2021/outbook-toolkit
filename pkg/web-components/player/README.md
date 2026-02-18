@@ -43,7 +43,11 @@ function render() {
   return html`
     ${Player({
     playlist: myPlaylist,
-    lang: 'en'
+    lang: 'en',
+    showFileExtension: true,
+    showArtwork: true,
+    showTrackNumber: true,
+    playlistAlign: 'right'
   })}
   `;
 }
@@ -60,6 +64,10 @@ import '@outbook/webcomponents-player';
 ```html
 <outbook-player
   lang="en"
+  show-file-extension="true"
+  show-artwork="true"
+  show-track-number="true"
+  playlist-align="right"
   .playlist='[
     {
       "file": "path/to/your/audio1.mp3",
@@ -91,11 +99,15 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default        | Description                                                                                      |
-|----------------|----------------|----------|----------------|--------------------------------------------------------------------------------------------------|
-| `lang`         | `lang`         | `String` | `'en'`         | The language to use for localized strings.                                                       |
-| `playlist`     | `playlist`     | `Array`  | `[]`           | An array of track objects, each with `file`, `title`, `artist`, `album`, and `cover` properties. |
-| `extraClasses` | `extraClasses` | `String` | `undefined`    | Classes to add to the host element.                                                              |
+| Attribute | Property | Type | Default | Description |
+|---|---|---|---|---|
+| `lang` | `lang` | `String` | `'en'` | The language to use for localized strings. |
+| `playlist` | `playlist` | `Array` | `[]` | An array of track objects, each with `file`, `title`, `artist`, `album`, and `cover` properties. |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| `show-file-extension` | `showFileExtension` | `Boolean` | `true` | Whether to display file extensions in the playlist. |
+| `show-artwork` | `showArtwork` | `Boolean` | `true` | Whether to display artwork in the playlist. |
+| `show-track-number` | `showTrackNumber` | `Boolean` | `true` | Whether to display track numbers in the playlist. |
+| `playlist-align` | `playlistAlign` | `String` | `'right'` | Aligns the playlist to 'left' or 'right' of the track info. |
 
 ### Styling
 

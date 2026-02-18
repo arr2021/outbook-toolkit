@@ -15,12 +15,30 @@ import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json' with { type: 'json' };
 import { useLangObserver } from '@outbook/hooks';
+import { toBoolean } from './_lib/to-boolean.js';
 
 function ComponentPlayer(element) {
-  const { playlist = [], list } = element;
+  const {
+    playlist = [],
+    playlistAlign: _playlistAlign = 'right',
+    showFileExtension: _showFileExtension = 'true',
+    showArtwork: _showArtwork = 'true',
+    showTrackNumber: _showTrackNumber = 'true'
+  } = element;
+  const showFileExtension = toBoolean(_showFileExtension);
+  const showArtwork = toBoolean(_showArtwork);
+  const showTrackNumber = toBoolean(_showTrackNumber);
+  const list = {
+    showArtwork,
+    showTrackNumber,
+    showFileExtension
+  };
   const mediaId = 'mythical-media-element';
   const listId = 'mythical-list';
   const playlistScrollId = 'mythical-playlist-scroll';
+  const playlistAlign = ['left', 'right'].includes(_playlistAlign)
+    ? _playlistAlign
+    : 'right';
 
   function getMediaElement() {
     const el = element.shadowRoot.getElementById(mediaId);
@@ -234,6 +252,7 @@ function ComponentPlayer(element) {
 
   const mainClasses = classMap({
     player: true,
+    [`playlist-align-${playlistAlign}`]: true,
     'has-gradient': hasProminentColors
   });
 
@@ -300,18 +319,36 @@ if (!customElements.get('outbook-player')) {
   customElements.define(
     'outbook-player',
     component(ComponentPlayer, {
-      observedAttributes: ['lang'],
+      observedAttributes: [
+        'lang',
+        'show-file-extension',
+        'show-track-number',
+        'show-artwork',
+        'playlist-align'
+      ],
       useShadowDOM: true
     })
   );
 }
 
 export function Player(props) {
-  const { extraClasses, lang = 'en', playlist = [] } = props;
+  const {
+    extraClasses,
+    lang = 'en',
+    playlist = [],
+    showFileExtension = true,
+    showArtwork = true,
+    showTrackNumber = true,
+    playlistAlign = 'right'
+  } = props;
   return html`
     <outbook-player
       class="${ifDefined(extraClasses || undefined)}"
       lang="${lang}"
+      show-file-extension="${showFileExtension.toString()}"
+      show-artwork="${showArtwork.toString()}"
+      show-track-number="${showTrackNumber.toString()}"
+      playlist-align="${playlistAlign}"
       .playlist="${playlist}"
     ></outbook-player>
   `;

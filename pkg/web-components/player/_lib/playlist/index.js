@@ -18,12 +18,7 @@ export const Playlist = virtual(
     handleAudio,
     listId
   }) => {
-    const {
-      showCovers = true,
-      showTrackNumber = true,
-      showIconIsPlaying = true,
-      showFileExtension = true
-    } = list;
+    const { showArtwork, showTrackNumber, showFileExtension } = list;
     function handleButton(index) {
       return ev => {
         if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
@@ -49,8 +44,8 @@ export const Playlist = virtual(
                   @click="${handleButton(index)}"
                   @keydown="${handleButton(index)}"
                 >
-                  ${showCovers ? ShowCover({ cover: item.cover }) : nothing}
-                  ${showIconIsPlaying && isPlayingItem
+                  ${showArtwork ? ShowCover({ cover: item.cover }) : nothing}
+                  ${isPlayingItem
                     ? html`
                         <div
                           class="player-playlist__item-block player-playlist__item-playing-icon"

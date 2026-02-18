@@ -143,6 +143,9 @@ $-baseline: measures.$baseline;
       --_secondary-block-width: 25%;
       --_secondary-block-min-width: #{$-baseline * 40};
     }
+    .playlist-align-left .player__inner {
+      --player--flex-direction: row-reverse;
+    }
   }
 
   .player__inner {

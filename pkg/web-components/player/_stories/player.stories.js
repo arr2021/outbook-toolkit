@@ -13,12 +13,23 @@ export default {
       options: Object.keys(availableLanguages),
       control: { type: 'select', labels: availableLanguages }
     },
+    playlistAlign: {
+      options: ['right', 'left'],
+      control: { type: 'select' }
+    },
+    showFileExtension: Boolean,
+    showArtwork: Boolean,
+    showTrackNumber: Boolean,
     playlist: Array
   }
 };
 
 const defaultProps = {
-  playlist: defaultPlaylist
+  playlist: defaultPlaylist,
+  showFileExtension: true,
+  showArtwork: true,
+  showTrackNumber: true,
+  playlistAlign: 'right'
 };
 
 const defaultParams = {

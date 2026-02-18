@@ -45,7 +45,7 @@ const song4 = {
   artist: 'A JS Developer',
   album: 'Ambient Songs',
   format: 'mp3',
-  duration: 0,
+  duration: 259,
   cover: {
     path: '/media/img/',
     extension: 'png',
