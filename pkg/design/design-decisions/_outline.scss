@@ -15,7 +15,7 @@ $large-offset: 4px;
     $dark:  color.$outline--light;
   }
 
-  outline: light-dark(#{$light}, #{$dark}) solid $width;
+  outline: var(--outbook-outline--color, light-dark(#{$light}, #{$dark})) solid $width;
   outline-offset: $offset;
 }
 
