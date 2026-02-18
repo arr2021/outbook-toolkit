@@ -15,7 +15,7 @@
     "folder": "pkg/web-components/form-input-switch"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.com/"
   },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",

@@ -38,7 +38,7 @@
     "folder": "pkg/colorful"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.com/"
   },
   "author": "Antonio Rodríguez",
   "license": "MIT",
