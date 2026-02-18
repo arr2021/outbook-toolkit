@@ -31,7 +31,7 @@ $-baseline: measures.$baseline;
     padding: 0 #{$-baseline * 0.5};
     height: #{$-baseline * 2.5};
     line-height: #{$-baseline * 2.25};
-    display: inline-block;
+    display: block;
     text-align: center;
     width: #{$-baseline * 5};
   }
