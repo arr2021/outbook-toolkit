@@ -1,16 +1,17 @@
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/a11y';
 @use '@outbook/colorful/palettes-oklch' as colors;
 
 $-baseline: measures.$baseline;
 
-$-size: $-baseline * 3;
+$-line-size: $-baseline * 3;
+$-text-size: $-baseline * 1.75;
 
 @mixin style() {
   :host {
     display: inline-block;
     color-scheme: inherit;
-    width: #{$-size};
-    height: #{$-size};
+    height: #{$-line-size};
     --_color: var(
         --outbook-button-color-scheme--color,
         light-dark(
@@ -33,14 +34,33 @@ $-size: $-baseline * 3;
 
   .button-color-scheme {
     cursor: pointer;
+    &.has-text {
+      display: flex;
+      align-items: center;
+    }
+    .button-color-scheme__text,
     .button-color-scheme__icon {
       color: var(--_color);
     }
     &:hover {
+      .button-color-scheme__text,
       .button-color-scheme__icon {
         color: var(--_color-hover);
       }
     }
+  }
+
+  .button-color-scheme__icon {
+    width: #{$-line-size};
+    height: #{$-line-size};
+  }
+  .button-color-scheme__text {
+    font-size: #{$-text-size};
+    line-height: #{$-line-size};
+    margin-left: #{$-baseline};
+  }
+  .sr-only {
+    @include a11y.sr-only();
   }
 }
 

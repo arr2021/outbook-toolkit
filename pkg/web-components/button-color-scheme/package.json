@@ -25,7 +25,8 @@
     "@outbook/design-decisions": ">=1.1.1",
     "@outbook/webcomponents-type-icon": ">=1.1.1",
     "@outbook/icons": ">=1.3.0",
-    "@outbook/lumin-mystic": "3.0.1"
+    "@outbook/lumin-mystic": "3.0.1",
+    "@outbook/hooks": ">=1.0.0"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

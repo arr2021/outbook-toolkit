@@ -2,15 +2,18 @@ import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
-import { light_mode, dark_mode } from '@outbook/icons';
+import { dark_mode, light_mode } from '@outbook/icons';
 import styleComponent from './_style/button-color-scheme.style.js';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { LuminMystic } from '@outbook/lumin-mystic';
+import { getStrings } from './_i18n/i18n.js';
 
 class ComponentButtonColorScheme extends LitElement {
   static properties = {
     isDark: { type: Boolean },
-    themeManager: { attribute: false } // passed as a property, not an attribute
+    textVisibility: { type: String },
+    themeManager: { attribute: false }, // passed as a property, not an attribute
+    lang: { type: String }
   };
 
   static styles = styleComponent;
@@ -18,8 +21,10 @@ class ComponentButtonColorScheme extends LitElement {
   constructor() {
     super();
     this.isDark = false;
+    this.textVisibility = 'label';
     this.themeManager = null;
     this._onThemeChange = null;
+    this.lang = 'en';
   }
 
   connectedCallback() {
@@ -27,11 +32,10 @@ class ComponentButtonColorScheme extends LitElement {
     if (!this.themeManager) return;
 
     this._onThemeChange = mode => {
-      const isDarkResolved =
+      this.isDark =
         mode === this.themeManager.AMBIENT_DARK ||
         (mode === this.themeManager.AMBIENT_AUTO &&
           window.matchMedia('(prefers-color-scheme: dark)').matches);
-      this.isDark = isDarkResolved;
     };
 
     this.themeManager.setEventFn(this._onThemeChange);
@@ -54,18 +58,21 @@ class ComponentButtonColorScheme extends LitElement {
   }
 
   render() {
+    const strings = getStrings(this.lang);
     const buttonClasses = {
       'button-color-scheme': true,
-      'is-checked': this.isDark
+      'is-checked': this.isDark,
+      'has-text': this.textVisibility === 'visible'
+    };
+    const textClasses = {
+      'button-color-scheme__text': this.textVisibility === 'visible',
+      'sr-only': this.textVisibility !== 'visible'
     };
 
     return html`
       <div
         role="button"
         tabindex="0"
-        aria-label="${this.isDark
-          ? 'Switch to light mode'
-          : 'Switch to dark mode'}"
         class="${classMap(buttonClasses)}"
         @click="${this._handleClick}"
         @keydown="${this._handleClick}"
@@ -75,6 +82,9 @@ class ComponentButtonColorScheme extends LitElement {
           icon: 'current',
           icons: { current: this.isDark ? light_mode : dark_mode }
         })}
+        <div class="${classMap(textClasses)}">
+          ${this.isDark ? strings.toggle_label_dark : strings.toggle_label}
+        </div>
       </div>
     `;
   }
@@ -92,7 +102,9 @@ export function ButtonColorScheme(props) {
     extraClasses,
     classDark = 'is-dark',
     classLight = 'is-light',
-    storageContext = 'session'
+    storageContext = 'session',
+    textVisibility: _textVisibility = 'label',
+    lang = 'en'
   } = props;
   const themeManager = new LuminMystic({
     classDark,
@@ -100,8 +112,14 @@ export function ButtonColorScheme(props) {
     storageContext
   });
 
+  const textVisibility = ['label', 'visible'].includes(_textVisibility)
+    ? _textVisibility
+    : 'label';
+
   return html`<outbook-button-color-scheme
     class="${ifDefined(extraClasses)}"
+    lang="${lang}"
+    textVisibility="${textVisibility}"
     .themeManager="${themeManager}"
   ></outbook-button-color-scheme>`;
 }

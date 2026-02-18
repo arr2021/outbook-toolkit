@@ -4,6 +4,7 @@
   "main": "index.js",
   "exports": {
     ".": "./index.js",
+    "./a11y": "./_a11y.scss",
     "./animation-pulse": "./_animation-pulse.scss",
     "./breakpoints": "./_breakpoints.scss",
     "./crystal": "./_crystal.scss",

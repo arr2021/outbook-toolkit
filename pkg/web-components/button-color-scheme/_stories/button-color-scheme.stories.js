@@ -1,15 +1,30 @@
 import { ButtonColorScheme } from '../button-color-scheme.js';
 import { themeToggleDecorator } from '../../../../src/stories/js/decorators.js';
+import { availableLanguages } from '../../../../config/available_translations.js';
 
 export default {
   title: 'Components/ButtonColorScheme',
   tags: ['autodocs'],
   decorators: [themeToggleDecorator],
   render: args => ButtonColorScheme(args),
-  argTypes: {}
+  argTypes: {
+    lang: {
+      control: 'select',
+      options: availableLanguages,
+      description: 'Language for aria labels'
+    },
+    textVisibility: {
+      control: 'select',
+      options: ['visible', 'label'],
+      description: 'Text visibility'
+    }
+  }
 };
 
-const defaultProps = {};
+const defaultProps = {
+  lang: 'en',
+  textVisibility: 'visible'
+};
 
 const defaultParams = {
   isDark: false,
