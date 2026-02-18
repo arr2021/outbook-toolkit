@@ -23,7 +23,7 @@ export default {
 
 const defaultProps = {
   lang: 'en',
-  textVisibility: 'visible'
+  textVisibility: 'label'
 };
 
 const defaultParams = {
@@ -40,9 +40,20 @@ export const Default = {
   }
 };
 
+export const TextVisible = {
+  args: {
+    ...defaultProps,
+    textVisibility: 'visible'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Accent = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    textVisibility: 'visible'
   },
   parameters: {
     ...defaultParams,

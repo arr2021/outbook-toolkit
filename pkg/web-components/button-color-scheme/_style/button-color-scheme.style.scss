@@ -1,4 +1,5 @@
 @use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
 @use '@outbook/design-decisions/a11y';
 @use '@outbook/colorful/palettes-oklch' as colors;
 
@@ -26,6 +27,7 @@ $-text-size: $-baseline * 1.75;
           #{colors.$amber_200}
         )
     );
+    --outbook-outline--color: var(--_color);
   }
 
   * {
@@ -34,6 +36,9 @@ $-text-size: $-baseline * 1.75;
 
   .button-color-scheme {
     cursor: pointer;
+    &:focus-visible {
+      @include outline.outside();
+    }
     &.has-text {
       display: flex;
       align-items: center;
@@ -43,6 +48,7 @@ $-text-size: $-baseline * 1.75;
       color: var(--_color);
     }
     &:hover {
+      --outbook-outline--color: var(--_color-hover);
       .button-color-scheme__text,
       .button-color-scheme__icon {
         color: var(--_color-hover);

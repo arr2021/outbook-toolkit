@@ -39,6 +39,14 @@
     --color-accent-900: #{color.$indigo_900};
     --color-accent-950: #{color.$indigo_950};
     @include components-properties.mixin();
+    --outbook-button-color-scheme--color: light-dark(
+        #{color.$indigo_700},
+        #{color.$indigo_200}
+    );
+    --outbook-button-color-scheme--color-hover: light-dark(
+        #{color.$red_700},
+        #{color.$red_200}
+    );
   }
   .accent-emerald {
     --color-accent-50: #{color.$emerald_50};
@@ -53,5 +61,13 @@
     --color-accent-900: #{color.$emerald_900};
     --color-accent-950: #{color.$emerald_950};
     @include components-properties.mixin();
+    --outbook-button-color-scheme--color: light-dark(
+        #{color.$emerald_700},
+        #{color.$emerald_200}
+    );
+    --outbook-button-color-scheme--color-hover: light-dark(
+        #{color.$purple_700},
+        #{color.$purple_200}
+    );
   }
 }
