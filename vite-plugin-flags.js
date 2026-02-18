@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export function flags() {
   const inputDir = 'src/flags';
-  const outputDir = 'pkg/clip-flag/_lib';
+  const outputDir = 'pkg/web-components/clip-flag/_lib';
   const outputFile = 'list-flags.js';
 
   return {

@@ -67,10 +67,18 @@ $-baseline: measures.$baseline;
   }
 
 
-  :root {
+  html {
     color-scheme: light dark;
     font-family: Roboto, sans-serif;
     @include color-accent.style();
+  }
+
+  .is-light {
+    color-scheme: light;
+  }
+
+  .is-dark {
+    color-scheme: dark;
   }
 
   html,
@@ -80,18 +88,20 @@ $-baseline: measures.$baseline;
 
   html {
     box-sizing: border-box;
-    color: light-dark(
-        #{color.$neutral_950},
-        #{color.$white}
-    );
-    background-color: light-dark(
-        #{color.$white},
-        #{color.$neutral_800}
-    );
   }
 
   body {
     @include transition.main();
+    & {
+      color: light-dark(
+          #{color.$neutral_950},
+          #{color.$white}
+      );
+      background-color: light-dark(
+          #{color.$white},
+          #{color.$neutral_800}
+      );
+    }
   }
 
   @media (prefers-color-scheme: light) {
@@ -104,14 +114,6 @@ $-baseline: measures.$baseline;
     html {
       color-scheme: dark;
     }
-  }
-
-  .is-light {
-    color-scheme: light;
-  }
-
-  .is-dark {
-    color-scheme: dark;
   }
 
   .page {

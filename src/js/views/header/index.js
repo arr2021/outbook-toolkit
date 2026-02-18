@@ -2,11 +2,7 @@ import { virtual } from 'haunted';
 import { html } from 'lit';
 import imgLogo from '/logo.svg';
 import { Link } from '../../ui/link.js';
-//import {AmbientToggle} from "../manage-ambient/index.js";
-
-function AmbientToggle() {
-  return html``;
-}
+import { ButtonColorScheme } from '@outbook/webcomponents-button-color-scheme';
 
 export const Header = virtual(({ isDashboard }) => {
   return html`
@@ -29,8 +25,13 @@ export const Header = virtual(({ isDashboard }) => {
         </div>
       </header>
       <nav class="navigation flex mt-4 s:mt-0 s:ml-auto">
+        <ul class="flex">
+          <li>
+            ${Link({ text: 'outbook-player', url: '/components/player' })}
+          </li>
+        </ul>
         <div id="manage-ambient" class="w-6 s:w-8 flex items-center ml-6">
-          ${AmbientToggle()}
+          ${ButtonColorScheme({})}
         </div>
       </nav>
     </div>
