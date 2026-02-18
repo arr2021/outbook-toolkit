@@ -4,7 +4,7 @@
 @mixin style() {
   $height-xs: measures.$baseline * 8;
 
-  .myth-track-info {
+  .track-info {
     --track-info--flex-direction: row;
     --track-info--image-width: #{measures.$baseline * 8};
     --track-info--image-separation-horizontal: #{measures.$baseline * 2};
@@ -12,7 +12,7 @@
     --track-info--height: #{$height-xs};
   }
   @container player (width >= #{variables.$player-widht-m}) {
-    .myth-track-info {
+    .track-info {
       --track-info--flex-direction: column;
       --track-info--image-width: 100%;
       --track-info--image-separation-horizontal: 0;
@@ -22,7 +22,7 @@
   }
 
 
-  .myth-track-info__inner {
+  .track-info__inner {
     display: flex;
     flex-direction: var(--track-info--flex-direction);
     height: var(--track-info--height);
@@ -35,7 +35,7 @@
     }
   }
 
-  .myth-track-info__image {
+  .track-info__image {
     width: var(--track-info--image-width);
     flex-shrink: 0;
     display: flex;
@@ -47,7 +47,7 @@
     }
   }
 
-  .myth-track-info__data {
+  .track-info__data {
     display: flex;
     align-items: center;
   }
