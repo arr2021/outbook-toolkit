@@ -20,6 +20,10 @@ import { twTeal } from './oklch/tw-teal.js';
 import { twViolet } from './oklch/tw-violet.js';
 import { twYellow } from './oklch/tw-yellow.js';
 import { twZinc } from './oklch/tw-zinc.js';
+import { twOlive } from './oklch/tw-olive.js';
+import { twMist } from './oklch/tw-mist.js';
+import { twTaupe } from './oklch/tw-taupe.js';
+import { twMauve } from './oklch/tw-mauve.js';
 import { caribe } from './oklch/caribe.js';
 import { conifer } from './oklch/conifer.js';
 import { indico } from './oklch/indico.js';
@@ -56,6 +60,10 @@ export const palettes = {
     violet: twViolet,
     yellow: twYellow,
     zinc: twZinc,
+    olive: twOlive,
+    mist: twMist,
+    taupe: twTaupe,
+    mauve: twMauve,
     caribe,
     conifer,
     indico,
