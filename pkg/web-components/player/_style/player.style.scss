@@ -12,6 +12,9 @@ $-baseline: measures.$baseline;
   :host {
     display: block;
     color-scheme: inherit;
+    width: 100%;
+
+    --_main-height: var(--outbook-player--height, 32rem);
 
     --_accent-0: var(--outbook-player--color-accent-0, #{colors.$white});
     --_accent-50: var(--outbook-player--color-accent-50, #{colors.$neutral_50});
@@ -94,7 +97,7 @@ $-baseline: measures.$baseline;
   .player {
     container-name: player;
     container-type: inline-size;
-    height: var(--_main-height, 32rem);
+    height: var(--_main-height);
     background-color: var(--_background-color);
     position: relative;
     &::after,
