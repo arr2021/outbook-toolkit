@@ -48,6 +48,22 @@ $-baseline: measures.$baseline;
         #{colors.$white}
     );
 
+    --outbook-player-artwork--background-color: light-dark(
+        var(--_accent-200),
+        var(--_accent-700)
+    );
+    --outbook-player-artwork--text-color: light-dark(
+        var(--_accent-900),
+        var(--_accent-50)
+    );
+    --outbook-player-artwork--crystal-background: light-dark(
+        var(--_accent-100),
+        var(--_accent-900)
+    );--outbook-player-artwork--crystal-border: light-dark(
+        var(--_accent-200),
+        var(--_accent-600)
+    );
+
     --outbook-scrollable--indicator-color: light-dark(
         var(--_accent-900),
         var(--_accent-200)
@@ -99,6 +115,7 @@ $-baseline: measures.$baseline;
     container-type: inline-size;
     height: var(--_main-height);
     background-color: var(--_background-color);
+    padding: #{$-baseline * 0.5};
     position: relative;
     &::after,
     &::before {
