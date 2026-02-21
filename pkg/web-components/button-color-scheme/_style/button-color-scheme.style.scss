@@ -5,14 +5,12 @@
 
 $-baseline: measures.$baseline;
 
-$-line-size: $-baseline * 3;
-$-text-size: $-baseline * 1.75;
-
 @mixin style() {
   :host {
     display: inline-block;
     color-scheme: inherit;
-    height: #{$-line-size};
+    --_height: 100%;
+    --_font-size: inherit;
     --_color: var(
         --outbook-button-color-scheme--color,
         light-dark(
@@ -30,11 +28,31 @@ $-text-size: $-baseline * 1.75;
     --outbook-outline--color: var(--_color);
   }
 
+  .size-XS {
+    --_height: #{$-baseline * 2};
+    --_font-size: #{$-baseline * 1.5};
+  }
+  .size-S {
+    --_height: #{$-baseline * 3};
+    --_font-size: #{$-baseline * 1.75};
+  }
+  .size-M {
+    --_height: #{$-baseline * 4};
+    --_font-size: #{$-baseline * 2};
+  }
+  .size-L {
+    --_height: #{$-baseline * 6};
+    --_font-size: #{$-baseline * 3};
+  }
+
+
+
   * {
     box-sizing: border-box;
   }
 
   .button-color-scheme {
+    height: var(--_height);
     cursor: pointer;
     &:focus-visible {
       @include outline.outside();
@@ -57,12 +75,12 @@ $-text-size: $-baseline * 1.75;
   }
 
   .button-color-scheme__icon {
-    width: #{$-line-size};
-    height: #{$-line-size};
+    aspect-ratio: 1 / 1;
+    height: var(--_height);
   }
   .button-color-scheme__text {
-    font-size: #{$-text-size};
-    line-height: #{$-line-size};
+    font-size: var(--_font-size);
+    line-height: var(--_height);
     margin-left: #{$-baseline};
   }
   .sr-only {

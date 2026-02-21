@@ -7,11 +7,13 @@ import styleComponent from './_style/button-color-scheme.style.js';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { LuminMystic } from '@outbook/lumin-mystic';
 import { getStrings } from './_i18n/i18n.js';
+import { SIZE_DEFAULT, SIZE_LIST } from './_lib/constants.js';
 
 class ComponentButtonColorScheme extends LitElement {
   static properties = {
     isDark: { type: Boolean },
-    textVisibility: { type: String },
+    textVisibility: { type: String, attribute: 'text-visibility' },
+    size: { type: String },
     themeManager: { attribute: false }, // passed as a property, not an attribute
     lang: { type: String }
   };
@@ -25,6 +27,7 @@ class ComponentButtonColorScheme extends LitElement {
     this.themeManager = null;
     this._onThemeChange = null;
     this.lang = 'en';
+    this.size = SIZE_DEFAULT;
   }
 
   connectedCallback() {
@@ -81,10 +84,12 @@ class ComponentButtonColorScheme extends LitElement {
 
   render() {
     const strings = getStrings(this.lang);
+    const _size = SIZE_LIST.includes(this.size) ? this.size : SIZE_DEFAULT;
     const buttonClasses = {
       'button-color-scheme': true,
       'is-checked': this.isDark,
-      'has-text': this.textVisibility === 'visible'
+      'has-text': this.textVisibility === 'visible',
+      [`size-${_size}`]: true
     };
     const textClasses = {
       'button-color-scheme__text': this.textVisibility === 'visible',
@@ -126,7 +131,8 @@ export function ButtonColorScheme(props) {
     classLight = 'is-light',
     storageContext = 'session',
     textVisibility: _textVisibility = 'label',
-    lang = 'en'
+    lang = 'en',
+    size = 'auto'
   } = props;
   const themeManager = new LuminMystic({
     classDark,
@@ -141,7 +147,8 @@ export function ButtonColorScheme(props) {
   return html`<outbook-button-color-scheme
     class="${ifDefined(extraClasses)}"
     lang="${lang}"
-    textVisibility="${textVisibility}"
+    size="${size}"
+    text-visibility="${textVisibility}"
     .themeManager="${themeManager}"
   ></outbook-button-color-scheme>`;
 }

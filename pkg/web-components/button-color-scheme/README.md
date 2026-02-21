@@ -19,7 +19,8 @@ import {ButtonColorScheme} from '@outbook/webcomponents-button-color-scheme';
 function render() {
   return html`
     ${ButtonColorScheme({
-      textVisibility: 'visible'
+      textVisibility: 'visible',
+      size: 'M'
     })}
   `;
 }
@@ -44,7 +45,7 @@ button.themeManager = themeManager;
 ```
 
 ```html
-<outbook-button-color-scheme text-visibility="visible"></outbook-button-color-scheme>
+<outbook-button-color-scheme text-visibility="visible" size="M"></outbook-button-color-scheme>
 ```
 
 ## Component Usage
@@ -53,14 +54,17 @@ The component is best used via its wrapper function `ButtonColorScheme`, which s
 
 ### Properties
 
+The properties listed below are used by the `ButtonColorScheme` wrapper function. Some of these are also reflected as attributes on the `outbook-button-color-scheme` custom element.
+
 | Attribute | Property | Type | Default | Description |
 |---|---|---|---|---|
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
-| `classDark` | `classDark` | `String` | `'is-dark'` | The CSS class to apply to the `<html>` element for dark mode. |
-| `classLight` | `classLight` | `String` | `'is-light'` | The CSS class to apply to the `<html>` element for light mode. |
-| `storageContext` | `storageContext` | `String` | `'session'` | The storage to use for persisting the theme ('session' or 'local'). |
-| `text-visibility`| `textVisibility` | `String` | `'label'` | Controls the visibility of the descriptive text. Can be 'label' (accessible only) or 'visible'. |
+| `class` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| `size` | `size` | `String` | `'auto'` | The size of the button. Can be `'auto'`, `'XS'`, `'S'`, `'M'`, or `'L'`. |
+| `text-visibility`| `textVisibility` | `String` | `'label'` | Controls the visibility of the descriptive text. Can be `'label'` (accessible only) or `'visible'`. |
 | `lang` | `lang` | `String` | `'en'` | The language to use for internationalization. |
+| - | `classDark` | `String` | `'is-dark'` | The CSS class to apply to the `<html>` element for dark mode. |
+| - | `classLight` | `String` | `'is-light'` | The CSS class to apply to the `<html>` element for light mode. |
+| - | `storageContext` | `String` | `'session'` | The storage to use for persisting the theme ('session' or 'local'). |
 
 
 ## Styling
