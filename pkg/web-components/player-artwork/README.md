@@ -10,7 +10,9 @@ npm install @outbook/webcomponents-player-artwork
 
 ## Usage
 
-### As a Lit Element
+### As a Lit Element (using wrapper function)
+
+The `PlayerArtwork` wrapper function simplifies usage within Lit templates.
 
 ```javascript
 import { html } from 'lit';
@@ -28,7 +30,7 @@ function render() {
 }
 ```
 
-### Direct HTML Usage
+### Direct HTML Usage (using component tag)
 
 You can use the custom element directly in your HTML. Note that complex properties like `icon` must be set via JavaScript, while `sources` can be passed as a JSON string.
 
@@ -41,6 +43,11 @@ import '@outbook/webcomponents-player-artwork';
 <outbook-player-artwork
   src1x="path/to/image.jpg"
   src2x="path/to/image@2x.jpg"
+></outbook-player-artwork>
+
+<!-- With sources for <picture> element -->
+<outbook-player-artwork
+  sources='[{"media": "(min-width: 600px)", "src1x": "large.jpg"}]'
 ></outbook-player-artwork>
 
 <!-- With fallback icon (default is music_note) -->
@@ -57,11 +64,11 @@ The properties listed below are used by the `PlayerArtwork` wrapper function.
 
 | Attribute | Property | Type | Default | Description |
 |---|---|---|---|---|
-| `class` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| `class` | `extraClasses` | `String` | `undefined` | CSS classes to apply to the host element. |
 | `src1x` | `src1x` | `String` | `undefined` | The source URL for the 1x resolution image. |
 | `src2x` | `src2x` | `String` | `undefined` | The source URL for the 2x resolution image. |
 | `sources` | `sources` | `Array` | `[]` | An array of source objects for `<picture>` usage. Each object should have `media`, `src1x`, and optionally `src2x`. |
-| - | `icon` | `Object` | `music_note` | The SVG icon object to display as a fallback. |
+| - | `icon` | `Object` | `music_note` | The SVG icon object to display as a fallback. Must be passed as a property. |
 
 ### Sources Object Structure
 

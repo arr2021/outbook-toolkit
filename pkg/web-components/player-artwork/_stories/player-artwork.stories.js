@@ -32,6 +32,29 @@ export const Default = {
   }
 };
 
+export const Complex = {
+  args: {
+    ...defaultProps,
+    src1x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+    src2x: null,
+    sources: [
+      {
+        media: '(min-width: 640px)',
+        src1x: '/artwork/256/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+        src2x: '/artwork/512/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+      },
+      {
+        media: '(min-width: 0px)',
+        src1x: '/artwork/96/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+        src2x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+      }
+    ]
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Fallback = {
   args: {
     ...defaultProps,
