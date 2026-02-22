@@ -1,4 +1,5 @@
 import { LitElement, html } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { music_note } from '@outbook/icons';
@@ -30,6 +31,7 @@ class ComponentPlayerArtwork extends LitElement {
         toAttribute: value => (value?.length ? JSON.stringify(value) : null)
       }
     },
+    naturalRatio: { type: Boolean, attribute: 'natural-ratio' },
     icon: { type: Object }
   };
 
@@ -37,6 +39,7 @@ class ComponentPlayerArtwork extends LitElement {
     super();
     this.icon = music_note;
     this.sources = [];
+    this.naturalRatio = false;
   }
 
   static styles = styleComponent;
@@ -48,11 +51,15 @@ class ComponentPlayerArtwork extends LitElement {
   }
 
   render() {
-    const [fallback] = this.resolvedSources;
+    const [artworkResolved] = this.resolvedSources;
 
-    if (fallback) {
+    if (artworkResolved) {
+      const artworkClasses = classMap({
+        'player-artwork player-artwork--image': true,
+        'player-artwork--natural-ratio': this.naturalRatio
+      });
       return html`
-        <picture class="player-artwork player-artwork--image">
+        <picture class="${artworkClasses}">
           ${this.resolvedSources.length > 1
             ? this.resolvedSources.map(
                 ({ media, src1x, src2x }) => html`
@@ -64,8 +71,10 @@ class ComponentPlayerArtwork extends LitElement {
               )
             : ''}
           <img
-            srcset="${buildSrcSet(fallback.src1x, fallback.src2x)}"
-            src="${fallback.src1x}"
+            srcset="
+              ${buildSrcSet(artworkResolved.src1x, artworkResolved.src2x)}
+            "
+            src="${artworkResolved.src1x}"
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -82,7 +91,14 @@ if (!customElements.get('outbook-player-artwork')) {
   customElements.define('outbook-player-artwork', ComponentPlayerArtwork);
 }
 
-export function PlayerArtwork({ extraClasses, src1x, src2x, sources, icon }) {
+export function PlayerArtwork({
+  extraClasses,
+  src1x,
+  src2x,
+  sources,
+  naturalRatio,
+  icon
+}) {
   return html`
     <outbook-player-artwork
       class="${ifDefined(extraClasses)}"
@@ -90,6 +106,7 @@ export function PlayerArtwork({ extraClasses, src1x, src2x, sources, icon }) {
       src2x="${ifDefined(src2x)}"
       .sources="${sources ?? []}"
       .icon="${icon}"
+      ?natural-ratio="${naturalRatio}"
     ></outbook-player-artwork>
   `;
 }

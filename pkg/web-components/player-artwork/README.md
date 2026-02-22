@@ -62,13 +62,14 @@ The component is best used via its wrapper function `PlayerArtwork`.
 
 The properties listed below are used by the `PlayerArtwork` wrapper function.
 
-| Attribute | Property | Type | Default | Description |
-|---|---|---|---|---|
-| `class` | `extraClasses` | `String` | `undefined` | CSS classes to apply to the host element. |
-| `src1x` | `src1x` | `String` | `undefined` | The source URL for the 1x resolution image. |
-| `src2x` | `src2x` | `String` | `undefined` | The source URL for the 2x resolution image. |
-| `sources` | `sources` | `Array` | `[]` | An array of source objects for `<picture>` usage. Each object should have `media`, `src1x`, and optionally `src2x`. |
-| - | `icon` | `Object` | `music_note` | The SVG icon object to display as a fallback. Must be passed as a property. |
+| Attribute       | Property       | Type      | Default      | Description                                                                                                        |
+|-----------------|----------------|-----------|--------------|--------------------------------------------------------------------------------------------------------------------|
+| `class`         | `extraClasses` | `String`  | `undefined`  | CSS classes to apply to the host element.                                                                          |
+| `natural-ratio` | `naturalRatio` | `Boolean` | `false`      | Natural ratio preseves original image ratio.                                                                       |
+| `src1x`         | `src1x`        | `String`  | `undefined`  | The source URL for the 1x resolution image.                                                                        |
+| `src2x`         | `src2x`        | `String`  | `undefined`  | The source URL for the 2x resolution image.                                                                        |
+| `sources`       | `sources`      | `Array`   | `[]`         | An array of source objects for `<picture>` usage. Each object should have `media`, `src1x`, and optionally `src2x`. |
+| -               | `icon`         | `Object`  | `music_note` | The SVG icon object to display as a fallback. Must be passed as a property.                                        |
 
 ### Sources Object Structure
 

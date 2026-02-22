@@ -36,6 +36,10 @@
     );
   }
 
+  :host([natural-ratio]) {
+    aspect-ratio: unset;
+  }
+
   .player-artwork {
     border-radius: #{measures.$radius-s};
     display: flex;
@@ -53,6 +57,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+
+    }
+    &.player-artwork--natural-ratio {
+      img {
+        height: auto;
+        object-fit: unset;
+      }
     }
   }
 
