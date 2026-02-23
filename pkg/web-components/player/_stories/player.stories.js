@@ -25,6 +25,7 @@ export default {
 };
 
 const defaultProps = {
+  extraClasses: 'rounded-lg relative overflow-hidden shadow-2xl',
   playlist: defaultPlaylist,
   showFileExtension: true,
   showArtwork: true,
@@ -34,7 +35,7 @@ const defaultProps = {
 
 const defaultParams = {
   isDark: false,
-  accent: 'indigo'
+  accent: 'stone'
 };
 
 export const Default = {
