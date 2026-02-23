@@ -34,13 +34,19 @@ See workspaces in root package.json
 
 ### Adding a new component
 
-1. Create a new directory for the component (e.g., `pkg/my-component/`).
-2. Create an `my-component.js` file for the component's logic.
-3. Create an `_style/my-component.style.scss` file for the component's styles.
-4. Export the component's registration function from main `my-component.js`.
-5. Update `README.md` to include documentation for the new component.
-6. Add license Apache 2.0 by default. Some packages require MIT license: colorful (color palettes from Tailwind CSS), icons (svg from Google Font Icons).
-7. Not al packages are components, some are helpers.
+1.  Create a new directory for the component (e.g., `pkg/my-component/`).
+2.  Create an `my-component.js` file for the component's logic and export its registration function (e.g., `export function MyComponent(...)` or `customElements.define(...)`).
+3.  Create an `_style/my-component.style.scss` file for the component's styles. If the component has a shadow root, ensure `my-component.style.scss` is correctly imported and processed (e.g., via a vite plugin).
+4.  Add the new component to the main `index.js` file using `export * from './path/to/my-component.js';`.
+5.  Update the root `README.md` to include the new package in the appropriate "Components" or "Helpers" section.
+6.  Create or update the package's `README.md` to be npm-ready, including:
+    *   One example using the component tag (for direct HTML usage).
+    *   One example using the wrapper function (for Lit Element or similar framework usage).
+7.  Add license Apache 2.0 by default. Some packages require MIT license: colorful (color palettes from Tailwind CSS), icons (svg from Google Font Icons).
+
+### Package Categorization
+
+Not all packages are web components; some are helpers (e.g., design tokens, hooks, icon sets). Ensure they are categorized appropriately in the root `README.md`.
 
 ---
 
