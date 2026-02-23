@@ -1,17 +1,17 @@
 {
   "name": "@outbook/webcomponents-type-title",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "main": "type-title.js",
   "type": "module",
   "private": false,
   "scripts": {},
   "bugs": {
-    "url": "https://gitlab.com/arr2019/web-components/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/web-components/pkg/web-components/web-components/type-title#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/web-components/type-title#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "folder": "pkg/web-components/web-components/type-title"
   },
   "publishConfig": {
@@ -21,7 +21,7 @@
   "license": "Apache-2.0",
   "description": "Web components type-title",
   "dependencies": {
-    "@outbook/design-decisions": ">=1.1.2"
+    "@outbook/design-decisions": ">=1.1.7"
   },
   "peerDependencies": {
     "sass": "^1.97.2",

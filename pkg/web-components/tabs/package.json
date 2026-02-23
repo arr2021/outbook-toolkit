@@ -1,17 +1,17 @@
 {
   "name": "@outbook/webcomponents-tabs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "tabs.js",
   "type": "module",
   "private": false,
   "scripts": {},
   "bugs": {
-    "url": "https://gitlab.com/arr2019/web-components/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/web-components/pkg/web-components/tabs#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/tabs#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "folder": "pkg/web-components/tabs"
   },
   "publishConfig": {
@@ -21,11 +21,11 @@
   "license": "Apache-2.0",
   "description": "Web components tabs",
   "dependencies": {
-    "@outbook/webcomponents-scrollable": ">=1.0.0"
+    "@outbook/webcomponents-scrollable": ">=1.0.1"
   },
   "devDependencies": {
-    "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.4"
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.7"
   },
   "peerDependencies": {
     "sass": "^1.97.2",
