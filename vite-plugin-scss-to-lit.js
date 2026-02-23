@@ -70,7 +70,7 @@ export default css\`${result.css}\`;
   }
 
   function compileAllScss() {
-    const files = glob.sync('pkg/**/*.style.scss');
+    const files = glob.sync('pkg/_style/**/*.scss');
     files.forEach(compileScssFile);
   }
 

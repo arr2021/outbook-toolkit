@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "main": "player.js",
   "type": "module",
   "private": false,
