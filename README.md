@@ -1,4 +1,4 @@
-# web-components
+# outbook-toolkit
 
 This monorepo contains a collection of reusable web components and helpers.
 

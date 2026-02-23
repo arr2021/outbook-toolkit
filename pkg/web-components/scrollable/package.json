@@ -1,17 +1,17 @@
 {
   "name": "@outbook/webcomponents-scrollable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "scrollable.js",
   "type": "module",
   "private": false,
   "scripts": {},
   "bugs": {
-    "url": "https://gitlab.com/arr2019/web-components/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/web-components/pkg/web-components/scrollable#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/scrollable#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "folder": "pkg/web-components/scrollable"
   },
   "publishConfig": {
@@ -21,8 +21,8 @@
   "license": "Apache-2.0",
   "description": "Web components scrollable",
   "devDependencies": {
-    "@outbook/colorful": ">=1.1.2",
-    "@outbook/design-decisions": ">=1.1.4"
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.7"
   },
   "dependencies": {},
   "peerDependencies": {

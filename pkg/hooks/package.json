@@ -1,18 +1,18 @@
 {
   "name": "@outbook/hooks",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bugs": {
-    "url": "https://gitlab.com/arr2019/web-components/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/web-components/hooks#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/hooks#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "folder": "pkg/hooks"
   },
   "publishConfig": {

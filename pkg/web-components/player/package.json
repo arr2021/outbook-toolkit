@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "main": "player.js",
   "type": "module",
   "private": false,
@@ -12,12 +12,12 @@
     "playlist"
   ],
   "bugs": {
-    "url": "https://gitlab.com/arr2019/web-components/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/web-components/pkg/web-components/player#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/player#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/web-components.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "folder": "pkg/web-components/player"
   },
   "publishConfig": {
@@ -31,16 +31,16 @@
     "color.js": "1.2.0",
     "custom-event-conjurer": "1.0.0",
     "mystic-format-time": "1.0.2",
-    "@outbook/webcomponents-scrollable": ">=1.0.0",
-    "@outbook/webcomponents-type-icon": ">=1.1.2",
-    "@outbook/webcomponents-badge-file-extension": ">=1.2.1",
-    "@outbook/webcomponents-player-artwork": ">=1.0.0",
-    "@outbook/webcomponents-player-timeline": ">=1.0.1",
-    "@outbook/icons": ">=1.3.0"
+    "@outbook/webcomponents-scrollable": ">=1.0.1",
+    "@outbook/webcomponents-type-icon": ">=1.1.3",
+    "@outbook/webcomponents-badge-file-extension": ">=1.2.2",
+    "@outbook/webcomponents-player-artwork": ">=1.1.2",
+    "@outbook/webcomponents-player-timeline": ">=1.0.2",
+    "@outbook/icons": ">=1.3.1"
   },
   "devDependencies": {
-    "@outbook/colorful": ">=1.1.3",
-    "@outbook/design-decisions": ">=1.1.5",
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.7",
     "@outbook/webcomponents-player-artwork": ">=1.0.0",
     "@outbook/webcomponents-player-timeline": ">=1.0.0"
   },
