@@ -9,13 +9,15 @@ export default {
   argTypes: {
     src1x: String,
     src2x: String,
-    icon: Object
+    icon: Object,
+    naturalRatio: Boolean
   }
 };
 
 const defaultProps = {
   src1x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
-  src2x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+  src2x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+  naturalRatio: false
 };
 
 const defaultParams = {
@@ -49,6 +51,29 @@ export const Complex = {
         src2x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
       }
     ]
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const RatioSquare = {
+  args: {
+    ...defaultProps,
+    src1x: '/artwork/natural/7b08c405b88c9ba133b51c28671c1c41.jpg',
+    src2x: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const RatioNatural = {
+  args: {
+    ...defaultProps,
+    src1x: '/artwork/natural/7b08c405b88c9ba133b51c28671c1c41.jpg',
+    src2x: null,
+    naturalRatio: true
   },
   parameters: {
     ...defaultParams
