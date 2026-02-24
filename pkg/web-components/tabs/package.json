@@ -21,7 +21,7 @@
   "license": "Apache-2.0",
   "description": "Web components tabs",
   "dependencies": {
-    "@outbook/webcomponents-scrollable": ">=1.0.1"
+    "@outbook/webcomponents-scrollable": ">=1.0.2"
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
