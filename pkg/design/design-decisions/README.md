@@ -14,38 +14,133 @@ npm install @outbook/design-decisions
 
 This package exposes SCSS variables and mixins that you can use in your own stylesheets.
 
-### Measures
+### Unified Entry Point
 
-The `_measures.scss` file contains variables related to spacing, sizing, and other measurements. To use them, import the main `index.scss` file into your SCSS file:
+You can use the main entry point to access all design decisions. Each module is prefixed with its name.
 
 ```scss
 @use "@outbook/design-decisions" as design;
 
 .my-component {
-  // Now you can use the variables from the package
-  padding: design.$spacing-medium;
+  padding: design.$measures-baseline;
+  @include design.a11y-sr-only();
 }
 ```
 
-Or, you can import the measures directly:
+### Individual Modules
 
+Alternatively, you can import specific modules directly.
+
+#### A11y
+Accessibility helpers.
+```scss
+@use "@outbook/design-decisions/a11y" as a11y;
+
+.screen-reader-only {
+  @include a11y.sr-only();
+}
+```
+
+#### Animation Pulse
+Skeleton loader animation.
+```scss
+@use "@outbook/design-decisions/animation-pulse" as animation;
+
+.skeleton {
+  --pulse-bg-start: #eee;
+  --pulse-bg-end: #ddd;
+  @include animation.background();
+}
+```
+
+#### Breakpoints
+Responsive design breakpoints.
+```scss
+@use "@outbook/design-decisions/breakpoints" as bp;
+
+@media (min-width: bp.$default-m) {
+  // Styles for medium screens
+}
+```
+
+#### Color
+Design tokens for colors and themes.
+```scss
+@use "@outbook/design-decisions/color" as design-color;
+
+.text {
+  color: design-color.$text--light;
+}
+```
+
+#### Container
+Mixins for standard layouts.
+```scss
+@use "@outbook/design-decisions/container" as container;
+
+.main-content {
+  @include container.default();
+}
+```
+
+#### Crystal
+Mixins for glassmorphism effects.
+```scss
+@use "@outbook/design-decisions/crystal" as crystal;
+
+.glass-panel {
+  @include crystal.default();
+}
+```
+
+#### Dialog
+Variables for dialog and header dimensions.
+```scss
+@use "@outbook/design-decisions/dialog" as dialog;
+
+.header {
+  height: dialog.$header-height;
+}
+```
+
+#### Measures
+Spacing, radius, and sizing variables.
 ```scss
 @use "@outbook/design-decisions/measures" as measures;
 
-.my-component {
-  padding: measures.$spacing-medium;
+.card {
+  border-radius: measures.$radius-m;
+  padding: measures.$baseline;
 }
 ```
 
-### Outline
-
-The `_outline.scss` file contains variables related to outlines.
-
+#### Outline
+Standardized focus outlines.
 ```scss
 @use "@outbook/design-decisions/outline" as outline;
 
-.my-component {
-  outline: outline.$outline-default;
+.button:focus {
+  @include outline.default();
+}
+```
+
+#### Table
+Standardized table styles.
+```scss
+@use "@outbook/design-decisions/table" as table;
+
+.data-table {
+  @include table.default();
+}
+```
+
+#### Transition
+Animation and transition timing helpers.
+```scss
+@use "@outbook/design-decisions/transition" as transition;
+
+.element {
+  @include transition.main();
 }
 ```
 

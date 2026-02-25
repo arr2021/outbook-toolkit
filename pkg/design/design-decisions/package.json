@@ -3,11 +3,18 @@
   "version": "1.1.8",
   "main": "index.js",
   "exports": {
-    ".": "./index.js",
+    ".": {
+      "sass": "./_index.scss",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
     "./a11y": "./_a11y.scss",
     "./animation-pulse": "./_animation-pulse.scss",
     "./breakpoints": "./_breakpoints.scss",
+    "./color": "./_color.scss",
+    "./container": "./_container.scss",
     "./crystal": "./_crystal.scss",
+    "./dialog": "./_dialog.scss",
     "./measures": "./_measures.scss",
     "./outline": "./_outline.scss",
     "./table": "./_table.scss",
@@ -23,7 +30,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
-    "folder": "pkg/design-decisions"
+    "folder": "pkg/design/design-decisions"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/"
@@ -31,8 +38,10 @@
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "description": "Web components design decisions",
+  "dependencies": {
+    "@outbook/colorful": "^1.1.4"
+  },
   "peerDependencies": {
-    "sass": "^1.97.3",
-    "lit": "^3.0.0"
+    "sass": "^1.97.3"
   }
 }
