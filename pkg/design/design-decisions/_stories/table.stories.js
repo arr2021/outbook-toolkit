@@ -13,30 +13,28 @@ const model = {
   webm: { ok: true }
 };
 
-const TableExample = virtual(
-  () => html`
-    <div class="outbook-table">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Format</th>
-            <th scope="col">Test result</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${Object.entries(model).map(
-            ([format, { ok }]) => html`
-              <tr>
-                <th scope="row">${format}</th>
-                <td>${ok ? 'Compatible' : 'Incompatible'}</td>
-              </tr>
-            `
-          )}
-        </tbody>
-      </table>
-    </div>
-  `
-);
+const TableExample = () => html`
+  <div class="outbook-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Format</th>
+          <th scope="col">Test result</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${Object.entries(model).map(
+          ([format, { ok }]) => html`
+            <tr>
+              <th scope="row">${format}</th>
+              <td>${ok ? 'Compatible' : 'Incompatible'}</td>
+            </tr>
+          `
+        )}
+      </tbody>
+    </table>
+  </div>
+`;
 
 export default {
   title: 'Styles/Table',
