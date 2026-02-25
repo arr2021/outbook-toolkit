@@ -121,6 +121,20 @@
 }
 
 @mixin mixin() {
+
+  --outbook-table--text-color: light-dark(
+      var(--color-accent-900),
+      var(--color-accent-100)
+  );
+  --outbook-table--header-background-color: light-dark(
+      var(--color-accent-200),
+      var(--color-accent-700)
+  );
+  --outbook-table--border-color: light-dark(
+      var(--color-accent-700),
+      var(--color-accent-200)
+  );
+
   @include -player-properties();
   @include -button-default-properties();
   @include -badge-file-extension-properties();

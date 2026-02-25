@@ -2,6 +2,7 @@
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/transition';
 @use '@outbook/design-decisions/breakpoints';
+@use '@outbook/design-decisions/table';
 
 @use 'storybook/decorator';
 @use 'storybook/list' as storybook-list;
@@ -155,6 +156,8 @@ $-baseline: measures.$baseline;
         #{color.$blue_200}
     );
   }
+
+  @include table.default();
 
   // style components shadow
   outbook-form-group-radio::part(color-blue) {
