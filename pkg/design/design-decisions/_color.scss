@@ -22,10 +22,3 @@ $outline--dark: color.$blue_200;
       var(#{$outline--dark})
   );
 }
-
-@mixin properties-outline-bg() {
-  --outline-color: light-dark(
-      var(#{$outline-bg--light}),
-      var(#{$outline-bg--dark})
-  );
-}
