@@ -1,6 +1,7 @@
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ProgressLoading } from '../progress-loading.js';
 import { SIZES } from '../_lib/constants.js';
+import { availableLanguages } from '../../../../config/available_translations.js';
 
 export default {
   title: 'Components/ProgressLoading',
@@ -8,6 +9,10 @@ export default {
   decorators: [defaultDecorator],
   render: ProgressLoading,
   argTypes: {
+    lang: {
+      options: Object.keys(availableLanguages),
+      control: { type: 'select', labels: availableLanguages }
+    },
     size: {
       control: { type: 'radio' },
       options: SIZES
