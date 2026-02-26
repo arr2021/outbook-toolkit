@@ -21,6 +21,7 @@ This project is a monorepo that contains the following packages:
 -   [`@outbook/webcomponents-player`](pkg/web-components/player/README.md)
 -   [`@outbook/webcomponents-player-artwork`](pkg/web-components/player-artwork/README.md)
 -   [`@outbook/webcomponents-player-timeline`](pkg/web-components/player-timeline/README.md)
+-   [`@outbook/webcomponents-progress-loading`](pkg/web-components/progress-loading/README.md)
 -   [`@outbook/webcomponents-scrollable`](pkg/web-components/scrollable/README.md)
 -   [`@outbook/webcomponents-tabs`](pkg/web-components/tabs/README.md)
 -   [`@outbook/webcomponents-type-icon`](pkg/web-components/type-icon/README.md)
