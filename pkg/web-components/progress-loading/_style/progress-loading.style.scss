@@ -33,6 +33,7 @@ $-baseline: measures.$baseline;
 
   .progress {
     display: inline-flex;
+    flex-direction: column;
     width: 100%;
     height: 100%;
     justify-content: center;
@@ -58,6 +59,10 @@ $-baseline: measures.$baseline;
       animation: loading-animation 1.2s linear infinite;
       aspect-ratio: 1/1;
     }
+  }
+
+  .progress__text {
+    margin-top: #{$-baseline};
   }
 
   @keyframes loading-animation {

@@ -20,6 +20,9 @@ export default {
     text: {
       control: { type: 'text' }
     },
+    showText: {
+      control: { type: 'boolean' }
+    },
     live: {
       control: { type: 'boolean' }
     }
@@ -29,7 +32,8 @@ export default {
 const defaultProps = {
   live: false,
   text: null,
-  size: 'L'
+  size: 'L',
+  showText: false
 };
 
 const defaultParams = {
@@ -39,7 +43,8 @@ const defaultParams = {
 
 export const Default = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    showText: true
   },
   parameters: {
     ...defaultParams

@@ -1,4 +1,4 @@
-import { html, LitElement } from 'lit';
+import {html, LitElement, nothing} from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { SIZE_DEFAULT, SIZES } from './_lib/constants.js';
@@ -12,7 +12,8 @@ class ComponentProgressLoading extends LitElement {
     size: { type: String },
     live: { type: Boolean },
     text: { type: String },
-    lang: { type: String }
+    lang: { type: String },
+    showText: { type: Boolean, attribute: 'show-text' }
   };
 
   constructor() {
@@ -55,6 +56,9 @@ class ComponentProgressLoading extends LitElement {
         role="${ifDefined(this.live ? 'alert' : undefined)}"
       >
         <div class="progress__item"></div>
+        ${this.showText
+          ? html`<div class="progress__text">${displayText}</div>`
+          : nothing}
       </div>
     `;
   }
@@ -65,13 +69,14 @@ if (!customElements.get('outbook-progress-loading')) {
 }
 
 export function ProgressLoading(props) {
-  const { size, ariaLive, text, lang = 'en' } = props;
+  const { size, ariaLive, text, lang = 'en', showText = false } = props;
 
   return html`
     <outbook-progress-loading
       text="${ifDefined(text)}"
       size="${ifDefined(size)}"
       ?live="${ifDefined(ariaLive)}"
+      ?show-text="${ifDefined(showText)}"
       lang="${lang}"
     ></outbook-progress-loading>
   `;
