@@ -1,0 +1,38 @@
+{
+  "name": "@outbook/webcomponents-progress-loading",
+  "version": "1.0.0",
+  "main": "progress-loading.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "keywords": [],
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/progress-loading#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/web-components/progress-loading"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web component progress-loading",
+  "dependencies": {
+    "@outbook/webcomponents-type-icon": ">=1.1.3",
+    "@outbook/icons": ">=1.3.1",
+    "@outbook/hooks": ">=1.0.2"
+  },
+  "devDependencies": {
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.7"
+  },
+  "peerDependencies": {
+    "sass": "^1.97.2",
+    "lit": "^3.0.0",
+    "haunted": "^5.0.0 || ^6.0.0"
+  }
+}
