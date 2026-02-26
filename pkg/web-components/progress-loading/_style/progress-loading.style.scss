@@ -7,29 +7,28 @@ $-baseline: measures.$baseline;
 
   :host {
     display: block;
-    --_color-primary: var(--color-accent-600);
-    --_color-secondary: var(--color-accent-200);
-    .is-dark & {
-      --_color-primary: var(--color-accent-100);
-      --_color-secondary: var(--color-accent-500);
-    }
+    --_size: #{$-baseline * 10};
+    --_color-primary: var(
+        --outbook-progress-loading--color-primary,
+        light-dark(
+            #{colors.$neutral_600},
+            #{colors.$neutral_100}
+        )
+    );
+    --_color-secondary: var(
+        --outbook-progress-loading--color-secondary,
+        light-dark(
+            #{colors.$neutral_200},
+            #{colors.$neutral_500}
+        )
+    );
   }
 
   .progress--size-S {
     --_size: #{$-baseline * 5};
-    --progress--border: #{$-baseline * 0.375};
-    --progress--margin: #{$-baseline * 0.125};
   }
   .progress--size-M {
     --_size: #{$-baseline * 7.5};
-    --progress--border: #{$-baseline * 0.5};
-    --progress--margin: #{$-baseline * 0.125};
-
-  }
-  .progress--size-L {
-    --_size: #{$-baseline * 10};
-    --progress--border: #{$-baseline * 0.75};
-    --progress--margin: #{$-baseline * 1};
   }
 
   .progress {
@@ -52,9 +51,8 @@ $-baseline: measures.$baseline;
       display: block;
       width: calc(var(--_size) * 0.8);
       height: calc(var(--_size) * 0.8);
-      margin: var(--progress--margin);
       border-radius: 50%;
-      border-width: var(--progress--border);
+      border-width: calc(var(--_size) / 15);
       border-style: solid;
       border-color: var(--_color-primary) var(--_color-secondary) var(--_color-primary) var(--_color-secondary);
       animation: loading-animation 1.2s linear infinite;

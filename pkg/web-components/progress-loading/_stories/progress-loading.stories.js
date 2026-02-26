@@ -1,15 +1,23 @@
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ProgressLoading } from '../progress-loading.js';
+import { SIZES } from '../_lib/constants.js';
 
 export default {
   title: 'Components/ProgressLoading',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: ProgressLoading,
-  args: {
-    size: String,
-    text: String,
-    live: Boolean
+  argTypes: {
+    size: {
+      control: { type: 'radio' },
+      options: SIZES
+    },
+    text: {
+      control: { type: 'text' }
+    },
+    live: {
+      control: { type: 'boolean' }
+    }
   }
 };
 
@@ -30,5 +38,45 @@ export const Default = {
   },
   parameters: {
     ...defaultParams
+  }
+};
+
+export const Dark = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};
+
+export const SizeS = {
+  args: {
+    ...defaultProps,
+    size: 'S'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SizeM = {
+  args: {
+    ...defaultProps,
+    size: 'M'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
   }
 };

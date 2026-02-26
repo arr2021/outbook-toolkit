@@ -135,6 +135,15 @@
       var(--color-accent-200)
   );
 
+  --outbook-progress-loading--color-primary: light-dark(
+      var(--color-accent-600),
+      var(--color-accent-100)
+  );
+  --outbook-progress-loading--color-secondary: light-dark(
+      var(--color-accent-200),
+      var(--color-accent-500)
+  );
+
   @include -player-properties();
   @include -button-default-properties();
   @include -badge-file-extension-properties();
