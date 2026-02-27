@@ -1,53 +1,73 @@
-# Gemini Agent Instructions
+# GEMINI.md
 
-This document provides instructions for the Gemini agent to effectively contribute to this project.
+Project guidance for Gemini when working in `outbook-toolkit`.
 
-## Project Overview
+## Scope
 
-* This project is a monorepo containing a collection of reusable web components and helpers. The goal is to create a library of components that can be used in any web project.
-* Use Gemini 2.5 Pro for architectural logic.
-* Do NOT read files in `dist` or `node_modules` (already in .geminiignore).
-* When analyzing packages, focus only on `package.json` and its folder.
+- This repository is a npm workspaces monorepo.
+- Main focus is reusable web components plus helper/design packages.
+- Prefer targeted edits to the package being changed; avoid broad refactors unless requested.
 
-## Project Structure
-* Components and helpers are located in the `pkg` directory, as workspace packages.
-* Storybook stories are located a component folder *.stories.js
-* Each component has its own directory (e.g., `my-component/`).
-* Each component directory contains an `my-component.js` (for `my-component` component) file for the component's logic and scss file for its styles.
-* If component does not have shadow root, its scss must be included in the scss file of project or whatever the component is being used.
-* If component has shadowroot, there should be a `my-component.style.scss` (suffix .style.scss) and an gemini ignored `my-component.style.js`
+## Tech Stack
 
-## Available Components
+- Language: JavaScript (ES modules), no TypeScript in source.
+- UI libraries: `lit` and `haunted`.
+- Build tool: Vite.
+- Docs/dev UI: Storybook.
+- Styling: SCSS. Shadow DOM components use generated `*.style.js` from `*.style.scss`.
 
-See workspaces in root package.json
+## Repository Map
 
-## Conventions
+- `pkg/web-components/*`: publishable web components.
+- `pkg/design/*`: helper/design packages (`colorful`, `design-decisions`, `icons`).
+- `pkg/hooks`: shared hooks/utilities.
+- `index.js`: root exports for all public packages.
+- `vite.config.js`: build config and custom plugins.
+- `vite-plugin-scss-to-lit.js`: compiles `pkg/**/*.style.scss` into `*.style.js`.
+- `src/` + `public/`: local demo/dev assets and stories support files.
 
--   Web components are written in vanilla JavaScript, lit element and haunted.
--   Styles are written in SCSS and later a vite plugin turns in js with css for lit (shadowroot components).
--   Follow the existing coding style and patterns when adding new features or fixing bugs. Including eslint and prettier.
--   New components should be self-contained in their own directory.
--   The `README.md` file should be updated when new packages are added.
--   The `README.md` of workspaces should be oriented to be seen in a npm repo page, must contain one example using the component tag, and another example using the wrapper function.
+## Local Commands
 
-## Common Tasks
+- `npm run dev`: Vite dev server.
+- `npm run build`: build library.
+- `npm run storybook`: run Storybook on port `9001`.
+- `npm run build-storybook`: static Storybook build.
+- `npm run icons:material`: regenerate material icon modules.
+- `npm run flags:optimize`: optimize SVG flags.
+- `npm run check-versions`: check workspace version consistency.
 
-### Adding a new component
+## Component Conventions
 
-1.  Create a new directory for the component (e.g., `pkg/my-component/`).
-2.  Create an `my-component.js` file for the component's logic and export its registration function (e.g., `export function MyComponent(...)` or `customElements.define(...)`).
-3.  Create an `_style/my-component.style.scss` file for the component's styles. If the component has a shadow root, ensure `my-component.style.scss` is correctly imported and processed (e.g., via a vite plugin).
-4.  Add the new component to the main `index.js` file using `export * from './path/to/my-component.js';`.
-5.  Update the root `README.md` to include the new package in the appropriate "Components" or "Helpers" section.
-6.  Create or update the package's `README.md` to be npm-ready, including:
-    *   One example using the component tag (for direct HTML usage).
-    *   One example using the wrapper function (for Lit Element or similar framework usage).
-7.  Add license Apache 2.0 by default. Some packages require MIT license: colorful (color palettes from Tailwind CSS), icons (svg from Google Font Icons).
+- Typical package layout:
+  - `<pkg>/<name>.js` for component logic and exports.
+  - `<pkg>/_style/<name>.style.scss` for styles.
+  - Generated `<pkg>/_style/<name>.style.js` (do not hand-edit).
+  - `<pkg>/README.md`, `<pkg>/package.json`, and optional `_stories/*.stories.js`.
+- Components usually:
+  - define/register a custom element (`outbook-*`),
+  - export a wrapper helper function returning Lit template output.
+- Keep README examples npm-friendly:
+  - direct custom-element usage,
+  - wrapper function usage.
 
-### Package Categorization
+## Build and Style Notes
 
-Not all packages are web components; some are helpers (e.g., design tokens, hooks, icon sets). Ensure they are categorized appropriately in the root `README.md`.
+- The SCSS-to-Lit plugin watches `pkg/**/*.scss`.
+- Files matching `*.style.scss` compile to sibling `*.style.js`.
+- Import `styleComponent` from generated `*.style.js` in Lit/Haunted components.
+- Do not manually edit generated `*.style.js` files.
 
----
+## Editing Rules
 
-*This file was generated partially by the Gemini CLI.*
+- Follow existing style and patterns in nearby files.
+- Update root `index.js` exports when adding a new public package.
+- Update root `README.md` package list when adding/removing packages.
+- Keep changes minimal and package-scoped when possible.
+- Ignore heavy/generated folders and files covered by `.geminiignore` (`node_modules`, `dist`, lockfiles, media, `*.style.js`, etc.).
+
+## Licensing
+
+- Default license for packages is Apache-2.0.
+- Exceptions currently used:
+  - `pkg/design/colorful`: MIT (Tailwind-derived palettes).
+  - `pkg/design/icons`: MIT (Google Material icons).
