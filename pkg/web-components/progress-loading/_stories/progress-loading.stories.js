@@ -23,6 +23,9 @@ export default {
     showText: {
       control: { type: 'boolean' }
     },
+    busy: {
+      control: { type: 'boolean' }
+    },
     live: {
       control: { type: 'boolean' }
     }
@@ -30,7 +33,8 @@ export default {
 };
 
 const defaultProps = {
-  live: false,
+  live: true,
+  busy: true,
   text: null,
   size: 'L',
   showText: false

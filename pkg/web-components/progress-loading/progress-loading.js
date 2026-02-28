@@ -11,6 +11,7 @@ class ComponentProgressLoading extends LitElement {
   static properties = {
     size: { type: String },
     live: { type: Boolean },
+    busy: { type: Boolean },
     text: { type: String },
     lang: { type: String },
     showText: { type: Boolean, attribute: 'show-text' }
@@ -19,7 +20,8 @@ class ComponentProgressLoading extends LitElement {
   constructor() {
     super();
     this.size = SIZE_DEFAULT;
-    this.live = false;
+    this.live = true;
+    this.busy = true;
     this.lang = 'en';
     this._t = key => key; // placeholder until translations load
   }
@@ -43,6 +45,8 @@ class ComponentProgressLoading extends LitElement {
   render() {
     const displayText = this.text ?? this._t('loading');
     const size = SIZES.includes(this.size) ? this.size : SIZE_DEFAULT;
+    const ariaLabel = this.showText ? undefined : displayText;
+    const ariaLive = this.live ? 'polite' : 'off';
 
     const mainClasses = classMap({
       progress: true,
@@ -52,10 +56,13 @@ class ComponentProgressLoading extends LitElement {
     return html`
       <div
         class="${mainClasses}"
-        aria-label="${displayText}"
-        role="${ifDefined(this.live ? 'alert' : undefined)}"
+        role="status"
+        aria-live="${ariaLive}"
+        aria-atomic="true"
+        aria-busy="${ifDefined(this.busy ? 'true' : 'false')}"
+        aria-label="${ifDefined(ariaLabel)}"
       >
-        <div class="progress__item"></div>
+        <div class="progress__item" aria-hidden="true"></div>
         ${this.showText
           ? html`<div class="progress__text">${displayText}</div>`
           : nothing}
@@ -69,13 +76,21 @@ if (!customElements.get('outbook-progress-loading')) {
 }
 
 export function ProgressLoading(props) {
-  const { size, ariaLive, text, lang = 'en', showText = false } = props;
+  const {
+    size,
+    ariaLive = true,
+    ariaBusy = true,
+    text,
+    lang = 'en',
+    showText = false
+  } = props;
 
   return html`
     <outbook-progress-loading
       text="${ifDefined(text)}"
       size="${ifDefined(size)}"
       ?live="${ifDefined(ariaLive)}"
+      ?busy="${ifDefined(ariaBusy)}"
       ?show-text="${ifDefined(showText)}"
       lang="${lang}"
     ></outbook-progress-loading>

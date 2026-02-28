@@ -74,6 +74,12 @@ $-baseline: measures.$baseline;
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .progress__item:after {
+      animation: none;
+    }
+  }
+
 }
 
 @include style();

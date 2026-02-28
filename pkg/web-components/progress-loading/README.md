@@ -49,9 +49,17 @@ render() {
 | Property | Type      | Default | Description                                                                 |
 |----------|-----------|---------|-----------------------------------------------------------------------------|
 | `size`   | `string`  | `'L'`   | The size of the indicator. Options: `'L'`, `'M'`, `'S'`.                    |
-| `live`   | `boolean` | `false` | If true, sets `role="alert"` for accessibility (aria-live).                 |
+| `live`   | `boolean` | `true`  | Controls `aria-live` behavior: `true` uses polite announcements, `false` sets `aria-live="off"`. |
+| `busy`   | `boolean` | `true`  | Controls `aria-busy` on the status container.                                |
 | `text`   | `string`  | `null`  | Optional custom text for `aria-label`. Overrides the default localized text. |
 | `lang`   | `string`  | `'en'`  | The language code for the default "Loading" text.                           |
+
+## Accessibility Notes
+
+- Uses `role="status"` with `aria-atomic="true"` for assistive technology updates.
+- Uses `aria-live="polite"` by default (can be disabled with `live="false"`).
+- Marks spinner decoration as `aria-hidden="true"` to avoid redundant announcements.
+- Disables spinner animation for users with `prefers-reduced-motion: reduce`.
 
 ## License
 
