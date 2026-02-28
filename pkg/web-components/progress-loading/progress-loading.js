@@ -3,7 +3,8 @@ import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { SIZE_DEFAULT, SIZES } from './_lib/constants.js';
 import styleComponent from './_style/progress-loading.style.js';
-import { getI18n } from './_i18n/i18n.js';
+import { loadLiterals } from './_i18n/i18n.js';
+import _literals from './_i18n/en.json';
 
 class ComponentProgressLoading extends LitElement {
   static styles = [styleComponent];
@@ -23,7 +24,7 @@ class ComponentProgressLoading extends LitElement {
     this.live = true;
     this.busy = true;
     this.lang = 'en';
-    this._t = key => key; // placeholder until translations load
+    this.literals = _literals;
   }
 
   async connectedCallback() {
@@ -38,12 +39,12 @@ class ComponentProgressLoading extends LitElement {
   }
 
   async _loadTranslations() {
-    this._t = await getI18n(this.lang);
+    this.literals = await loadLiterals(this.lang);
     this.requestUpdate();
   }
 
   render() {
-    const displayText = this.text ?? this._t('loading');
+    const displayText = this.text ?? this.literals?.loading ?? 'loading';
     const size = SIZES.includes(this.size) ? this.size : SIZE_DEFAULT;
     const ariaLabel = this.showText ? undefined : displayText;
     const ariaLive = this.live ? 'polite' : 'off';
