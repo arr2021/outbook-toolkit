@@ -13,7 +13,7 @@ import { TrackInfo } from './_lib/track-info/index.js';
 import { Controls } from './_lib/controls/index.js';
 import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import { loadLiterals } from './_i18n/i18n.js';
-import _literals from './_i18n/en.json' with { type: 'json' };
+import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { toBoolean } from './_lib/to-boolean.js';
 

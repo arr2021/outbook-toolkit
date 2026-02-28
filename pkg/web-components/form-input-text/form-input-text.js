@@ -7,7 +7,7 @@ import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
 import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
-import _literals from './_i18n/en.json' with { type: 'json' };
+import _literals from './_i18n/en.json';
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
 import styleComponent from './_style/form-input-text.style.js';
 import { useLangObserver } from '@outbook/hooks';

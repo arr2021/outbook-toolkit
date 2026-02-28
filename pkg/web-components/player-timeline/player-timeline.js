@@ -5,7 +5,7 @@ import { component, useState, useMemo, useEffect } from 'haunted';
 import { readable as formatTime } from 'mystic-format-time';
 import { a11yTime } from './_lib/a11y-time.js';
 import { loadLiterals } from './_i18n/i18n.js';
-import _literals from './_i18n/en.json' with { type: 'json' };
+import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import styleComponent from './_style/player-timeline.style.js';
 import {

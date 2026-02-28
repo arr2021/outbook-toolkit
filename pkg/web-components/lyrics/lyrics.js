@@ -7,7 +7,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 import { audiotrack, lyrics } from '@outbook/icons';
 import { loadLiterals } from './_i18n/i18n.js';
-import _literals from './_i18n/en.json' with { type: 'json' };
+import _literals from './_i18n/en.json';
 import styleComponent from './_style/lyrics.style.js';
 import { useLangObserver } from '@outbook/hooks';
 
