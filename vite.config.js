@@ -13,16 +13,20 @@ export default defineConfig({
       fileName: 'index'
     },
     rollupOptions: {
-      external: [
-        'lit',
-        /^lit\//,
-        'haunted',
-        'uuid',
-        '@outbook/colorful',
-        '@outbook/design-decisions',
-        '@outbook/webcomponents-button-default',
-        'a11y-key-conjurer'
-      ]
+      external: id => {
+        if (id === 'lit' || id.startsWith('lit/')) return true;
+        if (id === 'haunted' || id === 'uuid') return true;
+        if (
+          id === 'a11y-key-conjurer' ||
+          id === 'color.js' ||
+          id === 'custom-event-conjurer' ||
+          id === 'mystic-format-time'
+        ) {
+          return true;
+        }
+        if (id.startsWith('@outbook/')) return true;
+        return false;
+      }
     }
   },
   plugins: [tailwindcss(), iconFont(), scssToJs(), flags()]
