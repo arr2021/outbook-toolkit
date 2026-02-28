@@ -19,6 +19,7 @@ $-header-height-total: dialog.$header-height-total;
     color-scheme: inherit;
     container-name: groupRadio;
     container-type: inline-size;
+    --outbook-scrollable--indicator-max-width: #{measures.$modal-dialog-max-width};
     --_container-max-width: #{measures.$modal-dialog-max-width};
     --_height: 100dvh;
     --_button-close-text-display: none;
