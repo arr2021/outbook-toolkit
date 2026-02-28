@@ -43,7 +43,6 @@ $-tooltip-border-color: colors.$neutral_950;
         )
     );
     --_text-size: #{$-baseline * 1.5};
-    --_numbers-spacing: #{$-baseline * 0.25};
 
     .player-timeline__chapter-limit--played {
       --_chapter-mark-color: var(
@@ -56,21 +55,25 @@ $-tooltip-border-color: colors.$neutral_950;
     }
   }
 
-  @container player (width >= #{breakpoints.$default-s}) {
-    --_text-size: #{$-baseline * 1.75};
-    --_numbers-spacing: #{$-baseline * 0.5};
-  }
-  @container player (width >= #{breakpoints.$default-m}) {
-    --_text-size: #{$-baseline * 2};
-    --_numbers-spacing: #{$-baseline};
-  }
-
   * {
     box-sizing: border-box;
   }
 
   .player-timeline {
     position: relative;
+    container-name: player;
+    container-type: inline-size;
+  }
+
+  @container player (width >= #{breakpoints.$default-s}) {
+    .player-timeline__inner {
+      --_text-size: #{$-baseline * 1.75};
+    }
+  }
+  @container player (width >= #{breakpoints.$default-m}) {
+    .player-timeline__inner {
+      --_text-size: #{$-baseline * 2};
+    }
   }
 
   .player-timeline__track {
@@ -121,8 +124,9 @@ $-tooltip-border-color: colors.$neutral_950;
   .player-timeline__numbers {
     display: flex;
     justify-content: space-between;
-    padding-top: var(--_numbers-spacing);
-    font-size: var(--_text-size);
+    & > div {
+      font-size: var(--_text-size);
+    }
   }
 
   .player-timeline__tooltip {

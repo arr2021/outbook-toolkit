@@ -161,87 +161,89 @@ function ComponentPlayerTimeline(element) {
 
   return html`
     <div class="player-timeline">
-      <div class="player-timeline__track">
-        <div class="player-timeline__track-fake">
-          ${chapters.map(chapter => {
-            const limitClasses = {
-              'player-timeline__chapter-limit': true,
-              'player-timeline__chapter-limit--played':
-                (timePosition?.number || currentTime) > chapter.start / 1000
-            };
-            const position = (100 / totalTime) * (chapter.start / 1000);
-            return html`
-              <div
-                class="${classMap(limitClasses)}"
-                style="--timeline--chapter-limit-position: ${position}%;"
-              ></div>
-            `;
-          })}
+      <div class="player-timeline__inner">
+        <div class="player-timeline__track">
+          <div class="player-timeline__track-fake">
+            ${chapters.map(chapter => {
+              const limitClasses = {
+                'player-timeline__chapter-limit': true,
+                'player-timeline__chapter-limit--played':
+                  (timePosition?.number || currentTime) > chapter.start / 1000
+              };
+              const position = (100 / totalTime) * (chapter.start / 1000);
+              return html`
+                <div
+                  class="${classMap(limitClasses)}"
+                  style="--timeline--chapter-limit-position: ${position}%;"
+                ></div>
+              `;
+            })}
+            ${totalTime > 0
+              ? html`
+                  <div
+                    class="player-timeline__completed"
+                    style="width:${isDragging ? progressVisible : progress}%;"
+                  >
+                    <div class="player-timeline__thumb"></div>
+                  </div>
+                `
+              : nothing}
+          </div>
           ${totalTime > 0
             ? html`
                 <div
-                  class="player-timeline__completed"
-                  style="width:${isDragging ? progressVisible : progress}%;"
-                >
-                  <div class="player-timeline__thumb"></div>
-                </div>
+                  class="player-timeline__track-real"
+                  @click="${handleTimeline}"
+                  @keydown="${handleTimeline}"
+                  @mousemove="${handleThumbMouseMove}"
+                  @touchmove="${ifDefined(
+                    isTouch() ? handleThumbTouchMove : undefined
+                  )}"
+                  @mouseout="${handleTimelineOut}"
+                  @mousedown="${handleThumbMouseDown}"
+                  @touchstart="${ifDefined(
+                    isTouch() ? handleThumbMouseDown : undefined
+                  )}"
+                  @mouseup="${handleThumbMouseUp}"
+                  @touchend="${ifDefined(
+                    isTouch() ? handleThumbTouchEnd : undefined
+                  )}"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="${progress}"
+                  aria-valuetext="${a11yTime({ time: currentTime, literals })}"
+                  role="slider"
+                  tabindex="0"
+                ></div>
               `
             : nothing}
         </div>
-        ${totalTime > 0
+        <div class="player-timeline__numbers">
+          <div>${formatTime(currentTime)}</div>
+          <div>${formatTime(totalTime)}</div>
+        </div>
+        ${timePosition && totalTime > 0
           ? html`
               <div
-                class="player-timeline__track-real"
-                @click="${handleTimeline}"
-                @keydown="${handleTimeline}"
-                @mousemove="${handleThumbMouseMove}"
-                @touchmove="${ifDefined(
-                  isTouch() ? handleThumbTouchMove : undefined
-                )}"
-                @mouseout="${handleTimelineOut}"
-                @mousedown="${handleThumbMouseDown}"
-                @touchstart="${ifDefined(
-                  isTouch() ? handleThumbMouseDown : undefined
-                )}"
-                @mouseup="${handleThumbMouseUp}"
-                @touchend="${ifDefined(
-                  isTouch() ? handleThumbTouchEnd : undefined
-                )}"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="${progress}"
-                aria-valuetext="${a11yTime({ time: currentTime, literals })}"
-                role="slider"
-                tabindex="0"
-              ></div>
+                class="player-timeline__tooltip"
+                style="--timeline-tooltip-position: ${timePosition.left}px;"
+              >
+                <div class="player-timeline__tooltip-inner">
+                  ${timePosition.chapter
+                    ? html`
+                        <span class="player-timeline__tooltip-chapter-title">
+                          ${timePosition.chapter}
+                        </span>
+                      `
+                    : nothing}
+                  <span class="player-timeline__tooltip-time">
+                    ${timePosition.visual}
+                  </span>
+                </div>
+              </div>
             `
           : nothing}
       </div>
-      <div class="player-timeline__numbers">
-        <div>${formatTime(currentTime)}</div>
-        <div>${formatTime(totalTime)}</div>
-      </div>
-      ${timePosition && totalTime > 0
-        ? html`
-            <div
-              class="player-timeline__tooltip"
-              style="--timeline-tooltip-position: ${timePosition.left}px;"
-            >
-              <div class="player-timeline__tooltip-inner">
-                ${timePosition.chapter
-                  ? html`
-                      <span class="player-timeline__tooltip-chapter-title">
-                        ${timePosition.chapter}
-                      </span>
-                    `
-                  : nothing}
-                <span class="player-timeline__tooltip-time">
-                  ${timePosition.visual}
-                </span>
-              </div>
-            </div>
-          `
-        : nothing}
     </div>
   `;
 }

@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "main": "player.js",
   "type": "module",
   "private": false,
@@ -42,7 +42,7 @@
     "@outbook/colorful": ">=1.1.4",
     "@outbook/design-decisions": ">=1.1.7",
     "@outbook/webcomponents-player-artwork": ">=1.0.0",
-    "@outbook/webcomponents-player-timeline": ">=1.0.0"
+    "@outbook/webcomponents-player-timeline": ">=1.0.3"
   },
   "peerDependencies": {
     "lit": "^3.0.0",
