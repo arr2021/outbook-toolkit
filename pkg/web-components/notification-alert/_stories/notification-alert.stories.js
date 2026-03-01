@@ -1,6 +1,13 @@
 import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
-import { expect } from 'storybook/test';
+import {
+  expectAttribute,
+  expectClass,
+  expectText,
+  getHostElement,
+  getShadowElement,
+  getShadowRoot
+} from '../../../../src/stories/js/story-test-helpers.js';
 
 export default {
   title: 'Components/NotificationAlert',
@@ -31,27 +38,18 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-async function assertNotificationAlert(canvasElement, { type, size, text }) {
-  const host = canvasElement.querySelector('outbook-notification-alert');
-  await expect(host).not.toBeNull();
-
-  const shadow = host.shadowRoot;
-  await expect(shadow).not.toBeNull();
-
-  const main = shadow.querySelector('.notification-alert');
-  await expect(main).not.toBeNull();
-  await expect(main.getAttribute('role')).toBe('alert');
-
-  await expect(main.classList.contains(`notification-alert--${type}`)).toBe(
-    true
+async function assertComponent(canvasElement, { type, size, text }) {
+  const host = await getHostElement(
+    canvasElement,
+    'outbook-notification-alert'
   );
-  await expect(
-    main.classList.contains(`notification-alert--size-${size}`)
-  ).toBe(true);
-
-  const textEl = shadow.querySelector('.notification-alert__text');
-  await expect(textEl).not.toBeNull();
-  await expect(textEl.textContent.trim()).toBe(text);
+  const shadow = await getShadowRoot(host);
+  const main = await getShadowElement(shadow, '.notification-alert');
+  await expectAttribute(main, 'role', 'alert');
+  await expectClass(main, `notification-alert--${type}`);
+  await expectClass(main, `notification-alert--size-${size}`);
+  const textEl = await getShadowElement(shadow, '.notification-alert__text');
+  await expectText(textEl, text);
 }
 
 export const Info = {
@@ -62,7 +60,7 @@ export const Info = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'info',
       size: 'medium',
       text: args.text
@@ -79,7 +77,7 @@ export const Success = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'success',
       size: 'medium',
       text: args.text
@@ -96,7 +94,7 @@ export const Error = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'error',
       size: 'medium',
       text: args.text
@@ -113,7 +111,7 @@ export const Warning = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'warning',
       size: 'medium',
       text: args.text
@@ -130,7 +128,7 @@ export const InfoSmall = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'info',
       size: 'small',
       text: args.text
@@ -148,7 +146,7 @@ export const SuccessSmall = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'success',
       size: 'small',
       text: args.text
@@ -166,7 +164,7 @@ export const ErrorSmall = {
     ...defaultParams
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'error',
       size: 'small',
       text: args.text
@@ -183,7 +181,7 @@ export const InfoDark = {
     isDark: true
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'info',
       size: 'medium',
       text: args.text
@@ -201,7 +199,7 @@ export const SuccessDark = {
     isDark: true
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'success',
       size: 'medium',
       text: args.text
@@ -219,7 +217,7 @@ export const ErrorDark = {
     isDark: true
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'error',
       size: 'medium',
       text: args.text
@@ -237,7 +235,7 @@ export const WarningDark = {
     isDark: true
   },
   play: async ({ canvasElement, args }) => {
-    await assertNotificationAlert(canvasElement, {
+    await assertComponent(canvasElement, {
       type: 'warning',
       size: 'medium',
       text: args.text

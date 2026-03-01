@@ -1,5 +1,11 @@
 import { BadgeFileExtension } from '../badge-file-extension.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import {
+  expectText,
+  getHostElement,
+  getShadowElement,
+  getShadowRoot
+} from '../../../../src/stories/js/story-test-helpers.js';
 
 export default {
   title: 'Components/BadgeFileExtension',
@@ -20,21 +26,39 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const FileExtensionDefault = {
+async function assertComponent(canvasElement, { text }) {
+  const host = await getHostElement(
+    canvasElement,
+    'outbook-badge-file-extension'
+  );
+  const shadow = await getShadowRoot(host);
+  const main = await getShadowElement(shadow, '.badge-file-extension');
+  await expectText(main, text);
+}
+
+const play = async ({ canvasElement, args }) => {
+  await assertComponent(canvasElement, {
+    text: args.text
+  });
+};
+
+export const Default = {
   args: {
     ...defaultProps
   },
   parameters: {
     ...defaultParams
-  }
+  },
+  play
 };
 
-export const FileExtensionDark = {
+export const Dark = {
   args: {
     ...defaultProps
   },
   parameters: {
     ...defaultParams,
     isDark: true
-  }
+  },
+  play
 };
