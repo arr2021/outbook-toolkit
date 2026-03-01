@@ -6,14 +6,27 @@ export async function getHostElement(canvasElement, tagName) {
   return host;
 }
 
-export async function expectDecoratorTheme(canvasElement, parameters) {
+export async function expectDecoratorTheme(canvasElement, parameters = {}) {
+  const { isDark = false, accent = 'indigo' } = parameters;
+  const expectedColorSchemeClass = `is-${isDark ? 'dark' : 'light'}`;
+  const expectedAccentClass = `accent-${accent}`;
   const decoratorElement = canvasElement.querySelector('.storybook-decorator');
-  await expect(decoratorElement).not.toBeNull();
+  if (!decoratorElement) {
+    throw new Error(
+      'Expected `.storybook-decorator` to exist. Ensure defaultDecorator is applied to the story.'
+    );
+  }
+
   await expectClass(
     decoratorElement,
-    `is-${parameters.isDark ? 'dark' : 'light'}`
+    expectedColorSchemeClass,
+    'theme color-scheme class'
   );
-  await expectClass(decoratorElement, `accent-${parameters.accent}`);
+  await expectClass(
+    decoratorElement,
+    expectedAccentClass,
+    'theme accent class'
+  );
 }
 
 export async function getShadowRoot(hostElement) {
@@ -28,8 +41,12 @@ export async function getShadowElement(shadowRoot, selector) {
   return element;
 }
 
-export async function expectClass(element, className) {
-  await expect(element.classList.contains(className)).toBe(true);
+export async function expectClass(element, className, context = 'class') {
+  const classes = [...element.classList];
+  await expect(
+    classes,
+    `Expected ${context} "${className}" in classes: [${classes.join(', ')}]`
+  ).toContain(className);
 }
 
 export async function expectAttribute(element, name, value) {
