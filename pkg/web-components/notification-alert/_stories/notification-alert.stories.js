@@ -1,5 +1,6 @@
 import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { expect } from 'storybook/test';
 
 export default {
   title: 'Components/NotificationAlert',
@@ -30,12 +31,42 @@ const defaultParams = {
   accent: 'indigo'
 };
 
+async function assertNotificationAlert(canvasElement, { type, size, text }) {
+  const host = canvasElement.querySelector('outbook-notification-alert');
+  await expect(host).not.toBeNull();
+
+  const shadow = host.shadowRoot;
+  await expect(shadow).not.toBeNull();
+
+  const main = shadow.querySelector('.notification-alert');
+  await expect(main).not.toBeNull();
+  await expect(main.getAttribute('role')).toBe('alert');
+
+  await expect(main.classList.contains(`notification-alert--${type}`)).toBe(
+    true
+  );
+  await expect(
+    main.classList.contains(`notification-alert--size-${size}`)
+  ).toBe(true);
+
+  const textEl = shadow.querySelector('.notification-alert__text');
+  await expect(textEl).not.toBeNull();
+  await expect(textEl.textContent.trim()).toBe(text);
+}
+
 export const Info = {
   args: {
     ...defaultProps
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'info',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -46,6 +77,13 @@ export const Success = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'success',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -56,6 +94,13 @@ export const Error = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'error',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -66,6 +111,13 @@ export const Warning = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'warning',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -76,6 +128,13 @@ export const InfoSmall = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'info',
+      size: 'small',
+      text: args.text
+    });
   }
 };
 
@@ -87,6 +146,13 @@ export const SuccessSmall = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'success',
+      size: 'small',
+      text: args.text
+    });
   }
 };
 
@@ -98,6 +164,13 @@ export const ErrorSmall = {
   },
   parameters: {
     ...defaultParams
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'error',
+      size: 'small',
+      text: args.text
+    });
   }
 };
 
@@ -108,6 +181,13 @@ export const InfoDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'info',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -119,6 +199,13 @@ export const SuccessDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'success',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -130,6 +217,13 @@ export const ErrorDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'error',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
 
@@ -141,5 +235,12 @@ export const WarningDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  },
+  play: async ({ canvasElement, args }) => {
+    await assertNotificationAlert(canvasElement, {
+      type: 'warning',
+      size: 'medium',
+      text: args.text
+    });
   }
 };
