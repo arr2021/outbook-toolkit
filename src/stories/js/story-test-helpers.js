@@ -6,6 +6,16 @@ export async function getHostElement(canvasElement, tagName) {
   return host;
 }
 
+export async function expectDecoratorTheme(canvasElement, parameters) {
+  const decoratorElement = canvasElement.querySelector('.storybook-decorator');
+  await expect(decoratorElement).not.toBeNull();
+  await expectClass(
+    decoratorElement,
+    `is-${parameters.isDark ? 'dark' : 'light'}`
+  );
+  await expectClass(decoratorElement, `accent-${parameters.accent}`);
+}
+
 export async function getShadowRoot(hostElement) {
   const shadow = hostElement.shadowRoot;
   await expect(shadow).not.toBeNull();

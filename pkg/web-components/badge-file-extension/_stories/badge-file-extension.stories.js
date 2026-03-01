@@ -1,6 +1,8 @@
 import { BadgeFileExtension } from '../badge-file-extension.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import {
+  expectClass,
+  expectDecoratorTheme,
   expectText,
   getHostElement,
   getShadowElement,
@@ -26,7 +28,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-async function assertComponent(canvasElement, { text }) {
+async function assertComponent(canvasElement, { text, isDark, accent }) {
   const host = await getHostElement(
     canvasElement,
     'outbook-badge-file-extension'
@@ -34,11 +36,14 @@ async function assertComponent(canvasElement, { text }) {
   const shadow = await getShadowRoot(host);
   const main = await getShadowElement(shadow, '.badge-file-extension');
   await expectText(main, text);
+  await expectDecoratorTheme(canvasElement, { isDark, accent });
 }
 
-const play = async ({ canvasElement, args }) => {
+const play = async ({ canvasElement, args, parameters }) => {
   await assertComponent(canvasElement, {
-    text: args.text
+    text: args.text,
+    isDark: parameters.isDark,
+    accent: parameters.accent
   });
 };
 

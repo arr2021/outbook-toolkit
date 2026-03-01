@@ -2,7 +2,7 @@ import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import {
   expectAttribute,
-  expectClass,
+  expectClass, expectDecoratorTheme,
   expectText,
   getHostElement,
   getShadowElement,
@@ -38,7 +38,10 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-async function assertComponent(canvasElement, { type, size, text }) {
+async function assertComponent(
+  canvasElement,
+  { type, size, text, parameters }
+) {
   const host = await getHostElement(
     canvasElement,
     'outbook-notification-alert'
@@ -50,6 +53,7 @@ async function assertComponent(canvasElement, { type, size, text }) {
   await expectClass(main, `notification-alert--size-${size}`);
   const textEl = await getShadowElement(shadow, '.notification-alert__text');
   await expectText(textEl, text);
+  await expectDecoratorTheme(canvasElement, parameters);
 }
 
 export const Info = {
@@ -59,11 +63,12 @@ export const Info = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'info',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -76,11 +81,12 @@ export const Success = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'success',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -93,11 +99,12 @@ export const Error = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'error',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -110,11 +117,12 @@ export const Warning = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'warning',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -127,11 +135,12 @@ export const InfoSmall = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'info',
       size: 'small',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -145,11 +154,12 @@ export const SuccessSmall = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'success',
       size: 'small',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -163,11 +173,12 @@ export const ErrorSmall = {
   parameters: {
     ...defaultParams
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'error',
       size: 'small',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -180,11 +191,12 @@ export const InfoDark = {
     ...defaultParams,
     isDark: true
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'info',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -198,11 +210,12 @@ export const SuccessDark = {
     ...defaultParams,
     isDark: true
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'success',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -216,11 +229,12 @@ export const ErrorDark = {
     ...defaultParams,
     isDark: true
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'error',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
@@ -234,11 +248,12 @@ export const WarningDark = {
     ...defaultParams,
     isDark: true
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement, args, parameters }) => {
     await assertComponent(canvasElement, {
       type: 'warning',
       size: 'medium',
-      text: args.text
+      text: args.text,
+      parameters
     });
   }
 };
