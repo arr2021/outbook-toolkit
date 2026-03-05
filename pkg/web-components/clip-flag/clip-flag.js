@@ -4,7 +4,7 @@ import { flags } from './_lib/list-flags.js';
 import styleComponent from './_style/clip-flag.style.js';
 import { RATIO_DEFAULT, SIZE_DEFAULT } from './_lib/constants.js';
 
-const LIST_FLAGS = { ...flags, en: flags.gb };
+const LIST_FLAGS = { ...flags, en: flags.gb, vi: flags.vn };
 
 class ComponentClipFlag extends LitElement {
   static get properties() {
