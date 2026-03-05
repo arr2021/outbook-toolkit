@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-modal-dialog",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "main": "modal-dialog.js",
   "type": "module",
   "private": false,
