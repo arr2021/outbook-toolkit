@@ -6,7 +6,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { close } from '@outbook/icons';
 import { DialogBase } from './_lib/dialog-base.js';
 import { tmplSlot } from './_lib/tmpl-slot.js';
-import { Tabs } from '../tabs/tabs.js';
+import { Tabs } from '@outbook/webcomponents-tabs';
 import { getI18n } from './_i18n/i18n.js';
 import styleComponent from './_style/modal-dialog.style.js';
 
