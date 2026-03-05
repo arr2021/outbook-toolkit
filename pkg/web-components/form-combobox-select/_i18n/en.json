@@ -1,0 +1,6 @@
+{
+  "validation": {
+    "fieldMandatory": "Field mandatory",
+    "invalidEmail": "Invalid email format"
+  }
+}

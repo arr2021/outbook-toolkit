@@ -37,6 +37,7 @@
     "pkg/design/design-decisions",
     "pkg/hooks",
     "pkg/design/icons",
+    "pkg/web-components/form-combobox-select",
     "pkg/web-components/form-group-radio",
     "pkg/web-components/form-input-switch",
     "pkg/web-components/form-input-text",
