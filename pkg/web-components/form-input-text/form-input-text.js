@@ -20,6 +20,12 @@ function getValidateMessage({ literals, type, isRequired }) {
       : '';
 }
 
+function isAttributeEnabled(value) {
+  return (
+    value === true || value === '' || value === 'true' || value === 'disabled'
+  );
+}
+
 function ComponentFormInputText(element) {
   const {
     type,
@@ -39,7 +45,7 @@ function ComponentFormInputText(element) {
   const icons = element.icons || {};
 
   const _inputId = inputId || `input-${uuid()}`;
-  const isDisabled = disabled === 'disabled';
+  const isDisabled = isAttributeEnabled(disabled);
   const isRequired = required === 'required';
 
   const currentLang = useLangObserver(element);
