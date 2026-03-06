@@ -209,7 +209,7 @@ function ComponentFormInputText(element) {
               : nothing}
           </span>
         </label>
-        ${type === 'password'
+        ${type === 'password' && !isDisabled
           ? html`
               <span
                 class="form-input-text__toggle-password-visibility"
