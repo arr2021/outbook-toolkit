@@ -5,7 +5,7 @@
 @mixin style() {
   :host {
     display: block;
-    aspect-ratio: 1 / 1;
+    --_ratio: 1 / 1;
     --_background-color: var(
         --outbook-player-artwork--background-color,
         light-dark(
@@ -37,7 +37,7 @@
   }
 
   :host([natural-ratio]) {
-    aspect-ratio: unset;
+    --_ratio: unset;
   }
 
   .player-artwork {
@@ -53,6 +53,7 @@
   }
 
   .player-artwork--image {
+    aspect-ratio: var(--_ratio);
     img {
       width: 100%;
       height: 100%;
@@ -69,6 +70,9 @@
 
   .player-artwork--fallback {
     @include crystal.default();
+    & {
+      aspect-ratio: 1 / 1;
+    }
   }
 
   .player-artwork__icon {
