@@ -26,6 +26,9 @@ $-baseline: measures.$baseline;
       --_group--item-margin: #{measures.$baseline};
       --_group--columns-gap: #{measures.$baseline};
       --_group--column-width: 50%;
+      &.radio-group--vertical {
+        --_group--flex-direction: column;
+      }
     }
   }
   @container groupRadio (min-width: #{variables.$width-s}) {
