@@ -1,4 +1,4 @@
-import { ComponentFormComboboxSelect } from '../form-combobox-select.js';
+import { FormComboboxSelect } from '../form-combobox-select.js';
 import {
   defaultDecorator,
   externalLabelDecorator
@@ -9,7 +9,7 @@ export default {
   title: 'Components/FormComboboxSelect',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: args => ComponentFormComboboxSelect(args),
+  render: args => FormComboboxSelect(args),
   argTypes: {
     theme: {
       options: ['default', 'glass'],
