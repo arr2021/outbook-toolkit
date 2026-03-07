@@ -77,10 +77,17 @@ if (!customElements.get('outbook-form-group-radio')) {
 }
 
 export function FormGroupRadio(props) {
-  const { labelledby, name, icons = {}, isVertical = false } = props;
+  const {
+    labelledby,
+    name,
+    icons = {},
+    isVertical = false,
+    extraClasses
+  } = props;
 
   return html`
     <outbook-form-group-radio
+      class="${ifDefined(extraClasses || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
       name="${ifDefined(name || undefined)}"
       orientation="${isVertical ? 'vertical' : 'horizontal'}"
