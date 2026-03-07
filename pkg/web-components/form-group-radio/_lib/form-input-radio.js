@@ -40,14 +40,18 @@ export function FormInputRadioComponent(element) {
       />
       <span class="radio-input__label">
         ${isColorSelection
-          ? html`<span class="radio-input__color" part="color-${value}">
-              ${TypeIcon({
-                icon: 'done',
-                icons: RADIO_ICONS,
-                extraClasses: 'radio-input__color-checked-icon',
-                size: 'S'
-              })}
-            </span>`
+          ? html`
+              <span class="radio-input__color">
+                <span class="radio-input__color-inner" part="color-${value}">
+                  ${TypeIcon({
+                    icon: 'done',
+                    icons: RADIO_ICONS,
+                    extraClasses: 'radio-input__color-checked-icon',
+                    size: 'S'
+                  })}
+                </span>
+              </span>
+          `
           : nothing}
         <span class="radio-input__label-body">
           ${icon
