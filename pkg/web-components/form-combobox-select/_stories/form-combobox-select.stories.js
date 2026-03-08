@@ -1,3 +1,4 @@
+import { html } from 'lit';
 import { FormComboboxSelect } from '../form-combobox-select.js';
 import {
   defaultDecorator,
@@ -46,6 +47,10 @@ const defaultProps = {
   isDisabled: false,
   validateMessage: 'Field mandatory',
   theme: 'default',
+  options: [
+    { content: html`Option 1`, value: 1 },
+    { content: html`Option 2`, value: 2 }
+  ],
   validateFn: () => isValid => isValid
 };
 
