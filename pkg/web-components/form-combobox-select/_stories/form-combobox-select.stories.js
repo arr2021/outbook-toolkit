@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { FormComboboxSelect } from '../form-combobox-select.js';
 import {
-  defaultDecorator,
+  listboxDecorator,
   externalLabelDecorator
 } from '../../../../src/stories/js/decorators.js';
 import { availableLanguages } from '../../../../config/available_translations.js';
@@ -9,7 +9,7 @@ import { availableLanguages } from '../../../../config/available_translations.js
 export default {
   title: 'Components/FormComboboxSelect',
   tags: ['autodocs'],
-  decorators: [defaultDecorator],
+  decorators: [listboxDecorator],
   render: args => FormComboboxSelect(args),
   argTypes: {
     theme: {

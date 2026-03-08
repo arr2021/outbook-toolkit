@@ -1,58 +1,99 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/design-decisions/outline';
+@use '@outbook/colorful/palettes-oklch' as colors;
+
+$-baseline: measures.$baseline;
+$-input-padding: $-baseline * 2;
+
 @mixin style() {
-  .combo *,
-  .combo *::before,
-  .combo *::after {
+
+  :host {
+    display: block;
+    color-scheme: inherit;
+    --_input-padding-left: #{$-input-padding};
+    --_input-padding-right: #{$-input-padding};
+    --_input-border-color: light-dark(
+        #{colors.$gray_400},
+        #{colors.$gray_400}
+    );
+    --_input-background-color: light-dark(
+        #{colors.$gray_100},
+        #{colors.$gray_600}
+    );
+    --_input-text-color: light-dark(
+        #{colors.$gray_700},
+        #{colors.$white}
+    );
+  }
+
+  * {
     box-sizing: border-box;
   }
 
-  .combo {
-    display: block;
-    margin-bottom: 1.5em;
-    max-width: 400px;
+  .form-combobox-select {
+    padding-left: #{$-baseline * 0.25};
+    padding-right: #{$-baseline * 0.25};
+    &.has-icon {
+      --_input-padding-left: #{$-baseline * 7};
+    }
+    &.has-password {
+      --_input-padding-right: #{$-baseline * 7};
+    }
+    &.is-invalid {
+      --_input-border-color: light-dark(#{colors.$red_400}, #{colors.$red_400});
+      --_input-background-color: light-dark(#{colors.$red_100}, #{colors.$red_100});
+      --_input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
+    }
+    &.is-disabled {
+      opacity: 0.4;
+    }
+  }
+
+  .form-combobox-select__main {
     position: relative;
   }
 
-  .combo::after {
-    border-bottom: 2px solid rgb(0 0 0 / 75%);
-    border-right: 2px solid rgb(0 0 0 / 75%);
-    content: "";
+  .form-combobox-select__label,
+  .form-combobox-select__label-text {
     display: block;
-    height: 12px;
-    pointer-events: none;
-    position: absolute;
-    right: 16px;
-    top: 65%;
-    transform: translate(0, -65%) rotate(45deg);
-    width: 12px;
   }
 
-  .combo-input {
-    background-color: #f5f5f5;
-    border: 2px solid rgb(0 0 0 / 75%);
-    border-radius: 4px;
-    display: block;
-    font-size: 1em;
-    min-height: calc(1.4em + 26px);
-    padding: 12px 16px 14px;
-    text-align: left;
+  .form-combobox-select__label-text {
+    font-size: #{$-baseline * 2.5};
+    margin-bottom: #{$-baseline};
+  }
+
+  .form-combobox-select__inner,
+  .form-combobox-select__input {
     width: 100%;
   }
 
-  .open .combo-input {
-    border-radius: 4px 4px 0 0;
-  }
-
-  .combo-input:focus {
-    border-color: #0067b8;
-    box-shadow: 0 0 4px 2px #0067b8;
-    outline: 4px solid transparent;
-  }
-
-  .combo-label {
+  .form-combobox-select__inner {
     display: block;
-    font-weight: 100;
-    margin-bottom: 0.25em;
-    font-size: 1.2em;
+    position: relative;
+  }
+
+
+  .form-combobox-select__input {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .form-combobox-select__input {
+    border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
+    border-style: solid;
+    border-color: var(--_input-border-color);
+    border-width: 0 0 1px 0;
+    color: var(--_input-text-color);
+    background-color: var(--_input-background-color);
+    padding: #{$-input-padding - 0.1rem} var(--_input-padding-right) #{$-input-padding} var(--_input-padding-left);
+    font-size: #{$-baseline * 2.5};
+    line-height: #{$-baseline * 3.5};
+    outline: none;
+
+    &:focus {
+      @include outline.outside();
+    }
   }
 
   .combo-menu {

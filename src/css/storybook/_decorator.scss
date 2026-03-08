@@ -1,4 +1,5 @@
 @use '@outbook/colorful/palettes-oklch' as color;
+@use '@outbook/design-decisions/measures';
 
 @mixin style() {
   .storybook-decorator__inner {
@@ -11,5 +12,8 @@
         #{color.$white},
         #{color.$neutral_900}
     );
+    &.storybook-decorator__inner--pb-large {
+      padding-bottom: #{measures.$baseline * 48};
+    }
   }
 }

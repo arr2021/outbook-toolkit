@@ -83,7 +83,7 @@ $-input-padding: $-baseline * 2;
     font-size: #{$-baseline * 2.5};
     line-height: #{$-baseline * 3.5};
 
-    &:focus-visible {
+    &:focus {
       @include outline.outside();
     }
 

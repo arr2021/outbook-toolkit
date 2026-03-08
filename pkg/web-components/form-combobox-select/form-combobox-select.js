@@ -1,4 +1,4 @@
-import { useState, useEffect, component } from 'haunted';
+import { useState, useEffect, useCallback, useMemo, component } from 'haunted';
 import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -8,8 +8,14 @@ import styleComponent from './_style/form-combobox-select.style.js';
 import { useLangObserver } from '@outbook/hooks';
 import _literals from './_i18n/en.json';
 import { loadLiterals } from './_i18n/i18n.js';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { expand_more, done } from '@outbook/icons';
 
-const SelectActions = {
+// ---------------------------------------------------------------------------
+// Constants
+// ---------------------------------------------------------------------------
+
+const SelectActions = Object.freeze({
   Close: 0,
   CloseSelect: 1,
   First: 2,
@@ -20,11 +26,14 @@ const SelectActions = {
   PageUp: 7,
   Previous: 8,
   Type: 9
-};
+});
 
-function getValidateMessage({ literals, isRequired }) {
-  return isRequired ? literals.validation.fieldMandatory : '';
-}
+const PAGE_SIZE = 10;
+const SEARCH_RESET_DELAY_MS = 500;
+
+// ---------------------------------------------------------------------------
+// Pure utility functions
+// ---------------------------------------------------------------------------
 
 function isAttributeEnabled(value) {
   return (
@@ -34,9 +43,8 @@ function isAttributeEnabled(value) {
 
 function filterOptions(options = [], filter, exclude = []) {
   const query = String(filter || '').toLowerCase();
-  return options.filter(option => {
-    const text = option.label.toLowerCase();
-    return text.startsWith(query) && !exclude.includes(option.label);
+  return options.filter(({ label }) => {
+    return label.toLowerCase().startsWith(query) && !exclude.includes(label);
   });
 }
 
@@ -46,13 +54,13 @@ function getIndexByLetter(options, filter, startIndex = 0) {
     ...options.slice(0, startIndex)
   ];
   const firstMatch = filterOptions(orderedOptions, filter)[0];
-  const allSameLetter = array => array.every(letter => letter === array[0]);
 
   if (firstMatch) {
     return options.indexOf(firstMatch);
   }
 
-  if (allSameLetter(filter.split(''))) {
+  const allSameLetter = filter.split('').every(l => l === filter[0]);
+  if (allSameLetter) {
     const matches = filterOptions(orderedOptions, filter[0]);
     return matches.length > 0 ? options.indexOf(matches[0]) : -1;
   }
@@ -61,8 +69,6 @@ function getIndexByLetter(options, filter, startIndex = 0) {
 }
 
 function getUpdatedIndex(currentIndex, maxIndex, action) {
-  const pageSize = 10;
-
   switch (action) {
     case SelectActions.First:
       return 0;
@@ -73,9 +79,9 @@ function getUpdatedIndex(currentIndex, maxIndex, action) {
     case SelectActions.Next:
       return Math.min(maxIndex, currentIndex + 1);
     case SelectActions.PageUp:
-      return Math.max(0, currentIndex - pageSize);
+      return Math.max(0, currentIndex - PAGE_SIZE);
     case SelectActions.PageDown:
-      return Math.min(maxIndex, currentIndex + pageSize);
+      return Math.min(maxIndex, currentIndex + PAGE_SIZE);
     default:
       return currentIndex;
   }
@@ -83,19 +89,12 @@ function getUpdatedIndex(currentIndex, maxIndex, action) {
 
 function getActionFromKey(event, menuOpen) {
   const { key, altKey, ctrlKey, metaKey } = event;
-  const openKeys = ['ArrowDown', 'ArrowUp', 'Enter', ' '];
 
-  if (!menuOpen && openKeys.includes(key)) {
+  if (!menuOpen && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)) {
     return SelectActions.Open;
   }
-
-  if (key === 'Home') {
-    return SelectActions.First;
-  }
-  if (key === 'End') {
-    return SelectActions.Last;
-  }
-
+  if (key === 'Home') return SelectActions.First;
+  if (key === 'End') return SelectActions.Last;
   if (
     key === 'Backspace' ||
     key === 'Clear' ||
@@ -105,27 +104,13 @@ function getActionFromKey(event, menuOpen) {
   }
 
   if (menuOpen) {
-    if (key === 'ArrowUp' && altKey) {
-      return SelectActions.CloseSelect;
-    }
-    if (key === 'ArrowDown' && !altKey) {
-      return SelectActions.Next;
-    }
-    if (key === 'ArrowUp') {
-      return SelectActions.Previous;
-    }
-    if (key === 'PageUp') {
-      return SelectActions.PageUp;
-    }
-    if (key === 'PageDown') {
-      return SelectActions.PageDown;
-    }
-    if (key === 'Escape') {
-      return SelectActions.Close;
-    }
-    if (key === 'Enter' || key === ' ') {
-      return SelectActions.CloseSelect;
-    }
+    if (key === 'ArrowUp' && altKey) return SelectActions.CloseSelect;
+    if (key === 'ArrowDown' && !altKey) return SelectActions.Next;
+    if (key === 'ArrowUp') return SelectActions.Previous;
+    if (key === 'PageUp') return SelectActions.PageUp;
+    if (key === 'PageDown') return SelectActions.PageDown;
+    if (key === 'Escape') return SelectActions.Close;
+    if (key === 'Enter' || key === ' ') return SelectActions.CloseSelect;
   }
 
   return null;
@@ -147,7 +132,8 @@ function normalizeOptions(options = []) {
         const label =
           typeof option.label === 'string'
             ? option.label
-            : typeof option.value === 'string' || typeof option.value === 'number'
+            : typeof option.value === 'string' ||
+                typeof option.value === 'number'
               ? String(option.value)
               : `Option ${index + 1}`;
 
@@ -156,8 +142,10 @@ function normalizeOptions(options = []) {
           label,
           content: option.content ?? option.label ?? option.value ?? label,
           key:
-            option.key ||
-            (option.value !== undefined ? `option-${String(option.value)}` : `option-${index}`)
+            option.key ??
+            (option.value !== undefined
+              ? `option-${String(option.value)}`
+              : `option-${index}`)
         };
       }
 
@@ -171,6 +159,55 @@ function normalizeOptions(options = []) {
     .filter(Boolean);
 }
 
+// ---------------------------------------------------------------------------
+// Render helpers
+// ---------------------------------------------------------------------------
+
+function renderOption({
+  option,
+  index,
+  inputId,
+  isActive,
+  isSelected,
+  onMouseDown,
+  onClick
+}) {
+  const optionClasses = classMap({
+    'combo-option': true,
+    'option-current': isActive
+  });
+  return html`
+    <div
+      id="${inputId}-${index}"
+      class="${optionClasses}"
+      role="option"
+      aria-selected="${isSelected ? 'true' : 'false'}"
+      @mousedown="${onMouseDown}"
+      @click="${onClick}"
+    >
+      ${option.content}
+    </div>
+  `;
+}
+
+function renderError({ validateMessage, literals, descriptionId, testId }) {
+  return html`
+    <div class="form-combobox-select__error">
+      ${NotificationAlert({
+        text: validateMessage || literals.validation.fieldMandatory,
+        type: 'error',
+        size: 'small',
+        descriptionId,
+        testId: testId ? `validation-error-${testId}` : null
+      })}
+    </div>
+  `;
+}
+
+// ---------------------------------------------------------------------------
+// Component
+// ---------------------------------------------------------------------------
+
 function ComponentFormComboboxSelect(element) {
   const {
     inputName,
@@ -179,354 +216,350 @@ function ComponentFormComboboxSelect(element) {
     inputId,
     required = 'optional',
     disabled,
-    validateMessage: _validateMessage = null,
+    validateMessage: validateMessageProp = null,
     lang = 'en',
     testId = null
   } = element;
 
-  const options = normalizeOptions(element.options || []);
-  const _inputId = inputId || `combobox-${uuid()}`;
   const isDisabled = isAttributeEnabled(disabled);
   const isRequired = required === 'required';
   const currentLang = useLangObserver(element) || lang;
+
+  const options = useMemo(
+    () => normalizeOptions(element.options || []),
+    [element.options]
+  );
+
+  const _inputId = useMemo(() => inputId || `combobox-${uuid()}`, [inputId]);
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [searchString, setSearchString] = useState('');
   const [inputInvalid, setInputInvalid] = useState(false);
-  const [validateMessage, setValidateMessage] = useState(
-    _validateMessage || getValidateMessage({ literals: _literals, isRequired })
-  );
   const [literals, setLiterals] = useState(_literals);
 
-  const selectedOption = options[selectedIndex] || null;
+  // Derived — no state needed
+  const selectedOption = options[selectedIndex] ?? null;
   const selectedValue = selectedOption?.value ?? '';
+  const validateMessage = useMemo(
+    () =>
+      validateMessageProp ||
+      (isRequired ? literals.validation.fieldMandatory : ''),
+    [validateMessageProp, isRequired, literals]
+  );
 
+  // --- Shadow DOM styles ---
   useEffect(() => {
-    if (element.shadowRoot) {
-      adoptStyles(element.shadowRoot, [styleComponent]);
-    }
+    if (element.shadowRoot) adoptStyles(element.shadowRoot, [styleComponent]);
   }, []);
 
+  // --- Clamp indices when options change ---
   useEffect(() => {
     if (!options.length) {
       setActiveIndex(0);
       setSelectedIndex(0);
       return;
     }
-
-    setActiveIndex(prev => Math.max(0, Math.min(prev, options.length - 1)));
-    setSelectedIndex(prev => Math.max(0, Math.min(prev, options.length - 1)));
+    setActiveIndex(prev => Math.min(prev, options.length - 1));
+    setSelectedIndex(prev => Math.min(prev, options.length - 1));
   }, [options.length]);
 
+  // --- Search string auto-reset ---
   useEffect(() => {
-    let timer = 0;
-    if (searchString) {
-      timer = window.setTimeout(() => {
-        setSearchString('');
-      }, 500);
-    }
-
-    return () => {
-      if (timer) {
-        window.clearTimeout(timer);
-      }
-    };
+    if (!searchString) return;
+    const timer = window.setTimeout(
+      () => setSearchString(''),
+      SEARCH_RESET_DELAY_MS
+    );
+    return () => window.clearTimeout(timer);
   }, [searchString]);
 
+  // --- i18n ---
   useEffect(() => {
-    const handleDocumentClick = ev => {
-      if (!isOpen || !element.contains(ev.target)) {
-        return;
-      }
+    let active = true;
+    loadLiterals(currentLang).then(data => {
+      if (active) setLiterals(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentLang]);
 
+  // --- Event emitters (stable refs) ---
+  const emitValidated = useCallback(
+    isValid => {
+      element.dispatchEvent(
+        new CustomEvent('validated', {
+          bubbles: true,
+          composed: true,
+          detail: { isValid }
+        })
+      );
+    },
+    [element]
+  );
+
+  const emitChange = useCallback(
+    index => {
+      const option = options[index];
+      element.dispatchEvent(
+        new CustomEvent('change', {
+          bubbles: true,
+          composed: true,
+          detail: { index, value: option?.value, label: option?.label, option }
+        })
+      );
+    },
+    [element, options]
+  );
+
+  // --- Validation ---
+  const handleSoftValidation = useCallback(() => {
+    const isValid = isRequired
+      ? selectedOption !== null && selectedOption !== undefined
+      : true;
+    emitValidated(isValid);
+    return isValid;
+  }, [isRequired, selectedOption, emitValidated]);
+
+  const handleValidation = useCallback(() => {
+    setInputInvalid(!handleSoftValidation());
+  }, [handleSoftValidation]);
+
+  // --- Expose imperative API + run soft validation on selection change ---
+  useEffect(() => {
+    element.reset = () => {
+      setSelectedIndex(0);
+      setActiveIndex(0);
+      setIsOpen(false);
+      setInputInvalid(false);
+      emitValidated(!isRequired || options.length > 0);
+    };
+    element.getValue = () => options[selectedIndex]?.value ?? '';
+
+    const timer = setTimeout(handleSoftValidation, 100);
+    return () => clearTimeout(timer);
+  }, [isRequired, selectedIndex, options, emitValidated, handleSoftValidation]);
+
+  // --- Close on outside click ---
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleDocumentClick = ev => {
+      if (element.contains(ev.target)) return;
       setIsOpen(false);
       handleValidation();
     };
 
     document.addEventListener('mousedown', handleDocumentClick);
+    return () => document.removeEventListener('mousedown', handleDocumentClick);
+  }, [isOpen, handleValidation]);
 
-    return () => {
-      document.removeEventListener('mousedown', handleDocumentClick);
-    };
-  }, [isOpen, selectedIndex, options.length]);
-
-  useEffect(() => {
-    element.reset = () => {
-      const nextIndex = 0;
-      setSelectedIndex(nextIndex);
-      setActiveIndex(nextIndex);
-      setIsOpen(false);
+  // --- Option selection ---
+  const selectOption = useCallback(
+    (index, shouldClose = true) => {
+      if (index < 0 || index >= options.length) return;
+      setSelectedIndex(index);
+      setActiveIndex(index);
+      if (shouldClose) setIsOpen(false);
       setInputInvalid(false);
-      emitValidated(!isRequired || options.length > 0);
-    };
+      emitChange(index);
+      emitValidated(true);
+    },
+    [options.length, emitChange, emitValidated]
+  );
 
-    element.getValue = () => {
-      const option = options[selectedIndex];
-      return option ? option.value : '';
-    };
+  const handleOptionClick = useCallback(
+    index => {
+      if (!isDisabled) selectOption(index, true);
+    },
+    [isDisabled, selectOption]
+  );
 
-    const timer = setTimeout(() => {
-      handleSoftValidation();
-    }, 100);
+  // --- Type-ahead ---
+  const handleComboType = useCallback(
+    letter => {
+      if (!options.length) return;
+      const nextSearch = `${searchString}${letter}`;
+      setSearchString(nextSearch);
+      if (!isOpen) setIsOpen(true);
 
-    return () => clearTimeout(timer);
-  }, [isRequired, selectedIndex, options]);
+      const searchIndex = getIndexByLetter(
+        options,
+        nextSearch,
+        activeIndex + 1
+      );
+      if (searchIndex >= 0) setActiveIndex(searchIndex);
+      else setSearchString('');
+    },
+    [options, searchString, isOpen, activeIndex]
+  );
 
-  useEffect(() => {
-    let isMounted = true;
+  // --- Keyboard handler ---
+  const handleComboKeyDown = useCallback(
+    event => {
+      if (isDisabled || !options.length) return;
 
-    loadLiterals(currentLang).then(data => {
-      if (isMounted) {
-        setLiterals(data);
-        setValidateMessage(
-          _validateMessage || getValidateMessage({ literals: data, isRequired })
-        );
+      element.dispatchEvent(
+        new CustomEvent('input-keyup', {
+          bubbles: true,
+          composed: true,
+          detail: { originalEvent: event }
+        })
+      );
+
+      const action = getActionFromKey(event, isOpen);
+      const max = options.length - 1;
+
+      switch (action) {
+        case SelectActions.Last:
+        case SelectActions.First:
+          setIsOpen(true);
+        // intentional fallthrough
+        case SelectActions.Next:
+        case SelectActions.Previous:
+        case SelectActions.PageUp:
+        case SelectActions.PageDown:
+          event.preventDefault();
+          setActiveIndex(current => getUpdatedIndex(current, max, action));
+          return;
+        case SelectActions.CloseSelect:
+          event.preventDefault();
+          selectOption(activeIndex);
+          return;
+        case SelectActions.Close:
+          event.preventDefault();
+          setIsOpen(false);
+          handleValidation();
+          return;
+        case SelectActions.Type:
+          handleComboType(event.key);
+          return;
+        case SelectActions.Open:
+          event.preventDefault();
+          setIsOpen(true);
+          return;
       }
-    });
+    },
+    [
+      isDisabled,
+      options.length,
+      isOpen,
+      activeIndex,
+      selectOption,
+      handleValidation,
+      handleComboType,
+      element
+    ]
+  );
 
-    return () => {
-      isMounted = false;
-    };
-  }, [currentLang, _validateMessage, isRequired]);
-
-  function emitValidated(isValid) {
-    element.dispatchEvent(
-      new CustomEvent('validated', {
-        bubbles: true,
-        composed: true,
-        detail: { isValid }
-      })
-    );
-  }
-
-  function emitChange(index) {
-    const option = options[index];
-    element.dispatchEvent(
-      new CustomEvent('change', {
-        bubbles: true,
-        composed: true,
-        detail: {
-          index,
-          value: option?.value,
-          label: option?.label,
-          option
-        }
-      })
-    );
-  }
-
-  function handleSoftValidation() {
-    const hasValue = selectedOption !== null && selectedOption !== undefined;
-    const isValid = isRequired ? hasValue : true;
-    emitValidated(isValid);
-    return isValid;
-  }
-
-  function handleValidation() {
-    const isValid = handleSoftValidation();
-    setInputInvalid(!isValid);
-  }
-
-  function selectOption(index, shouldClose = true) {
-    if (index < 0 || index >= options.length) {
-      return;
-    }
-
-    setSelectedIndex(index);
-    setActiveIndex(index);
-    if (shouldClose) {
-      setIsOpen(false);
-    }
-    setInputInvalid(false);
-    emitChange(index);
-    emitValidated(true);
-  }
-
-  function handleOptionClick(index) {
-    if (isDisabled) {
-      return;
-    }
-    selectOption(index, true);
-  }
-
-  function handleComboType(letter) {
-    if (!options.length) {
-      return;
-    }
-
-    const nextSearch = `${searchString}${letter}`;
-    setSearchString(nextSearch);
-
-    if (!isOpen) {
-      setIsOpen(true);
-    }
-
-    const searchIndex = getIndexByLetter(options, nextSearch, activeIndex + 1);
-    if (searchIndex >= 0) {
-      setActiveIndex(searchIndex);
-    } else {
-      setSearchString('');
-    }
-  }
-
-  function handleComboKeyDown(event) {
-    if (isDisabled || !options.length) {
-      return;
-    }
-
-    element.dispatchEvent(
-      new CustomEvent('input-keyup', {
-        bubbles: true,
-        composed: true,
-        detail: { originalEvent: event }
-      })
-    );
-
-    const action = getActionFromKey(event, isOpen);
-    const max = options.length - 1;
-
-    switch (action) {
-      case SelectActions.Last:
-      case SelectActions.First:
-        setIsOpen(true);
-      // intentional fallthrough
-      case SelectActions.Next:
-      case SelectActions.Previous:
-      case SelectActions.PageUp:
-      case SelectActions.PageDown:
-        event.preventDefault();
-        setActiveIndex(current => getUpdatedIndex(current, max, action));
-        return;
-      case SelectActions.CloseSelect:
-        event.preventDefault();
-        selectOption(activeIndex);
-        return;
-      case SelectActions.Close:
-        event.preventDefault();
-        setIsOpen(false);
-        handleValidation();
-        return;
-      case SelectActions.Type:
-        handleComboType(event.key);
-        return;
-      case SelectActions.Open:
-        event.preventDefault();
-        setIsOpen(true);
-        return;
-      default:
-        return;
-    }
-  }
-
-  function handleBlur() {
-    if (isOpen) {
-      setIsOpen(false);
-    }
+  const handleBlur = useCallback(() => {
+    if (isOpen) setIsOpen(false);
     handleValidation();
-  }
+  }, [isOpen, handleValidation]);
+
+  // --- IDs ---
+  const listId = `${_inputId}-listbox`;
+  const labelId = `${_inputId}-label`;
+  const descriptionId = `description-${_inputId}`;
+  const activeDescendant =
+    isOpen && options[activeIndex] ? `${_inputId}-${activeIndex}` : '';
 
   const mainClasses = classMap({
-    combo: true,
-    'js-select': true,
+    'form-combobox-select': true,
     open: isOpen,
     'is-invalid': inputInvalid,
     'is-disabled': isDisabled
   });
 
-  const listId = `${_inputId}-listbox`;
-  const labelId = `${_inputId}-label`;
-  const descriptionId = `description-${_inputId}`;
-  const activeDescendant = isOpen && options[activeIndex] ? `${_inputId}-${activeIndex}` : '';
+  const preventBlurOnOptionClick = ev => ev.preventDefault();
 
   return html`
     <div class="${mainClasses}">
-      ${label
-        ? html`
-            <label
-              id="${labelId}"
-              class="combo-label"
-              for="${_inputId}"
-              data-test-id="${ifDefined(testId ? `label-${testId}` : undefined)}"
-            >
-              ${label}
-            </label>
-          `
-        : nothing}
-      <div
-        aria-controls="${listId}"
-        aria-expanded="${isOpen ? 'true' : 'false'}"
-        aria-haspopup="listbox"
-        aria-labelledby="${ifDefined(label ? labelId : labelledby || undefined)}"
-        aria-activedescendant="${ifDefined(activeDescendant || undefined)}"
-        aria-disabled="${isDisabled ? 'true' : 'false'}"
-        aria-describedby="${ifDefined(inputInvalid ? descriptionId : undefined)}"
-        id="${_inputId}"
-        class="combo-input"
-        role="combobox"
-        tabindex="${isDisabled ? '-1' : '0'}"
-        @click="${() => {
-          if (!isDisabled && options.length) {
-            setIsOpen(prev => !prev);
-          }
-        }}"
-        @keydown="${handleComboKeyDown}"
-        @blur="${handleBlur}"
-      >
-        ${selectedOption ? selectedOption.content : nothing}
-      </div>
-      <input
-        type="text"
-        name="${ifDefined(inputName || undefined)}"
-        value="${ifDefined(String(selectedValue || ''))}"
-        tabindex="-1"
-        aria-hidden="true"
-        style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;"
-        ?required="${isRequired}"
-      />
-      <div
-        class="combo-menu"
-        role="listbox"
-        id="${listId}"
-        aria-labelledby="${ifDefined(label ? labelId : labelledby || undefined)}"
-        tabindex="-1"
-      >
-        ${options.map((option, index) => {
-          const isCurrent = index === activeIndex;
-          const isSelected = index === selectedIndex;
-          const optionClasses = classMap({
-            'combo-option': true,
-            'option-current': isCurrent
-          });
+      <div class="form-combobox-select__main">
+        ${label
+          ? html`
+              <div
+                id="${labelId}"
+                class="form-combobox-select__label"
+                data-test-id="${ifDefined(
+                  testId ? `label-${testId}` : undefined
+                )}"
+              >
+                <span class="form-combobox-select__label-text">${label}</span>
+              </div>
+            `
+          : nothing}
 
-          return html`
-            <div
-              id="${_inputId}-${index}"
-              class="${optionClasses}"
-              role="option"
-              aria-selected="${isSelected ? 'true' : 'false'}"
-              @mousedown="${ev => ev.preventDefault()}"
-              @click="${() => handleOptionClick(index)}"
-            >
-              ${option.content}
-            </div>
-          `;
-        })}
+        <div class="form-combobox-select__inner">
+          <div
+            aria-controls="${listId}"
+            aria-expanded="${isOpen ? 'true' : 'false'}"
+            aria-haspopup="listbox"
+            aria-labelledby="${ifDefined(
+              label ? labelId : labelledby || undefined
+            )}"
+            aria-activedescendant="${ifDefined(activeDescendant || undefined)}"
+            aria-disabled="${isDisabled ? 'true' : 'false'}"
+            aria-describedby="${ifDefined(
+              inputInvalid ? descriptionId : undefined
+            )}"
+            id="${_inputId}"
+            class="form-combobox-select__input"
+            role="combobox"
+            tabindex="${ifDefined(isDisabled ? undefined : '0')}"
+            @click="${() => {
+              if (!isDisabled && options.length) setIsOpen(prev => !prev);
+            }}"
+            @keydown="${handleComboKeyDown}"
+            @blur="${handleBlur}"
+          >
+            ${selectedOption ? selectedOption.content : nothing}
+            ${TypeIcon({
+              icons: { current: expand_more },
+              icon: 'current',
+              size: 'M'
+            })}
+          </div>
+
+          <input
+            type="text"
+            name="${ifDefined(inputName || undefined)}"
+            value="${ifDefined(String(selectedValue || ''))}"
+            tabindex="-1"
+            aria-hidden="true"
+            style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;"
+            ?required="${isRequired}"
+          />
+
+          <div
+            class="combo-menu"
+            role="listbox"
+            id="${listId}"
+            aria-labelledby="${ifDefined(
+              label ? labelId : labelledby || undefined
+            )}"
+            tabindex="-1"
+          >
+            ${options.map((option, index) =>
+              renderOption({
+                option,
+                index,
+                inputId: _inputId,
+                isActive: index === activeIndex,
+                isSelected: index === selectedIndex,
+                onMouseDown: preventBlurOnOptionClick,
+                onClick: () => handleOptionClick(index)
+              })
+            )}
+          </div>
+        </div>
+
+        ${inputInvalid
+          ? renderError({ validateMessage, literals, descriptionId, testId })
+          : nothing}
       </div>
-      ${inputInvalid
-        ? html`
-            <div class="form-combobox-select__error">
-              ${NotificationAlert({
-                text: validateMessage || literals.validation.fieldMandatory,
-                type: 'error',
-                size: 'small',
-                descriptionId,
-                testId: testId ? `validation-error-${testId}` : null
-              })}
-            </div>
-          `
-        : nothing}
     </div>
   `;
 }
