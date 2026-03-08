@@ -173,8 +173,8 @@ function renderOption({
   onClick
 }) {
   const optionClasses = classMap({
-    'combo-option': true,
-    'option-current': isActive
+    'listbox__option': true,
+    'listbox__option--current': isActive
   });
   return html`
     <div
@@ -186,6 +186,14 @@ function renderOption({
       @click="${onClick}"
     >
       ${option.content}
+      ${isSelected
+        ? TypeIcon({
+            icons: { current: done },
+            icon: 'current',
+            extraClasses: 'listbox__icon-current',
+            size: 'M'
+          })
+        : nothing}
     </div>
   `;
 }
@@ -534,7 +542,7 @@ function ComponentFormComboboxSelect(element) {
           />
 
           <div
-            class="combo-menu"
+            class="listbox"
             role="listbox"
             id="${listId}"
             aria-labelledby="${ifDefined(

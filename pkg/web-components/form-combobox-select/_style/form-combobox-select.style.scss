@@ -96,52 +96,44 @@ $-input-padding: $-baseline * 2;
     }
   }
 
-  .combo-menu {
-    background-color: #f5f5f5;
-    border: 1px solid rgb(0 0 0 / 75%);
-    border-radius: 0 0 4px 4px;
+  .listbox {
+    border-radius: 0 0 #{measures.$radius-xs} #{measures.$radius-xs};
+    border: 1px solid var(--_input-border-color);
+    background-color: var(--_input-background-color);
+
+
+
     display: none;
     max-height: 300px;
     overflow-y: scroll;
     left: 0;
     position: absolute;
-    top: 100%;
+    top: calc(100% + #{$-baseline});
     width: 100%;
     z-index: 100;
   }
 
-  .open .combo-menu {
+  .open .listbox {
     display: block;
   }
 
-  .combo-option {
-    padding: 10px 12px 12px;
+  .listbox__option {
+    padding: #{$-input-padding - 0.1rem} var(--_input-padding-right) #{$-input-padding} var(--_input-padding-left);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
 
-  .combo-option:hover {
-    background-color: rgb(0 0 0 / 10%);
+  .listbox__option:hover {
+
   }
 
-  .combo-option.option-current {
-    outline: 3px solid #0067b8;
-    outline-offset: -3px;
+  .listbox__option--current {
+    @include outline.inside();
   }
 
-  .combo-option[aria-selected="true"] {
-    padding-right: 30px;
-    position: relative;
-  }
+  .listbox__option[aria-selected="true"] {
 
-  .combo-option[aria-selected="true"]::after {
-    border-bottom: 2px solid #000;
-    border-right: 2px solid #000;
-    content: "";
-    height: 16px;
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translate(0, -50%) rotate(45deg);
-    width: 8px;
   }
 }
 
