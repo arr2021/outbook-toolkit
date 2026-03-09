@@ -109,21 +109,13 @@ $-input-padding: $-baseline * 2;
     border-radius: 0 0 #{measures.$radius-xs} #{measures.$radius-xs};
     border: 1px solid var(--_input-border-color);
     background-color: var(--_input-background-color);
-
-
-
-    display: none;
-    max-height: 300px;
+    max-height: #{$-baseline * 38}; // 304px
     overflow-y: scroll;
     left: 0;
     position: absolute;
-    top: calc(100% + #{$-baseline});
+    top: calc(100% + #{$-baseline * 0.5});
     width: 100%;
     z-index: 100;
-  }
-
-  .open .listbox {
-    display: block;
   }
 
   .listbox__option {
