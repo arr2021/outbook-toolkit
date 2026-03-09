@@ -173,7 +173,7 @@ function renderOption({
   onClick
 }) {
   const optionClasses = classMap({
-    'listbox__option': true,
+    listbox__option: true,
     'listbox__option--current': isActive
   });
   return html`
@@ -240,7 +240,7 @@ function ComponentFormComboboxSelect(element) {
 
   const _inputId = useMemo(() => inputId || `combobox-${uuid()}`, [inputId]);
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [searchString, setSearchString] = useState('');
@@ -370,7 +370,9 @@ function ComponentFormComboboxSelect(element) {
       if (index < 0 || index >= options.length) return;
       setSelectedIndex(index);
       setActiveIndex(index);
-      if (shouldClose) setIsOpen(false);
+      if (shouldClose) {
+        setIsOpen(false);
+      }
       setInputInvalid(false);
       emitChange(index);
       emitValidated(true);
@@ -527,7 +529,8 @@ function ComponentFormComboboxSelect(element) {
             ${TypeIcon({
               icons: { current: expand_more },
               icon: 'current',
-              size: 'M'
+              size: 'M',
+              extraClasses: 'form-combobox-select__input-icon'
             })}
           </div>
 
