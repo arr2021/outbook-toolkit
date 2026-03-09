@@ -240,7 +240,7 @@ function ComponentFormComboboxSelect(element) {
 
   const _inputId = useMemo(() => inputId || `combobox-${uuid()}`, [inputId]);
 
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [searchString, setSearchString] = useState('');
@@ -558,28 +558,31 @@ function ComponentFormComboboxSelect(element) {
             style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;"
             ?required="${isRequired}"
           />
-
-          <div
-            class="listbox"
-            role="listbox"
-            id="${listId}"
-            aria-labelledby="${ifDefined(
-              label ? labelId : labelledby || undefined
-            )}"
-            tabindex="-1"
-          >
-            ${options.map((option, index) =>
-              renderOption({
-                option,
-                index,
-                inputId: _inputId,
-                isActive: index === activeIndex,
-                isSelected: index === selectedIndex,
-                onMouseDown: preventBlurOnOptionClick,
-                onClick: () => handleOptionClick(index)
-              })
-            )}
-          </div>
+          ${isOpen && !isDisabled
+            ? html`
+                <div
+                  class="listbox"
+                  role="listbox"
+                  id="${listId}"
+                  aria-labelledby="${ifDefined(
+                    label ? labelId : labelledby || undefined
+                  )}"
+                  tabindex="-1"
+                >
+                  ${options.map((option, index) =>
+                    renderOption({
+                      option,
+                      index,
+                      inputId: _inputId,
+                      isActive: index === activeIndex,
+                      isSelected: index === selectedIndex,
+                      onMouseDown: preventBlurOnOptionClick,
+                      onClick: () => handleOptionClick(index)
+                    })
+                  )}
+                </div>
+              `
+            : nothing}
         </div>
 
         ${inputInvalid
