@@ -364,6 +364,21 @@ function ComponentFormComboboxSelect(element) {
     return () => document.removeEventListener('mousedown', handleDocumentClick);
   }, [isOpen, handleValidation]);
 
+  // --- Scroll active option into view ---
+  useEffect(() => {
+    if (!isOpen || !options.length) {
+      return;
+    }
+
+    const activeOptionEl = element.shadowRoot?.getElementById(
+      `${_inputId}-${activeIndex}`
+    );
+
+    if (activeOptionEl) {
+      activeOptionEl.scrollIntoView({ block: 'nearest' });
+    }
+  }, [activeIndex, isOpen]);
+
   // --- Option selection ---
   const selectOption = useCallback(
     (index, shouldClose = true) => {
