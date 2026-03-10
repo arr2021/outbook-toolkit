@@ -1,0 +1,30 @@
+{
+  "name": "@outbook/commons-form",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/commons/form#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/commons/form"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Templates for form web components",
+  "dependencies": {
+    "@outbook/design-decisions": ">=1.1.7",
+    "@outbook/webcomponents-notification-alert": ">=1.1.2"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  }
+}

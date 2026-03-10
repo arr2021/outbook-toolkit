@@ -1,0 +1,10 @@
+@use '@outbook/design-decisions/measures';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  .form-element__error {
+    padding-left: #{$-baseline * 1.75};
+    margin-top: #{$-baseline}
+  }
+}

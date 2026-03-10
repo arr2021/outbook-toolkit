@@ -1,6 +1,7 @@
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use '@outbook/design-decisions/measures';
 @use '@outbook/design-decisions/outline';
+@use '@outbook/commons-form/common-form';
 
 $-baseline: measures.$baseline;
 $-input-padding: $-baseline * 2;
@@ -118,10 +119,7 @@ $-input-padding: $-baseline * 2;
     height: #{$-baseline * 4};
   }
 
-  .form-input-text__error {
-    padding-left: #{$-baseline * 1.75};
-    margin-top: #{$-baseline}
-  }
+  @include common-form.style();
 }
 
 @include style();

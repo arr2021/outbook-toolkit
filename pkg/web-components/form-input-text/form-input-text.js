@@ -4,13 +4,13 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
-import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
 import styleComponent from './_style/form-input-text.style.js';
 import { useLangObserver } from '@outbook/hooks';
+import { renderError, isAttributeEnabled } from '@outbook/commons-form';
 
 function getValidateMessage({ literals, type, isRequired }) {
   return type === 'email'
@@ -18,12 +18,6 @@ function getValidateMessage({ literals, type, isRequired }) {
     : isRequired
       ? literals.validation.fieldMandatory
       : '';
-}
-
-function isAttributeEnabled(value) {
-  return (
-    value === true || value === '' || value === 'true' || value === 'disabled'
-  );
 }
 
 function ComponentFormInputText(element) {
@@ -231,19 +225,13 @@ function ComponentFormInputText(element) {
             `
           : nothing}
       </div>
-      ${inputInvalid
-        ? html`
-            <div class="form-input-text__error">
-              ${NotificationAlert({
-                text: validateMessage,
-                type: 'error',
-                size: 'small',
-                descriptionId,
-                testId: testId ? `validation-error-${testId}` : null
-              })}
-            </div>
-          `
-        : nothing}
+      ${renderError({
+        inputInvalid,
+        validateMessage,
+        literals,
+        descriptionId,
+        testId
+      })}
     </div>
   `;
 }

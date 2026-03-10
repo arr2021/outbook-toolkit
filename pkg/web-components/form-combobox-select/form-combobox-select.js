@@ -10,13 +10,12 @@ import { loadLiterals } from './_i18n/i18n.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { expand_more } from '@outbook/icons';
 import { SelectActions, SEARCH_RESET_DELAY_MS } from './_lib/constants.js';
-import { isAttributeEnabled } from './_lib/is-attribute-enabled.js';
 import { getIndexByLetter } from './_lib/get-index-by-letter.js';
 import { getActionFromKey } from './_lib/get-action-from-key.js';
 import { getUpdatedIndex } from './_lib/get-updated-index.js';
 import { normalizeOptions } from './_lib/normalize-options.js';
 import { renderOption } from './_lib/render-option.js';
-import { renderError } from './_lib/render-error.js';
+import { renderError, isAttributeEnabled } from '@outbook/commons-form';
 
 function ComponentFormComboboxSelect(element) {
   const {
@@ -401,9 +400,13 @@ function ComponentFormComboboxSelect(element) {
             : nothing}
         </div>
 
-        ${inputInvalid
-          ? renderError({ validateMessage, literals, descriptionId, testId })
-          : nothing}
+        ${renderError({
+          inputInvalid,
+          validateMessage,
+          literals,
+          descriptionId,
+          testId
+        })}
       </div>
     </div>
   `;

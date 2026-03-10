@@ -21,6 +21,7 @@
   "license": "Apache-2.0",
   "description": "Web components form-input-text",
   "dependencies": {
+    "@outbook/commons-form": ">=1.0.0",
     "@outbook/colorful": ">=1.1.4",
     "@outbook/design-decisions": ">=1.1.7",
     "@outbook/hooks": ">=1.0.2",
