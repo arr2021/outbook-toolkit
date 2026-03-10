@@ -21,6 +21,7 @@ export default {
       options: Object.keys(availableLanguages),
       control: { type: 'select', labels: availableLanguages }
     },
+    placeholder: String,
     name: String,
     label: String,
     id: String,
@@ -76,20 +77,21 @@ const optionsDefault = [
 ].map(item => {
   return {
     content: html`${item.text}`,
-    value: item.value
-  }
+    value: item.value,
+    selected: false
+  };
 });
 
 const optionsShort = [
   { content: html`Option 1`, value: 1 },
-  { content: html`Option 2`, value: 2 }
+  { content: html`Option 2`, value: 2, selected: true }
 ];
 
 const defaultProps = {
   lang: 'en',
-  type: 'text',
   name: 'default',
   label: 'Label text',
+  placeholder: '',
   icon: '',
   icons: {},
   id: '',
@@ -111,6 +113,16 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const ShortOptions = {
+  args: {
+    ...defaultProps,
+    options: optionsShort
   },
   parameters: {
     ...defaultParams

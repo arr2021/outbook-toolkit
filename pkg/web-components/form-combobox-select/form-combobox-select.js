@@ -24,16 +24,16 @@ function ComponentFormComboboxSelect(element) {
     label,
     labelledby,
     inputId,
+    placeholder: _placeholder = null,
     required = 'optional',
     disabled,
-    validateMessage: validateMessageProp = null,
-    lang = 'en',
+    validateMessage: _validateMessage = null,
     testId = null
   } = element;
 
   const isDisabled = isAttributeEnabled(disabled);
   const isRequired = required === 'required';
-  const currentLang = useLangObserver(element) || lang;
+  const currentLang = useLangObserver(element);
 
   const options = useMemo(
     () => normalizeOptions(element.options || []),
@@ -44,19 +44,21 @@ function ComponentFormComboboxSelect(element) {
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState(null);
   const [searchString, setSearchString] = useState('');
   const [inputInvalid, setInputInvalid] = useState(false);
   const [literals, setLiterals] = useState(_literals);
 
-  // Derived — no state needed
+  const placeholder = useMemo(() => {
+    return _placeholder || literals.placeholder;
+  }, [_placeholder, literals]);
   const selectedOption = options[selectedIndex] ?? null;
   const selectedValue = selectedOption?.value ?? '';
   const validateMessage = useMemo(
     () =>
-      validateMessageProp ||
+      _validateMessage ||
       (isRequired ? literals.validation.fieldMandatory : ''),
-    [validateMessageProp, isRequired, literals]
+    [_validateMessage, isRequired, literals]
   );
 
   // --- Shadow DOM styles ---
@@ -64,15 +66,25 @@ function ComponentFormComboboxSelect(element) {
     if (element.shadowRoot) adoptStyles(element.shadowRoot, [styleComponent]);
   }, []);
 
-  // --- Clamp indices when options change ---
+  // --- Clamp indexes when options change ---
   useEffect(() => {
     if (!options.length) {
       setActiveIndex(0);
-      setSelectedIndex(0);
+      setSelectedIndex(null);
       return;
     }
-    setActiveIndex(prev => Math.min(prev, options.length - 1));
-    setSelectedIndex(prev => Math.min(prev, options.length - 1));
+
+    // Find pre-selected option, fallback to null (no selection)
+    const preSelectedIndex = options.findIndex(opt => opt.selected);
+
+    setSelectedIndex(prev => {
+      if (prev === null) return preSelectedIndex >= 0 ? preSelectedIndex : null;
+      return Math.min(prev, options.length - 1);
+    });
+
+    setActiveIndex(prev =>
+      prev === null ? 0 : Math.min(prev, options.length - 1)
+    );
   }, [options.length]);
 
   // --- Search string auto-reset ---
@@ -85,14 +97,16 @@ function ComponentFormComboboxSelect(element) {
     return () => window.clearTimeout(timer);
   }, [searchString]);
 
-  // --- i18n ---
+  // Load literals when language changes
   useEffect(() => {
-    let active = true;
+    let isMounted = true;
     loadLiterals(currentLang).then(data => {
-      if (active) setLiterals(data);
+      if (isMounted) {
+        setLiterals(data);
+      }
     });
     return () => {
-      active = false;
+      isMounted = false;
     };
   }, [currentLang]);
 
@@ -342,7 +356,7 @@ function ComponentFormComboboxSelect(element) {
             @keydown="${handleComboKeyDown}"
             @blur="${handleBlur}"
           >
-            ${selectedOption ? selectedOption.content : nothing}
+            ${selectedOption ? selectedOption.content : placeholder}
             ${TypeIcon({
               icons: { current: expand_more },
               icon: 'current',
@@ -408,6 +422,7 @@ if (!customElements.get('outbook-form-combobox-select')) {
         'validate-message',
         'disabled',
         'lang',
+        'placeholder',
         'test-id'
       ],
       useShadowDOM: true
@@ -426,6 +441,7 @@ export function FormComboboxSelect(props) {
     validateMessage,
     isDisabled = false,
     lang = 'en',
+    placeholder = null,
     testId,
     validateFn = () => true,
     onKeyup = () => true
@@ -436,6 +452,7 @@ export function FormComboboxSelect(props) {
       input-name="${ifDefined(inputName || undefined)}"
       label="${ifDefined(label || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
+      placeholder="${ifDefined(placeholder || undefined)}"
       input-id="${ifDefined(id || undefined)}"
       required="${isRequired ? 'required' : 'optional'}"
       ?disabled="${isDisabled}"

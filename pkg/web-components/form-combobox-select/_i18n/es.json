@@ -1,6 +1,6 @@
 {
+  "placeholder": "Seleccionar opción",
   "validation": {
-    "fieldMandatory": "Campo obligatorio",
-    "invalidEmail": "Formato de correo electrónico no válido"
+    "fieldMandatory": "Campo obligatorio"
   }
 }
