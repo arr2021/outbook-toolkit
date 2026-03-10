@@ -21,6 +21,14 @@ $-input-padding: $-baseline * 2;
         #{colors.$gray_100},
         #{colors.$gray_600}
     );
+    --_listbox-border-color: light-dark(
+        #{colors.$gray_400},
+        #{colors.$gray_400}
+    );
+    --_listbox-background-color: light-dark(
+        #{colors.$gray_100},
+        #{colors.$gray_600}
+    );
     --_input-background-color-hover: light-dark(
         #{colors.$blue_200},
         #{colors.$blue_800}
@@ -108,8 +116,8 @@ $-input-padding: $-baseline * 2;
 
   .listbox {
     border-radius: 0 0 #{measures.$radius-xs} #{measures.$radius-xs};
-    border: 1px solid var(--_input-border-color);
-    background-color: var(--_input-background-color);
+    border: 1px solid var(--_listbox-border-color);
+    background-color: var(--_listbox-background-color);
     max-height: #{$-baseline * 38}; // 304px
     overflow-y: scroll;
     left: 0;
