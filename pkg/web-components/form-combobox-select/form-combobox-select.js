@@ -308,6 +308,7 @@ function ComponentFormComboboxSelect(element) {
 
   const mainClasses = classMap({
     'form-combobox-select': true,
+    'form-element': true,
     open: isOpen,
     'is-invalid': inputInvalid,
     'is-disabled': isDisabled
@@ -317,22 +318,22 @@ function ComponentFormComboboxSelect(element) {
 
   return html`
     <div class="${mainClasses}">
-      <div class="form-combobox-select__main">
+      <div class="form-element__main">
         ${label
           ? html`
               <div
                 id="${labelId}"
-                class="form-combobox-select__label"
+                class="form-element__label"
                 data-test-id="${ifDefined(
                   testId ? `label-${testId}` : undefined
                 )}"
               >
-                <span class="form-combobox-select__label-text">${label}</span>
+                <span class="form-element__label-text">${label}</span>
               </div>
             `
           : nothing}
 
-        <div class="form-combobox-select__inner">
+        <div class="form-element__inner">
           <div
             aria-controls="${listId}"
             aria-expanded="${isOpen ? 'true' : 'false'}"
@@ -346,7 +347,7 @@ function ComponentFormComboboxSelect(element) {
               inputInvalid ? descriptionId : undefined
             )}"
             id="${_inputId}"
-            class="form-combobox-select__input"
+            class="form-element__input form-combobox-select__input"
             role="combobox"
             tabindex="${ifDefined(isDisabled ? undefined : '0')}"
             @click="${() => {

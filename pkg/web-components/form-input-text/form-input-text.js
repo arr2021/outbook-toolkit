@@ -156,6 +156,7 @@ function ComponentFormInputText(element) {
 
   const mainClasses = classMap({
     'form-input-text': true,
+    'form-element': true,
     'has-icon': icon !== null,
     'has-password': type === 'password',
     'is-invalid': inputInvalid,
@@ -166,18 +167,18 @@ function ComponentFormInputText(element) {
 
   return html`
     <div class="${mainClasses}">
-      <div class="form-input-text__main">
+      <div class="form-element__main">
         <label
-          class="form-input-text__label"
+          class="form-element__label"
           for="${_inputId}"
           data-test-id="${ifDefined(testId ? `label-${testId}` : undefined)}"
         >
           ${label
-            ? html`<span class="form-input-text__label-text">${label}</span>`
+            ? html`<span class="form-element__label-text">${label}</span>`
             : nothing}
-          <span class="form-input-text__inner">
+          <span class="form-element__inner">
             <input
-              class="form-input-text__input"
+              class="form-element__input form-input-text__input"
               type="${passwordVisible ? 'text' : type}"
               name="${inputName}"
               id="${_inputId}"

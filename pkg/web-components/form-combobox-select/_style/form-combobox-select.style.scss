@@ -4,23 +4,12 @@
 @use '@outbook/commons-form/common-form';
 
 $-baseline: measures.$baseline;
-$-input-padding: $-baseline * 2;
+$-input-padding: common-form.$input-padding;
 
 @mixin style() {
 
+  @include common-form.style();
   :host {
-    display: block;
-    color-scheme: inherit;
-    --_input-padding-left: #{$-input-padding};
-    --_input-padding-right: #{$-input-padding};
-    --_input-border-color: light-dark(
-        #{colors.$gray_400},
-        #{colors.$gray_400}
-    );
-    --_input-background-color: light-dark(
-        #{colors.$gray_100},
-        #{colors.$gray_600}
-    );
     --_listbox-border-color: light-dark(
         #{colors.$gray_400},
         #{colors.$gray_400}
@@ -29,88 +18,22 @@ $-input-padding: $-baseline * 2;
         #{colors.$gray_100},
         #{colors.$gray_600}
     );
-    --_input-background-color-hover: light-dark(
+    --_listbox-background-color-hover: light-dark(
         #{colors.$blue_200},
         #{colors.$blue_800}
     );
-    --_input-text-color: light-dark(
-        #{colors.$gray_700},
-        #{colors.$white}
-    );
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  .form-combobox-select {
-    padding-left: #{$-baseline * 0.25};
-    padding-right: #{$-baseline * 0.25};
-    &.has-icon {
-      --_input-padding-left: #{$-baseline * 7};
-    }
-    &.has-password {
-      --_input-padding-right: #{$-baseline * 7};
-    }
-    &.is-invalid {
-      --_input-border-color: light-dark(#{colors.$red_400}, #{colors.$red_400});
-      --_input-background-color: light-dark(#{colors.$red_100}, #{colors.$red_100});
-      --_input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
-    }
-    &.is-disabled {
-      opacity: 0.4;
-    }
-  }
-
-  .form-combobox-select__main {
-    position: relative;
-  }
-
-  .form-combobox-select__label,
-  .form-combobox-select__label-text {
-    display: block;
-  }
-
-  .form-combobox-select__label-text {
-    font-size: #{$-baseline * 2.5};
-    margin-bottom: #{$-baseline};
-  }
-
-  .form-combobox-select__inner,
-  .form-combobox-select__input {
-    width: 100%;
-  }
-
-  .form-combobox-select__inner {
-    display: block;
-    position: relative;
   }
 
 
   .form-combobox-select__input {
     position: relative;
     padding-right: 2.75rem;
+    outline: none;
     .form-combobox-select__input-icon {
       position: absolute;
       right: #{$-baseline};
       top: 50%;
       transform: translateY(-50%);
-    }
-  }
-  .form-combobox-select__input {
-    border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
-    border-style: solid;
-    border-color: var(--_input-border-color);
-    border-width: 0 0 1px 0;
-    color: var(--_input-text-color);
-    background-color: var(--_input-background-color);
-    padding: #{$-input-padding - 0.1rem} var(--_input-padding-right) #{$-input-padding} var(--_input-padding-left);
-    font-size: #{$-baseline * 2.5};
-    line-height: #{$-baseline * 3.5};
-    outline: none;
-
-    &:focus {
-      @include outline.outside();
     }
   }
 
@@ -140,7 +63,7 @@ $-input-padding: $-baseline * 2;
   }
 
   .listbox__option:hover {
-    background-color: var(--_input-background-color-hover);
+    background-color: var(--_listbox-background-color-hover);
   }
 
   .listbox__option--current {
@@ -150,8 +73,6 @@ $-input-padding: $-baseline * 2;
   .listbox__option[aria-selected="true"] {
 
   }
-
-  @include common-form.style();
 }
 
 @include style();
