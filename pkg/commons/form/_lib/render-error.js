@@ -10,7 +10,7 @@ export function renderError({
 }) {
   return inputInvalid
     ? html`
-        <div class="form-element__error">
+        <div class="form-element__description form-element__description--error">
           ${NotificationAlert({
             text: validateMessage || literals.validation.fieldMandatory,
             type: 'error',

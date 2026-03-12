@@ -23,6 +23,7 @@ export default {
     },
     placeholder: String,
     name: String,
+    description: String,
     label: String,
     id: String,
     icon: String,
@@ -90,6 +91,7 @@ const optionsShort = [
 const defaultProps = {
   lang: 'en',
   name: 'default',
+  description: 'This is a description',
   label: 'Label text',
   placeholder: '',
   icon: '',
@@ -113,6 +115,16 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const NoDescription = {
+  args: {
+    ...defaultProps,
+    description: null
   },
   parameters: {
     ...defaultParams

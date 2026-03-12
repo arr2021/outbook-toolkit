@@ -10,7 +10,11 @@ import _literals from './_i18n/en.json';
 import { ICON_LIST_PASSWORD } from './_lib/icon-list.js';
 import styleComponent from './_style/form-input-text.style.js';
 import { useLangObserver } from '@outbook/hooks';
-import { renderError, isAttributeEnabled } from '@outbook/commons-form';
+import {
+  renderError,
+  renderDescription,
+  isAttributeEnabled
+} from '@outbook/commons-form';
 
 function getValidateMessage({ literals, type, isRequired }) {
   return type === 'email'
@@ -24,6 +28,7 @@ function ComponentFormInputText(element) {
   const {
     type,
     inputName,
+    description,
     label,
     labelledby,
     placeholder,
@@ -163,7 +168,12 @@ function ComponentFormInputText(element) {
     'is-disabled': isDisabled
   });
 
-  const descriptionId = `description-${_inputId}`;
+  const descriptionIdInfo = `description-${_inputId}`;
+  const descriptionIdError = `description-${_inputId}`;
+  const describedBy =
+    inputInvalid || description
+      ? `${inputInvalid ? descriptionIdError : ''} ${description ? descriptionIdInfo : ''}`.trim()
+      : undefined;
 
   return html`
     <div class="${mainClasses}">
@@ -188,9 +198,7 @@ function ComponentFormInputText(element) {
               .value="${inputValue}"
               placeholder="${ifDefined(placeholder || undefined)}"
               aria-invalid="${inputInvalid ? 'true' : 'false'}"
-              aria-describedby="${ifDefined(
-                inputInvalid ? descriptionId : undefined
-              )}"
+              aria-describedby="${ifDefined(describedBy || undefined)}"
               @keyup="${handleKeyup}"
               @blur="${handleBlur}"
             />
@@ -230,7 +238,12 @@ function ComponentFormInputText(element) {
         inputInvalid,
         validateMessage,
         literals,
-        descriptionId,
+        descriptionId: descriptionIdError,
+        testId
+      })}
+      ${renderDescription({
+        description,
+        descriptionId: descriptionIdInfo,
         testId
       })}
     </div>
@@ -245,6 +258,7 @@ if (!customElements.get('outbook-form-input-text')) {
         'type',
         'input-name',
         'label',
+        'description',
         'labelledby',
         'placeholder',
         'input-id',
@@ -267,6 +281,7 @@ export function FormInputText(props) {
     label,
     labelledby,
     placeholder,
+    description,
     inputValue = '',
     id,
     icon,
@@ -286,6 +301,7 @@ export function FormInputText(props) {
       type="${type || 'text'}"
       input-name="${inputName}"
       label="${ifDefined(label || undefined)}"
+      description="${ifDefined(description || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
       placeholder="${ifDefined(placeholder || undefined)}"
       input-id="${ifDefined(id || undefined)}"

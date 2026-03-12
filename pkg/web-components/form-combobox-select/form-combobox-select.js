@@ -15,11 +15,16 @@ import { getActionFromKey } from './_lib/get-action-from-key.js';
 import { getUpdatedIndex } from './_lib/get-updated-index.js';
 import { normalizeOptions } from './_lib/normalize-options.js';
 import { renderOption } from './_lib/render-option.js';
-import { renderError, isAttributeEnabled } from '@outbook/commons-form';
+import {
+  renderError,
+  isAttributeEnabled,
+  renderDescription
+} from '@outbook/commons-form';
 
 function ComponentFormComboboxSelect(element) {
   const {
     inputName,
+    description,
     label,
     labelledby,
     inputId,
@@ -302,9 +307,14 @@ function ComponentFormComboboxSelect(element) {
   // --- IDs ---
   const listId = `${_inputId}-listbox`;
   const labelId = `${_inputId}-label`;
-  const descriptionId = `description-${_inputId}`;
   const activeDescendant =
     isOpen && options[activeIndex] ? `${_inputId}-${activeIndex}` : '';
+  const descriptionIdInfo = `description-${_inputId}`;
+  const descriptionIdError = `description-${_inputId}`;
+  const describedBy =
+    inputInvalid || description
+      ? `${inputInvalid ? descriptionIdError : ''} ${description ? descriptionIdInfo : ''}`.trim()
+      : undefined;
 
   const mainClasses = classMap({
     'form-combobox-select': true,
@@ -343,9 +353,7 @@ function ComponentFormComboboxSelect(element) {
             )}"
             aria-activedescendant="${ifDefined(activeDescendant || undefined)}"
             aria-disabled="${isDisabled ? 'true' : 'false'}"
-            aria-describedby="${ifDefined(
-              inputInvalid ? descriptionId : undefined
-            )}"
+            aria-describedby="${ifDefined(describedBy || undefined)}"
             id="${_inputId}"
             class="form-element__input form-combobox-select__input"
             role="combobox"
@@ -405,7 +413,12 @@ function ComponentFormComboboxSelect(element) {
           inputInvalid,
           validateMessage,
           literals,
-          descriptionId,
+          descriptionId: descriptionIdError,
+          testId
+        })}
+        ${renderDescription({
+          description,
+          descriptionId: descriptionIdInfo,
           testId
         })}
       </div>
@@ -419,6 +432,7 @@ if (!customElements.get('outbook-form-combobox-select')) {
     component(ComponentFormComboboxSelect, {
       observedAttributes: [
         'input-name',
+        'description',
         'label',
         'labelledby',
         'input-id',
@@ -437,6 +451,7 @@ if (!customElements.get('outbook-form-combobox-select')) {
 export function FormComboboxSelect(props) {
   const {
     inputName,
+    description,
     label,
     labelledby,
     id,
@@ -454,6 +469,7 @@ export function FormComboboxSelect(props) {
   return html`
     <outbook-form-combobox-select
       input-name="${ifDefined(inputName || undefined)}"
+      description="${ifDefined(description || undefined)}"
       label="${ifDefined(label || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
       placeholder="${ifDefined(placeholder || undefined)}"

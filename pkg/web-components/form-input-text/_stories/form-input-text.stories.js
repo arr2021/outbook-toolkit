@@ -27,6 +27,7 @@ export default {
     },
     name: String,
     label: String,
+    description: String,
     id: String,
     icon: String,
     icons: Object,
@@ -42,6 +43,7 @@ const defaultProps = {
   type: 'text',
   name: 'default',
   label: 'Label text',
+  description: 'This is a description',
   icon: '',
   icons: {},
   id: '',
@@ -62,6 +64,16 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const NoDescription = {
+  args: {
+    ...defaultProps,
+    description: null
   },
   parameters: {
     ...defaultParams
