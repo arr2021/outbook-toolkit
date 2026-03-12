@@ -27,7 +27,7 @@ $-input-padding: common-form.$input-padding;
 
   .form-combobox-select__input {
     position: relative;
-    padding-right: 2.75rem;
+    padding-right: #{$-baseline * 6};
     outline: none;
     .form-combobox-select__input-icon {
       position: absolute;
