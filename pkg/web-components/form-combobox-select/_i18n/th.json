@@ -1,0 +1,6 @@
+{
+  "placeholder": "เลือกตัวเลือก",
+  "validation": {
+    "fieldMandatory": "ต้องระบุข้อมูลในฟิลด์นี้"
+  }
+}

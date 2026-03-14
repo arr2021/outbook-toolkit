@@ -1,0 +1,6 @@
+{
+  "placeholder": "Valitse vaihtoehto",
+  "validation": {
+    "fieldMandatory": "Kenttä on pakollinen"
+  }
+}

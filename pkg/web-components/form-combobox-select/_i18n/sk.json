@@ -1,0 +1,6 @@
+{
+  "placeholder": "Vyberte možnosť",
+  "validation": {
+    "fieldMandatory": "Povinné pole"
+  }
+}

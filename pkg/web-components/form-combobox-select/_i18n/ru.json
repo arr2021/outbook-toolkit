@@ -1,0 +1,6 @@
+{
+  "placeholder": "Выберите вариант",
+  "validation": {
+    "fieldMandatory": "Обязательное поле"
+  }
+}

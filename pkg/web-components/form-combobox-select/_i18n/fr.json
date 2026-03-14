@@ -1,0 +1,6 @@
+{
+  "placeholder": "Sélectionnez une option",
+  "validation": {
+    "fieldMandatory": "Champ obligatoire"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "placeholder": "Velg et alternativ",
+  "validation": {
+    "fieldMandatory": "Feltet er obligatorisk"
+  }
+}

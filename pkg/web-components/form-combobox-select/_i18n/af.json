@@ -1,0 +1,6 @@
+{
+  "placeholder": "Selekteer 'n opsie",
+  "validation": {
+    "fieldMandatory": "Veld is verpligtend"
+  }
+}

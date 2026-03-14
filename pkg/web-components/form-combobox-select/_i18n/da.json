@@ -1,0 +1,6 @@
+{
+  "placeholder": "Vælg en mulighed",
+  "validation": {
+    "fieldMandatory": "Feltet er obligatorisk"
+  }
+}

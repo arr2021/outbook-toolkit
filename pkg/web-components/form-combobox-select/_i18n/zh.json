@@ -1,0 +1,6 @@
+{
+  "placeholder": "选择一个选项",
+  "validation": {
+    "fieldMandatory": "必填项"
+  }
+}

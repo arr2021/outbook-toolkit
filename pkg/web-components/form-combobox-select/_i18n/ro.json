@@ -1,0 +1,6 @@
+{
+  "placeholder": "Selectați o opțiune",
+  "validation": {
+    "fieldMandatory": "Câmp obligatoriu"
+  }
+}

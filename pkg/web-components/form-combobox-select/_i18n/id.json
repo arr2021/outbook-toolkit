@@ -1,0 +1,6 @@
+{
+  "placeholder": "Pilih satu opsi",
+  "validation": {
+    "fieldMandatory": "Bidang wajib diisi"
+  }
+}

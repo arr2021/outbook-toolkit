@@ -1,0 +1,6 @@
+{
+  "placeholder": "Wybierz opcję",
+  "validation": {
+    "fieldMandatory": "Pole jest obowiązkowe"
+  }
+}

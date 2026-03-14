@@ -1,0 +1,6 @@
+{
+  "placeholder": "オプションを選択してください",
+  "validation": {
+    "fieldMandatory": "この項目は必須です"
+  }
+}

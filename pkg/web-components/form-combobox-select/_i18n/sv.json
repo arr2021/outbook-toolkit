@@ -1,0 +1,6 @@
+{
+  "placeholder": "Välj ett alternativ",
+  "validation": {
+    "fieldMandatory": "Fältet är obligatoriskt"
+  }
+}

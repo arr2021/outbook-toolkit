@@ -1,0 +1,6 @@
+{
+  "placeholder": "Επιλέξτε μια επιλογή",
+  "validation": {
+    "fieldMandatory": "Το πεδίο είναι υποχρεωτικό"
+  }
+}

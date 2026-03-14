@@ -1,0 +1,6 @@
+{
+  "placeholder": "Válasszon egy lehetőséget",
+  "validation": {
+    "fieldMandatory": "A mező kitöltése kötelező"
+  }
+}

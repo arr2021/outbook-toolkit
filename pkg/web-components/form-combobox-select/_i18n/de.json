@@ -1,0 +1,6 @@
+{
+  "placeholder": "Wähle eine Option",
+  "validation": {
+    "fieldMandatory": "Pflichtfeld"
+  }
+}

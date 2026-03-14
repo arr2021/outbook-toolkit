@@ -1,0 +1,6 @@
+{
+  "placeholder": "Изберете опция",
+  "validation": {
+    "fieldMandatory": "Полето е задължително"
+  }
+}

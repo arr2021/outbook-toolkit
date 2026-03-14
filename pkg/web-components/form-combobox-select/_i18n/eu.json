@@ -1,0 +1,6 @@
+{
+  "placeholder": "Aukeratu aukera bat",
+  "validation": {
+    "fieldMandatory": "Derrigorrezko eremua"
+  }
+}

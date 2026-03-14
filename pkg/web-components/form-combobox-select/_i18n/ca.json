@@ -1,0 +1,6 @@
+{
+  "placeholder": "Selecciona una opció",
+  "validation": {
+    "fieldMandatory": "Camp obligatori"
+  }
+}

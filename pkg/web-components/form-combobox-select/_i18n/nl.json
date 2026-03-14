@@ -1,0 +1,6 @@
+{
+  "placeholder": "Selecteer een optie",
+  "validation": {
+    "fieldMandatory": "Verplicht veld"
+  }
+}

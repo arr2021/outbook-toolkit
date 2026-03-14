@@ -1,0 +1,6 @@
+{
+  "placeholder": "একটি বিকল্প নির্বাচন করুন",
+  "validation": {
+    "fieldMandatory": "ক্ষেত্রটি বাধ্যতামূলক"
+  }
+}

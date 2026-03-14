@@ -1,0 +1,6 @@
+{
+  "placeholder": "Bir seçenek belirleyin",
+  "validation": {
+    "fieldMandatory": "Bu alan zorunludur"
+  }
+}
