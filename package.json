@@ -39,6 +39,7 @@
     "pkg/design/icons",
     "pkg/commons/form",
     "pkg/utils/random-integer",
+    "pkg/utils/shuffle",
     "pkg/web-components/form-combobox-select",
     "pkg/web-components/form-group-radio",
     "pkg/web-components/form-input-switch",
