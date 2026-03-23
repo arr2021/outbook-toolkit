@@ -40,6 +40,7 @@
     "pkg/commons/form",
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
+    "pkg/utils/router",
     "pkg/utils/shuffle",
     "pkg/web-components/form-combobox-select",
     "pkg/web-components/form-group-radio",

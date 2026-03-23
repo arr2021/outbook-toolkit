@@ -1,27 +1,17 @@
 {
-  "name": "mythical-router",
-  "version": "1.0.1",
+  "name": "@outbook/router",
+  "version": "1.0.2",
   "description": "Simple SPA router",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/mythical-router.git"
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/router"
   },
   "author": "Antonio Rodríguez",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bugs": {
-    "url": "https://gitlab.com/arr2019/mythical-router/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/mythical-router#readme",
-  "devDependencies": {
-    "@eslint/js": "9.39.2",
-    "eslint": "9.39.2",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-prettier": "5.5.5",
-    "globals": "17.3.0",
-    "prettier": "3.8.1"
-  }
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/utils/router#readme"
 }

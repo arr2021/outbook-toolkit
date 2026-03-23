@@ -1,9 +1,7 @@
-# mythical-router
-
-
+# @outbook/router
 
 ```javascript
-import { MythicalRouter } from 'mythical-router';
+import { Router } from '@outbook/router';
 
 const router = new MythicalRouter({ historyMode: true });
 
