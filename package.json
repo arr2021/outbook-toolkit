@@ -38,6 +38,7 @@
     "pkg/hooks",
     "pkg/design/icons",
     "pkg/commons/form",
+    "pkg/utils/numbers",
     "pkg/utils/random-integer",
     "pkg/utils/shuffle",
     "pkg/web-components/form-combobox-select",

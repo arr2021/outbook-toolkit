@@ -1,17 +1,17 @@
-# @arr2019/math-utils
+# @outbook/numbers
 
 Checks if a number is even, odd or integer.
 
 ## Installation
 
 ```bash
-npm install @arr2019/math-utils
+npm install @outbook/numbers
 ```
 
 ## Usage
 
 ```javascript
-import { isEven, isOdd, isInteger } from '@arr2019/math-utils';
+import { isEven, isOdd, isInteger } from '@outbook/numbers';
 
 // isEven
 console.log(isEven(2)); // true
