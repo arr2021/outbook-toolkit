@@ -6,11 +6,11 @@
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/random-integer#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/random-integer#readme",
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
-    "directory": "random-integer"
+    "directory": "pkg/utils/random-integer"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/"

@@ -6,11 +6,11 @@
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/shuffle#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/shuffle#readme",
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
-    "directory": "shuffle"
+    "directory": "pkg/utils/shuffle"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/"
