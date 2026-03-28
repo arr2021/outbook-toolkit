@@ -21,7 +21,7 @@
   "license": "Apache-2.0",
   "description": "Web components form-input-switch",
   "dependencies": {
-    "@outbook/webcomponents-type-icon": ">=1.1.3",
+    "@outbook/webcomponents-type-icon": ">=1.1.4",
     "@outbook/icons": ">=1.3.1",
     "a11y-key-conjurer": "1.1.2"
   },
