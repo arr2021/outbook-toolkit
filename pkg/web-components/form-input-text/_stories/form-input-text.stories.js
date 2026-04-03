@@ -1,8 +1,5 @@
 import { FormInputText } from '../form-input-text.js';
-import {
-  defaultDecorator,
-  externalLabelDecorator
-} from '../../../../src/stories/js/decorators.js';
+import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 import { availableLanguages } from '../../../../config/available_translations.js';
 
@@ -177,7 +174,6 @@ export const PasswordDark = {
 };
 
 export const ExternalLabel = {
-  decorators: [externalLabelDecorator],
   args: {
     ...defaultProps,
     label: null,
