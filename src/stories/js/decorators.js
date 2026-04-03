@@ -33,6 +33,10 @@ export const artworkDecorator = (Story, { parameters }) => {
   </div>`;
 };
 
+export const externalLabel = ({ labelledby, text = 'External label' }) => {
+  return html`<p id="${labelledby}">${text}</p>`;
+};
+
 export const externalLabelDecorator = (Story, { args, parameters }) => {
   const { accent = 'indigo', isDark = false } = parameters;
   return html` <div
@@ -41,22 +45,7 @@ export const externalLabelDecorator = (Story, { args, parameters }) => {
       : 'is-light'} accent-${accent}"
   >
     <div class="storybook-decorator__inner">
-      <p id="${args.labelledby}">External label</p>
-      ${Story()}
-    </div>
-  </div>`;
-};
-
-export const listboxDecorator = (Story, { parameters }) => {
-  const { accent = 'indigo', isDark = false } = parameters;
-  return html` <div
-    class="storybook-decorator ${isDark
-      ? 'is-dark'
-      : 'is-light'} accent-${accent}"
-  >
-    <div
-      class="storybook-decorator__inner storybook-decorator__inner--pb-large"
-    >
+      ${externalLabel({ labelledby: args.labelledby })}
       ${Story()}
     </div>
   </div>`;

@@ -1,16 +1,12 @@
-import { html } from 'lit';
 import { FormComboboxSelect } from '../form-combobox-select.js';
-import {
-  listboxDecorator,
-  externalLabelDecorator
-} from '../../../../src/stories/js/decorators.js';
+import { decoratorListbox } from './_lib/decorator-listbox.js';
 import { availableLanguages } from '../../../../config/available_translations.js';
 import { optionsDefault, optionsShort } from './_lib/options.js';
 
 export default {
   title: 'Components/FormComboboxSelect',
   tags: ['autodocs'],
-  decorators: [listboxDecorator],
+  decorators: [decoratorListbox],
   render: args => FormComboboxSelect(args),
   argTypes: {
     theme: {
@@ -143,7 +139,6 @@ export const DisabledDark = {
 };
 
 export const ExternalLabel = {
-  decorators: [externalLabelDecorator],
   args: {
     ...defaultProps,
     label: null,
