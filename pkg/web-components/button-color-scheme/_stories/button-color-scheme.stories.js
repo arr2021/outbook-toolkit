@@ -1,12 +1,12 @@
 import { ButtonColorScheme } from '../button-color-scheme.js';
-import { themeToggleDecorator } from '../../../../src/stories/js/decorators.js';
 import { availableLanguages } from '../../../../config/available_translations.js';
 import { SIZE_DEFAULT, SIZE_LIST } from '../_lib/constants.js';
+import { decoratorThemeToggle } from './_lib/decorator-theme-toggle.js';
 
 export default {
   title: 'Components/ButtonColorScheme',
   tags: ['autodocs'],
-  decorators: [themeToggleDecorator],
+  decorators: [decoratorThemeToggle],
   render: args => ButtonColorScheme(args),
   argTypes: {
     lang: {

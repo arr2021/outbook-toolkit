@@ -18,13 +18,6 @@ export const defaultDecorator = (Story, { args, parameters }) => {
   </div>`;
 };
 
-export const themeToggleDecorator = (Story, { parameters }) => {
-  const { accent = 'indigo' } = parameters;
-  return html` <div class="storybook-decorator accent-${accent}">
-    <div class="storybook-decorator__inner">${Story()}</div>
-  </div>`;
-};
-
 export const externalLabel = ({ labelledby, text = 'External label' }) => {
   return html`<p id="${labelledby}">${text}</p>`;
 };
