@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/web-components",
-  "version": "0.0.51",
+  "version": "0.0.52",
   "type": "module",
   "private": true,
   "scripts": {
@@ -58,10 +58,10 @@
   ],
   "dependencies": {
     "a11y-key-conjurer": "1.1.2",
-    "haunted": "^6.1.0",
-    "lit": "^3.3.2",
-    "mythical-router": "1.0.1",
-    "sass": "^1.97.3",
+    "haunted": "6.1.0",
+    "lit": "3.3.2",
+    "mythical-router": "1.0.2",
+    "sass": "1.99.0",
     "uuid": "13.0.0"
   },
   "devDependencies": {
@@ -81,7 +81,7 @@
     "svg-font-conjurer": "1.4.0",
     "svgo": "4.0.1",
     "tailwindcss": "4.2.2",
-    "vite": "8.0.3",
-    "vitest": "4.1.2"
+    "vite": "8.0.8",
+    "vitest": "4.1.4"
   }
 }
