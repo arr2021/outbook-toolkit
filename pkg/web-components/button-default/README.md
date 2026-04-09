@@ -19,9 +19,14 @@ import {ButtonDefault} from '@outbook/webcomponents-button-default';
 function render() {
   return html`
     ${ButtonDefault({
-    text: 'Click me',
-    eventFn: (e) => console.log('Button clicked:', e.detail.originalEvent),
-  })}
+      text: 'Click me',
+      size: 'default',
+      eventFn: (e) => console.log('Button clicked:', e.detail.originalEvent),
+    })}
+    ${ButtonDefault({
+      text: 'Compact action',
+      size: 'compact',
+    })}
   `;
 }
 ```
@@ -51,6 +56,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | `icon`         | `icon`       | `String`  | `''`        | The name of the icon to display in the button.                  |
 | `icons`        | `icons`      | `Object`  | `{}`        | An object containing the icon definitions.                      |
 | `status`       | `status`     | `String`  | `''`        | The status of the button. Set to `disabled` to disable it.      |
+| `size`         | `size`       | `String`  | `'default'` | Button size. Supported values are `default` and `compact`.      |
 
 ### Wrapper Function Properties
 
@@ -59,8 +65,14 @@ The `ButtonDefault` wrapper function has these additional properties:
 | Property       | Type       | Default     | Description                                                     |
 |----------------|------------|-------------|-----------------------------------------------------------------|
 | `isDisabled`   | `Boolean`  | `false`     | If `true`, the button is disabled.                              |
+| `size`         | `String`   | `'default'` | Button size. Supported values are `default` and `compact`.      |
 | `extraClasses` | `String`   | `undefined` | Classes to add to the host element.                             |
 | `eventFn`      | `Function` | `undefined` | A function to call when the `button-interaction` event is fired. |
+
+### Sizes
+
+- `default`: standard button spacing and typography
+- `compact`: reduced padding, text size, line height, and icon size
 
 ### Events
 
