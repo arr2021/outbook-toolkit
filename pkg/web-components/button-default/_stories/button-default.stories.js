@@ -20,6 +20,7 @@ const defaultProps = {
   isDisabled: false,
   icon: 'login',
   icons: ICON_LIST,
+  size: 'default',
   eventFn: ({ detail }) => {
     alert(`button interaction -> ${detail.originalEvent.type}!`);
   }
@@ -55,6 +56,40 @@ export const OnlyIcon = {
     text: null,
     icon: 'search',
     label: 'Button label'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Compact = {
+  args: {
+    ...defaultProps,
+    size: 'compact'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const CompactNoIcon = {
+  args: {
+    ...defaultProps,
+    icon: null,
+    size: 'compact'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const CompactOnlyIcon = {
+  args: {
+    ...defaultProps,
+    text: null,
+    icon: 'search',
+    label: 'Button label',
+    size: 'compact'
   },
   parameters: {
     ...defaultParams

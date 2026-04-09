@@ -11,7 +11,8 @@ class ComponentButtonDefault extends LitElement {
     label: { type: String },
     icon: { type: String },
     icons: { type: Object },
-    status: { type: String }
+    status: { type: String },
+    size: { type: String }
   };
 
   static styles = styleComponent;
@@ -44,6 +45,7 @@ class ComponentButtonDefault extends LitElement {
 
     const mainClasses = classMap({
       'button-default': true,
+      [`button-default--size-${this.size}`]: true,
       'button-default--square': !this.text && this.label && this.icon,
       'is-disabled': isDisabled
     });
@@ -84,6 +86,7 @@ if (!customElements.get('outbook-button-default')) {
  * @param {string} props.text
  * @param {string} [props.icon]
  * @param {boolean} [props.isDisabled]
+ * @param {string} [props.size]
  * @param {string} [props.extraClasses]
  * @param {function} [props.eventFn] - event listener for button-interaction
  */
@@ -94,6 +97,7 @@ export function ButtonDefault(props) {
     icon,
     icons = {},
     isDisabled,
+    size = 'default',
     extraClasses,
     eventFn
   } = props;
@@ -104,6 +108,7 @@ export function ButtonDefault(props) {
     icon="${ifDefined(icon)}"
     .icons=${ifDefined(icons)}
     status="${ifDefined(isDisabled ? 'disabled' : undefined)}"
+    size="${size}"
     class="${ifDefined(extraClasses)}"
     @button-interaction="${ifDefined(
       eventFn && typeof eventFn === 'function' ? eventFn : undefined

@@ -3,11 +3,13 @@ import { classMap } from 'lit/directives/class-map.js';
 import { useEffect, useState, component } from 'haunted';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+import { ButtonDefault } from '@outbook/webcomponents-button-default';
 import { close } from '@outbook/icons';
 import { DialogBase } from './_lib/dialog-base.js';
 import { Tabs } from '@outbook/webcomponents-tabs';
 import { getI18n } from './_i18n/i18n.js';
-import styleComponent from './_style/modal-dialog.style.js';
+import styleComponentContent from './_style/modal-dialog-content.style.js';
+import styleComponentMessage from './_style/modal-dialog-message.style.js';
 
 export function ModalDialog(props) {
   DialogBase({
@@ -24,7 +26,8 @@ function DialogUi(props) {
     handlers,
     portalWrapperId,
     view = null,
-    tabs = []
+    tabs = [],
+    type = 'content'
   } = props;
   const dialogContent =
     view !== null
@@ -36,6 +39,7 @@ function DialogUi(props) {
   return html`
     <outbook-modal-dialog
       class="dialog--host"
+      type="${type}"
       .props="${{
         ...props,
         literals,
@@ -49,7 +53,7 @@ function DialogUi(props) {
 }
 
 function DialogUiComponent(element) {
-  const { props } = element;
+  const { props, type } = element;
   const {
     title,
     dialogId,
@@ -58,14 +62,17 @@ function DialogUiComponent(element) {
     portalWrapperId,
     hasScroll: _hasScroll = true,
     tabs = [],
+    actions = [],
     content
   } = props;
   const [initialized, setInitialized] = useState(false);
-  const hasScroll = tabs.length > 0 ? false : _hasScroll;
+  const hasScroll = tabs.length > 0 || type !== 'content' ? false : _hasScroll;
 
   useEffect(() => {
     if (element.shadowRoot) {
-      adoptStyles(element.shadowRoot, [styleComponent]);
+      adoptStyles(element.shadowRoot, [
+        type === 'message' ? styleComponentMessage : styleComponentContent
+      ]);
     }
   }, []);
 
@@ -86,6 +93,7 @@ function DialogUiComponent(element) {
 
   const mainClasses = classMap({
     dialog: true,
+    [`dialog--type-${type}`]: portalWrapperId,
     'dialog--in-element': portalWrapperId,
     'dialog--no-scroll': !hasScroll,
     'dialog--scroll': hasScroll
@@ -103,19 +111,19 @@ function DialogUiComponent(element) {
 
   return html`
     <div tabindex="0" @focus="${refocusEnd}"></div>
-    <div
-      class="${mainClasses}"
-      tabindex="-1"
-      id="${dialogId}-main"
-      @keydown="${handlers.escape}"
-      role="dialog"
-      aria-labelledby="${dialogId}-title"
-    >
-      <div class="dialog__inner">
+    <div class="${mainClasses}">
+      <div
+        class="dialog__inner"
+        tabindex="-1"
+        id="${dialogId}-main"
+        @keydown="${handlers.escape}"
+        role="dialog"
+        aria-labelledby="${dialogId}-title"
+      >
         <div class="dialog__header">
           <div class="dialog__header-inner">
             <div
-              role="dialog"
+              role="heading"
               aria-level="1"
               class="dialog__title"
               data-test-id="dialog-title"
@@ -150,6 +158,40 @@ function DialogUiComponent(element) {
               content: contentSlot
             })
           : contentSlot()}
+        ${actions.length > 0
+          ? html`
+              <div class="dialog__footer">
+                <ul class="dialog__footer-actions">
+                  ${actions.map(
+                    ({
+                      type: _type = 'neutral',
+                      text,
+                      handler,
+                      eventFn = () => {}
+                    }) => {
+                      const namedHandler =
+                        typeof handler === 'string'
+                          ? handlers?.[handler]
+                          : undefined;
+                      const buttonEventFn = namedHandler
+                        ? ev => namedHandler(ev?.detail?.originalEvent || ev)
+                        : eventFn;
+
+                      return html`
+                        <li class="dialog__action ${_type}">
+                          ${ButtonDefault({
+                            text,
+                            size: 'compact',
+                            eventFn: buttonEventFn
+                          })}
+                        </li>
+                      `;
+                    }
+                  )}
+                </ul>
+              </div>
+            `
+          : nothing}
       </div>
     </div>
     <div tabindex="0" @focus="${refocusStart}"></div>
@@ -160,7 +202,7 @@ if (!customElements.get('outbook-modal-dialog')) {
   customElements.define(
     'outbook-modal-dialog',
     component(DialogUiComponent, {
-      observedAttributes: [],
+      observedAttributes: ['type'],
       useShadowDOM: true
     })
   );

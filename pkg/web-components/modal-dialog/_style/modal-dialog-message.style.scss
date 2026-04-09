@@ -1,0 +1,108 @@
+@use '@outbook/design-decisions/measures';
+@use '@outbook/colorful/palettes-oklch' as colors;
+@use './_lib/actions';
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    display: block;
+    color-scheme: inherit;
+    container-name: modalDialog;
+    container-type: inline-size;
+    --outbook-scrollable--indicator-max-width: #{measures.$modal-dialog-max-width};
+    --_container-max-width: #{measures.$modal-dialog-max-width};
+    --_button-close-text-display: none;
+    --_main-text-color: light-dark(
+      #{colors.$neutral_900},
+      #{colors.$neutral_50}
+    );
+    --_main-background-color: light-dark(
+      #{colors.$white},
+      #{colors.$neutral_950}
+    );
+    --_veil-background-color: var(
+      --outbook-modal-dialog--veil-color,
+      light-dark(
+        #{colors.$neutral_400},
+        #{colors.$neutral_800}
+      )
+    );
+    --_header-background-color: light-dark(
+      #{colors.$neutral_200},
+      #{colors.$neutral_600}
+    );
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .dialog {
+    &:before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100dvh;
+      width: 100%;
+      background-color: var(--_veil-background-color);
+      opacity: 0.85;
+    }
+  }
+
+  .dialog__inner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: #{measures.$modal-dialog-max-width};
+    min-height: #{$-baseline * 40}; // 320px
+    max-height: 80dvh;
+    color: var(--_main-text-color);
+    background: var(--_main-background-color);
+    border-radius: #{measures.$radius-m};
+    padding: #{$-baseline * 3};
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dialog__header {
+    margin-bottom: #{$-baseline * 2};
+  }
+
+  .dialog__header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .dialog__title {
+    font-size: #{$-baseline * 3};
+  }
+
+  .dialog__close-button {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .dialog__close-button-icon {
+    width: #{$-baseline * 3};
+    height: #{$-baseline * 3};
+  }
+
+  .dialog__close-button-text {
+    display: none;
+  }
+
+  .dialog__footer {
+    margin-top: auto;
+  }
+
+  @include actions.style();
+
+}
+
+@include style();

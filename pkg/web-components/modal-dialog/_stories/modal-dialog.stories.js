@@ -14,13 +14,16 @@ function handleModal({
   title,
   hasScroll = true,
   portalWrapperId = null,
-  params: _params = {}
+  params: _params = {},
+  type,
+  actions = []
 }) {
   return ev => {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       const targetId = ev.currentTarget.getAttribute('id');
       ModalDialog({
         title,
+        type,
         hasScroll,
         tabs,
         view: view
@@ -29,7 +32,8 @@ function handleModal({
             }
           : null,
         origin: targetId,
-        portalWrapperId
+        portalWrapperId,
+        actions
       });
     }
   };
@@ -67,16 +71,20 @@ export default {
   render: args => handleModal(args),
   args: {
     title: String,
+    type: String,
     view: Function,
+    actions: Object,
     portalWrapperId: String
   }
 };
 
 const defaultProps = {
   title: 'Dialog Story',
+  type: 'content',
   view: virtual(() => {
     return Array.from(Array(2)).map(() => contentLong);
-  })
+  }),
+  actions: []
 };
 
 const defaultParams = {
@@ -84,9 +92,68 @@ const defaultParams = {
   accent: 'indigo'
 };
 
+const buttonEventFn = ({ detail }) => {
+  alert(`button interaction -> ${detail.originalEvent.type}!`);
+};
+
+const defaultActions = [
+  {
+    text: 'Save',
+    type: 'positive',
+    eventFn: buttonEventFn
+  },
+  {
+    text: 'Delete',
+    type: 'negative',
+    eventFn: buttonEventFn
+  },
+  {
+    text: 'Cancel',
+    type: 'neutral',
+    handler: 'close'
+  }
+];
+
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Actions = {
+  args: {
+    ...defaultProps,
+    actions: defaultActions
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Message = {
+  args: {
+    ...defaultProps,
+    type: 'message',
+    view: virtual(() => {
+      return contentShort;
+    })
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const MessageActions = {
+  args: {
+    ...defaultProps,
+    type: 'message',
+    view: virtual(() => {
+      return contentShort;
+    }),
+    actions: defaultActions
   },
   parameters: {
     ...defaultParams
@@ -105,6 +172,19 @@ export const ShortContent = {
   }
 };
 
+export const ShortContentActions = {
+  args: {
+    ...defaultProps,
+    view: virtual(() => {
+      return contentShort;
+    }),
+    actions: defaultActions
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Dark = {
   args: {
     ...defaultProps
@@ -115,9 +195,60 @@ export const Dark = {
   }
 };
 
+export const DarkActions = {
+  args: {
+    ...defaultProps,
+    actions: defaultActions
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};
+
+export const MessageDark = {
+  args: {
+    ...defaultProps,
+    type: 'message',
+    view: virtual(() => {
+      return contentShort;
+    })
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};
+
+export const MessageDarkActions = {
+  args: {
+    ...defaultProps,
+    type: 'message',
+    view: virtual(() => {
+      return contentShort;
+    }),
+    actions: defaultActions
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};
+
 export const Accent = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
+  }
+};
+
+export const AccentActions = {
+  args: {
+    ...defaultProps,
+    actions: defaultActions
   },
   parameters: {
     ...defaultParams,

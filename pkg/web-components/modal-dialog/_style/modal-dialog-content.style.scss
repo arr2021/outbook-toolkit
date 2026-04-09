@@ -4,6 +4,7 @@
 @use '@outbook/design-decisions/transition';
 @use '@outbook/colorful/palettes-oklch' as colors;
 @use 'variables';
+@use './_lib/actions';
 
 $-baseline: measures.$baseline;
 
@@ -17,7 +18,7 @@ $-header-height-total: dialog.$header-height-total;
   :host {
     display: block;
     color-scheme: inherit;
-    container-name: groupRadio;
+    container-name: modalDialog;
     container-type: inline-size;
     --outbook-scrollable--indicator-max-width: #{measures.$modal-dialog-max-width};
     --_container-max-width: #{measures.$modal-dialog-max-width};
@@ -45,7 +46,7 @@ $-header-height-total: dialog.$header-height-total;
     box-sizing: border-box;
   }
 
-  @container groupRadio (min-width: #{variables.$width-s}) {
+  @container modalDialog (min-width: #{variables.$width-s}) {
     .dialog {
       --_button-close-text-display: inline-block;
     }
@@ -134,6 +135,14 @@ $-header-height-total: dialog.$header-height-total;
       display: block;
     }
   }
+
+  .dialog__footer {
+    padding: 0 #{$-baseline} #{$-baseline * 2} #{$-baseline};
+    display: flex;
+    justify-content: center;
+  }
+
+  @include actions.style();
 
 }
 
