@@ -26,18 +26,29 @@ $-baseline: measures.$baseline;
             #{color.$neutral_300}
         )
     );
+    --_padding: #{$-baseline * 2} #{$-baseline * 3};
+    --_text-size: #{$-baseline * 2.5};
+    --_text-height: #{$-baseline * 3.5};
+    --_icon-size: #{$-baseline * 3};
     display: inline-block;
   }
 
+  .button-default--size-compact {
+    --_padding: #{$-baseline * 1} #{$-baseline * 1.5};
+    --_text-size: #{$-baseline * 2};
+    --_text-height: #{$-baseline * 3};
+    --_icon-size: #{$-baseline * 2.25};
+  }
+
   .button-default {
-    font-size: #{$-baseline * 2.5};
-    padding: #{$-baseline * 2} #{$-baseline * 3};
+    font-size: var(--_text-size);
+    padding: var(--_padding);
     color: var(--_text-color);
     background-color: var(--_background);
     border: 0;
     display: flex;
     align-items: center;
-    line-height: #{$-baseline * 3.5};
+    line-height: var(--_text-height);
     border-radius: #{measures.$radius-s};
     cursor: pointer;
 
@@ -68,9 +79,9 @@ $-baseline: measures.$baseline;
 
   .button-default__icon {
     margin-right: $-baseline;
-    height: #{$-baseline * 3};
-    width: #{$-baseline * 3};
-    font-size: #{$-baseline * 3};
+    height: var(--_icon-size);
+    width: var(--_icon-size);
+    font-size: var(--_icon-size);
 
     &:last-child {
       margin-right: 0;
