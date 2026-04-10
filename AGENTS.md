@@ -1,4 +1,4 @@
-# GEMINI.md
+# AGENTS.md
 
 Project guidance for Gemini, Claude, Codex and other AI agents when working in `outbook-toolkit`.
 
@@ -75,7 +75,7 @@ Project guidance for Gemini, Claude, Codex and other AI agents when working in `
 All code should be compatible with:
  - Currently supported Firefox ESR (and v115)
  - 5 latest versions of Blink browsers
- - 2 latest versions of Safari
+ - 3 latest versions of Safari
 
 ## Licensing
 
