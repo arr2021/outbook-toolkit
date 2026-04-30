@@ -4,7 +4,7 @@ import path from 'node:path';
 import ICON_LIST from './config/icons-material.js';
 
 // 2. Configuration
-const OUTPUT_DIR = './pkg/icons/material';
+const OUTPUT_DIR = './pkg/design/icons/material';
 const BASE_URL = (name, style = 'outlined', filled = false) => {
   const styleMap = {
     outlined: 'materialsymbolsoutlined',
