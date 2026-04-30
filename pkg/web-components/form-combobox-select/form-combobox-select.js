@@ -65,12 +65,11 @@ function ComponentFormComboboxSelect(element) {
     [_validateMessage, isRequired, literals]
   );
 
-  // --- Shadow DOM styles ---
   useEffect(() => {
     if (element.shadowRoot) adoptStyles(element.shadowRoot, [styleComponent]);
   }, []);
 
-  // --- Clamp indexes when options change ---
+  // clamp indexes when options change
   useEffect(() => {
     if (!options.length) {
       setActiveIndex(0);
@@ -78,7 +77,7 @@ function ComponentFormComboboxSelect(element) {
       return;
     }
 
-    // Find pre-selected option, fallback to null (no selection)
+    // find pre-selected option, fallback to null (no selection)
     const preSelectedIndex = options.findIndex(opt => opt.selected);
 
     setSelectedIndex(prev => {
@@ -91,7 +90,7 @@ function ComponentFormComboboxSelect(element) {
     );
   }, [options.length]);
 
-  // --- Search string auto-reset ---
+  // search string auto-reset
   useEffect(() => {
     if (!searchString) return;
     const timer = window.setTimeout(
@@ -101,7 +100,6 @@ function ComponentFormComboboxSelect(element) {
     return () => window.clearTimeout(timer);
   }, [searchString]);
 
-  // Load literals when language changes
   useEffect(() => {
     let isMounted = true;
     loadLiterals(currentLang).then(data => {
@@ -114,7 +112,7 @@ function ComponentFormComboboxSelect(element) {
     };
   }, [currentLang]);
 
-  // --- Event emitters (stable refs) ---
+  // event emitters (stable refs)
   const emitValidated = useCallback(
     isValid => {
       element.dispatchEvent(
@@ -142,7 +140,6 @@ function ComponentFormComboboxSelect(element) {
     [element, options]
   );
 
-  // --- Validation ---
   const handleSoftValidation = useCallback(() => {
     const isValid = isRequired
       ? selectedOption !== null && selectedOption !== undefined
@@ -155,7 +152,7 @@ function ComponentFormComboboxSelect(element) {
     setInputInvalid(!handleSoftValidation());
   }, [handleSoftValidation]);
 
-  // --- Expose imperative API + run soft validation on selection change ---
+  // expose imperative API + run soft validation on selection change
   useEffect(() => {
     element.reset = () => {
       setSelectedIndex(0);
@@ -170,7 +167,7 @@ function ComponentFormComboboxSelect(element) {
     return () => clearTimeout(timer);
   }, [isRequired, selectedIndex, options, emitValidated, handleSoftValidation]);
 
-  // --- Close on outside click ---
+  // on outside click
   useEffect(() => {
     if (!isOpen) return;
 
@@ -184,7 +181,7 @@ function ComponentFormComboboxSelect(element) {
     return () => document.removeEventListener('mousedown', handleDocumentClick);
   }, [isOpen, handleValidation]);
 
-  // --- Scroll active option into view ---
+  // scroll active option into view
   useEffect(() => {
     if (!isOpen || !options.length) {
       return;
@@ -199,7 +196,7 @@ function ComponentFormComboboxSelect(element) {
     }
   }, [activeIndex, isOpen]);
 
-  // --- Option selection ---
+  // option selection
   const selectOption = useCallback(
     (index, shouldClose = true) => {
       if (index < 0 || index >= options.length) return;
@@ -222,7 +219,7 @@ function ComponentFormComboboxSelect(element) {
     [isDisabled, selectOption]
   );
 
-  // --- Type-ahead ---
+  // type-ahead
   const handleComboType = useCallback(
     letter => {
       if (!options.length) return;
@@ -241,7 +238,7 @@ function ComponentFormComboboxSelect(element) {
     [options, searchString, isOpen, activeIndex]
   );
 
-  // --- Keyboard handler ---
+  // keyboard handler
   const handleComboKeyDown = useCallback(
     event => {
       if (isDisabled || !options.length) return;
@@ -304,7 +301,6 @@ function ComponentFormComboboxSelect(element) {
     handleValidation();
   }, [isOpen, handleValidation]);
 
-  // --- IDs ---
   const listId = `${_inputId}-listbox`;
   const labelId = `${_inputId}-label`;
   const activeDescendant =
