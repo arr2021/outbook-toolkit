@@ -41,7 +41,6 @@
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
     "pkg/utils/shuffle",
-    "pkg/utils/validation-hexadecimal",
     "pkg/web-components/form-combobox-select",
     "pkg/web-components/form-group-radio",
     "pkg/web-components/form-input-switch",

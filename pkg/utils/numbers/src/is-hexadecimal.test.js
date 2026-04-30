@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { validationHexadecimal } from './validation-hexadecimal.js';
+import { isHexadecimal } from './is-hexadecimal.js';
 
 describe('validationHexadecimal()', () => {
   /** -------------------------------------------------
@@ -17,7 +17,7 @@ describe('validationHexadecimal()', () => {
   ];
 
   test.each(validValues)('accepts valid hex "%s"', input => {
-    expect(validationHexadecimal(input)).toBe(true);
+    expect(isHexadecimal(input)).toBe(true);
   });
 
   /** -------------------------------------------------
@@ -48,16 +48,16 @@ describe('validationHexadecimal()', () => {
   ];
 
   test.each(invalidValues)('rejects invalid hex %p', input => {
-    expect(validationHexadecimal(input)).toBe(false);
+    expect(isHexadecimal(input)).toBe(false);
   });
 
   /** -------------------------------------------------
    *  Special nuance: whitespace handling
    * ------------------------------------------------- */
   test('trims surrounding whitespace before validation', () => {
-    expect(validationHexadecimal('   #abc   ')).toBe(true);
-    expect(validationHexadecimal('\t\n#123456\t')).toBe(true);
+    expect(isHexadecimal('   #abc   ')).toBe(true);
+    expect(isHexadecimal('\t\n#123456\t')).toBe(true);
     // A string that would be invalid without trimming should still be rejected
-    expect(validationHexadecimal(' #12')).toBe(false); // after trim → "#12" (too short)
+    expect(isHexadecimal(' #12')).toBe(false); // after trim → "#12" (too short)
   });
 });

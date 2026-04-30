@@ -4,7 +4,7 @@
  * @param {string} value - hexadecimal value.
  * @returns {boolean} true or false.
  */
-export function validationHexadecimal(value) {
+export function isHexadecimal(value) {
   // Guard against non‑string input and strip surrounding whitespace
   if (typeof value !== 'string') return false;
 

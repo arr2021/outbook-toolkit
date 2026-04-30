@@ -11,7 +11,7 @@ npm install @outbook/numbers
 ## Usage
 
 ```javascript
-import { isEven, isOdd, isInteger } from '@outbook/numbers';
+import { isEven, isOdd, isInteger, isHexadecimal } from '@outbook/numbers';
 
 // isEven
 console.log(isEven(2)); // true
@@ -34,12 +34,9 @@ try {
 // isInteger
 console.log(isInteger(3)); // true
 console.log(isInteger(3.14)); // false
-```
 
-## Running Tests
+// isHexadecimal
+isHexadecimal('#FFF'); // true
+isHexadecimal('#FFFF'); // false
 
-To run the tests, use the following command:
-
-```bash
-npm test
 ```
