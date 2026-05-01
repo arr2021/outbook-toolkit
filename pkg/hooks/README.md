@@ -27,12 +27,12 @@ customElements.define('my-element', component(MyElement));
 
 ### Parameters
 
--   `element`: The custom element to observe.
--   `defaultLang`: (Optional) The default language to use if the `lang` attribute is not set on the element. Defaults to `'en'`.
+- `element`: The custom element to observe.
+- `defaultLang`: (Optional) The default language to use if the `lang` attribute is not set on the element. Defaults to `'en'`.
 
 ### Returns
 
--   `string`: The current language of the element.
+- `string`: The current language of the element.
 
 ## License
 

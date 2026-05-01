@@ -13,8 +13,8 @@ npm install @outbook/webcomponents-player-timeline
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {PlayerTimeline} from '@outbook/webcomponents-player-timeline';
+import { html } from 'lit';
+import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 
 function render() {
   const duration = 120; // Example duration in seconds
@@ -22,10 +22,10 @@ function render() {
   const currentItem = {
     metadata: {
       chapters: [
-        {start: 0, end: 30000, tags: {title: 'Introduction'}},
-        {start: 30000, end: 60000, tags: {title: 'Chapter 1'}},
-      ],
-    },
+        { start: 0, end: 30000, tags: { title: 'Introduction' } },
+        { start: 30000, end: 60000, tags: { title: 'Chapter 1' } }
+      ]
+    }
   };
 
   return html`
@@ -33,8 +33,8 @@ function render() {
       duration: duration,
       props: {
         currentTime: currentTime,
-        currentItem: currentItem,
-      },
+        currentItem: currentItem
+      }
     })}
   `;
 }
@@ -55,11 +55,11 @@ playerTimeline.props = {
   currentItem: {
     metadata: {
       chapters: [
-        {start: 0, end: 30000, tags: {title: 'Introduction'}},
-        {start: 30000, end: 60000, tags: {title: 'Chapter 1'}},
-      ],
-    },
-  },
+        { start: 0, end: 30000, tags: { title: 'Introduction' } },
+        { start: 30000, end: 60000, tags: { title: 'Chapter 1' } }
+      ]
+    }
+  }
 };
 ```
 
@@ -73,12 +73,12 @@ The component is best used via its wrapper function `PlayerTimeline`, which simp
 
 ### Properties
 
-| Attribute | Property | Type | Default | Description |
-|---|---|---|---|---|
-| `duration` | `duration` | `Number` | `undefined` | The total duration of the media in seconds. (Required) |
-| `lang` | `lang` | `String` | `'en'` | The language to use for internationalization. |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
-| `props` | `props` | `Object` | `{}` | An object containing dynamic properties like `currentTime` (current playback time in seconds) and `currentItem` (an object that can contain `metadata.chapters` for chapter markers). |
+| Attribute      | Property       | Type     | Default     | Description                                                                                                                                                                           |
+| -------------- | -------------- | -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `duration`     | `duration`     | `Number` | `undefined` | The total duration of the media in seconds. (Required)                                                                                                                                |
+| `lang`         | `lang`         | `String` | `'en'`      | The language to use for internationalization.                                                                                                                                         |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                                                                                                                                                   |
+| `props`        | `props`        | `Object` | `{}`        | An object containing dynamic properties like `currentTime` (current playback time in seconds) and `currentItem` (an object that can contain `metadata.chapters` for chapter markers). |
 
 ## Styling
 
@@ -88,12 +88,12 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                                       | Description                                       |
-|-------------------------------------------------------|---------------------------------------------------|
-| `--outbook-player-timeline--background`               | The background color of the timeline track.       |
-| `--outbook-player-timeline--background-completed`     | The background color of the completed part of the timeline track. |
-| `--outbook-player-timeline--chapter-mark-color`       | The color of chapter markers.                     |
-| `--outbook-player-timeline--chapter-played-mark-color`| The color of chapter markers for played chapters. |
+| Custom Property                                        | Description                                                       |
+| ------------------------------------------------------ | ----------------------------------------------------------------- |
+| `--outbook-player-timeline--background`                | The background color of the timeline track.                       |
+| `--outbook-player-timeline--background-completed`      | The background color of the completed part of the timeline track. |
+| `--outbook-player-timeline--chapter-mark-color`        | The color of chapter markers.                                     |
+| `--outbook-player-timeline--chapter-played-mark-color` | The color of chapter markers for played chapters.                 |
 
 ## License
 

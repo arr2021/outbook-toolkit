@@ -13,14 +13,14 @@ npm install @outbook/webcomponents-clip-flag
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {ClipFlag} from '@outbook/webcomponents-clip-flag';
+import { html } from 'lit';
+import { ClipFlag } from '@outbook/webcomponents-clip-flag';
 
 function render() {
   return html`
     ${ClipFlag({
-    code: 'es'
-  })}
+      code: 'es'
+    })}
   `;
 }
 ```
@@ -43,10 +43,10 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type      | Default     | Description                         |
-|----------------|----------------|-----------|-------------|-------------------------------------|
-| `code`         | `code`         | `String`  | `''`        | The country code for flag.          |
-| `extraClasses` | `extraClasses` | `String`  | `undefined` | Classes to add to the host element. |
+| Attribute      | Property       | Type     | Default     | Description                         |
+| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
+| `code`         | `code`         | `String` | `''`        | The country code for flag.          |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
 
 ### Styling
 

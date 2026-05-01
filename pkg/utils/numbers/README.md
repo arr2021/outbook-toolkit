@@ -38,5 +38,4 @@ console.log(isInteger(3.14)); // false
 // isHexadecimal
 isHexadecimal('#FFF'); // true
 isHexadecimal('#FFFF'); // false
-
 ```

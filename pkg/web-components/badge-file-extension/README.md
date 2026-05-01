@@ -44,10 +44,10 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property     | Type      | Default     | Description                                                     |
-|----------------|--------------|-----------|-------------|-----------------------------------------------------------------|
-| `text`         | `text`       | `String`  | `''`        | The text to display in the badge.                               |
-| `extraClasses` | `extraClasses` | `String`  | `undefined` | Classes to add to the host element.                             |
+| Attribute      | Property       | Type     | Default     | Description                         |
+| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
+| `text`         | `text`         | `String` | `''`        | The text to display in the badge.   |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
 
 ### Styling
 
@@ -57,10 +57,10 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                                       | Description       |
-|-------------------------------------------------------|-------------------|
-| `--outbook-badge-file-extension--border-color`        | The border color. |
-| `--outbook-badge-file-extension--text-color`          | The text color.   |
+| Custom Property                                | Description       |
+| ---------------------------------------------- | ----------------- |
+| `--outbook-badge-file-extension--border-color` | The border color. |
+| `--outbook-badge-file-extension--text-color`   | The text color.   |
 
 ## License
 

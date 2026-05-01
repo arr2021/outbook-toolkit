@@ -13,18 +13,18 @@ npm install @outbook/webcomponents-form-input-switch
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {FormInputSwitch} from '@outbook/webcomponents-form-input-switch';
+import { html } from 'lit';
+import { FormInputSwitch } from '@outbook/webcomponents-form-input-switch';
 
 function render() {
   return html`
     ${FormInputSwitch({
-    name: 'my-switch',
-    label: 'Enable Feature',
-    value: 'feature-enabled',
-    isChecked: true,
-    eventFn: (e) => console.log('Switch changed:', e.detail.checked),
-  })}
+      name: 'my-switch',
+      label: 'Enable Feature',
+      value: 'feature-enabled',
+      isChecked: true,
+      eventFn: e => console.log('Switch changed:', e.detail.checked)
+    })}
   `;
 }
 ```
@@ -51,15 +51,15 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property     | Type      | Default     | Description                                                     |
-|----------------|--------------|-----------|-------------|-----------------------------------------------------------------|
-| `name`         | `name`       | `String`  | `''`        | The name for the input element.                                 |
-| `label`        | `label`      | `String`  | `''`        | The text label displayed next to the switch.                    |
-| `value`        | `value`      | `String`  | `''`        | The value associated with the input.                            |
-| `input-id`     | `inputId`    | `String`  | `null`      | The ID for the underlying `<input>` element. If not provided, a unique ID is generated. |
-| `test-id`      | `testId`     | `String`  | `null`      | A `data-test-id` attribute for testing purposes.                |
-| `status`       | `status`     | `String`  | `'enabled'` | The status of the switch. Can be `enabled` or `disabled`.       |
-| `checked`      | `checked`    | `String`  | `'false'`   | The checked state of the switch. Can be `'true'` or `'false'`.  |
+| Attribute  | Property  | Type     | Default     | Description                                                                             |
+| ---------- | --------- | -------- | ----------- | --------------------------------------------------------------------------------------- |
+| `name`     | `name`    | `String` | `''`        | The name for the input element.                                                         |
+| `label`    | `label`   | `String` | `''`        | The text label displayed next to the switch.                                            |
+| `value`    | `value`   | `String` | `''`        | The value associated with the input.                                                    |
+| `input-id` | `inputId` | `String` | `null`      | The ID for the underlying `<input>` element. If not provided, a unique ID is generated. |
+| `test-id`  | `testId`  | `String` | `null`      | A `data-test-id` attribute for testing purposes.                                        |
+| `status`   | `status`  | `String` | `'enabled'` | The status of the switch. Can be `enabled` or `disabled`.                               |
+| `checked`  | `checked` | `String` | `'false'`   | The checked state of the switch. Can be `'true'` or `'false'`.                          |
 
 ### Events
 
@@ -74,7 +74,7 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 Can be used with css `light-dark` function.
 
 | Custom Property                                       | Description                                                 |
-|-------------------------------------------------------|-------------------------------------------------------------|
+| ----------------------------------------------------- | ----------------------------------------------------------- |
 | `--outbook-form-input-switch--background-color`       | The background color of the switch track when not checked.  |
 | `--outbook-form-input-switch--background-color--on`   | The background color of the switch track when checked.      |
 | `--outbook-form-input-switch--track-border-color`     | The border color of the switch track when not checked.      |

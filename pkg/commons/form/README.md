@@ -13,6 +13,7 @@ npm install @outbook/commons-form
 ### JavaScript Utilities
 
 #### `renderDescription({ description, descriptionId, testId })`
+
 Renders a small informational notification alert (`@outbook/webcomponents-notification-alert`) if a description is provided.
 
 - `description`: The text content to display.
@@ -20,6 +21,7 @@ Renders a small informational notification alert (`@outbook/webcomponents-notifi
 - `testId`: Optional test ID suffix.
 
 #### `renderError({ inputInvalid, validateMessage, literals, descriptionId, testId })`
+
 Renders a small error notification alert if `inputInvalid` is true.
 
 - `inputInvalid`: Boolean indicating if the field is in an invalid state.
@@ -29,6 +31,7 @@ Renders a small error notification alert if `inputInvalid` is true.
 - `testId`: Optional test ID suffix.
 
 #### `isAttributeEnabled(value)`
+
 A helper function to determine if a boolean-like attribute is enabled. It returns `true` if the value is `true`, an empty string (boolean attribute presence), `'true'`, or `'disabled'`.
 
 ---
@@ -38,12 +41,15 @@ A helper function to determine if a boolean-like attribute is enabled. It return
 The package provides a common SCSS mixin to ensure consistent styling across form components.
 
 #### `@mixin style()`
+
 Includes base styles for form elements, including:
+
 - Variables for padding, colors (light/dark mode support), and borders.
 - Styles for `.form-element`, `.form-element__label`, `.form-element__input`, and `.form-element__description`.
 - States for `.is-invalid` and `.is-disabled`.
 
 **Usage:**
+
 ```scss
 @use '@outbook/commons-form/common-form' as common;
 

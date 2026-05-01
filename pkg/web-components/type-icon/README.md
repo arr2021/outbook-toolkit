@@ -33,19 +33,17 @@ import { html } from 'lit';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 
 function render() {
-  return html`
-    ${TypeIcon({ icon: 'star', size: 'M' })}
-  `;
+  return html` ${TypeIcon({ icon: 'star', size: 'M' })} `;
 }
 ```
 
 #### Properties
 
-| Property | Attribute | Type     | Description                                              |
-| -------- | --------- | -------- |----------------------------------------------------------|
-| `icon`   | `name`    | `String` | The name of the icon to display.                         |
+| Property | Attribute | Type     | Description                                                           |
+| -------- | --------- | -------- | --------------------------------------------------------------------- |
+| `icon`   | `name`    | `String` | The name of the icon to display.                                      |
 | `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
-| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default. |
+| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default.              |
 
 #### Custom Icons
 
@@ -93,19 +91,17 @@ import { html } from 'lit';
 import { TypeIconOpen } from '@outbook/webcomponents-type-icon/open';
 
 function render() {
-  return html`
-    ${TypeIconOpen({ icon: 'star', size: 'M' })}
-  `;
+  return html` ${TypeIconOpen({ icon: 'star', size: 'M' })} `;
 }
 ```
 
 #### Properties
 
-| Property | Attribute | Type     | Description                                              |
-| -------- | --------- | -------- |----------------------------------------------------------|
-| `icon`   | `name`    | `String` | The name of the icon to display.                         |
+| Property | Attribute | Type     | Description                                                           |
+| -------- | --------- | -------- | --------------------------------------------------------------------- |
+| `icon`   | `name`    | `String` | The name of the icon to display.                                      |
 | `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
-| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default. |
+| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default.              |
 
 #### Styling
 

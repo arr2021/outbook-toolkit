@@ -13,28 +13,28 @@ npm install @outbook/webcomponents-notification-alert
 ### As a Lit Element (using the wrapper function)
 
 ```javascript
-import {html} from 'lit';
-import {NotificationAlert} from '@outbook/webcomponents-notification-alert';
+import { html } from 'lit';
+import { NotificationAlert } from '@outbook/webcomponents-notification-alert';
 
 function render() {
   return html`
     ${NotificationAlert({
-    type: 'info',
-    text: 'This is an informational message.',
-  })}
+      type: 'info',
+      text: 'This is an informational message.'
+    })}
     ${NotificationAlert({
-    type: 'success',
-    text: 'Operation completed successfully!',
-  })}
+      type: 'success',
+      text: 'Operation completed successfully!'
+    })}
     ${NotificationAlert({
-    type: 'error',
-    text: 'An error occurred.',
-  })}
+      type: 'error',
+      text: 'An error occurred.'
+    })}
     ${NotificationAlert({
-    type: 'warning',
-    text: 'Proceed with caution.',
-    size: 'small',
-  })}
+      type: 'warning',
+      text: 'Proceed with caution.',
+      size: 'small'
+    })}
   `;
 }
 ```
@@ -73,21 +73,21 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Attributes and Properties
 
-| Attribute      | Property     | Type      | Default     | Description                                                     |
-|----------------|--------------|-----------|-------------|-----------------------------------------------------------------|
-| `text`         | `text`       | `String`  | `''`        | The text to display in the alert.                               |
-| `type`         | `type`       | `String`  | `'info'`    | The type of the alert (`info`, `success`, `error`, `warning`).  |
-| `size`         | `size`       | `String`  | `'medium'`  | The size of the alert (`small`, `medium`).                      |
-| `test-id`      | `testId`     | `String`  | `null`      | A test identifier for testing purposes (`data-test-id`).        |
+| Attribute | Property | Type     | Default    | Description                                                    |
+| --------- | -------- | -------- | ---------- | -------------------------------------------------------------- |
+| `text`    | `text`   | `String` | `''`       | The text to display in the alert.                              |
+| `type`    | `type`   | `String` | `'info'`   | The type of the alert (`info`, `success`, `error`, `warning`). |
+| `size`    | `size`   | `String` | `'medium'` | The size of the alert (`small`, `medium`).                     |
+| `test-id` | `testId` | `String` | `null`     | A test identifier for testing purposes (`data-test-id`).       |
 
 ### Wrapper Function Properties
 
 The `NotificationAlert` wrapper function has these additional properties:
 
-| Property        | Type       | Default     | Description                                     |
-|-----------------|------------|-------------|-------------------------------------------------|
-| `extraClasses`  | `String`   | `undefined` | Classes to add to the host element.             |
-| `descriptionId` | `String`   | `undefined` | The `id` attribute for the alert's description. |
+| Property        | Type     | Default     | Description                                     |
+| --------------- | -------- | ----------- | ----------------------------------------------- |
+| `extraClasses`  | `String` | `undefined` | Classes to add to the host element.             |
+| `descriptionId` | `String` | `undefined` | The `id` attribute for the alert's description. |
 
 ### Styling
 

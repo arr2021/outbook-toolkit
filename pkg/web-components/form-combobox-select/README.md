@@ -41,7 +41,7 @@ You can use the `<outbook-form-combobox-select>` tag directly in your HTML. To s
     { value: '3', label: 'Option Three' }
   ];
 
-  combobox.addEventListener('change', (e) => {
+  combobox.addEventListener('change', e => {
     console.log('Selected value:', e.detail.value);
   });
 </script>
@@ -68,8 +68,8 @@ const template = html`
     options: myOptions,
     isRequired: true,
     placeholder: 'Select a fruit...',
-    validateFn: (e) => console.log('Is valid:', e.detail.isValid),
-    onChange: (e) => console.log('Changed to:', e.detail.value)
+    validateFn: e => console.log('Is valid:', e.detail.isValid),
+    onChange: e => console.log('Changed to:', e.detail.value)
   })}
 `;
 ```
@@ -78,28 +78,28 @@ const template = html`
 
 ### Attributes & Properties
 
-| Attribute | Property | Type | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `input-name` | `inputName` | `string` | - | Name attribute for the underlying hidden input. |
-| `description` | `description` | `string` | - | Helper text displayed below the field. |
-| `label` | `label` | `string` | - | Label text for the combobox. |
-| `labelledby` | `labelledby` | `string` | - | ID of an external element to use as a label (ARIA). |
-| `input-id` | `inputId` | `string` | auto-generated | ID for the combobox element. |
-| `required` | `required` | `'required'\|'optional'` | `'optional'` | Whether the field is mandatory. |
-| `disabled` | `disabled` | `boolean` | `false` | Disables the component when true. |
-| `validate-message`| `validateMessage` | `string` | - | Custom error message to show when invalid. |
-| `placeholder` | `placeholder` | `string` | - | Text to show when no option is selected. |
-| `lang` | `lang` | `string` | `'en'` | Language code for internationalization. |
-| `test-id` | `testId` | `string` | - | ID for testing purposes (data-test-id). |
-| - | `options` | `Array` | `[]` | Array of options. Each can be a string or `{ value, label, content, selected }`. |
+| Attribute          | Property          | Type                     | Default        | Description                                                                      |
+| :----------------- | :---------------- | :----------------------- | :------------- | :------------------------------------------------------------------------------- |
+| `input-name`       | `inputName`       | `string`                 | -              | Name attribute for the underlying hidden input.                                  |
+| `description`      | `description`     | `string`                 | -              | Helper text displayed below the field.                                           |
+| `label`            | `label`           | `string`                 | -              | Label text for the combobox.                                                     |
+| `labelledby`       | `labelledby`      | `string`                 | -              | ID of an external element to use as a label (ARIA).                              |
+| `input-id`         | `inputId`         | `string`                 | auto-generated | ID for the combobox element.                                                     |
+| `required`         | `required`        | `'required'\|'optional'` | `'optional'`   | Whether the field is mandatory.                                                  |
+| `disabled`         | `disabled`        | `boolean`                | `false`        | Disables the component when true.                                                |
+| `validate-message` | `validateMessage` | `string`                 | -              | Custom error message to show when invalid.                                       |
+| `placeholder`      | `placeholder`     | `string`                 | -              | Text to show when no option is selected.                                         |
+| `lang`             | `lang`            | `string`                 | `'en'`         | Language code for internationalization.                                          |
+| `test-id`          | `testId`          | `string`                 | -              | ID for testing purposes (data-test-id).                                          |
+| -                  | `options`         | `Array`                  | `[]`           | Array of options. Each can be a string or `{ value, label, content, selected }`. |
 
 ### Events
 
-| Event | Detail | Description |
-| :--- | :--- | :--- |
-| `change` | `{ index, value, label, option }` | Fired when an option is selected. |
-| `validated` | `{ isValid }` | Fired when validation state changes. |
-| `input-keyup` | `{ originalEvent }` | Fired on keyup within the combobox. |
+| Event         | Detail                            | Description                          |
+| :------------ | :-------------------------------- | :----------------------------------- |
+| `change`      | `{ index, value, label, option }` | Fired when an option is selected.    |
+| `validated`   | `{ isValid }`                     | Fired when validation state changes. |
+| `input-keyup` | `{ originalEvent }`               | Fired on keyup within the combobox.  |
 
 ### Imperative Methods
 

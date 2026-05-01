@@ -13,15 +13,15 @@ npm install @outbook/webcomponents-type-title
 ### As a Lit Element (using the wrapper function)
 
 ```javascript
-import {html} from 'lit';
-import {TypeTitle} from '@outbook/webcomponents-type-title';
+import { html } from 'lit';
+import { TypeTitle } from '@outbook/webcomponents-type-title';
 
 function render() {
   return html`
     ${TypeTitle({
-    primary: 'Main Title',
-    secondary: 'Subtitle goes here'
-  })}
+      primary: 'Main Title',
+      secondary: 'Subtitle goes here'
+    })}
   `;
 }
 ```
@@ -35,7 +35,10 @@ import '@outbook/webcomponents-type-title';
 ```
 
 ```html
-<outbook-type-title primary="Main Title" secondary="Subtitle goes here"></outbook-type-title>
+<outbook-type-title
+  primary="Main Title"
+  secondary="Subtitle goes here"
+></outbook-type-title>
 ```
 
 ## Component: `outbook-type-title`
@@ -44,11 +47,11 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute   | Property    | Type     | Default     | Description                      |
-|-------------|-------------|----------|-------------|----------------------------------|
-| `primary`   | `primary`   | `String` | `''`        | The main title text.             |
-| `secondary` | `secondary` | `String` | `undefined` | The optional subtitle text.      |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                             |
+| Attribute      | Property       | Type     | Default     | Description                         |
+| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
+| `primary`      | `primary`      | `String` | `''`        | The main title text.                |
+| `secondary`    | `secondary`    | `String` | `undefined` | The optional subtitle text.         |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
 
 ### Styling
 
@@ -58,19 +61,19 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                              | Description                          |
-|----------------------------------------------|--------------------------------------|
-| `--outbook-type-title--text-primary-color`   | Color for the primary title text.    |
-| `--outbook-type-title--text-secondary-color` | Color for the secondary title text.  |
+| Custom Property                              | Description                         |
+| -------------------------------------------- | ----------------------------------- |
+| `--outbook-type-title--text-primary-color`   | Color for the primary title text.   |
+| `--outbook-type-title--text-secondary-color` | Color for the secondary title text. |
 
 **Styling with Shadow Parts:**
 
 You can use the `::part()` pseudo-element to style specific parts of the component from outside the Shadow DOM.
 
-| Part Name          | Description                      |
-|--------------------|----------------------------------|
-| `primary-text`     | The `span` element displaying the primary title. |
-| `secondary-text`   | The `span` element displaying the secondary title. |
+| Part Name        | Description                                        |
+| ---------------- | -------------------------------------------------- |
+| `primary-text`   | The `span` element displaying the primary title.   |
+| `secondary-text` | The `span` element displaying the secondary title. |
 
 Example:
 

@@ -2,7 +2,7 @@
 
 Import and use it:
 
-````javascript
+```javascript
 // ES‑module syntax (recommended)
 import { randomInteger } from '@arr2019/random-integer';
 
@@ -17,5 +17,4 @@ console.log(n2); // 0 … 10
 // Rely on defaults (min = 0, max = 10, exclusive)
 const n3 = randomInteger(); // same as randomInteger({})
 console.log(n3);
-
-````
+```

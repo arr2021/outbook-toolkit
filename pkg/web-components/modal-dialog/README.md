@@ -35,9 +35,7 @@ function openExampleModal(ev) {
 
 function render() {
   return html`
-    <button id="open-modal" @click="${openExampleModal}">
-      Open modal
-    </button>
+    <button id="open-modal" @click="${openExampleModal}">Open modal</button>
   `;
 }
 ```
@@ -57,9 +55,7 @@ function openMessageModal(ev) {
     origin: ev.currentTarget.id,
     title: 'Confirm action',
     type: 'message',
-    view: () => html`
-      <p>Do you want to save your changes?</p>
-    `,
+    view: () => html` <p>Do you want to save your changes?</p> `,
     actions: [
       {
         text: 'Save',
@@ -82,28 +78,28 @@ function openMessageModal(ev) {
 
 Creates and renders an `outbook-modal-dialog`.
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `origin` | `String` | `undefined` | Id of the element that opened the dialog. Focus is returned to this element when the dialog closes. |
-| `title` | `String` | `undefined` | Dialog title shown in the header. |
-| `type` | `String` | `'content'` | Dialog layout. Supported values are `'content'` and `'message'`. |
-| `view` | `Function` | `null` | Function that returns the dialog body. Receives `{ closeDialog }`. |
-| `tabs` | `Array` | `[]` | Tab configuration passed to `@outbook/webcomponents-tabs`. If present, it is rendered instead of `view`. |
-| `hasScroll` | `Boolean` | `true` | Enables scrolling for `content` dialogs. Ignored for `message` dialogs and for dialogs with tabs. |
-| `actions` | `Array` | `[]` | Footer button configuration. |
-| `portalWrapperId` | `String` | `null` | Optional container element id for rendering the dialog portal. Defaults to `document.body`. |
-| `content` | `Function` | `undefined` | Optional fallback slot content renderer used internally by the component. |
+| Property          | Type       | Default     | Description                                                                                              |
+| ----------------- | ---------- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| `origin`          | `String`   | `undefined` | Id of the element that opened the dialog. Focus is returned to this element when the dialog closes.      |
+| `title`           | `String`   | `undefined` | Dialog title shown in the header.                                                                        |
+| `type`            | `String`   | `'content'` | Dialog layout. Supported values are `'content'` and `'message'`.                                         |
+| `view`            | `Function` | `null`      | Function that returns the dialog body. Receives `{ closeDialog }`.                                       |
+| `tabs`            | `Array`    | `[]`        | Tab configuration passed to `@outbook/webcomponents-tabs`. If present, it is rendered instead of `view`. |
+| `hasScroll`       | `Boolean`  | `true`      | Enables scrolling for `content` dialogs. Ignored for `message` dialogs and for dialogs with tabs.        |
+| `actions`         | `Array`    | `[]`        | Footer button configuration.                                                                             |
+| `portalWrapperId` | `String`   | `null`      | Optional container element id for rendering the dialog portal. Defaults to `document.body`.              |
+| `content`         | `Function` | `undefined` | Optional fallback slot content renderer used internally by the component.                                |
 
 ### `actions`
 
 Each action item supports the following properties:
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `text` | `String` | `undefined` | Button label. |
-| `type` | `String` | `'neutral'` | Visual variant. Supported values are `'neutral'`, `'positive'`, and `'negative'`. |
-| `handler` | `String` | `undefined` | Name of an internal dialog handler. Currently `close` is supported. |
-| `eventFn` | `Function` | `() => {}` | Handler for the button `button-interaction` event when no `handler` is defined. |
+| Property  | Type       | Default     | Description                                                                       |
+| --------- | ---------- | ----------- | --------------------------------------------------------------------------------- |
+| `text`    | `String`   | `undefined` | Button label.                                                                     |
+| `type`    | `String`   | `'neutral'` | Visual variant. Supported values are `'neutral'`, `'positive'`, and `'negative'`. |
+| `handler` | `String`   | `undefined` | Name of an internal dialog handler. Currently `close` is supported.               |
+| `eventFn` | `Function` | `() => {}`  | Handler for the button `button-interaction` event when no `handler` is defined.   |
 
 Action handler resolution order:
 
@@ -125,15 +121,15 @@ The component uses Shadow DOM and exposes styling hooks through CSS custom prope
 
 ### Custom Properties
 
-| Custom Property | Description |
-|---|---|
-| `--outbook-modal-dialog--veil-color` | Veil color behind the dialog. Used by `message` dialogs. |
-| `--outbook-modal-dialog--neutral-background` | Background color for neutral action buttons. |
-| `--outbook-modal-dialog--neutral-background-hover` | Hover background color for neutral action buttons. |
-| `--outbook-modal-dialog--positive-background` | Background color for positive action buttons. |
-| `--outbook-modal-dialog--positive-background-hover` | Hover background color for positive action buttons. |
-| `--outbook-modal-dialog--negative-background` | Background color for negative action buttons. |
-| `--outbook-modal-dialog--negative-background-hover` | Hover background color for negative action buttons. |
+| Custom Property                                     | Description                                              |
+| --------------------------------------------------- | -------------------------------------------------------- |
+| `--outbook-modal-dialog--veil-color`                | Veil color behind the dialog. Used by `message` dialogs. |
+| `--outbook-modal-dialog--neutral-background`        | Background color for neutral action buttons.             |
+| `--outbook-modal-dialog--neutral-background-hover`  | Hover background color for neutral action buttons.       |
+| `--outbook-modal-dialog--positive-background`       | Background color for positive action buttons.            |
+| `--outbook-modal-dialog--positive-background-hover` | Hover background color for positive action buttons.      |
+| `--outbook-modal-dialog--negative-background`       | Background color for negative action buttons.            |
+| `--outbook-modal-dialog--negative-background-hover` | Hover background color for negative action buttons.      |
 
 The dialog also forwards `--outbook-scrollable--indicator-max-width` internally for the scrollable content area.
 

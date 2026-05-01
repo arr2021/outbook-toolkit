@@ -13,7 +13,10 @@ npm install @outbook/webcomponents-progress-loading
 ### Direct HTML usage
 
 ```html
-<script type="module" src="node_modules/@outbook/webcomponents-progress-loading/progress-loading.js"></script>
+<script
+  type="module"
+  src="node_modules/@outbook/webcomponents-progress-loading/progress-loading.js"
+></script>
 
 <!-- Default usage -->
 <outbook-progress-loading></outbook-progress-loading>
@@ -22,7 +25,10 @@ npm install @outbook/webcomponents-progress-loading
 <outbook-progress-loading size="S" lang="es"></outbook-progress-loading>
 
 <!-- Custom text and aria-live -->
-<outbook-progress-loading text="Fetching data..." live></outbook-progress-loading>
+<outbook-progress-loading
+  text="Fetching data..."
+  live
+></outbook-progress-loading>
 ```
 
 ### Wrapper function (for Lit Element or other frameworks)
@@ -46,13 +52,13 @@ render() {
 
 ## Properties
 
-| Property | Type      | Default | Description                                                                 |
-|----------|-----------|---------|-----------------------------------------------------------------------------|
-| `size`   | `string`  | `'L'`   | The size of the indicator. Options: `'L'`, `'M'`, `'S'`.                    |
+| Property | Type      | Default | Description                                                                                      |
+| -------- | --------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `size`   | `string`  | `'L'`   | The size of the indicator. Options: `'L'`, `'M'`, `'S'`.                                         |
 | `live`   | `boolean` | `true`  | Controls `aria-live` behavior: `true` uses polite announcements, `false` sets `aria-live="off"`. |
-| `busy`   | `boolean` | `true`  | Controls `aria-busy` on the status container.                                |
-| `text`   | `string`  | `null`  | Optional custom text for `aria-label`. Overrides the default localized text. |
-| `lang`   | `string`  | `'en'`  | The language code for the default "Loading" text.                           |
+| `busy`   | `boolean` | `true`  | Controls `aria-busy` on the status container.                                                    |
+| `text`   | `string`  | `null`  | Optional custom text for `aria-label`. Overrides the default localized text.                     |
+| `lang`   | `string`  | `'en'`  | The language code for the default "Loading" text.                                                |
 
 ## Accessibility Notes
 

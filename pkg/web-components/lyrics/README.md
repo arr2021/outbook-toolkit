@@ -13,8 +13,8 @@ npm install @outbook/webcomponents-lyrics
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {Lyrics} from '@outbook/webcomponents-lyrics';
+import { html } from 'lit';
+import { Lyrics } from '@outbook/webcomponents-lyrics';
 
 function render() {
   const exampleLyrics = `
@@ -25,11 +25,11 @@ function render() {
 
   return html`
     ${Lyrics({
-    lang: 'en',
-    text: exampleLyrics,
-    // Or use route: 'path/to/lyrics.lrc',
-    currentTime: currentTime,
-  })}
+      lang: 'en',
+      text: exampleLyrics,
+      // Or use route: 'path/to/lyrics.lrc',
+      currentTime: currentTime
+    })}
   `;
 }
 ```
@@ -66,12 +66,12 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties / Attributes
 
-| Attribute      | Property      | Type      | Default     | Description                                                     |
-|----------------|---------------|-----------|-------------|-----------------------------------------------------------------|
-| `lang`         | `lang`        | `String`  | `'en'`      | The language for localization of internal texts.                |
-| `route`        | `route`       | `String`  | `null`      | URL to fetch LRC-formatted lyrics from.                         |
-| `current-time` | `currentTime` | `Number`  | `0`         | Current time in seconds to synchronize the lyrics display.      |
-|                | `text`        | `String`  | `null`      | Direct LRC-formatted lyrics text content. Overrides `route`.    |
+| Attribute      | Property      | Type     | Default | Description                                                  |
+| -------------- | ------------- | -------- | ------- | ------------------------------------------------------------ |
+| `lang`         | `lang`        | `String` | `'en'`  | The language for localization of internal texts.             |
+| `route`        | `route`       | `String` | `null`  | URL to fetch LRC-formatted lyrics from.                      |
+| `current-time` | `currentTime` | `Number` | `0`     | Current time in seconds to synchronize the lyrics display.   |
+|                | `text`        | `String` | `null`  | Direct LRC-formatted lyrics text content. Overrides `route`. |
 
 ### Events
 
@@ -85,10 +85,10 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                            | Description                                                 |
-|--------------------------------------------|-------------------------------------------------------------|
-| `--outbook-lyrics--color-text`             | The color of the displayed lyrics text.                     |
-| `--outbook-lyrics--color-shadow`           | The color of the text shadow applied to the lyrics.         |
+| Custom Property                  | Description                                         |
+| -------------------------------- | --------------------------------------------------- |
+| `--outbook-lyrics--color-text`   | The color of the displayed lyrics text.             |
+| `--outbook-lyrics--color-shadow` | The color of the text shadow applied to the lyrics. |
 
 ## License
 

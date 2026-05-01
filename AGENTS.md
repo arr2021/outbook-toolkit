@@ -73,9 +73,10 @@ Project guidance for Gemini, Claude, Codex and other AI agents when working in `
 ## Browser support
 
 All code should be compatible with:
- - Currently supported Firefox ESR (and v115)
- - 5 latest versions of Blink browsers
- - 3 latest versions of Safari
+
+- Currently supported Firefox ESR (and v115)
+- 5 latest versions of Blink browsers
+- 3 latest versions of Safari
 
 ## Licensing
 
@@ -85,4 +86,5 @@ All code should be compatible with:
   - `pkg/design/icons`: MIT (Google Material icons).
 
 ## What agent should do when...
+
 - I ask for a basic webcomponent? If not specified will be a lit element webcomponent, with similar structure as ones of the rest of webcomponents. Will generate a basic component, with specified name, but html will be a placeholder, unless specified. Will be some attributes, but as example.

@@ -13,19 +13,19 @@ npm install @outbook/webcomponents-button-default
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {ButtonDefault} from '@outbook/webcomponents-button-default';
+import { html } from 'lit';
+import { ButtonDefault } from '@outbook/webcomponents-button-default';
 
 function render() {
   return html`
     ${ButtonDefault({
       text: 'Click me',
       size: 'default',
-      eventFn: (e) => console.log('Button clicked:', e.detail.originalEvent),
+      eventFn: e => console.log('Button clicked:', e.detail.originalEvent)
     })}
     ${ButtonDefault({
       text: 'Compact action',
-      size: 'compact',
+      size: 'compact'
     })}
   `;
 }
@@ -49,24 +49,24 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property     | Type      | Default     | Description                                                     |
-|----------------|--------------|-----------|-------------|-----------------------------------------------------------------|
-| `text`         | `text`       | `String`  | `''`        | The text to display in the button.                              |
-| `label`        | `label`      | `String`  | `''`        | The `aria-label` for the button.                                |
-| `icon`         | `icon`       | `String`  | `''`        | The name of the icon to display in the button.                  |
-| `icons`        | `icons`      | `Object`  | `{}`        | An object containing the icon definitions.                      |
-| `status`       | `status`     | `String`  | `''`        | The status of the button. Set to `disabled` to disable it.      |
-| `size`         | `size`       | `String`  | `'default'` | Button size. Supported values are `default` and `compact`.      |
+| Attribute | Property | Type     | Default     | Description                                                |
+| --------- | -------- | -------- | ----------- | ---------------------------------------------------------- |
+| `text`    | `text`   | `String` | `''`        | The text to display in the button.                         |
+| `label`   | `label`  | `String` | `''`        | The `aria-label` for the button.                           |
+| `icon`    | `icon`   | `String` | `''`        | The name of the icon to display in the button.             |
+| `icons`   | `icons`  | `Object` | `{}`        | An object containing the icon definitions.                 |
+| `status`  | `status` | `String` | `''`        | The status of the button. Set to `disabled` to disable it. |
+| `size`    | `size`   | `String` | `'default'` | Button size. Supported values are `default` and `compact`. |
 
 ### Wrapper Function Properties
 
 The `ButtonDefault` wrapper function has these additional properties:
 
-| Property       | Type       | Default     | Description                                                     |
-|----------------|------------|-------------|-----------------------------------------------------------------|
-| `isDisabled`   | `Boolean`  | `false`     | If `true`, the button is disabled.                              |
-| `size`         | `String`   | `'default'` | Button size. Supported values are `default` and `compact`.      |
-| `extraClasses` | `String`   | `undefined` | Classes to add to the host element.                             |
+| Property       | Type       | Default     | Description                                                      |
+| -------------- | ---------- | ----------- | ---------------------------------------------------------------- |
+| `isDisabled`   | `Boolean`  | `false`     | If `true`, the button is disabled.                               |
+| `size`         | `String`   | `'default'` | Button size. Supported values are `default` and `compact`.       |
+| `extraClasses` | `String`   | `undefined` | Classes to add to the host element.                              |
 | `eventFn`      | `Function` | `undefined` | A function to call when the `button-interaction` event is fired. |
 
 ### Sizes
@@ -86,10 +86,10 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                                      | Description            |
-|------------------------------------------------------|------------------------|
-| `--outbook-button-default--text-color`         | The text color.        |
-| `--outbook-button-default--background-color`   | The background color.  |
+| Custom Property                                    | Description                    |
+| -------------------------------------------------- | ------------------------------ |
+| `--outbook-button-default--text-color`             | The text color.                |
+| `--outbook-button-default--background-color`       | The background color.          |
 | `--outbook-button-default--background-color-hover` | The background color on hover. |
 
 ## License

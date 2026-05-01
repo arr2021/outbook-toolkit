@@ -13,18 +13,18 @@ npm install @outbook/webcomponents-tabs
 ### As a Lit Element
 
 ```javascript
-import {html} from 'lit';
-import {Tabs} from '@outbook/webcomponents-tabs';
+import { html } from 'lit';
+import { Tabs } from '@outbook/webcomponents-tabs';
 
 function render() {
   return html`
     ${Tabs({
-    items: [
-      {title: 'Tab 1', content: () => html`<p>Content for Tab 1</p>`},
-      {title: 'Tab 2', content: () => html`<p>Content for Tab 2</p>`}
-    ],
-    currentTabIndex: 0
-  })}
+      items: [
+        { title: 'Tab 1', content: () => html`<p>Content for Tab 1</p>` },
+        { title: 'Tab 2', content: () => html`<p>Content for Tab 2</p>` }
+      ],
+      currentTabIndex: 0
+    })}
   `;
 }
 ```
@@ -56,12 +56,12 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 The `Tabs` function accepts an object with the following properties:
 
-| Property           | Type      | Default     | Description                                                                     |
-|--------------------|-----------|-------------|---------------------------------------------------------------------------------|
-| `items`            | `Array`   | `[]`        | An array of objects, each representing a tab. Each object should have a `title` (String) and `content` (Function returning HTML). Optional `id` (String) and `ariaLabel` (String) can also be provided. |
-| `currentTabIndex`  | `Number`  | `0`         | The 0-based index of the tab that should be initially selected.                 |
-| `isInDialog`       | `Boolean` | `false`     | If `true`, applies specific styling for when the tabs are within a modal dialog. |
-| `extraClasses`     | `String`  | `undefined` | Additional CSS classes to apply to the host element.                            |
+| Property          | Type      | Default     | Description                                                                                                                                                                                             |
+| ----------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`           | `Array`   | `[]`        | An array of objects, each representing a tab. Each object should have a `title` (String) and `content` (Function returning HTML). Optional `id` (String) and `ariaLabel` (String) can also be provided. |
+| `currentTabIndex` | `Number`  | `0`         | The 0-based index of the tab that should be initially selected.                                                                                                                                         |
+| `isInDialog`      | `Boolean` | `false`     | If `true`, applies specific styling for when the tabs are within a modal dialog.                                                                                                                        |
+| `extraClasses`    | `String`  | `undefined` | Additional CSS classes to apply to the host element.                                                                                                                                                    |
 
 ### Slots
 
@@ -75,8 +75,8 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                    | Description                 |
-|------------------------------------|-----------------------------|
+| Custom Property                    | Description                   |
+| ---------------------------------- | ----------------------------- |
 | `--outbook-tabs--color-background` | The background color of tabs. |
 | `--outbook-tabs--color-border`     | The border color of tabs.     |
 | `--outbook-tabs--color-text`       | The text color of tabs.       |
