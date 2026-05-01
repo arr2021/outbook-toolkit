@@ -18,6 +18,10 @@ $-input-padding: common-form.$input-padding;
     }
   }
 
+  .form-element__main {
+    position: relative;
+  }
+
   .form-input-text__input {
     &::-ms-reveal {
       display: none;
