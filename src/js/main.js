@@ -36,13 +36,13 @@ function updateView(templateResult, { isDashboard = false }) {
 }
 
 router
-  .get(`/`, (req, router) => {
+  .get(`/`, () => {
     updateView(ViewDashboard(), { isDashboard: true });
   })
   .setName('dashboard');
 
 router
-  .get(`/components/player`, (req, router) => {
+  .get(`/components/player`, () => {
     updateView(ViewComponentPlayer(), {});
   })
   .setName('component');

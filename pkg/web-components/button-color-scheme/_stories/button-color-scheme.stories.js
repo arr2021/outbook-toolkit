@@ -128,7 +128,8 @@ export const TextVisibleSizeM = {
   parameters: {
     ...defaultParams
   }
-};export const TextVisibleSizeL = {
+};
+export const TextVisibleSizeL = {
   args: {
     ...defaultProps,
     textVisibility: 'visible',

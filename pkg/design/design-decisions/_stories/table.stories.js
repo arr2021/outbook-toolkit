@@ -1,5 +1,4 @@
 import { html } from 'lit';
-import { virtual } from 'haunted';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 
 const model = {

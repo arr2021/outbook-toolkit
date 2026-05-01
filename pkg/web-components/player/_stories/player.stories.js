@@ -1,7 +1,7 @@
 import { Player } from '../player.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { availableLanguages } from '../../../../config/available_translations.js';
-import {defaultPlaylist, longPlaylist} from './_lib/playlists.js';
+import { defaultPlaylist, longPlaylist } from './_lib/playlists.js';
 
 export default {
   title: 'Components/Player',

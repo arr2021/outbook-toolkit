@@ -10,7 +10,7 @@ export const Header = virtual(({ isDashboard }) => {
       class="page__row-inner flex flex-col s:flex-row items-center pb-2 px-6"
     >
       <header class="flex items-center outline-within">
-        <img src="${imgLogo}" alt="" class="w-12 s:w-16">
+        <img src="${imgLogo}" alt="" class="w-12 s:w-16" />
         <div class="flex flex-col ml-4">
           <h1 class="flex">
             ${isDashboard

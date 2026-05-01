@@ -51,7 +51,7 @@ export function FormInputRadioComponent(element) {
                   })}
                 </span>
               </span>
-          `
+            `
           : nothing}
         <span class="radio-input__label-body">
           ${icon

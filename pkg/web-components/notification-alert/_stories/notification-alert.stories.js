@@ -2,7 +2,8 @@ import { NotificationAlert } from '../notification-alert.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import {
   expectAttribute,
-  expectClass, expectDecoratorTheme,
+  expectClass,
+  expectDecoratorTheme,
   expectText,
   getHostElement,
   getShadowElement,

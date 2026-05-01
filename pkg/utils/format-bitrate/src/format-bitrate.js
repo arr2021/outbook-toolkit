@@ -14,7 +14,6 @@ export function formatBitrate(
   { bitrate },
   { threshold = 1_000_000, useBinary = false, locale } = {}
 ) {
-
   // check missing or clearly‑invalid values
   if (bitrate === null || bitrate === undefined) {
     return null;

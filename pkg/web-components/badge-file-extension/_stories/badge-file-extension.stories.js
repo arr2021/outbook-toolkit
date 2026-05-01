@@ -1,7 +1,6 @@
 import { BadgeFileExtension } from '../badge-file-extension.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import {
-  expectClass,
   expectDecoratorTheme,
   expectText,
   getHostElement,
