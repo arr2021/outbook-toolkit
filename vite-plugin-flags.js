@@ -37,7 +37,7 @@ export function flags() {
         '',
         'export const flags = {',
         entries.join(',\n'),
-        '};'
+        '};\n'
       ].join('\n');
 
       // 5. Write the file
