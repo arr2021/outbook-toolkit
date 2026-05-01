@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/format-string",
+  "version": "1.0.3",
+  "main": "index.js",
+  "private": false,
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/format-string#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/format-string"
+
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Format string function, with array or named placeholders"
+}
