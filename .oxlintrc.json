@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "unicorn"
-  ],
-  "jsPlugins": [
-    "eslint-plugin-prettier"
-  ],
+  "plugins": ["unicorn"],
   "categories": {
     "correctness": "off"
   },
@@ -72,19 +67,7 @@
     "no-with": "error",
     "require-yield": "error",
     "use-isnan": "error",
-    "valid-typeof": "error",
-    "prettier/prettier": [
-      "error",
-      {
-        "trailingComma": "none",
-        "arrowParens": "avoid",
-        "tabWidth": 2,
-        "printWidth": 80,
-        "useTabs": false,
-        "semi": true,
-        "singleQuote": true
-      }
-    ]
+    "valid-typeof": "error"
   },
   "overrides": [
     {
@@ -106,24 +89,15 @@
         "import/no-anonymous-default-export": "off",
         "react/rules-of-hooks": "off"
       },
-      "jsPlugins": [
-        "eslint-plugin-storybook"
-      ],
-      "plugins": [
-        "react",
-        "import"
-      ]
+      "jsPlugins": ["eslint-plugin-storybook"],
+      "plugins": ["react", "import"]
     },
     {
-      "files": [
-        ".storybook/main.@(js|cjs|mjs|ts)"
-      ],
+      "files": [".storybook/main.@(js|cjs|mjs|ts)"],
       "rules": {
         "storybook/no-uninstalled-addons": "error"
       },
-      "jsPlugins": [
-        "eslint-plugin-storybook"
-      ]
+      "jsPlugins": ["eslint-plugin-storybook"]
     }
   ]
 }
