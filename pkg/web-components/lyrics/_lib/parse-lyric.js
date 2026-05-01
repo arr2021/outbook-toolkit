@@ -4,7 +4,7 @@ export function parseLyric(lrc) {
 
   // split to lines
   // eslint-disable-next-line prettier/prettier
-  const lines = lrc.split("\n");
+  const lines = lrc.split('\n');
 
   const output = [];
 

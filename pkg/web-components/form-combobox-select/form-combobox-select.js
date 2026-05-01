@@ -258,7 +258,7 @@ function ComponentFormComboboxSelect(element) {
         case SelectActions.Last:
         case SelectActions.First:
           setIsOpen(true);
-        // intentional fallthrough
+        // falls through
         case SelectActions.Next:
         case SelectActions.Previous:
         case SelectActions.PageUp:
