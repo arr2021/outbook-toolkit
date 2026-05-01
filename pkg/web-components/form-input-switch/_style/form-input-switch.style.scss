@@ -1,6 +1,6 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/outline';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 $-speed: 0.25s;
@@ -16,49 +16,31 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     color-scheme: inherit;
 
     --_background-color: var(
-        --outbook-form-input-switch--background-color,
-        light-dark(
-            #{color.$neutral_300},
-            #{color.$neutral_300}
-        )
+      --outbook-form-input-switch--background-color,
+      light-dark(#{color.$neutral_300}, #{color.$neutral_300})
     );
     --_track-border-color: var(
-        --outbook-form-input-switch--track-border-color,
-        light-dark(
-            #{color.$neutral_600},
-            #{color.$neutral_200}
-        )
+      --outbook-form-input-switch--track-border-color,
+      light-dark(#{color.$neutral_600}, #{color.$neutral_200})
     );
     --_indicator-color: var(
-        --outbook-form-input-switch--indicator-color,
-        light-dark(
-            #{color.$neutral_700},
-            #{color.$neutral_700}
-        )
+      --outbook-form-input-switch--indicator-color,
+      light-dark(#{color.$neutral_700}, #{color.$neutral_700})
     );
   }
 
   .form-input-switch__input:checked + .form-input-switch__track {
     --_background-color: var(
-        --outbook-form-input-switch--background-color--on,
-        light-dark(
-          #{color.$neutral_100},
-          #{color.$neutral_300}
-        )
+      --outbook-form-input-switch--background-color--on,
+      light-dark(#{color.$neutral_100}, #{color.$neutral_300})
     );
     --_track-border-color: var(
-        --outbook-form-input-switch--track-border-color--on,
-        light-dark(
-            #{color.$neutral_600},
-            #{color.$neutral_200}
-        )
+      --outbook-form-input-switch--track-border-color--on,
+      light-dark(#{color.$neutral_600}, #{color.$neutral_200})
     );
     --_indicator-color: var(
-        --outbook-form-input-switch--indicator-color--on,
-        light-dark(
-            #{color.$neutral_900},
-            #{color.$neutral_900}
-        )
+      --outbook-form-input-switch--indicator-color--on,
+      light-dark(#{color.$neutral_900}, #{color.$neutral_900})
     );
   }
 
@@ -100,7 +82,6 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     }
   }
 
-
   .form-input-switch__track {
     background: var(--_background-color);
     transition: background-color #{$-speed};
@@ -125,7 +106,9 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     left: 2px;
     outline: solid 2px transparent;
     position: absolute;
-    transition: transform #{$-speed}, background-color #{$-speed};
+    transition:
+      transform #{$-speed},
+      background-color #{$-speed};
     width: #{$-switchIndicatorSize};
     .form-input-switch__input:checked + .form-input-switch__track & {
       transform: translateX(#{$-trackWidth - $-trackHeight});

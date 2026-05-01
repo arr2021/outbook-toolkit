@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/color';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/color";
 
 $-baseline: measures.$baseline;
 
@@ -8,18 +8,12 @@ $-baseline: measures.$baseline;
     color-scheme: inherit;
     display: inline-block;
     --_primary-color: var(
-        --outbook-type-title--text-primary-color,
-        light-dark(
-            #{color.$text--light},
-            #{color.$text--dark}
-        )
+      --outbook-type-title--text-primary-color,
+      light-dark(#{color.$text--light}, #{color.$text--dark})
     );
     --_secondary-color: var(
-        --outbook-type-title--text-secondary-color,
-        light-dark(
-            #{color.$text--light},
-            #{color.$text--dark}
-        )
+      --outbook-type-title--text-secondary-color,
+      light-dark(#{color.$text--light}, #{color.$text--dark})
     );
   }
 

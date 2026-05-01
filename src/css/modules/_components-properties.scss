@@ -12,136 +12,136 @@
   --outbook-player--color-accent-950: var(--color-accent-950);
 
   --outbook-player-artwork--background-color: light-dark(
-      var(--color-accent-200),
-      var(--color-accent-700)
+    var(--color-accent-200),
+    var(--color-accent-700)
   );
   --outbook-player-artwork--text-color: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-50)
+    var(--color-accent-900),
+    var(--color-accent-50)
   );
   --outbook-player-artwork--crystal-background: light-dark(
-      var(--color-accent-100),
-      var(--color-accent-900)
-  );--outbook-player-artwork--crystal-border: light-dark(
-      var(--color-accent-200),
-      var(--color-accent-600)
+    var(--color-accent-100),
+    var(--color-accent-900)
+  );
+  --outbook-player-artwork--crystal-border: light-dark(
+    var(--color-accent-200),
+    var(--color-accent-600)
   );
 }
 
 @mixin -button-default-properties() {
   --outbook-button-default--text-color: light-dark(
-      var(--color-accent-50),
-      var(--color-accent-950)
+    var(--color-accent-50),
+    var(--color-accent-950)
   );
   --outbook-button-default--background-color: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-100)
+    var(--color-accent-700),
+    var(--color-accent-100)
   );
   --outbook-button-default--background-color-hover: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-300)
+    var(--color-accent-900),
+    var(--color-accent-300)
   );
 }
 
 @mixin -lyrics-properties() {
   --outbook-lyrics--color-text: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-100)
+    var(--color-accent-900),
+    var(--color-accent-100)
   );
   --outbook-lyrics--color-shadow: light-dark(
-      var(--color-accent-100),
-      var(--color-accent-900)
+    var(--color-accent-100),
+    var(--color-accent-900)
   );
 }
 
 @mixin -tabs-properties() {
   --outbook-tabs--color-background: light-dark(
-      var(--color-accent-100),
-      var(--color-accent-700)
+    var(--color-accent-100),
+    var(--color-accent-700)
   );
   --outbook-tabs--color-border: light-dark(
-      var(--color-accent-600),
-      var(--color-accent-200)
+    var(--color-accent-600),
+    var(--color-accent-200)
   );
   --outbook-tabs--color-text: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-100)
+    var(--color-accent-700),
+    var(--color-accent-100)
   );
 }
 
 @mixin -type-title-properties() {
   --outbook-type-title--text-primary-color: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-400)
+    var(--color-accent-900),
+    var(--color-accent-400)
   );
   --outbook-type-title--text-secondary-color: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-200)
+    var(--color-accent-700),
+    var(--color-accent-200)
   );
 }
 
 @mixin -badge-file-extension-properties() {
   --outbook-badge-file-extension--border-color: light-dark(
-      var(--color-accent-400),
-      var(--color-accent-300)
+    var(--color-accent-400),
+    var(--color-accent-300)
   );
   --outbook-badge-file-extension--text-color: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-0)
+    var(--color-accent-700),
+    var(--color-accent-0)
   );
 }
 
 @mixin -scrollable-properties() {
   --outbook-scrollable--indicator-color: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-200)
+    var(--color-accent-900),
+    var(--color-accent-200)
   );
 }
 
 @mixin -form-group-radio-properties() {
   --outbook-form-group-radio--item-background-color--checked: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-300)
+    var(--color-accent-700),
+    var(--color-accent-300)
   );
 }
 
 @mixin -form-input-switch-properties() {
   --outbook-form-input-switch--background-color--on: light-dark(
-      var(--color-accent-100),
-      var(--color-accent-300)
+    var(--color-accent-100),
+    var(--color-accent-300)
   );
   --outbook-form-input-switch--track-border-color--on: light-dark(
-      var(--color-accent-600),
-      var(--color-accent-200)
+    var(--color-accent-600),
+    var(--color-accent-200)
   );
   --outbook-form-input-switch--indicator-color--on: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-900)
+    var(--color-accent-900),
+    var(--color-accent-900)
   );
 }
 
 @mixin mixin() {
-
   --outbook-table--text-color: light-dark(
-      var(--color-accent-900),
-      var(--color-accent-100)
+    var(--color-accent-900),
+    var(--color-accent-100)
   );
   --outbook-table--header-background-color: light-dark(
-      var(--color-accent-200),
-      var(--color-accent-700)
+    var(--color-accent-200),
+    var(--color-accent-700)
   );
   --outbook-table--border-color: light-dark(
-      var(--color-accent-700),
-      var(--color-accent-200)
+    var(--color-accent-700),
+    var(--color-accent-200)
   );
 
   --outbook-progress-loading--color-primary: light-dark(
-      var(--color-accent-600),
-      var(--color-accent-100)
+    var(--color-accent-600),
+    var(--color-accent-100)
   );
   --outbook-progress-loading--color-secondary: light-dark(
-      var(--color-accent-200),
-      var(--color-accent-500)
+    var(--color-accent-200),
+    var(--color-accent-500)
   );
 
   @include -player-properties();

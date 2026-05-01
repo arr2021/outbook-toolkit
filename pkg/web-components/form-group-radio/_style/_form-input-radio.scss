@@ -1,7 +1,7 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/outline';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use 'variables';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "variables";
 
 $-baseline: measures.$baseline;
 
@@ -10,30 +10,18 @@ $-baseline: measures.$baseline;
     color-scheme: inherit;
     display: inline-block;
     --_item--background-color: var(
-        --outbook-form-group-radio--item-background-color,
-        light-dark(
-          #{colors.$neutral_200},
-          #{colors.$neutral_600}
-        )
+      --outbook-form-group-radio--item-background-color,
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
     );
-    --_item--text-color: light-dark(
-        #{colors.$neutral_900},
-        #{colors.$white}
-    );
+    --_item--text-color: light-dark(#{colors.$neutral_900}, #{colors.$white});
     --_item--checked-background-color: var(
-        --outbook-form-group-radio--item-background-color--checked,
-        light-dark(
-            #{colors.$neutral_700},
-            #{colors.$neutral_300}
-        )
+      --outbook-form-group-radio--item-background-color--checked,
+      light-dark(#{colors.$neutral_700}, #{colors.$neutral_300})
     );
-    --_item--checked-text-color: light-dark(
-        #{colors.$white},
-        #{colors.$black}
-    );
+    --_item--checked-text-color: light-dark(#{colors.$white}, #{colors.$black});
     --_item--border-color: light-dark(
-        #{colors.$neutral_400},
-        #{colors.$neutral_400}
+      #{colors.$neutral_400},
+      #{colors.$neutral_400}
     );
     --_item--padding: #{$-baseline} #{$-baseline * 2};
     --_item--text-size: #{$-baseline * 1.5};
@@ -47,7 +35,6 @@ $-baseline: measures.$baseline;
 
   @container groupRadio (min-width: #{variables.$width-xs}) {
     outbook-form-input-radio {
-
     }
   }
   @container groupRadio (min-width: #{variables.$width-s}) {
@@ -61,7 +48,8 @@ $-baseline: measures.$baseline;
   }
   @container groupRadio (min-width: #{variables.$width-m}) {
     outbook-form-input-radio {
-      --_item--padding: #{measures.$baseline * 1.75} #{measures.$baseline * 2.25};
+      --_item--padding: #{measures.$baseline * 1.75} #{measures.$baseline *
+        2.25};
       --_item--text-size: #{measures.$baseline * 2.25};
       --_item--text-line-height: #{measures.$baseline * 2.75};
       --_item--icon-size: #{measures.$baseline * 2.75};
@@ -113,7 +101,7 @@ $-baseline: measures.$baseline;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     margin: var(--_item--media-margin);
-    border-radius: #{measures.$radius-s}
+    border-radius: #{measures.$radius-s};
   }
   .radio-input__media-image {
     width: 100%;
@@ -139,7 +127,8 @@ $-baseline: measures.$baseline;
     }
   }
 
-  .radio-input__icon, .radio-input__flag {
+  .radio-input__icon,
+  .radio-input__flag {
     width: var(--_item--icon-size);
     height: var(--_item--icon-size);
     margin-right: #{$-baseline};

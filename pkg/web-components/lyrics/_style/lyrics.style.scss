@@ -1,6 +1,6 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use './variables';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "./variables";
 
 $-baseline: measures.$baseline;
 
@@ -12,18 +12,12 @@ $-baseline: measures.$baseline;
     container-type: inline-size;
     --_text-size: #{$-baseline * 2.5};
     --_text-color: var(
-        --outbook-lyrics--color-text,
-        light-dark(
-            #{colors.$black},
-            #{colors.$white}
-        )
+      --outbook-lyrics--color-text,
+      light-dark(#{colors.$black}, #{colors.$white})
     );
     --_shadow-color: var(
-        --outbook-lyrics--color-shadow,
-        light-dark(
-            #{colors.$white},
-            #{colors.$black}
-        )
+      --outbook-lyrics--color-shadow,
+      light-dark(#{colors.$white}, #{colors.$black})
     );
   }
   * {

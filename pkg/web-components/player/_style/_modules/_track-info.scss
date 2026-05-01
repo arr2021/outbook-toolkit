@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use '../_lib/variables';
+@use "@outbook/design-decisions/measures";
+@use "../_lib/variables";
 
 @mixin style() {
   $height-xs: measures.$baseline * 8;
@@ -21,7 +21,6 @@
     }
   }
 
-
   .track-info__inner {
     display: flex;
     flex-direction: var(--track-info--flex-direction);
@@ -30,7 +29,7 @@
       font-size: #{measures.$baseline * 2};
       line-height: 150%;
       &.size-small {
-        font-size: #{measures.$baseline * 1.5}
+        font-size: #{measures.$baseline * 1.5};
       }
     }
   }

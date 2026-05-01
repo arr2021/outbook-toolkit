@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use './_style/variables';
+@use "@outbook/design-decisions/measures";
+@use "./_style/variables";
 
 $webcomponent-type-icon-loaded: false !default;
 
@@ -24,7 +24,8 @@ $-baseline: measures.$baseline;
 
       & {
         .type-icon {
-          &, svg {
+          &,
+          svg {
             width: 100%;
             height: 100%;
           }

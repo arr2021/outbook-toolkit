@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 
@@ -8,18 +8,12 @@ $-baseline: measures.$baseline;
     color-scheme: inherit;
     display: inline-block;
     --_border-color: var(
-        --outbook-badge-file-extension--border-color,
-        light-dark(
-          #{color.$neutral_400},
-          #{color.$neutral_300}
-        )
+      --outbook-badge-file-extension--border-color,
+      light-dark(#{color.$neutral_400}, #{color.$neutral_300})
     );
     --_text-color: var(
-        --outbook-badge-file-extension--text-color,
-        light-dark(
-          #{color.$neutral_700},
-          #{color.$white}
-        )
+      --outbook-badge-file-extension--text-color,
+      light-dark(#{color.$neutral_700}, #{color.$white})
     );
   }
   .badge-file-extension {

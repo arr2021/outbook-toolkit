@@ -1,7 +1,7 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/animation-pulse';
-@use '@outbook/design-decisions/outline';
-@use '../_lib/variables';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/animation-pulse";
+@use "@outbook/design-decisions/outline";
+@use "../_lib/variables";
 
 @mixin style() {
   .player-playlist {

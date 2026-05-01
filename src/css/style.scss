@@ -1,72 +1,72 @@
-@use '@outbook/colorful/palettes-oklch' as color;
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/transition';
-@use '@outbook/design-decisions/breakpoints';
-@use '@outbook/design-decisions/table';
+@use "@outbook/colorful/palettes-oklch" as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/transition";
+@use "@outbook/design-decisions/breakpoints";
+@use "@outbook/design-decisions/table";
 
-@use 'storybook/decorator';
-@use 'storybook/list' as storybook-list;
-@use 'modules/components-open';
-@use 'modules/color-accent';
+@use "storybook/decorator";
+@use "storybook/list" as storybook-list;
+@use "modules/components-open";
+@use "modules/color-accent";
 
 $-baseline: measures.$baseline;
 
 @layer outbook {
-
   /* roboto-regular - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: normal;
     font-weight: 400;
-    src: url('/fonts/roboto-v50-latin_vietnamese-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
 
   /* roboto-italic - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: italic;
     font-weight: 400;
-    src: url('/fonts/roboto-v50-latin_vietnamese-italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-italic.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
 
   /* roboto-500 - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: normal;
     font-weight: 500;
-    src: url('/fonts/roboto-v50-latin_vietnamese-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-500.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
 
   /* roboto-500italic - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: italic;
     font-weight: 500;
-    src: url('/fonts/roboto-v50-latin_vietnamese-500italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-500italic.woff2")
+      format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
 
   /* roboto-700 - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: normal;
     font-weight: 700;
-    src: url('/fonts/roboto-v50-latin_vietnamese-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-700.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
 
   /* roboto-700italic - latin_vietnamese */
   @font-face {
     font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-    font-family: 'Roboto';
+    font-family: "Roboto";
     font-style: italic;
     font-weight: 700;
-    src: url('/fonts/roboto-v50-latin_vietnamese-700italic.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    src: url("/fonts/roboto-v50-latin_vietnamese-700italic.woff2")
+      format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
   }
-
 
   html {
     color-scheme: light dark;
@@ -94,14 +94,8 @@ $-baseline: measures.$baseline;
   body {
     @include transition.main();
     & {
-      color: light-dark(
-          #{color.$neutral_950},
-          #{color.$white}
-      );
-      background-color: light-dark(
-          #{color.$white},
-          #{color.$neutral_800}
-      );
+      color: light-dark(#{color.$neutral_950}, #{color.$white});
+      background-color: light-dark(#{color.$white}, #{color.$neutral_800});
     }
   }
 
@@ -139,7 +133,6 @@ $-baseline: measures.$baseline;
     }
   }
 
-
   // Storybook
   @include decorator.style();
   @include storybook-list.style();
@@ -147,14 +140,10 @@ $-baseline: measures.$baseline;
     width: #{measures.$baseline * 20};
   }
 
-
   // Styles main
   .link {
     cursor: pointer;
-    color: light-dark(
-        #{color.$blue_700},
-        #{color.$blue_200}
-    );
+    color: light-dark(#{color.$blue_700}, #{color.$blue_200});
   }
 
   @include table.default();

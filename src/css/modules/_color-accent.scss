@@ -1,5 +1,5 @@
-@use '@outbook/colorful/palettes-oklch' as color;
-@use './components-properties';
+@use "@outbook/colorful/palettes-oklch" as color;
+@use "./components-properties";
 
 @mixin style() {
   --color-accent-0: #{color.$white};
@@ -20,9 +20,9 @@
   --outbook-player--color-accent-1000: var(--color-accent-1000);
 
   --outbook-form-group-radio--item-background-color: light-dark(
-      var(#{color.$zinc_200}),
-      var(#{color.$zinc_600}),
-      var(--color-accent-600)
+    var(#{color.$zinc_200}),
+    var(#{color.$zinc_600}),
+    var(--color-accent-600)
   );
   @include components-properties.mixin();
 
@@ -40,12 +40,12 @@
     --color-accent-950: #{color.$indigo_950};
     @include components-properties.mixin();
     --outbook-button-color-scheme--color: light-dark(
-        #{color.$indigo_700},
-        #{color.$indigo_200}
+      #{color.$indigo_700},
+      #{color.$indigo_200}
     );
     --outbook-button-color-scheme--color-hover: light-dark(
-        #{color.$red_700},
-        #{color.$red_200}
+      #{color.$red_700},
+      #{color.$red_200}
     );
   }
   .accent-emerald {
@@ -62,12 +62,12 @@
     --color-accent-950: #{color.$emerald_950};
     @include components-properties.mixin();
     --outbook-button-color-scheme--color: light-dark(
-        #{color.$emerald_700},
-        #{color.$emerald_200}
+      #{color.$emerald_700},
+      #{color.$emerald_200}
     );
     --outbook-button-color-scheme--color-hover: light-dark(
-        #{color.$purple_700},
-        #{color.$purple_200}
+      #{color.$purple_700},
+      #{color.$purple_200}
     );
   }
 }

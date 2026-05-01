@@ -1,30 +1,21 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 
 @mixin style() {
   :host {
     --_text-color: var(
-        --outbook-button-default--text-color,
-        light-dark(
-            #{color.$neutral_50},
-            #{color.$neutral_950}
-        )
+      --outbook-button-default--text-color,
+      light-dark(#{color.$neutral_50}, #{color.$neutral_950})
     );
     --_background: var(
-        --outbook-button-default--background-color,
-        light-dark(
-            #{color.$neutral_700},
-            #{color.$neutral_100}
-        )
+      --outbook-button-default--background-color,
+      light-dark(#{color.$neutral_700}, #{color.$neutral_100})
     );
     --_background-hover: var(
-        --outbook-button-default--background-color-hover,
-        light-dark(
-            #{color.$neutral_900},
-            #{color.$neutral_300}
-        )
+      --outbook-button-default--background-color-hover,
+      light-dark(#{color.$neutral_900}, #{color.$neutral_300})
     );
     --_padding: #{$-baseline * 2} #{$-baseline * 3};
     --_text-size: #{$-baseline * 2.5};
@@ -67,11 +58,8 @@ $-baseline: measures.$baseline;
       &,
       &:hover {
         background-color: var(
-            --_background,
-            light-dark(
-                #{color.$neutral_700},
-                #{color.$neutral_100}
-            )
+          --_background,
+          light-dark(#{color.$neutral_700}, #{color.$neutral_100})
         );
       }
     }

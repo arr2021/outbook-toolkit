@@ -1,6 +1,6 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use './_lib/actions';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "./_lib/actions";
 
 $-baseline: measures.$baseline;
 
@@ -23,10 +23,7 @@ $-baseline: measures.$baseline;
     );
     --_veil-background-color: var(
       --outbook-modal-dialog--veil-color,
-      light-dark(
-        #{colors.$neutral_400},
-        #{colors.$neutral_800}
-      )
+      light-dark(#{colors.$neutral_400}, #{colors.$neutral_800})
     );
     --_header-background-color: light-dark(
       #{colors.$neutral_200},
@@ -40,7 +37,7 @@ $-baseline: measures.$baseline;
 
   .dialog {
     &:before {
-      content: '';
+      content: "";
       position: fixed;
       top: 0;
       left: 0;
@@ -102,7 +99,6 @@ $-baseline: measures.$baseline;
   }
 
   @include actions.style();
-
 }
 
 @include style();

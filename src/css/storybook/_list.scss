@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 @mixin style() {
   .items-list {

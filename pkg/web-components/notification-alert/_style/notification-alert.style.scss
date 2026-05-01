@@ -1,6 +1,6 @@
 @use "sass:map";
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-type-list: (
   "info": (
@@ -29,10 +29,7 @@ $-baseline: measures.$baseline;
     --_font-size: #{$-baseline * 2.5};
     --_line-height: #{$-baseline * 4};
     --_icon-size: #{$-baseline * 4};
-    --_color: light-dark(
-        #{color.$neutral_900},
-        #{color.$neutral_200}
-    );
+    --_color: light-dark(#{color.$neutral_900}, #{color.$neutral_200});
   }
 
   @each $type, $scheme in $-type-list {

@@ -1,13 +1,10 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/outline';
-@use '../_lib/variables';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "../_lib/variables";
 
 @mixin style() {
   .player-controls {
-    --_controls-color: light-dark(
-        var(--_accent-950),
-        var(--_accent-100)
-    );
+    --_controls-color: light-dark(var(--_accent-950), var(--_accent-100));
     --_controls-size: #{measures.$baseline * 6};
   }
 

@@ -1,8 +1,8 @@
-@use 'sass:math';
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/breakpoints';
-@use '@outbook/design-decisions/outline';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "sass:math";
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/breakpoints";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
 
@@ -22,35 +22,23 @@ $-tooltip-border-color: colors.$neutral_950;
     container-name: player-timeline;
     container-type: inline-size;
     --_background: var(
-        --outbook-player-timeline--background,
-        light-dark(
-            var(--color-accent-200),
-            var(--color-accent-800)
-        )
+      --outbook-player-timeline--background,
+      light-dark(var(--color-accent-200), var(--color-accent-800))
     );
     --_background-completed: var(
-        --outbook-player-timeline--background-completed,
-        light-dark(
-            var(--color-accent-800),
-            var(--color-accent-200)
-        )
+      --outbook-player-timeline--background-completed,
+      light-dark(var(--color-accent-800), var(--color-accent-200))
     );
     --_chapter-mark-color: var(
-        --outbook-player-timeline--chapter-mark-color,
-        light-dark(
-            #{colors.$neutral_950},
-            #{colors.$neutral_50}
-        )
+      --outbook-player-timeline--chapter-mark-color,
+      light-dark(#{colors.$neutral_950}, #{colors.$neutral_50})
     );
     --_text-size: #{$-baseline * 1.5};
 
     .player-timeline__chapter-limit--played {
       --_chapter-mark-color: var(
-          --outbook-player-timeline--chapter-played-mark-color,
-          light-dark(
-              #{colors.$neutral_50},
-              #{colors.$neutral_950}
-          )
+        --outbook-player-timeline--chapter-played-mark-color,
+        light-dark(#{colors.$neutral_50}, #{colors.$neutral_950})
       );
     }
   }

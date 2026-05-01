@@ -1,7 +1,11 @@
 @mixin background() {
   @keyframes colorPulse {
-    from { background-color: var(--pulse-bg-start); }
-    to { background-color: var(--pulse-bg-end); }
+    from {
+      background-color: var(--pulse-bg-start);
+    }
+    to {
+      background-color: var(--pulse-bg-end);
+    }
   }
   background-color: var(--pulse-bg-start);
   animation: colorPulse 3.2s ease infinite alternate-reverse;

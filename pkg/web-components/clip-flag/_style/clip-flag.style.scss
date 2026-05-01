@@ -1,5 +1,5 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as color;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 
@@ -28,7 +28,8 @@ $-baseline: measures.$baseline;
     aspect-ratio: var(--_ratio, 4 / 3);
     width: var(--_width, 100%);
   }
-  .flag, .flag__svg {
+  .flag,
+  .flag__svg {
     display: block;
     width: inherit;
     height: 100%;
@@ -53,14 +54,8 @@ $-baseline: measures.$baseline;
     align-items: center;
     justify-content: center;
     width: 100%;
-    background: light-dark(
-      #{color.$neutral_200},
-      #{color.$neutral_700},
-    );
-    color: light-dark(
-        #{color.$red_800},
-        #{color.$red_200},
-    );
+    background: light-dark(#{color.$neutral_200}, #{color.$neutral_700});
+    color: light-dark(#{color.$red_800}, #{color.$red_200});
     font-weight: 500;
     text-align: center;
   }

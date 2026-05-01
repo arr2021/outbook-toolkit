@@ -1,10 +1,10 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/dialog';
-@use '@outbook/design-decisions/container';
-@use '@outbook/design-decisions/transition';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use 'variables';
-@use './_lib/actions';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/dialog";
+@use "@outbook/design-decisions/container";
+@use "@outbook/design-decisions/transition";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "variables";
+@use "./_lib/actions";
 
 $-baseline: measures.$baseline;
 
@@ -14,7 +14,6 @@ $-header-vertical-padding: dialog.$header-vertical-padding;
 $-header-height-total: dialog.$header-height-total;
 
 @mixin style() {
-
   :host {
     display: block;
     color-scheme: inherit;
@@ -25,16 +24,16 @@ $-header-height-total: dialog.$header-height-total;
     --_height: 100dvh;
     --_button-close-text-display: none;
     --_main-text-color: light-dark(
-        #{colors.$neutral_900},
-        #{colors.$neutral_50}
+      #{colors.$neutral_900},
+      #{colors.$neutral_50}
     );
     --_main-background-color: light-dark(
-        #{colors.$white},
-        #{colors.$neutral_950}
+      #{colors.$white},
+      #{colors.$neutral_950}
     );
     --_header-background-color: light-dark(
-        #{colors.$neutral_200},
-        #{colors.$neutral_600}
+      #{colors.$neutral_200},
+      #{colors.$neutral_600}
     );
 
     .dialog--in-element {
@@ -143,7 +142,6 @@ $-header-height-total: dialog.$header-height-total;
   }
 
   @include actions.style();
-
 }
 
 @include style();

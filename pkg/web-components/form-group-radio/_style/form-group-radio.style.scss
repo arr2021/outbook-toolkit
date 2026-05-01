@@ -1,6 +1,6 @@
-@use '@outbook/design-decisions/measures';
-@use 'variables';
-@use 'form-input-radio';
+@use "@outbook/design-decisions/measures";
+@use "variables";
+@use "form-input-radio";
 
 $-baseline: measures.$baseline;
 
@@ -47,7 +47,8 @@ $-baseline: measures.$baseline;
     }
   }
 
-  ul, li {
+  ul,
+  li {
     list-style: none;
   }
   ul {

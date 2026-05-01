@@ -1,5 +1,5 @@
-@use './measures';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "./measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
 
@@ -8,9 +8,9 @@ $-baseline: measures.$baseline;
     border-collapse: collapse;
     border-spacing: 0;
     width: 100%;
-
   }
-  th, td {
+  th,
+  td {
     color: var(--_text-color);
     border: 1px solid var(--_border-color);
     padding: #{$-baseline};
@@ -24,25 +24,16 @@ $-baseline: measures.$baseline;
 @mixin default() {
   .outbook-table {
     --_border-color: var(
-        --outbook-table--border-color,
-        light-dark(
-            #{colors.$neutral_700},
-            #{colors.$neutral_200}
-        )
+      --outbook-table--border-color,
+      light-dark(#{colors.$neutral_700}, #{colors.$neutral_200})
     );
     --_header-background-color: var(
-        --outbook-table--header-background-color,
-        light-dark(
-            #{colors.$neutral_200},
-            #{colors.$neutral_700}
-        )
+      --outbook-table--header-background-color,
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_700})
     );
     --_text-color: var(
-        --outbook-table--text-color,
-        light-dark(
-            #{colors.$neutral_900},
-            #{colors.$neutral_100}
-        )
+      --outbook-table--text-color,
+      light-dark(#{colors.$neutral_900}, #{colors.$neutral_100})
     );
     @include base();
   }

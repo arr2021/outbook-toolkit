@@ -1,10 +1,10 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/animation-pulse';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use './_lib/variables';
-@use './_modules/controls';
-@use './_modules/playlist';
-@use './_modules/track-info';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/animation-pulse";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "./_lib/variables";
+@use "./_modules/controls";
+@use "./_modules/playlist";
+@use "./_modules/track-info";
 
 $-baseline: measures.$baseline;
 
@@ -18,77 +18,108 @@ $-baseline: measures.$baseline;
 
     --_accent-0: var(--outbook-player--color-accent-0, #{colors.$white});
     --_accent-50: var(--outbook-player--color-accent-50, #{colors.$neutral_50});
-    --_accent-100: var(--outbook-player--color-accent-100, #{colors.$neutral_100});
-    --_accent-200: var(--outbook-player--color-accent-200, #{colors.$neutral_200});
-    --_accent-300: var(--outbook-player--color-accent-300, #{colors.$neutral_300});
-    --_accent-400: var(--outbook-player--color-accent-400, #{colors.$neutral_400});
-    --_accent-500: var(--outbook-player--color-accent-500, #{colors.$neutral_500});
-    --_accent-600: var(--outbook-player--color-accent-600, #{colors.$neutral_600});
-    --_accent-700: var(--outbook-player--color-accent-700, #{colors.$neutral_700});
-    --_accent-800: var(--outbook-player--color-accent-800, #{colors.$neutral_800});
-    --_accent-900: var(--outbook-player--color-accent-900, #{colors.$neutral_900});
-    --_accent-950: var(--outbook-player--color-accent-950, #{colors.$neutral_950});
+    --_accent-100: var(
+      --outbook-player--color-accent-100,
+      #{colors.$neutral_100}
+    );
+    --_accent-200: var(
+      --outbook-player--color-accent-200,
+      #{colors.$neutral_200}
+    );
+    --_accent-300: var(
+      --outbook-player--color-accent-300,
+      #{colors.$neutral_300}
+    );
+    --_accent-400: var(
+      --outbook-player--color-accent-400,
+      #{colors.$neutral_400}
+    );
+    --_accent-500: var(
+      --outbook-player--color-accent-500,
+      #{colors.$neutral_500}
+    );
+    --_accent-600: var(
+      --outbook-player--color-accent-600,
+      #{colors.$neutral_600}
+    );
+    --_accent-700: var(
+      --outbook-player--color-accent-700,
+      #{colors.$neutral_700}
+    );
+    --_accent-800: var(
+      --outbook-player--color-accent-800,
+      #{colors.$neutral_800}
+    );
+    --_accent-900: var(
+      --outbook-player--color-accent-900,
+      #{colors.$neutral_900}
+    );
+    --_accent-950: var(
+      --outbook-player--color-accent-950,
+      #{colors.$neutral_950}
+    );
     --_accent-1000: var(--outbook-player--color-accent-1000, #{colors.$black});
 
-    --pulse-bg-start: light-dark(
-        var(--_accent-100),
-        var(--_accent-600)
-    );
-    --pulse-bg-end: light-dark(
-        var(--_accent-600),
-        var(--_accent-500)
-    );
+    --pulse-bg-start: light-dark(var(--_accent-100), var(--_accent-600));
+    --pulse-bg-end: light-dark(var(--_accent-600), var(--_accent-500));
 
     --outbook-badge-file-extension--border-color: light-dark(
-        #{colors.$neutral_700},
-        #{colors.$neutral_300}
+      #{colors.$neutral_700},
+      #{colors.$neutral_300}
     );
     --outbook-badge-file-extension--text-color: light-dark(
-        #{colors.$neutral_950},
-        #{colors.$white}
+      #{colors.$neutral_950},
+      #{colors.$white}
     );
 
     --outbook-player-artwork--background-color: light-dark(
-        var(--_accent-200),
-        var(--_accent-700)
+      var(--_accent-200),
+      var(--_accent-700)
     );
     --outbook-player-artwork--text-color: light-dark(
-        var(--_accent-900),
-        var(--_accent-50)
+      var(--_accent-900),
+      var(--_accent-50)
     );
     --outbook-player-artwork--crystal-background: light-dark(
-        var(--_accent-100),
-        var(--_accent-900)
-    );--outbook-player-artwork--crystal-border: light-dark(
-        var(--_accent-200),
-        var(--_accent-600)
+      var(--_accent-100),
+      var(--_accent-900)
+    );
+    --outbook-player-artwork--crystal-border: light-dark(
+      var(--_accent-200),
+      var(--_accent-600)
     );
 
     --outbook-scrollable--indicator-color: light-dark(
-        var(--_accent-900),
-        var(--_accent-200)
+      var(--_accent-900),
+      var(--_accent-200)
     );
 
     --outbook-player-timeline--background: light-dark(
-        var(--_accent-200),
-        var(--_accent-800)
+      var(--_accent-200),
+      var(--_accent-800)
     );
     --outbook-player-timeline--background-completed: light-dark(
-        var(--_accent-800),
-        var(--_accent-200)
+      var(--_accent-800),
+      var(--_accent-200)
     );
     --outbook-player-timeline--chapter--mark-color: light-dark(
-        #{colors.$neutral_950},
-        #{colors.$neutral_50}
+      #{colors.$neutral_950},
+      #{colors.$neutral_50}
     );
     --outbook-player-timeline--chapter-played-mark-color: light-dark(
-        #{colors.$neutral_50},
-        #{colors.$neutral_950}
+      #{colors.$neutral_50},
+      #{colors.$neutral_950}
     );
 
     --_text-color: light-dark(#{colors.$neutral_900}, #{colors.$white});
-    --_background-color: light-dark(#{colors.$neutral_50}, #{colors.$neutral_900});
-    --_separator-color: light-dark(#{colors.$neutral_200}, #{colors.$neutral_600});
+    --_background-color: light-dark(
+      #{colors.$neutral_50},
+      #{colors.$neutral_900}
+    );
+    --_separator-color: light-dark(
+      #{colors.$neutral_200},
+      #{colors.$neutral_600}
+    );
     --_link-color: light-dark(var(--_accent-700), var(--_accent-200));
     --_link-color-hover: light-dark(var(--_accent-500), var(--_accent-50));
   }
@@ -99,11 +130,16 @@ $-baseline: measures.$baseline;
     margin: 0;
   }
 
-  ul, ol, li {
+  ul,
+  ol,
+  li {
     list-style: none;
   }
 
-  a, button, [role="button"], [role="link"] {
+  a,
+  button,
+  [role="button"],
+  [role="link"] {
     cursor: pointer;
     &[disabled] {
       cursor: default;
@@ -133,22 +169,25 @@ $-baseline: measures.$baseline;
     &::before {
       opacity: 0.45;
       background: linear-gradient(
-          145deg,
-          var(--_accent-400) 0%,
-          var(--_accent-500) 25%,
-          var(--_accent-600) 50%,
-          var(--_accent-700) 75%,
-          var(--_accent-800) 100%);
-    }&.has-gradient::before {
-       opacity: 1;
-       background: linear-gradient(
-           145deg,
-           var(--player--main-color-0) 0%,
-           var(--player--main-color-1) 25%,
-           var(--player--main-color-2) 50%,
-           var(--player--main-color-3) 75%,
-           var(--player--main-color-4) 100%);
-     }
+        145deg,
+        var(--_accent-400) 0%,
+        var(--_accent-500) 25%,
+        var(--_accent-600) 50%,
+        var(--_accent-700) 75%,
+        var(--_accent-800) 100%
+      );
+    }
+    &.has-gradient::before {
+      opacity: 1;
+      background: linear-gradient(
+        145deg,
+        var(--player--main-color-0) 0%,
+        var(--player--main-color-1) 25%,
+        var(--player--main-color-2) 50%,
+        var(--player--main-color-3) 75%,
+        var(--player--main-color-4) 100%
+      );
+    }
   }
   @container player (width < #{variables.$player-widht-m}) {
     .player__inner {

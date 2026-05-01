@@ -1,12 +1,11 @@
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use '@outbook/design-decisions/measures';
-@use '@outbook/commons-form/common-form';
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/commons-form/common-form";
 
 $-baseline: measures.$baseline;
 $-input-padding: common-form.$input-padding;
 
 @mixin style() {
-
   @include common-form.style();
 
   .form-input-text {

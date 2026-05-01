@@ -1,38 +1,30 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/outline';
-@use '@outbook/design-decisions/dialog';
-@use '@outbook/design-decisions/container';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/dialog";
+@use "@outbook/design-decisions/container";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
 
 $-border-width: $-baseline * 0.125;
 
 $-dialog-header-height-total: dialog.$header-height-total;
-$-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) + ($-baseline * 2) + $-dialog-header-height-total;
+$-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) +
+  ($-baseline * 2) + $-dialog-header-height-total;
 
 @mixin style() {
   :host {
     --_color-background: var(
-        --outbook-tabs--color-background,
-        light-dark(
-            #{colors.$neutral_100},
-            #{colors.$neutral_700}
-        )
+      --outbook-tabs--color-background,
+      light-dark(#{colors.$neutral_100}, #{colors.$neutral_700})
     );
     --_color-border: var(
-        --outbook-tabs--color-border,
-        light-dark(
-            #{colors.$neutral_600},
-            #{colors.$neutral_200}
-        )
+      --outbook-tabs--color-border,
+      light-dark(#{colors.$neutral_600}, #{colors.$neutral_200})
     );
     --_color-text: var(
-        --outbook-tabs--color-text,
-        light-dark(
-            #{colors.$neutral_700},
-            #{colors.$neutral_100}
-        )
+      --outbook-tabs--color-text,
+      light-dark(#{colors.$neutral_700}, #{colors.$neutral_100})
     );
     color-scheme: inherit;
     display: block;

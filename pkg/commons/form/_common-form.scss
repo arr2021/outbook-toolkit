@@ -1,6 +1,6 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as colors;
-@use '@outbook/design-decisions/outline';
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
+@use "@outbook/design-decisions/outline";
 
 $-baseline: measures.$baseline;
 
@@ -13,18 +13,12 @@ $input-padding: $-baseline * 2;
     color-scheme: inherit;
     --_input-padding-left: #{$input-padding};
     --_input-padding-right: #{$input-padding};
-    --_input-border-color: light-dark(
-        #{colors.$gray_400},
-        #{colors.$gray_400}
-    );
+    --_input-border-color: light-dark(#{colors.$gray_400}, #{colors.$gray_400});
     --_input-background-color: light-dark(
-        #{colors.$gray_100},
-        #{colors.$gray_600}
+      #{colors.$gray_100},
+      #{colors.$gray_600}
     );
-    --_input-text-color: light-dark(
-        #{colors.$gray_700},
-        #{colors.$white}
-    );
+    --_input-text-color: light-dark(#{colors.$gray_700}, #{colors.$white});
   }
 
   * {
@@ -36,7 +30,10 @@ $input-padding: $-baseline * 2;
     padding-right: #{$-baseline * 0.25};
     &.is-invalid {
       --_input-border-color: light-dark(#{colors.$red_400}, #{colors.$red_400});
-      --_input-background-color: light-dark(#{colors.$red_100}, #{colors.$red_100});
+      --_input-background-color: light-dark(
+        #{colors.$red_100},
+        #{colors.$red_100}
+      );
       --_input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
     }
     &.is-disabled {
@@ -75,7 +72,8 @@ $input-padding: $-baseline * 2;
     border-width: 0 0 1px 0;
     color: var(--_input-text-color);
     background-color: var(--_input-background-color);
-    padding: #{$input-padding - 0.1rem} var(--_input-padding-right) #{$input-padding} var(--_input-padding-left);
+    padding: #{$input-padding - 0.1rem} var(--_input-padding-right)
+      #{$input-padding} var(--_input-padding-left);
     font-size: #{$-baseline * 2.5};
     line-height: #{$-baseline * 3.5};
     &:focus {
@@ -85,6 +83,6 @@ $input-padding: $-baseline * 2;
 
   .form-element__description {
     padding-left: #{$-baseline * 1.75};
-    margin-top: #{$-baseline}
+    margin-top: #{$-baseline};
   }
 }

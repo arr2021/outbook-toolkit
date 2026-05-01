@@ -1,4 +1,4 @@
-@use './color';
+@use "./color";
 
 // Config
 $width: 2px;
@@ -9,13 +9,14 @@ $large-offset: 4px;
 @mixin -apply-outline($offset, $invert-colors: false) {
   // Swap colors
   $light: color.$outline--light;
-  $dark:  color.$outline--dark;
+  $dark: color.$outline--dark;
   @if $invert-colors {
     $light: color.$outline--dark;
-    $dark:  color.$outline--light;
+    $dark: color.$outline--light;
   }
 
-  outline: var(--outbook-outline--color, light-dark(#{$light}, #{$dark})) solid $width;
+  outline: var(--outbook-outline--color, light-dark(#{$light}, #{$dark})) solid
+    $width;
   outline-offset: $offset;
 }
 
@@ -56,6 +57,12 @@ $large-offset: 4px;
 }
 
 // Aliases
-@mixin outside() { @include outside-s; }
-@mixin inside()  { @include inside-s; }
-@mixin default() { @include outside; }
+@mixin outside() {
+  @include outside-s;
+}
+@mixin inside() {
+  @include inside-s;
+}
+@mixin default() {
+  @include outside;
+}

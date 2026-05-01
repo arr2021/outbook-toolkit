@@ -1,38 +1,26 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/crystal';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/crystal";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 @mixin style() {
   :host {
     display: block;
     --_ratio: 1 / 1;
     --_background-color: var(
-        --outbook-player-artwork--background-color,
-        light-dark(
-            #{colors.$neutral_200},
-            #{colors.$neutral_700}
-        )
+      --outbook-player-artwork--background-color,
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_700})
     );
     --_text-color: var(
-        --outbook-player-artwork--text-color,
-        light-dark(
-            #{colors.$neutral_900},
-            #{colors.$neutral_50}
-        )
+      --outbook-player-artwork--text-color,
+      light-dark(#{colors.$neutral_900}, #{colors.$neutral_50})
     );
     --crystal--background: var(
-        --outbook-player-artwork--crystal-background,
-        light-dark(
-            #{colors.$neutral_100},
-            #{colors.$neutral_900}
-        )
+      --outbook-player-artwork--crystal-background,
+      light-dark(#{colors.$neutral_100}, #{colors.$neutral_900})
     );
     --crystal--border: var(
-        --outbook-player-artwork--crystal-border,
-        light-dark(
-            #{colors.$neutral_200},
-            #{colors.$neutral_600}
-        )
+      --outbook-player-artwork--crystal-border,
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
     );
   }
 
@@ -58,7 +46,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-
     }
     &.player-artwork--natural-ratio {
       img {

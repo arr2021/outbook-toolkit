@@ -1,26 +1,19 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
 
 @mixin style() {
-
   :host {
     display: block;
     --_size: #{$-baseline * 10};
     --_color-primary: var(
-        --outbook-progress-loading--color-primary,
-        light-dark(
-            #{colors.$neutral_600},
-            #{colors.$neutral_100}
-        )
+      --outbook-progress-loading--color-primary,
+      light-dark(#{colors.$neutral_600}, #{colors.$neutral_100})
     );
     --_color-secondary: var(
-        --outbook-progress-loading--color-secondary,
-        light-dark(
-            #{colors.$neutral_200},
-            #{colors.$neutral_500}
-        )
+      --outbook-progress-loading--color-secondary,
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_500})
     );
   }
 
@@ -55,7 +48,8 @@ $-baseline: measures.$baseline;
       border-radius: 50%;
       border-width: calc(var(--_size) / 15);
       border-style: solid;
-      border-color: var(--_color-primary) var(--_color-secondary) var(--_color-primary) var(--_color-secondary);
+      border-color: var(--_color-primary) var(--_color-secondary)
+        var(--_color-primary) var(--_color-secondary);
       animation: loading-animation 1.2s linear infinite;
       aspect-ratio: 1/1;
     }
@@ -79,7 +73,6 @@ $-baseline: measures.$baseline;
       animation: none;
     }
   }
-
 }
 
 @include style();

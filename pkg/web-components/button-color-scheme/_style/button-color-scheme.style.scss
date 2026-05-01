@@ -1,7 +1,7 @@
-@use '@outbook/design-decisions/measures';
-@use '@outbook/design-decisions/outline';
-@use '@outbook/design-decisions/a11y';
-@use '@outbook/colorful/palettes-oklch' as colors;
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/a11y";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
 
@@ -12,18 +12,12 @@ $-baseline: measures.$baseline;
     --_height: 100%;
     --_font-size: inherit;
     --_color: var(
-        --outbook-button-color-scheme--color,
-        light-dark(
-          #{colors.$blue_700},
-          #{colors.$blue_200}
-        )
+      --outbook-button-color-scheme--color,
+      light-dark(#{colors.$blue_700}, #{colors.$blue_200})
     );
     --_color-hover: var(
-        --outbook-button-color-scheme--color-hover,
-        light-dark(
-          #{colors.$amber_700},
-          #{colors.$amber_200}
-        )
+      --outbook-button-color-scheme--color-hover,
+      light-dark(#{colors.$amber_700}, #{colors.$amber_200})
     );
     --outbook-outline--color: var(--_color);
   }
@@ -44,8 +38,6 @@ $-baseline: measures.$baseline;
     --_height: #{$-baseline * 6};
     --_font-size: #{$-baseline * 3};
   }
-
-
 
   * {
     box-sizing: border-box;
