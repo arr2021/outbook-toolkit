@@ -1,0 +1,28 @@
+{
+  "name": "@outbook/stubs",
+  "version": "1.0.0",
+  "main": "index.js",
+  "private": false,
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/stubs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/stubs"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./functions": "./_lib/functions.js",
+    "./predicates": "./_lib/predicates.js",
+    "./async": "./_lib/async.js",
+    "./events": "./_lib/events.js"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Stub functions"
+}
