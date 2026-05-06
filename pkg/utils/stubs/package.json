@@ -13,7 +13,8 @@
     "directory": "pkg/utils/stubs"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.com/"
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
   },
   "exports": {
     ".": "./index.js",

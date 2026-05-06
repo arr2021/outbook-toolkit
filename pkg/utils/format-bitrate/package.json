@@ -13,7 +13,8 @@
     "directory": "pkg/utils/format-bitrate"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.com/"
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
   },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",

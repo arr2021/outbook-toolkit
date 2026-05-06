@@ -15,7 +15,8 @@
     "folder": "pkg/web-components/clip-flag"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.com/"
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
   },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
