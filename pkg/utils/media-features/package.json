@@ -1,6 +1,6 @@
 {
   "name": "@outbook/media-features",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "Get media capabilities from browsers",
   "type": "module",
   "main": "index.js",
@@ -10,6 +10,7 @@
   },
   "files": [
     "index.js",
+    "_lib",
     "samples"
   ],
   "scripts": {
