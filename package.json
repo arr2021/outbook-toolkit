@@ -1,5 +1,5 @@
 {
-  "name": "@arr2019/web-components",
+  "name": "@arr2019/outbook-toolkit",
   "version": "0.0.52",
   "type": "module",
   "private": true,
@@ -44,6 +44,7 @@
     "pkg/utils/format-bitrate",
     "pkg/utils/format-file-size",
     "pkg/utils/format-string",
+    "pkg/utils/media-features",
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
     "pkg/utils/shuffle",

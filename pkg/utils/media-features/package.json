@@ -1,0 +1,40 @@
+{
+  "name": "@outbook/media-features",
+  "version": "4.0.0",
+  "description": "Get media capabilities from browsers",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./samples/*": "./samples/*"
+  },
+  "files": [
+    "index.js",
+    "samples"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/media-features-conjurer.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez Ruiz",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/media-features-conjurer/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/media-features-conjurer#readme",
+  "dependencies": {},
+  "devDependencies": {
+    "@eslint/js": "9.36.0",
+    "eslint": "9.36.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.4",
+    "globals": "16.4.0",
+    "prettier": "3.6.2"
+  }
+}
