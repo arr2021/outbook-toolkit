@@ -47,6 +47,7 @@
     "pkg/utils/media-features",
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
+    "pkg/utils/router",
     "pkg/utils/shuffle",
     "pkg/utils/stubs",
     "pkg/web-components/form-combobox-select",
