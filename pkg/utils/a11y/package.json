@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/a11y",
+  "version": "1.2.0",
+  "description": "Accessibility keys and events",
+  "main": "a11y.js",
+  "type": "module",
+  "scripts": {
+    "test": "jest --config=jest.config.cjs",
+    "generate-docs": "npx jsdoc -c jsdoc.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/a11y"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/a11y#readme"
+}

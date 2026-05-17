@@ -1,0 +1,77 @@
+# @outbook/a11y
+
+Check pressed keys and events. All of them returns `true` or `false`, and prevent default action if necessary.
+
+## Click event
+```javascript
+import { isEventClick } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isEventClick(ev);
+}
+
+```
+
+## Enter key
+```javascript
+import { isKeyEnter } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyEnter(ev);
+}
+```
+
+## Space key
+```javascript
+import { isKeySpace } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeySpace(ev);
+}
+```
+
+## Enter key
+```javascript
+import { isKeyEnter } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyEnter(ev);
+}
+
+```
+
+## Enter or Space key
+```javascript
+import { isKeyEnterOrKeySpace } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyEnterOrKeySpace(ev);
+}
+
+```
+
+## Escape key
+```javascript
+import { isKeyEscape } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyEscape(ev);
+}
+```
+
+## Arrow keys
+```javascript
+import {
+  isKeyArrowUp,
+  isKeyArrowRight,
+  isKeyArrowBottom,
+  isKeyArrowLeft
+} from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyArrowUp(ev);
+  isKeyArrowRight(ev);
+  isKeyArrowBottom(ev);
+  isKeyArrowLeft(ev);
+}
+```

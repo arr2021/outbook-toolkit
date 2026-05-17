@@ -41,6 +41,7 @@
     "pkg/hooks",
     "pkg/design/icons",
     "pkg/commons/form",
+    "pkg/utils/a11y",
     "pkg/utils/format-bitrate",
     "pkg/utils/format-file-size",
     "pkg/utils/format-string",
