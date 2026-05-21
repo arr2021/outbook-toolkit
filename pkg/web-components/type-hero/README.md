@@ -1,11 +1,11 @@
-# @outbook/webcomponents-type-title
+# @outbook/webcomponents-type-hero
 
 This package provides a web component for displaying a title with primary and optional secondary text.
 
 ## Installation
 
 ```bash
-npm install @outbook/webcomponents-type-title
+npm install @outbook/webcomponents-type-hero
 ```
 
 ## Usage
@@ -14,13 +14,13 @@ npm install @outbook/webcomponents-type-title
 
 ```javascript
 import { html } from 'lit';
-import { TypeTitle } from '@outbook/webcomponents-type-title';
+import { TypeHero } from '@outbook/webcomponents-type-hero';
 
 function render() {
   return html`
-    ${TypeTitle({
-      primary: 'Main Title',
-      secondary: 'Subtitle goes here'
+    ${TypeHero({
+      primary: 'Regular color text',
+      secondary: 'and gradient colored text'
     })}
   `;
 }
@@ -31,26 +31,26 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined.
 
 ```javascript
-import '@outbook/webcomponents-type-title';
+import '@outbook/webcomponents-type-hero';
 ```
 
 ```html
-<outbook-type-title
-  primary="Main Title"
-  secondary="Subtitle goes here"
-></outbook-type-title>
+<outbook-type-hero
+  primary="Regular color text"
+  secondary="and gradient colored text"
+></outbook-type-hero>
 ```
 
-## Component: `outbook-type-title`
+## Component: `outbook-type-hero`
 
 This is the underlying web component. It can be used directly in HTML or in any framework.
 
 ### Properties
 
 | Attribute      | Property       | Type     | Default     | Description                         |
-| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
-| `primary`      | `primary`      | `String` | `''`        | The main title text.                |
-| `secondary`    | `secondary`    | `String` | `undefined` | The optional subtitle text.         |
+| -------------- | -------------- | -------- | ----------- |-------------------------------------|
+| `primary`      | `primary`      | `String` | `''`        | The regular text.                   |
+| `secondary`    | `secondary`    | `String` | `undefined` | The optional gradient colored text. |
 | `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
 
 ### Styling
@@ -61,10 +61,11 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                              | Description                         |
-| -------------------------------------------- | ----------------------------------- |
-| `--outbook-type-title--text-primary-color`   | Color for the primary title text.   |
-| `--outbook-type-title--text-secondary-color` | Color for the secondary title text. |
+| Custom Property                               | Description                            |
+|-----------------------------------------------|----------------------------------------|
+| `--outbook-type-hero--text-primary-color`     | Color for the regular text.            |
+| `--outbook-type-hero--text-secondary-color-1` | Color 1 for the gradient colored text. |
+| `--outbook-type-hero--text-secondary-color-2` | Color 2 for the gradient colored text. |
 
 **Styling with Shadow Parts:**
 
@@ -78,13 +79,12 @@ You can use the `::part()` pseudo-element to style specific parts of the compone
 Example:
 
 ```css
-outbook-type-title::part(primary-text) {
+outbook-type-hero::part(primary-text) {
   color: blue;
   font-weight: bold;
 }
 
-outbook-type-title::part(secondary-text) {
-  color: gray;
+outbook-type-hero::part(secondary-text) {
   font-style: italic;
 }
 ```
