@@ -1,0 +1,48 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/color";
+@use "@outbook/colorful/palettes-oklch" as color-palettes;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: inline-block;
+    --_primary-color: var(
+      --outbook-type-hero--text-primary-color,
+      light-dark(#{color.$text--light}, #{color.$text--dark})
+    );
+    --_secondary-color-1: var(
+      --outbook-type-hero--text-secondary-color-1,
+      light-dark(#{color-palettes.$indigo_600}, #{color-palettes.$indigo_200})
+    );
+    --_secondary-color-2: var(
+      --outbook-type-hero--text-secondary-color-2,
+      light-dark(#{color-palettes.$lime_600}, #{color-palettes.$lime_200})
+    );
+  }
+
+  .type-hero {
+    font-size: #{$-baseline * 4};
+  }
+
+  .type-hero__text-primary,
+  .type-hero__text-secondary {
+    display: inline;
+  }
+
+  .type-hero__text-primary {
+    color: var(--_primary-color);
+  }
+
+  .type-hero__text-secondary {
+    //color: var(--_secondary-color);
+    -webkit-text-fill-color: transparent;
+    //background: radial-gradient(circle,#7182ff 0,#3cff52 100%);
+    background: radial-gradient(circle,var(--_secondary-color-1) 0,var(--_secondary-color-2) 100%);
+    background-clip: text;
+    background-size: 200%;
+  }
+}
+
+@include style();

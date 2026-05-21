@@ -1,0 +1,4 @@
+/* eslint-disable */
+import { css } from 'lit';
+
+export default css`:host{color-scheme:inherit;display:inline-block;--_primary-color: var( --outbook-type-hero--text-primary-color, light-dark(oklch(14.5% 0 0deg), oklch(100% 0 0deg)) );--_secondary-color-1: var( --outbook-type-hero--text-secondary-color-1, light-dark(oklch(51.1% 0.262 276.966deg), oklch(87% 0.065 274.039deg)) );--_secondary-color-2: var( --outbook-type-hero--text-secondary-color-2, light-dark(oklch(64.8% 0.2 131.684deg), oklch(93.8% 0.127 124.321deg)) )}.type-hero{font-size:2rem}.type-hero__text-primary,.type-hero__text-secondary{display:inline}.type-hero__text-primary{color:var(--_primary-color)}.type-hero__text-secondary{-webkit-text-fill-color:rgba(0,0,0,0);background:radial-gradient(circle, var(--_secondary-color-1) 0, var(--_secondary-color-2) 100%);background-clip:text;background-size:200%}`;
