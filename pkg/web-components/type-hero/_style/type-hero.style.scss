@@ -20,10 +20,11 @@ $-baseline: measures.$baseline;
       --outbook-type-hero--text-secondary-color-2,
       light-dark(#{color-palettes.$lime_600}, #{color-palettes.$lime_200})
     );
+    --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 4})
   }
 
   .type-hero {
-    font-size: #{$-baseline * 4};
+    font-size: var(--_text-size);
   }
 
   .type-hero__text-primary,
