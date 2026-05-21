@@ -40,24 +40,3 @@ export const TypeHeroDark = {
     isDark: true
   }
 };
-
-export const TypeHeroCustomProperties = {
-  args: {
-    ...defaultProps
-  },
-  parameters: {
-    ...defaultParams,
-    accent: 'emerald'
-  }
-};
-
-export const TypeHeroDarkCustomProperties = {
-  args: {
-    ...defaultProps
-  },
-  parameters: {
-    ...defaultParams,
-    isDark: true,
-    accent: 'emerald'
-  }
-};
