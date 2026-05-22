@@ -40,7 +40,25 @@ $-baseline: measures.$baseline;
     color: var(--_primary-color);
   }
 
+  @keyframes hero-shine {
+    0% {
+      background-position: 0 50%;
+    }
+    15% {
+      background-position: 0 50%;
+    }
+    85% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 100% 100%;
+    }
+  }
+
   .type-hero__text-secondary {
+
+    animation: hero-shine 3s ease-in-out infinite alternate;
+
     background: radial-gradient(
       circle at center,
       var(--_secondary-color-1) 0%,
