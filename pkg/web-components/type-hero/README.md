@@ -63,6 +63,9 @@ Can be used with css `light-dark` function.
 
 | Custom Property                               | Description                            |
 |-----------------------------------------------|----------------------------------------|
+| `--outbook-type-hero--text-size`              | Font size.                             |
+| `--outbook-type-hero--text-weight`            | Font weight.                           |
+| `--outbook-type-hero--text-line-height`       | Line height.                           |
 | `--outbook-type-hero--text-primary-color`     | Color for the regular text.            |
 | `--outbook-type-hero--text-secondary-color-1` | Color 1 for the gradient colored text. |
 | `--outbook-type-hero--text-secondary-color-2` | Color 2 for the gradient colored text. |

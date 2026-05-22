@@ -21,6 +21,7 @@ $-baseline: measures.$baseline;
       --outbook-type-hero--text-secondary-color-2,
       light-dark(#{color-palettes.$lime_600}, #{color-palettes.$lime_200})
     );
+    --_text-weight: var(--outbook-type-hero--text-weight, 500);
     --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 4});
     --_line-height: var(--outbook-type-hero--line-height, 1.1);
   }
@@ -28,7 +29,7 @@ $-baseline: measures.$baseline;
   .type-hero {
     font-size: var(--_text-size);
     line-height: var(--_line-height);
-    font-weight: 500;
+    font-weight: var(--_text-weight);
   }
 
   .type-hero__text-primary,
