@@ -8,6 +8,7 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: inline-block;
+
     --_primary-color: var(
       --outbook-type-hero--text-primary-color,
       light-dark(#{color.$text--light}, #{color.$text--dark})
@@ -20,11 +21,14 @@ $-baseline: measures.$baseline;
       --outbook-type-hero--text-secondary-color-2,
       light-dark(#{color-palettes.$lime_600}, #{color-palettes.$lime_200})
     );
-    --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 4})
+    --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 4});
+    --_line-height: var(--outbook-type-hero--line-height, 1.1);
   }
 
   .type-hero {
     font-size: var(--_text-size);
+    line-height: var(--_line-height);
+    font-weight: 500;
   }
 
   .type-hero__text-primary,
@@ -37,10 +41,16 @@ $-baseline: measures.$baseline;
   }
 
   .type-hero__text-secondary {
-    -webkit-text-fill-color: transparent;
-    background: radial-gradient(circle,var(--_secondary-color-1) 0,var(--_secondary-color-2) 100%);
+    background: radial-gradient(
+      circle at center,
+      var(--_secondary-color-1) 0%,
+      var(--_secondary-color-2) 100%
+    ) center;
+    background-size: 200% auto;
+    color: transparent;
     background-clip: text;
-    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 }
 
