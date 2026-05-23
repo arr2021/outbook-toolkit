@@ -3,11 +3,11 @@ import '../css/style.scss';
 import { html, render } from 'lit';
 import { Header } from './views/header/index.js';
 import { Footer } from './views/footer/index.js';
-import { MythicalRouter } from 'mythical-router';
+import { Router } from '@outbook/router';
 import { ViewDashboard } from './views/dashboard/index.js';
 import { ViewComponentPlayer } from './views/components/player/index.js';
 
-const router = new MythicalRouter({ historyMode: true });
+const router = new Router({ historyMode: true });
 
 document.addEventListener('goToRoute', ev => {
   router.goTo(ev.detail.url);
