@@ -4,11 +4,20 @@ import styleComponent from './_style/type-hero.style.js';
 
 class TypeHeroComponent extends LitElement {
   static properties = {
-    primary: { type: String },
-    secondary: { type: String }
+    primary: { type: String, reflect: true },
+    secondary: { type: String, reflect: true }
   };
 
   static styles = styleComponent;
+
+  connectedCallback() {
+    super.connectedCallback();
+    if (!this.primary && !this.secondary) {
+      console.warn(
+        '<outbook-type-hero> requires at least one of primary or secondary attributes'
+      );
+    }
+  }
 
   render() {
     return html`
