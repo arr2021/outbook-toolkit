@@ -1,6 +1,7 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/color";
 @use "@outbook/colorful/palettes-oklch" as color-palettes;
+@use "@outbook/design-decisions/weight";
 
 $-baseline: measures.$baseline;
 
@@ -34,33 +35,10 @@ $-baseline: measures.$baseline;
       --_text-size: #{$-baseline * 8};
     }
 
-    .type-hero--weight-thin {
-      --_text-weight: 100;
-    }
-    .type-hero--weight-extra-light {
-      --_text-weight: 200;
-    }
-    .type-hero--weight-light {
-      --_text-weight: 300;
-    }
-    .type-hero--weight-regular {
-      --_text-weight: 400;
-    }
-    .type-hero--weight-medium {
-      --_text-weight: 500;
-    }
-    .type-hero--weight-semi-bold {
-      --_text-weight: 600;
-    }
-    .type-hero--weight-bold {
-      --_text-weight: 700;
-    }
-    .type-hero--weight-extra-bold {
-      --_text-weight: 700;
-    }
-    .type-hero--weight-black {
-      --_text-weight: 900;
-    }
+    @include weight.default(
+      $prefix: type-hero--weight,
+      $property: --_text-weight
+    );
   }
 
   .type-hero {
