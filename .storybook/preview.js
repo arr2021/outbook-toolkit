@@ -1,5 +1,6 @@
 import '../src/css/tw.css';
 import '../src/css/style.scss';
+import '@fontsource-variable/roboto/wght.css';
 
 /** @type { import('@storybook/web-components-vite').Preview } */
 const preview = {

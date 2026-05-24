@@ -6,6 +6,7 @@ import { Footer } from './views/footer/index.js';
 import { Router } from '@outbook/router';
 import { ViewDashboard } from './views/dashboard/index.js';
 import { ViewComponentPlayer } from './views/components/player/index.js';
+import '@fontsource-variable/roboto/wght.css';
 
 const router = new Router({ historyMode: true });
 

@@ -3,6 +3,7 @@
 
 @mixin style() {
   .storybook-decorator__inner {
+    font-family: "Roboto Variable", sans-serif;
     padding: 1rem;
     color: light-dark(#{color.$neutral_900}, #{color.$white});
     background-color: light-dark(#{color.$white}, #{color.$neutral_900});
