@@ -22,8 +22,7 @@ function render() {
       primary: 'Regular color text',
       secondary: 'and gradient colored text',
       size: 'L',
-      align: 'center',
-      weight: 'bold'
+      weight: 'semi-bold'
     })}
   `;
 }
@@ -42,8 +41,7 @@ import '@outbook/webcomponents-type-hero';
   primary="Regular color text"
   secondary="and gradient colored text"
   size="L"
-  align="center"
-  weight="bold"
+  weight="semi-bold"
 ></outbook-type-hero>
 ```
 
@@ -53,14 +51,13 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                                      |
-| -------------- | -------------- | -------- | ----------- | ------------------------------------------------ |
-| `primary`      | `primary`      | `String` | `''`        | The regular text.                                |
-| `secondary`    | `secondary`    | `String` | `undefined` | The optional gradient colored text.              |
-| `size`         | `size`         | `String` | `undefined` | Optional text size. Accepts `S`, `M`, or `L`.    |
-| `align`        | `align`        | `String` | `left`      | Text alignment. Accepts `left`, `center`, or `right`. |
-| `weight`       | `weight`       | `String` | `regular`   | Text weight. Accepts `thin`, `regular`, `medium`, or `bold`. |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element when using the wrapper function. |
+| Attribute      | Property       | Type     | Default     | Description                                                                                                              |
+| -------------- | -------------- | -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `primary`      | `primary`      | `String` | `''`        | The regular text.                                                                                                        |
+| `secondary`    | `secondary`    | `String` | `undefined` | The optional gradient colored text.                                                                                      |
+| `size`         | `size`         | `String` | `undefined` | Optional text size. Accepts `S`, `M`, or `L`.                                                                            |
+| `weight`       | `weight`       | `String` | `regular`   | Text weight. Accepts `thin`, `extra-light`, `light`, `regular`, `medium`, `semi-bold`, `bold`, `extra-bold`, or `black`. |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element when using the wrapper function.                                                      |
 
 ### Styling
 
@@ -71,10 +68,10 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 Can be used with css `light-dark` function.
 
 | Custom Property                               | Description                            |
-|-----------------------------------------------|----------------------------------------|
+| --------------------------------------------- | -------------------------------------- |
 | `--outbook-type-hero--text-size`              | Font size.                             |
 | `--outbook-type-hero--text-weight`            | Font weight.                           |
-| `--outbook-type-hero--text-line-height`       | Line height.                           |
+| `--outbook-type-hero--line-height`            | Line height.                           |
 | `--outbook-type-hero--text-primary-color`     | Color for the regular text.            |
 | `--outbook-type-hero--text-secondary-color-1` | Color 1 for the gradient colored text. |
 | `--outbook-type-hero--text-secondary-color-2` | Color 2 for the gradient colored text. |
