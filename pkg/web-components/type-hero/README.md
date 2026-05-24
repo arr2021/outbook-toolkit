@@ -63,6 +63,8 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
+The component inherits `font-family` from the custom element host. When using the `weight` attribute, load a font family that includes every weight you plan to use.
+
 ### Custom Properties
 
 Can be used with css `light-dark` function.
