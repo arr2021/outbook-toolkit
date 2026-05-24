@@ -1,7 +1,7 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/color";
 @use "@outbook/colorful/palettes-oklch" as color-palettes;
-@use "@outbook/design-decisions/weight";
+@use "@outbook/design-decisions/text-weight";
 
 $-baseline: measures.$baseline;
 
@@ -35,7 +35,7 @@ $-baseline: measures.$baseline;
       --_text-size: #{$-baseline * 8};
     }
 
-    @include weight.default(
+    @include text-weight.default(
       $prefix: type-hero--weight,
       $property: --_text-weight
     );
