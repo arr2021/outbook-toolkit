@@ -7,7 +7,6 @@ $-baseline: measures.$baseline;
 @mixin style() {
   :host {
     color-scheme: inherit;
-    display: inline-block;
 
     --_primary-color: var(
       --outbook-type-hero--text-primary-color,
@@ -21,9 +20,47 @@ $-baseline: measures.$baseline;
       --outbook-type-hero--text-secondary-color-2,
       light-dark(#{color-palettes.$lime_600}, #{color-palettes.$lime_200})
     );
-    --_text-weight: var(--outbook-type-hero--text-weight, 500);
-    --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 4});
+    --_text-weight: var(--outbook-type-hero--text-weight, 400);
+    --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 3});
     --_line-height: var(--outbook-type-hero--line-height, 1.1);
+
+    .type-hero--size-S {
+      --_text-size: #{$-baseline * 4};
+    }
+    .type-hero--size-M {
+      --_text-size: #{$-baseline * 6};
+    }
+    .type-hero--size-L {
+      --_text-size: #{$-baseline * 8};
+    }
+
+    .type-hero--weight-thin {
+      --_text-weight: 100;
+    }
+    .type-hero--weight-extra-light {
+      --_text-weight: 200;
+    }
+    .type-hero--weight-light {
+      --_text-weight: 300;
+    }
+    .type-hero--weight-regular {
+      --_text-weight: 400;
+    }
+    .type-hero--weight-medium {
+      --_text-weight: 500;
+    }
+    .type-hero--weight-semi-bold {
+      --_text-weight: 600;
+    }
+    .type-hero--weight-bold {
+      --_text-weight: 700;
+    }
+    .type-hero--weight-extra-bold {
+      --_text-weight: 700;
+    }
+    .type-hero--weight-black {
+      --_text-weight: 900;
+    }
   }
 
   .type-hero {
@@ -32,6 +69,8 @@ $-baseline: measures.$baseline;
     font-weight: var(--_text-weight);
   }
 
+  :host,
+  .type-hero,
   .type-hero__text-primary,
   .type-hero__text-secondary {
     display: inline;
@@ -57,14 +96,14 @@ $-baseline: measures.$baseline;
   }
 
   .type-hero__text-secondary {
-
     animation: hero-shine 3s ease-in-out infinite alternate;
 
     background: radial-gradient(
-      circle at center,
-      var(--_secondary-color-1) 0%,
-      var(--_secondary-color-2) 100%
-    ) center;
+        circle at center,
+        var(--_secondary-color-1) 0%,
+        var(--_secondary-color-2) 100%
+      )
+      center;
     background-size: 200% auto;
     color: transparent;
     background-clip: text;

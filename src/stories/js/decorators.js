@@ -14,7 +14,15 @@ export const defaultDecorator = (Story, { args, parameters }) => {
           </div>
         `
       : nothing}
-    <div class="storybook-decorator__inner">${Story()}</div>
+    <div
+      class="storybook-decorator__inner ${parameters.align === 'center'
+        ? 'text-center'
+        : parameters.align === 'right'
+          ? 'text-right'
+          : ''}"
+    >
+      ${Story()}
+    </div>
   </div>`;
 };
 

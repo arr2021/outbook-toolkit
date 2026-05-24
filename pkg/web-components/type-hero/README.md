@@ -20,7 +20,10 @@ function render() {
   return html`
     ${TypeHero({
       primary: 'Regular color text',
-      secondary: 'and gradient colored text'
+      secondary: 'and gradient colored text',
+      size: 'L',
+      align: 'center',
+      weight: 'bold'
     })}
   `;
 }
@@ -38,6 +41,9 @@ import '@outbook/webcomponents-type-hero';
 <outbook-type-hero
   primary="Regular color text"
   secondary="and gradient colored text"
+  size="L"
+  align="center"
+  weight="bold"
 ></outbook-type-hero>
 ```
 
@@ -47,11 +53,14 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                         |
-| -------------- | -------------- | -------- | ----------- |-------------------------------------|
-| `primary`      | `primary`      | `String` | `''`        | The regular text.                   |
-| `secondary`    | `secondary`    | `String` | `undefined` | The optional gradient colored text. |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| Attribute      | Property       | Type     | Default     | Description                                      |
+| -------------- | -------------- | -------- | ----------- | ------------------------------------------------ |
+| `primary`      | `primary`      | `String` | `''`        | The regular text.                                |
+| `secondary`    | `secondary`    | `String` | `undefined` | The optional gradient colored text.              |
+| `size`         | `size`         | `String` | `undefined` | Optional text size. Accepts `S`, `M`, or `L`.    |
+| `align`        | `align`        | `String` | `left`      | Text alignment. Accepts `left`, `center`, or `right`. |
+| `weight`       | `weight`       | `String` | `regular`   | Text weight. Accepts `thin`, `regular`, `medium`, or `bold`. |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element when using the wrapper function. |
 
 ### Styling
 
