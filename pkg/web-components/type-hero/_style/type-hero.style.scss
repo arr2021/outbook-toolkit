@@ -2,8 +2,14 @@
 @use "@outbook/design-decisions/color";
 @use "@outbook/colorful/palettes-oklch" as color-palettes;
 @use "@outbook/design-decisions/text-weight";
+@use "@outbook/design-decisions/text-size";
 
 $-baseline: measures.$baseline;
+$-size-multipliers: (
+  S: 4,
+  M: 6,
+  L: 8
+);
 
 @mixin style() {
   :host {
@@ -25,15 +31,12 @@ $-baseline: measures.$baseline;
     --_text-size: var(--outbook-type-hero--text-size, #{$-baseline * 3});
     --_line-height: var(--outbook-type-hero--line-height, 1.1);
 
-    .type-hero--size-S {
-      --_text-size: #{$-baseline * 4};
-    }
-    .type-hero--size-M {
-      --_text-size: #{$-baseline * 6};
-    }
-    .type-hero--size-L {
-      --_text-size: #{$-baseline * 8};
-    }
+    @include text-size.default(
+      $prefix: type-hero--size,
+      $property-size: --_text-size,
+      $property-height: --_text-height,
+      $multipliers: $-size-multipliers
+    );
 
     @include text-weight.default(
       $prefix: type-hero--weight,

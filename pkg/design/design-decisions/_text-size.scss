@@ -1,0 +1,47 @@
+@use "./measures";
+
+$-baseline: measures.$baseline;
+
+/*
+
+$multipliers: (
+  S: 4,
+  M: 6,
+  L: 8
+);
+
+$multipliers: (
+  4: 4,
+  6: 6,
+  8: 8
+);
+
+$multipliers: (
+  "sm": 4,
+  "md": 6,
+  "lg": 8,
+  "xl": 10,
+);
+
+$multipliers: (
+  "minor": 4,
+  "standard": 6,
+  "major": 8,
+  "grand": 10,
+);
+
+*/
+
+@mixin default(
+  $prefix: "text",
+  $property-size: "font-size",
+  $property-height: "line-height",
+  $multipliers
+) {
+  @each $name, $value in $multipliers {
+    .#{$prefix}-#{$name} {
+      #{$property-size}: #{$-baseline * $value};
+      #{$property-height}: #{$-baseline * $value * 1.25};
+    }
+  }
+}
