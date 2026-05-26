@@ -18,6 +18,8 @@
     "./measures": "./_measures.scss",
     "./outline": "./_outline.scss",
     "./table": "./_table.scss",
+    "./text-size": "./_text-size.scss",
+    "./text-weight": "./_text-weight.scss",
     "./transition": "./_transition.scss"
   },
   "type": "module",
