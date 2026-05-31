@@ -1,6 +1,6 @@
 {
   "name": "@outbook/a11y",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Accessibility keys and events",
   "main": "a11y.js",
   "type": "module",
