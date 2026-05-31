@@ -1,7 +1,7 @@
 import { html } from 'lit';
 
 import { customEventConjurer } from 'custom-event-conjurer';
-import { isEventClick, isKeyEnter } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnter } from '@outbook/a11y';
 
 function navigate({ url, cb = () => true }) {
   return ev => {

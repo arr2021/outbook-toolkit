@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import { virtual } from 'haunted';
 import { v4 as uuid } from 'uuid';
-import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { ModalDialog } from '../modal-dialog.js';
 import {
   contentLong,

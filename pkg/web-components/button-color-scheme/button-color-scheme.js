@@ -4,7 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { dark_mode, light_mode } from '@outbook/icons';
 import styleComponent from './_style/button-color-scheme.style.js';
-import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { LuminMystic } from '@outbook/lumin-mystic';
 import { getStrings } from './_i18n/i18n.js';
 import { SIZE_DEFAULT, SIZE_LIST } from './_lib/constants.js';

@@ -17,7 +17,7 @@ export default defineConfig({
         if (id === 'lit' || id.startsWith('lit/')) return true;
         if (id === 'haunted' || id === 'uuid') return true;
         if (
-          id === 'a11y-key-conjurer' ||
+          id === '@outbook/a11y' ||
           id === 'color.js' ||
           id === 'custom-event-conjurer' ||
           id === 'mystic-format-time'

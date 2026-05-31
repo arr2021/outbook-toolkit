@@ -68,7 +68,7 @@
     "pkg/web-components/type-title"
   ],
   "dependencies": {
-    "a11y-key-conjurer": "1.1.2",
+    "@outbook/a11y": ">=1.2.0",
     "haunted": "6.1.0",
     "lit": "3.3.2",
     "sass": "1.99.0",

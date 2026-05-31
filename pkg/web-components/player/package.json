@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "main": "player.js",
   "type": "module",
   "private": false,
@@ -28,7 +28,7 @@
   "license": "Apache-2.0",
   "description": "Web component media player (formerly mythical-player)",
   "dependencies": {
-    "a11y-key-conjurer": "1.1.2",
+    "@outbook/a11y": ">=1.2.0",
     "color.js": "1.2.0",
     "custom-event-conjurer": "1.0.0",
     "mystic-format-time": "1.0.2",

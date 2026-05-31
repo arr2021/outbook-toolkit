@@ -8,7 +8,7 @@ import {
   stop
 } from '@outbook/icons';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { classMap } from 'lit/directives/class-map.js';
 
 export function Controls({ props, handleAudio, literals = {} }) {

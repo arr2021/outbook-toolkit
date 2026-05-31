@@ -8,7 +8,7 @@ import {
   isKeyArrowLeft,
   isKeyArrowRight,
   isKeyEnterOrKeySpace
-} from 'a11y-key-conjurer';
+} from '@outbook/a11y';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import styleComponent from './_style/tabs.style.js';
 

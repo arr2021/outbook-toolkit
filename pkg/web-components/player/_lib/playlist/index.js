@@ -1,6 +1,6 @@
 import { virtual } from 'haunted';
 import { html, nothing } from 'lit';
-import { isKeyEnterOrKeySpace, isEventClick } from 'a11y-key-conjurer';
+import { isKeyEnterOrKeySpace, isEventClick } from '@outbook/a11y';
 import { classMap } from 'lit/directives/class-map.js';
 import { TrackText } from '../track-text/index.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';

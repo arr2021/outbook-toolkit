@@ -3,7 +3,7 @@ import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
-import { isEventClick, isKeyEnterOrKeySpace } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';

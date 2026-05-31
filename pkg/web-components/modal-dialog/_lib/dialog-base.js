@@ -1,10 +1,6 @@
 import { render } from 'lit';
 import { v4 as uuid } from 'uuid';
-import {
-  isEventClick,
-  isKeyEnterOrKeySpace,
-  isKeyEscape
-} from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnterOrKeySpace, isKeyEscape } from '@outbook/a11y';
 
 export function DialogBase(props) {
   const { localComponent } = props;

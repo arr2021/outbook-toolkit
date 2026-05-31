@@ -8,11 +8,7 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import styleComponent from './_style/player-timeline.style.js';
-import {
-  isEventClick,
-  isKeyArrowLeft,
-  isKeyArrowRight
-} from 'a11y-key-conjurer';
+import { isEventClick, isKeyArrowLeft, isKeyArrowRight } from '@outbook/a11y';
 import {
   handleTimelinePosition,
   handleTimelinePositionTouch

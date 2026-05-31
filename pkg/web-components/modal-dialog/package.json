@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-modal-dialog",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "main": "modal-dialog.js",
   "type": "module",
   "private": false,
@@ -31,7 +31,7 @@
     "@outbook/webcomponents-type-icon": ">=1.1.4",
     "@outbook/webcomponents-scrollable": ">=1.0.2",
     "@outbook/webcomponents-button-default": ">=1.2.0",
-    "a11y-key-conjurer": "1.1.2"
+    "@outbook/a11y": ">=1.2.0"
   },
   "peerDependencies": {
     "lit": "^3.0.0",
