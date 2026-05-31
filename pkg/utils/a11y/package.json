@@ -13,6 +13,10 @@
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "directory": "pkg/utils/a11y"
   },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "bugs": {
