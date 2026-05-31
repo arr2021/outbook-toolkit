@@ -178,7 +178,9 @@ function ComponentPlayerTimeline(element) {
               ? html`
                   <div
                     class="player-timeline__completed"
-                    style="width:${isDragging ? progressVisible : progress}%;"
+                    style="--_completed-width: ${isDragging
+                      ? progressVisible
+                      : progress}%;"
                   >
                     <div class="player-timeline__thumb"></div>
                   </div>

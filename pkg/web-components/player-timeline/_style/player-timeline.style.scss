@@ -96,6 +96,7 @@ $-tooltip-border-color: colors.$neutral_950;
     position: relative;
     background-color: var(--_background-completed);
     border-radius: #{measures.$radius-xs} 0 0 #{measures.$radius-xs};
+    width: var(--_completed-width, 0%);
   }
 
   .player-timeline__thumb {
