@@ -43,7 +43,7 @@
     "@outbook/colorful": ">=1.1.4",
     "@outbook/design-decisions": ">=1.1.7",
     "@outbook/webcomponents-player-artwork": ">=1.0.0",
-    "@outbook/webcomponents-player-timeline": ">=1.0.3"
+    "@outbook/webcomponents-player-timeline": ">=1.0.4"
   },
   "peerDependencies": {
     "lit": "^3.0.0",
