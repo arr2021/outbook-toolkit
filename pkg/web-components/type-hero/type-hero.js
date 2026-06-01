@@ -28,13 +28,13 @@ class TypeHeroComponent extends LitElement {
     }
   }
 
-  _resolveProps(value, allowed, fallback) {
+  _resolveProp(value, allowed, fallback) {
     return allowed.includes(value) ? value : fallback;
   }
 
   render() {
-    const size = this._resolveProps(this.size, TEXT_SIZES, TEXT_SIZE_DEFAULT);
-    const weight = this._resolveProps(
+    const size = this._resolveProp(this.size, TEXT_SIZES, TEXT_SIZE_DEFAULT);
+    const weight = this._resolveProp(
       this.weight,
       TEXT_WEIGHT,
       TEXT_WEIGHT_DEFAULT
