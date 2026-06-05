@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/format-time",
+  "version": "1.0.4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/format-time"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "description": "Time formatter",
+  "type": "module",
+  "main": "index.js",
+  "author": "Antonio Rodríguez Ruiz",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/format-time#readme"
+}

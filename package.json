@@ -45,6 +45,7 @@
     "pkg/utils/format-bitrate",
     "pkg/utils/format-file-size",
     "pkg/utils/format-string",
+    "pkg/utils/format-time",
     "pkg/utils/media-features",
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
