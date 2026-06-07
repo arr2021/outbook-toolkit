@@ -2,7 +2,7 @@ import { adoptStyles, html, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { component, useState, useMemo, useEffect } from 'haunted';
-import { readable as formatTime } from 'mystic-format-time';
+import { readable as formatTime } from '@outbook/format-time';
 import { a11yTime } from './_lib/a11y-time.js';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
@@ -33,10 +33,11 @@ function ComponentPlayerTimeline(element) {
   const [timePosition, setTimePosition] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const chapters = currentItem?.metadata?.chapters || [];
+  const [pendingTime, setPendingTime] = useState(null);
 
   const progress = useMemo(() => {
-    return (100 / totalTime) * currentTime;
-  }, [totalTime, currentTime]);
+    return (100 / totalTime) * (pendingTime ?? currentTime);
+  }, [totalTime, currentTime, pendingTime]);
 
   const progressVisible = useMemo(() => {
     return (
@@ -62,13 +63,19 @@ function ComponentPlayerTimeline(element) {
     if (isEventClick(ev)) {
       const percent = handleTimelinePosition(ev);
       const targetTime = (totalTime / 100) * percent;
+      setPendingTime(targetTime); // optimist update
+      setTimePosition(null); // clear tooltip
       dispatchReposition(targetTime);
     } else if (isKeyArrowLeft(ev)) {
       ev.preventDefault();
-      dispatchReposition(currentTime - SKIP_TIME);
+      const newTime = currentTime - SKIP_TIME;
+      setPendingTime(newTime);
+      dispatchReposition(newTime);
     } else if (isKeyArrowRight(ev)) {
       ev.preventDefault();
-      dispatchReposition(currentTime + SKIP_TIME);
+      const newTime = currentTime + SKIP_TIME;
+      setPendingTime(newTime);
+      dispatchReposition(newTime);
     }
   }
 
@@ -154,6 +161,12 @@ function ComponentPlayerTimeline(element) {
       isMounted = false;
     };
   }, [currentLang]);
+
+  useEffect(() => {
+    if (pendingTime !== null && Math.abs(currentTime - pendingTime) < 0.5) {
+      setPendingTime(null);
+    }
+  }, [currentTime, pendingTime]);
 
   return html`
     <div class="player-timeline">
