@@ -19,8 +19,7 @@ export default defineConfig({
         if (
           id === '@outbook/a11y' ||
           id === 'color.js' ||
-          id === 'custom-event-conjurer' ||
-          id === 'mystic-format-time'
+          id === 'custom-event-conjurer'
         ) {
           return true;
         }

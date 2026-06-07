@@ -16,7 +16,7 @@ The package exports 2 functions:
 - `iso(time)`: returns the formatted ISO string.
 
 ```javascript
-import { iso, readable } from 'mystic-format-time';
+import { iso, readable } from '@outbook/format-time';
 
 iso(245); // pass time in seconds, 245 -> PT4M5S
 readable(245); // pass time in seconds, 245 -> 04:05

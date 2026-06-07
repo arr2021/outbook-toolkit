@@ -2,7 +2,7 @@ import { html } from 'lit';
 import {
   readable as formatTime,
   iso as formatTimeDuration
-} from 'mystic-format-time';
+} from '@outbook/format-time';
 
 export function ItemDuration({ duration }) {
   return html`
