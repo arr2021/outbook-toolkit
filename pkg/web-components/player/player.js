@@ -16,6 +16,7 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { toBoolean } from './_lib/to-boolean.js';
+import { SILENT_ANCHOR_URI } from './_lib/silent-anchor.js';
 
 function ComponentPlayer(element) {
   const {
@@ -105,8 +106,16 @@ function ComponentPlayer(element) {
           previous: handleSessionPrevious
         }
       });
+      navigator.mediaSession.setActionHandler('nexttrack', () => {
+        handleSessionNext();
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => {
+        handleSessionPrevious();
+      });
     } else if (navigator.mediaSession) {
       navigator.mediaSession.metadata = null;
+      navigator.mediaSession.setActionHandler('nexttrack', null);
+      navigator.mediaSession.setActionHandler('previoustrack', null);
     }
   }, [indexSelected]);
 
@@ -301,6 +310,16 @@ function ComponentPlayer(element) {
             </div>
           </div>
         </div>
+        ${isPlaying
+          ? html`<audio
+              src="${SILENT_ANCHOR_URI}"
+              loop
+              autoplay
+              preload="auto"
+              muted
+              hidden
+            ></audio>`
+          : nothing}
         ${Number.isInteger(indexSelected)
           ? html`
               <audio
