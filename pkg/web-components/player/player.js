@@ -16,7 +16,7 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { toBoolean } from './_lib/to-boolean.js';
-import { SILENT_ANCHOR_URI } from './_lib/silent-anchor.js';
+import { audioDecoy } from '@outbook/audio-decoy';
 
 function ComponentPlayer(element) {
   const {
@@ -172,6 +172,7 @@ function ComponentPlayer(element) {
     setTotalTime(0);
     setCurrentTime(0); // Set zero on stop
     setHasProminentColors(false);
+    setIsPlaying(false);
 
     if (navigator.mediaSession) {
       navigator.mediaSession.metadata = null;
@@ -310,16 +311,7 @@ function ComponentPlayer(element) {
             </div>
           </div>
         </div>
-        ${isPlaying
-          ? html`<audio
-              src="${SILENT_ANCHOR_URI}"
-              loop
-              autoplay
-              preload="auto"
-              muted
-              hidden
-            ></audio>`
-          : nothing}
+        ${isPlaying ? html`${audioDecoy({})}` : nothing}
         ${Number.isInteger(indexSelected)
           ? html`
               <audio

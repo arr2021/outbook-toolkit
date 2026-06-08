@@ -1,0 +1,28 @@
+{
+  "name": "@outbook/audio-decoy",
+  "version": "1.0.0",
+  "main": "audio-decoy.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "keywords": [],
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/audio-decoy#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/utils/audio-decoy"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Silent audio decoy player",
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  }
+}
