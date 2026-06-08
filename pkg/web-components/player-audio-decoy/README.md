@@ -15,17 +15,17 @@ npm install @outbook/webcomponents-player-audio-decoy
 
 ```js
 import { html } from 'lit';
-import { playerAudioDecoy } from '@outbook/webcomponents-player-audio-decoy';
+import { PlayerAudioDecoy } from '@outbook/webcomponents-player-audio-decoy';
 
 export function PlayerShell() {
-  return html` <section>${playerAudioDecoy({ debug: false })}</section> `;
+  return html`<section>${PlayerAudioDecoy({ debug: false })}</section>`;
 }
 ```
 
 To use the Web Audio API variant, pass `mode: 'web-audio'`.
 
 ```js
-playerAudioDecoy({ mode: 'web-audio' });
+PlayerAudioDecoy({ mode: 'web-audio' });
 ```
 
 `mode: 'auto'` selects the Web Audio variant when the browser supports it and
@@ -35,12 +35,23 @@ When `debug` is enabled, the decoy becomes visible so you can inspect it during
 development.
 
 ```js
-playerAudioDecoy({ debug: true, mode: 'web-audio' });
+PlayerAudioDecoy({ debug: true, mode: 'web-audio' });
+```
+
+To use the custom element directly, import the module once and place the tag in
+markup:
+
+```js
+import '@outbook/webcomponents-player-audio-decoy/player-audio-decoy.js';
+```
+
+```html
+<outbook-player-audio-decoy debug></outbook-player-audio-decoy>
 ```
 
 ## API
 
-### `playerAudioDecoy(options)`
+### `PlayerAudioDecoy(options)`
 
 Returns a Lit template for either an `<audio>` element or the
 `<outbook-player-audio-decoy>` Lit custom element.
