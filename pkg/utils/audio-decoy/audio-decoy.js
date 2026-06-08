@@ -11,7 +11,7 @@ export function audioDecoy({ debug = false }) {
       preload="auto"
       muted
       controls="${ifDefined(debug ? 'controls' : undefined)}"
-      hidden="${ifDefined(debug ? 'hidden' : undefined)}"
+      hidden="${ifDefined(debug ? undefined : 'hidden')}"
     ></audio>
   `;
 }
