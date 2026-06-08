@@ -311,7 +311,9 @@ function ComponentPlayer(element) {
             </div>
           </div>
         </div>
-        ${isPlaying ? html`${audioDecoy({})}` : nothing}
+        ${isPlaying
+          ? html`${audioDecoy({ mode: 'auto', debug: true })}`
+          : nothing}
         ${Number.isInteger(indexSelected)
           ? html`
               <audio
