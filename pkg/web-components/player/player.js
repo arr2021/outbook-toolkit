@@ -16,7 +16,7 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { toBoolean } from './_lib/to-boolean.js';
-import { audioDecoy } from '@outbook/audio-decoy';
+import { PlayerAudioDecoy } from '@outbook/webcomponents-player-audio-decoy';
 
 function ComponentPlayer(element) {
   const {
@@ -311,9 +311,7 @@ function ComponentPlayer(element) {
             </div>
           </div>
         </div>
-        ${isPlaying
-          ? html`${audioDecoy({ mode: 'auto', debug: true })}`
-          : nothing}
+        ${isPlaying ? html`${PlayerAudioDecoy({ mode: 'auto' })}` : nothing}
         ${Number.isInteger(indexSelected)
           ? html`
               <audio

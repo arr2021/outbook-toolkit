@@ -85,6 +85,29 @@ $-baseline: measures.$baseline;
   .w-40 {
     width: #{measures.$baseline * 20};
   }
+  .story-player-audio-decoy {
+    color: light-dark(#{color.$neutral_950}, #{color.$white});
+    background-color: light-dark(#{color.$white}, #{color.$neutral_950});
+    display: grid;
+    gap: #{$-baseline * 2};
+    max-width: #{$-baseline * 52};
+    padding: #{$-baseline * 2};
+    border: 1px solid #{color.$neutral_500};
+    border-radius: #{$-baseline * 1.5};
+  }
+  .story-player-audio-decoy__info {
+    display: grid;
+    gap: #{$-baseline * 0.5};
+  }
+  .story-player-audio-decoy__media {
+    min-height: #{$-baseline * 7};
+    padding: #{$-baseline * 2};
+    border: 1px dashed #{color.$neutral_500};
+    border-radius: #{$-baseline * 1.5};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   // Styles main
   .link {

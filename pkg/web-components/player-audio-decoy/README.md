@@ -1,14 +1,14 @@
 # @outbook/webcomponents-player-audio-decoy
 
 Renders a silent playback decoy for autoplay and media-session workflows.
-The default implementation uses a muted, looping `<audio>` element backed by an
-embedded silent MP3. A Web Audio API variant is also available when you want a
-context-driven decoy instead of a media element.
+The package exports a Lit-based custom element for the Web Audio API variant
+and a Lit helper that falls back to a muted, looping `<audio>` element backed
+by an embedded silent MP3.
 
 ## Install
 
 ```bash
-npm install @outbook/audio-decoy
+npm install @outbook/webcomponents-player-audio-decoy
 ```
 
 ## Usage
@@ -42,7 +42,8 @@ playerAudioDecoy({ debug: true, mode: 'web-audio' });
 
 ### `playerAudioDecoy(options)`
 
-Returns a Lit template for either an `<audio>` element or a Web Audio decoy.
+Returns a Lit template for either an `<audio>` element or the
+`<outbook-player-audio-decoy>` Lit custom element.
 
 - `options.debug`:
   - `false` by default.
@@ -63,7 +64,7 @@ Rendered element behavior:
 
 ## Notes
 
-- This package exports a Lit template helper.
+- This package exports a Lit custom element plus a Lit template helper.
 - The embedded audio is silent and exists to keep browser playback state alive
   without producing audible output.
 - Because autoplay policies vary by browser, the element is still subject to

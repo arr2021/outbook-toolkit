@@ -1,6 +1,8 @@
-import { AUDIO_URI_MP3 } from './_lib/audio.mp3.js';
-import { html } from 'lit';
+import { html, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { classMap } from 'lit/directives/class-map.js';
+import { AUDIO_URI_MP3 } from './_lib/audio.mp3.js';
+import styleComponent from './_style/player-audio-decoy.style.js';
 
 const WEB_AUDIO_DECOY_TAG = 'outbook-player-audio-decoy';
 
@@ -26,41 +28,41 @@ function renderAudioElement({ debug = false }) {
   `;
 }
 
-class AudioDecoyWebAudioElement extends HTMLElement {
-  static observedAttributes = ['debug'];
+class PlayerAudioDecoyElement extends LitElement {
+  static properties = {
+    debug: { type: Boolean, reflect: true }
+  };
+
+  static styles = styleComponent;
 
   #audioContext = null;
   #gainNode = null;
   #sourceNode = null;
-  #debug = false;
 
   constructor() {
     super();
-    this.attachShadow({ mode: 'open' });
+    this.debug = false;
   }
 
   connectedCallback() {
-    this.#debug = this.getAttribute('debug') !== null;
-    this.#render();
+    super.connectedCallback();
+    this.hidden = !this.debug;
     void this.#start();
+  }
+
+  updated(changedProperties) {
+    if (changedProperties.has('debug')) {
+      this.hidden = !this.debug;
+
+      if (this.debug) {
+        void this.#start();
+      }
+    }
   }
 
   disconnectedCallback() {
     this.#stop();
-  }
-
-  attributeChangedCallback(name, oldValue, newValue) {
-    if (oldValue === newValue) {
-      return;
-    }
-
-    if (name === 'debug') {
-      this.#debug = newValue !== null;
-    }
-
-    if (this.isConnected) {
-      this.#render();
-    }
+    super.disconnectedCallback();
   }
 
   async #start() {
@@ -83,9 +85,10 @@ class AudioDecoyWebAudioElement extends HTMLElement {
       try {
         await audioContext.resume();
       } catch (err) {
-        if (this.#debug) {
+        if (this.debug) {
           console.warn('Audio decoy resume failed', err);
         }
+        return;
       }
     }
 
@@ -115,7 +118,7 @@ class AudioDecoyWebAudioElement extends HTMLElement {
       this.#sourceNode.stop();
       this.#sourceNode.disconnect();
     } catch (err) {
-      if (this.#debug) {
+      if (this.debug) {
         console.warn('Audio decoy stop failed', err);
       }
     }
@@ -134,46 +137,33 @@ class AudioDecoyWebAudioElement extends HTMLElement {
     this.#gainNode = null;
   }
 
-  #render() {
-    if (!this.shadowRoot) {
-      return;
+  render() {
+    const mainClasses = classMap({
+      'player-audio-decoy': true,
+      'player-audio-decoy--debug': this.debug
+    });
+    if (!this.debug) {
+      return html``;
     }
 
-    this.hidden = !this.#debug;
-    this.shadowRoot.innerHTML = this.#debug
-      ? `
-          <style>
-            :host {
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              min-width: 12rem;
-              min-height: 2rem;
-              padding: 0.25rem 0.5rem;
-              border-radius: 0.5rem;
-              font: 12px/1.4 system-ui, sans-serif;
-              color: inherit;
-              background: color-mix(in oklab, currentColor 12%, transparent);
-            }
-          </style>
-          <span>Web Audio decoy active</span>
-        `
-      : '';
+    return html`<div class="${mainClasses}">Web Audio decoy active</div>`;
   }
 }
 
 if (!customElements.get(WEB_AUDIO_DECOY_TAG)) {
-  customElements.define(WEB_AUDIO_DECOY_TAG, AudioDecoyWebAudioElement);
+  customElements.define(WEB_AUDIO_DECOY_TAG, PlayerAudioDecoyElement);
 }
 
-export function playerAudioDecoy({ debug = false, mode = 'audio' } = {}) {
+export function PlayerAudioDecoy({ debug = false, mode = 'audio' } = {}) {
   const shouldUseWebAudio =
     mode === 'web-audio'
       ? supportsWebAudio()
       : mode === 'auto' && supportsWebAudio();
 
   if (shouldUseWebAudio) {
-    return html` <outbook-audio-decoy ?debug=${debug}></outbook-audio-decoy> `;
+    return html`
+      <outbook-player-audio-decoy ?debug=${debug}></outbook-player-audio-decoy>
+    `;
   }
 
   return renderAudioElement({ debug });

@@ -1,0 +1,24 @@
+@use "@outbook/design-decisions/measures";
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    display: none;
+  }
+  :host([debug]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: #{$-baseline * 4};
+    padding: #{$-baseline * 0.5} #{$-baseline};
+    border-radius: 0.5rem;
+    font-size: #{$-baseline * 1.5};
+    line-height: #{$-baseline * 1.75};
+    color: inherit;
+    background: transparent;
+  }
+}
+
+@include style();
