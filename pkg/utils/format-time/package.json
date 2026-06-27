@@ -1,6 +1,6 @@
 {
   "name": "@outbook/format-time",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
@@ -12,7 +12,7 @@
   },
   "description": "Time formatter",
   "type": "module",
-  "main": "index.js",
+  "main": "format-time.js",
   "author": "Antonio Rodríguez Ruiz",
   "license": "Apache-2.0",
   "bugs": {

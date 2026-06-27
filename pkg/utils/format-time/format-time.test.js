@@ -1,9 +1,6 @@
 import { describe, test, expect } from 'vitest';
-import {
-  iso,
-  readable,
-  str_pad_left as originalStrPadLeft
-} from './format-time.js';
+import { iso, readable } from './format-time.js';
+import { strPadLeft as originalStrPadLeft } from './_lib/pad-left.js';
 
 describe('readable', () => {
   test('equal 04:05', () => {
