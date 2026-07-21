@@ -1,0 +1,29 @@
+{
+  "name": "@arr2019/webcomponents-view-page",
+  "version": "1.0.6",
+  "main": "view-page.js",
+  "private": false,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/pkg-commons/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/pkg-commons/pkg/webcomponents/view-page#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/pkg-commons.git",
+    "directory": "pkg/webcomponents/view-page"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Haunted base view component",
+  "peerDependencies": {
+    "lit": "^3.0.0",
+    "haunted": "^5.0.0 || ^6.0.0"
+  }
+}

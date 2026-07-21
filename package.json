@@ -69,7 +69,8 @@
     "pkg/web-components/tabs",
     "pkg/web-components/type-hero",
     "pkg/web-components/type-icon",
-    "pkg/web-components/type-title"
+    "pkg/web-components/type-title",
+    "pkg/web-components/view-page"
   ],
   "dependencies": {
     "@outbook/a11y": ">=1.2.1",
