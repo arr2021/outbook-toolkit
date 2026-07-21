@@ -88,6 +88,7 @@
     "@tailwindcss/vite": "4.2.4",
     "eslint-plugin-storybook": "10.5.3",
     "glob": "13.0.6",
+    "jsdom": "29.1.1",
     "oxfmt": "0.48.0",
     "oxlint": "1.63.0",
     "storybook": "10.5.3",
