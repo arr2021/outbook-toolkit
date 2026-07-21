@@ -3,6 +3,7 @@ export class Router {
   #historyMode;
   #namedRoutes;
   #notFound = () => {};
+
   constructor({ historyMode = true } = {}) {
     this.#routes = [];
     this.#namedRoutes = new Map();
@@ -53,7 +54,11 @@ export class Router {
   }
 
   goTo(url) {
-    if (this.#historyMode) history.pushState(null, '', url);
+    if (this.#historyMode) {
+      history.pushState(null, '', url);
+    } else {
+      location.hash = `#${url}`;
+    }
     this.#handleRoute();
   }
 
