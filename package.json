@@ -65,6 +65,7 @@
     "pkg/web-components/player-audio-decoy",
     "pkg/web-components/player-timeline",
     "pkg/web-components/scrollable",
+    "pkg/web-components/surface-bg-eighties",
     "pkg/web-components/tabs",
     "pkg/web-components/type-hero",
     "pkg/web-components/type-icon",
