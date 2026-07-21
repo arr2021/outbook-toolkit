@@ -47,6 +47,7 @@
     "pkg/utils/format-string",
     "pkg/utils/format-time",
     "pkg/utils/media-features",
+    "pkg/utils/media-types",
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
     "pkg/utils/router",

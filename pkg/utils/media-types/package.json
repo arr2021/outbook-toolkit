@@ -1,0 +1,20 @@
+{
+  "name": "@arr2019/media-types",
+  "version": "1.0.1",
+  "main": "index.js",
+  "private": false,
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/pkg-commons/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/pkg-commons/media-types#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/pkg-commons.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Format string function, with array or named placeholders"
+}
