@@ -1,4 +1,4 @@
-import { isEventClick, isKeyEnter } from 'a11y-key-conjurer';
+import { isEventClick, isKeyEnter } from '@outbook/a11y';
 import { customEventConjurer } from 'custom-event-conjurer';
 import { empty } from '@arr2019/empty';
 

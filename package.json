@@ -52,6 +52,7 @@
     "pkg/utils/numbers",
     "pkg/utils/random-integer",
     "pkg/utils/router",
+    "pkg/utils/router-navigate",
     "pkg/utils/shuffle",
     "pkg/utils/stubs",
     "pkg/web-components/form-combobox-select",
