@@ -1,6 +1,8 @@
 import * as sass from 'sass';
 import { writeFileSync } from 'node:fs';
 import { glob } from 'glob';
+import postcss from 'postcss';
+import autoprefixer from 'autoprefixer';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -11,13 +13,16 @@ export function scssToJs() {
   // Map<ParentPath, Set<LibPath>> - Used to clean up old connections
   const parentGraph = new Map();
 
-  function compileScssFile(file) {
+  async function compileScssFile(file) {
     const absoluteFilePath = path.resolve(file);
 
     try {
       const result = sass.compile(file, {
         loadPaths: ['node_modules'],
         style: 'compressed'
+      });
+      const processed = await postcss([autoprefixer]).process(result.css, {
+        from: undefined
       });
 
       updateGraph(absoluteFilePath, result.loadedUrls);
@@ -26,7 +31,7 @@ export function scssToJs() {
       const jsContent = `/* eslint-disable */
 import { css } from 'lit';
 
-export default css\`${result.css}\`;
+export default css\`${processed.css}\`;
 `;
       writeFileSync(jsPath, jsContent, 'utf-8');
       console.log(`✓ Generated: ${jsPath}`);
@@ -69,16 +74,16 @@ export default css\`${result.css}\`;
     parentGraph.set(parentFile, newDeps);
   }
 
-  function compileAllScss() {
+  async function compileAllScss() {
     const files = glob.sync('pkg/**/*.style.scss');
-    files.forEach(compileScssFile);
+    await Promise.all(files.map(compileScssFile));
   }
 
   return {
     name: 'vite-plugin-scss-to-lit',
 
-    buildStart() {
-      compileAllScss();
+    async buildStart() {
+      await compileAllScss();
     },
 
     configureServer(server) {
@@ -89,7 +94,7 @@ export default css\`${result.css}\`;
 
         // 1. If main style file changes, compile it
         if (file.endsWith('.style.scss')) {
-          compileScssFile(file);
+          compileScssFile(file).catch(() => {});
         }
 
         // 2. If a dependency changes, find who uses it
@@ -101,14 +106,14 @@ export default css\`${result.css}\`;
             console.log(
               `⟳ Lib changed (${path.basename(file)}). Recompiling: ${path.basename(dependent)}`
             );
-            compileScssFile(dependent);
+            compileScssFile(dependent).catch(() => {});
           });
         }
       });
 
       server.watcher.on('add', file => {
         if (file.endsWith('.style.scss')) {
-          compileScssFile(file);
+          compileScssFile(file).catch(() => {});
         }
       });
     }

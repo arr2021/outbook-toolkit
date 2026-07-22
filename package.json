@@ -75,6 +75,12 @@
     "pkg/web-components/type-title",
     "pkg/web-components/view-page"
   ],
+  "browserslist": [
+    "Firefox ESR",
+    "Firefox 115",
+    "last 10 Chrome versions",
+    "last 3 Safari versions"
+  ],
   "dependencies": {
     "@outbook/a11y": ">=1.2.1",
     "haunted": "6.1.0",
@@ -89,11 +95,13 @@
     "@storybook/addon-docs": "10.5.3",
     "@storybook/web-components-vite": "10.5.3",
     "@tailwindcss/vite": "4.3.3",
+    "autoprefixer": "10.5.4",
     "eslint-plugin-storybook": "10.5.3",
     "glob": "13.0.6",
     "jsdom": "29.1.1",
     "oxfmt": "0.60.0",
     "oxlint": "1.75.0",
+    "postcss": "8.5.22",
     "storybook": "10.5.3",
     "svg-font-conjurer": "1.4.0",
     "svgo": "4.0.2",
