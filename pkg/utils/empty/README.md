@@ -1,8 +1,7 @@
-# empty
+# @arr2019/empty
 
 Import and use it:
 
-````javascript
+```javascript
 import { empty } from '@arr2019/empty';
-
-````
+```
