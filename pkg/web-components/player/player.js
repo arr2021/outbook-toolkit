@@ -1,6 +1,6 @@
 import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { component, useEffect, useState } from 'haunted';
+import { component, useEffect, useRef, useState } from 'haunted';
 import { customEventConjurer } from 'custom-event-conjurer';
 import styleComponent from './_style/player.style.js';
 import { setupMediaSession } from './_lib/setup-media-session.js';
@@ -59,6 +59,33 @@ function ComponentPlayer(element) {
   const [prominentColors, setProminentColors] = useState('');
   const [hasProminentColors, setHasProminentColors] = useState(false);
   const [coverUrl, setCoverUrl] = useState(null);
+  const [playbackRequestId, setPlaybackRequestId] = useState(0);
+  const playbackRequestRef = useRef({
+    id: 0,
+    started: true,
+    removeListeners: null
+  });
+
+  function cancelPendingInitialPlayback() {
+    const request = playbackRequestRef.current;
+    request.removeListeners?.();
+    playbackRequestRef.current = {
+      id: request.id + 1,
+      started: true,
+      removeListeners: null
+    };
+    return playbackRequestRef.current.id;
+  }
+
+  function requestInitialPlayback() {
+    const requestId = cancelPendingInitialPlayback();
+    playbackRequestRef.current = {
+      id: requestId,
+      started: false,
+      removeListeners: null
+    };
+    setPlaybackRequestId(requestId);
+  }
 
   useEffect(() => {
     let isActive = true;
@@ -93,6 +120,59 @@ function ComponentPlayer(element) {
       adoptStyles(element.shadowRoot, [styleComponent]);
     }
   }, []);
+
+  useEffect(() => {
+    if (!Number.isInteger(indexSelected)) {
+      return undefined;
+    }
+
+    const request = playbackRequestRef.current;
+    if (request.id !== playbackRequestId || request.started) {
+      return undefined;
+    }
+
+    const mediaElement = getMediaElement();
+    if (!mediaElement) {
+      return undefined;
+    }
+
+    const playInitial = () => {
+      if (playbackRequestRef.current !== request || request.started) {
+        return;
+      }
+
+      request.started = true;
+      request.removeListeners?.();
+      request.removeListeners = null;
+      mediaElement.currentTime = 0;
+      setCurrentTime(0);
+      playAudio(mediaElement);
+    };
+
+    if (mediaElement.readyState > 0) {
+      playInitial();
+      return undefined;
+    }
+
+    const removeListeners = () => {
+      mediaElement.removeEventListener('loadedmetadata', playInitial);
+      mediaElement.removeEventListener('canplay', playInitial);
+    };
+    request.removeListeners = removeListeners;
+    mediaElement.addEventListener('loadedmetadata', playInitial, {
+      once: true
+    });
+    mediaElement.addEventListener('canplay', playInitial, { once: true });
+
+    return () => {
+      if (playbackRequestRef.current === request) {
+        removeListeners();
+        request.removeListeners = null;
+      }
+    };
+  }, [indexSelected, playbackRequestId]);
+
+  useEffect(() => () => cancelPendingInitialPlayback(), []);
 
   useEffect(() => {
     if (navigator.mediaSession && indexSelected !== null) {
@@ -137,6 +217,7 @@ function ComponentPlayer(element) {
   }
 
   function handleSessionPause() {
+    cancelPendingInitialPlayback();
     const media = getMediaElement();
     if (!media) {
       return;
@@ -184,6 +265,7 @@ function ComponentPlayer(element) {
   }
 
   function handleAudioNativeError(ev) {
+    cancelPendingInitialPlayback();
     console.error('Audio error:', ev.currentTarget?.error);
     setIsPlaying(false);
     if (navigator.mediaSession) {
@@ -192,6 +274,7 @@ function ComponentPlayer(element) {
   }
 
   function handleSessionStop() {
+    cancelPendingInitialPlayback();
     if (navigator.mediaSession) {
       navigator.mediaSession.playbackState = 'none';
     }
@@ -246,24 +329,11 @@ function ComponentPlayer(element) {
       } else {
         setCoverUrl(null);
       }
-      setTimeout(() => {
-        this.playInitial();
-      }, 100);
+      requestInitialPlayback();
       return true;
     },
     stop: handleSessionStop,
     play: handleSessionPlay,
-    playInitial() {
-      const mediaElement = getMediaElement();
-      if (!mediaElement) {
-        console.warn('Audio element not ready yet, retrying...');
-        setTimeout(() => this.playInitial(), 50);
-        return;
-      }
-      mediaElement.currentTime = 0;
-      setCurrentTime(0);
-      playAudio(mediaElement);
-    },
     pause: handleSessionPause
   };
 
