@@ -106,12 +106,6 @@ function ComponentPlayer(element) {
           previous: handleSessionPrevious
         }
       });
-      navigator.mediaSession.setActionHandler('nexttrack', () => {
-        handleSessionNext();
-      });
-      navigator.mediaSession.setActionHandler('previoustrack', () => {
-        handleSessionPrevious();
-      });
     } else if (navigator.mediaSession) {
       navigator.mediaSession.metadata = null;
       navigator.mediaSession.setActionHandler('nexttrack', null);
@@ -198,6 +192,7 @@ function ComponentPlayer(element) {
     next: handleSessionNext,
     previous: handleSessionPrevious,
     setTrack({ index, fromControls = false }) {
+      if (index < 0 || index >= playlist.length) return;
       setIndexSelected(index);
       if (fromControls) {
         handleScroll({ index });
