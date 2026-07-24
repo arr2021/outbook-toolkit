@@ -69,7 +69,21 @@ function ComponentPlayer(element) {
     started: true,
     removeListeners: null
   });
+  const selectedTrackRef = useRef(null);
   const mediaSessionOwner = useRef(Symbol('outbook-player-media-session'));
+  const playlistMediaSessionSignature = playlist
+    .map(track =>
+      [
+        track?.file,
+        track?.title,
+        track?.artist,
+        track?.album,
+        track?.cover?.path,
+        track?.cover?.name,
+        track?.cover?.extension
+      ].join('\u0000')
+    )
+    .join('\u0001');
 
   function setMediaSessionPlaybackState(playbackState) {
     if (
@@ -189,6 +203,35 @@ function ComponentPlayer(element) {
   useEffect(() => () => cancelPendingInitialPlayback(), []);
 
   useEffect(() => {
+    if (!Number.isInteger(indexSelected)) {
+      selectedTrackRef.current = null;
+      return;
+    }
+
+    const selectedTrack = playlist[indexSelected];
+    if (
+      !isValidTrackIndex({ index: indexSelected, playlist }) ||
+      selectedTrackRef.current?.file !== selectedTrack.file
+    ) {
+      handleSessionStop();
+      return;
+    }
+
+    selectedTrackRef.current = selectedTrack;
+    setCoverUrl(
+      selectedTrack.cover?.name ? getCover(selectedTrack.cover) : null
+    );
+  }, [indexSelected, playlist, playlistMediaSessionSignature]);
+
+  useEffect(() => {
+    if (
+      indexSelected !== null &&
+      (!isValidTrackIndex({ index: indexSelected, playlist }) ||
+        selectedTrackRef.current?.file !== playlist[indexSelected].file)
+    ) {
+      return undefined;
+    }
+
     return syncMediaSession({
       owner: mediaSessionOwner.current,
       index: indexSelected,
@@ -201,7 +244,7 @@ function ComponentPlayer(element) {
         previous: handleSessionPrevious
       }
     });
-  }, [indexSelected]);
+  }, [indexSelected, playlist, playlistMediaSessionSignature]);
 
   useEffect(() => {
     let isMounted = true;
@@ -289,6 +332,7 @@ function ComponentPlayer(element) {
     clearMediaSession({ owner: mediaSessionOwner.current });
 
     setIndexSelected(null);
+    selectedTrackRef.current = null;
     setCoverUrl(null);
   }
 
@@ -320,15 +364,14 @@ function ComponentPlayer(element) {
       setTotalTime(0);
       setCurrentTime(0);
       setIndexSelected(index);
+      selectedTrackRef.current = playlist[index];
       if (fromControls) {
         handleScroll({ index });
       }
 
-      if (playlist[index]?.cover?.name) {
-        setCoverUrl(getCover(playlist[index]?.cover));
-      } else {
-        setCoverUrl(null);
-      }
+      setCoverUrl(
+        playlist[index].cover?.name ? getCover(playlist[index].cover) : null
+      );
       requestInitialPlayback();
       return true;
     },
