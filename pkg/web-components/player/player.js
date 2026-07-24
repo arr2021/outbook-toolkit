@@ -239,7 +239,6 @@ function ComponentPlayer(element) {
   async function playAudio(mediaElement) {
     try {
       await mediaElement.play();
-      setTotalTime(mediaElement.duration);
     } catch (err) {
       console.error('Playback failed:', err);
       setIsPlaying(false);
@@ -313,6 +312,13 @@ function ComponentPlayer(element) {
         return false;
       }
 
+      const media = getMediaElement();
+      if (media) {
+        media.pause();
+        media.currentTime = 0;
+      }
+      setTotalTime(0);
+      setCurrentTime(0);
       setIndexSelected(index);
       if (fromControls) {
         handleScroll({ index });
@@ -344,13 +350,25 @@ function ComponentPlayer(element) {
     setCurrentTime(media.currentTime);
   }
 
+  function handleDurationChange(ev) {
+    const duration = ev.currentTarget.duration;
+    setTotalTime(Number.isFinite(duration) && duration > 0 ? duration : 0);
+  }
+
   function handleReposition(ev) {
     const newTime = ev.detail.currentTime;
     const media = getMediaElement();
-    if (media) {
-      media.currentTime = newTime;
+    if (
+      !media ||
+      !Number.isFinite(totalTime) ||
+      totalTime <= 0 ||
+      !Number.isFinite(newTime)
+    ) {
+      return;
     }
-    setCurrentTime(newTime);
+    const safeTime = Math.max(0, Math.min(newTime, totalTime));
+    media.currentTime = safeTime;
+    setCurrentTime(safeTime);
   }
 
   const mainClasses = classMap({
@@ -412,6 +430,8 @@ function ComponentPlayer(element) {
                 id="${mediaId}"
                 @ended="${handleAudioEnd}"
                 @timeupdate="${handleTimeUpdate}"
+                @loadedmetadata="${handleDurationChange}"
+                @durationchange="${handleDurationChange}"
                 @play="${handleAudioNativePlay}"
                 @pause="${handleAudioNativePause}"
                 @error="${handleAudioNativeError}"
