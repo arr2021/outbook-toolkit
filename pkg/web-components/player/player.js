@@ -3,7 +3,11 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { component, useEffect, useRef, useState } from 'haunted';
 import { customEventConjurer } from 'custom-event-conjurer';
 import styleComponent from './_style/player.style.js';
-import { setupMediaSession } from './_lib/setup-media-session.js';
+import {
+  clearMediaSession,
+  isMediaSessionOwner,
+  syncMediaSession
+} from './_lib/setup-media-session.js';
 import { isValidTrackIndex } from './_lib/is-valid-track-index.js';
 import { emptyBackground, getBackgroundColor } from './_lib/background.js';
 import { getCover } from './_lib/get-cover.js';
@@ -65,6 +69,16 @@ function ComponentPlayer(element) {
     started: true,
     removeListeners: null
   });
+  const mediaSessionOwner = useRef(Symbol('outbook-player-media-session'));
+
+  function setMediaSessionPlaybackState(playbackState) {
+    if (
+      navigator.mediaSession &&
+      isMediaSessionOwner({ owner: mediaSessionOwner.current })
+    ) {
+      navigator.mediaSession.playbackState = playbackState;
+    }
+  }
 
   function cancelPendingInitialPlayback() {
     const request = playbackRequestRef.current;
@@ -175,23 +189,18 @@ function ComponentPlayer(element) {
   useEffect(() => () => cancelPendingInitialPlayback(), []);
 
   useEffect(() => {
-    if (navigator.mediaSession && indexSelected !== null) {
-      setupMediaSession({
-        index: indexSelected,
-        playlist,
-        handleAudio: {
-          stop: handleAudio.stop,
-          play: handleAudio.play,
-          pause: handleSessionPause,
-          next: handleSessionNext,
-          previous: handleSessionPrevious
-        }
-      });
-    } else if (navigator.mediaSession) {
-      navigator.mediaSession.metadata = null;
-      navigator.mediaSession.setActionHandler('nexttrack', null);
-      navigator.mediaSession.setActionHandler('previoustrack', null);
-    }
+    return syncMediaSession({
+      owner: mediaSessionOwner.current,
+      index: indexSelected,
+      playlist,
+      handleAudio: {
+        stop: handleAudio.stop,
+        play: handleAudio.play,
+        pause: handleSessionPause,
+        next: handleSessionNext,
+        previous: handleSessionPrevious
+      }
+    });
   }, [indexSelected]);
 
   useEffect(() => {
@@ -224,9 +233,7 @@ function ComponentPlayer(element) {
     }
     media.pause();
     setIsPlaying(false);
-    if (navigator.mediaSession) {
-      navigator.mediaSession.playbackState = 'paused';
-    }
+    setMediaSessionPlaybackState('paused');
   }
 
   async function playAudio(mediaElement) {
@@ -236,9 +243,7 @@ function ComponentPlayer(element) {
     } catch (err) {
       console.error('Playback failed:', err);
       setIsPlaying(false);
-      if (navigator.mediaSession) {
-        navigator.mediaSession.playbackState = 'paused';
-      }
+      setMediaSessionPlaybackState('paused');
     }
   }
 
@@ -252,32 +257,24 @@ function ComponentPlayer(element) {
 
   function handleAudioNativePlay() {
     setIsPlaying(true);
-    if (navigator.mediaSession) {
-      navigator.mediaSession.playbackState = 'playing';
-    }
+    setMediaSessionPlaybackState('playing');
   }
 
   function handleAudioNativePause() {
     setIsPlaying(false);
-    if (navigator.mediaSession) {
-      navigator.mediaSession.playbackState = 'paused';
-    }
+    setMediaSessionPlaybackState('paused');
   }
 
   function handleAudioNativeError(ev) {
     cancelPendingInitialPlayback();
     console.error('Audio error:', ev.currentTarget?.error);
     setIsPlaying(false);
-    if (navigator.mediaSession) {
-      navigator.mediaSession.playbackState = 'paused';
-    }
+    setMediaSessionPlaybackState('paused');
   }
 
   function handleSessionStop() {
     cancelPendingInitialPlayback();
-    if (navigator.mediaSession) {
-      navigator.mediaSession.playbackState = 'none';
-    }
+    setMediaSessionPlaybackState('none');
 
     const media = getMediaElement();
 
@@ -290,10 +287,7 @@ function ComponentPlayer(element) {
     setCurrentTime(0); // Set zero on stop
     setHasProminentColors(false);
     setIsPlaying(false);
-
-    if (navigator.mediaSession) {
-      navigator.mediaSession.metadata = null;
-    }
+    clearMediaSession({ owner: mediaSessionOwner.current });
 
     setIndexSelected(null);
     setCoverUrl(null);
