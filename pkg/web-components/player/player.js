@@ -4,6 +4,7 @@ import { component, useEffect, useState } from 'haunted';
 import { customEventConjurer } from 'custom-event-conjurer';
 import styleComponent from './_style/player.style.js';
 import { setupMediaSession } from './_lib/setup-media-session.js';
+import { isValidTrackIndex } from './_lib/is-valid-track-index.js';
 import { emptyBackground, getBackgroundColor } from './_lib/background.js';
 import { getCover } from './_lib/get-cover.js';
 import { classMap } from 'lit/directives/class-map.js';
@@ -231,7 +232,10 @@ function ComponentPlayer(element) {
     next: handleSessionNext,
     previous: handleSessionPrevious,
     setTrack({ index, fromControls = false }) {
-      if (index < 0 || index >= playlist.length) return;
+      if (!isValidTrackIndex({ index, playlist })) {
+        return false;
+      }
+
       setIndexSelected(index);
       if (fromControls) {
         handleScroll({ index });
@@ -245,6 +249,7 @@ function ComponentPlayer(element) {
       setTimeout(() => {
         this.playInitial();
       }, 100);
+      return true;
     },
     stop: handleSessionStop,
     play: handleSessionPlay,

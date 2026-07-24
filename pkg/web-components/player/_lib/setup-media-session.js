@@ -1,6 +1,11 @@
 import { getCover } from './get-cover.js';
+import { isValidTrackIndex } from './is-valid-track-index.js';
 
 export function setupMediaSession({ index, playlist, handleAudio }) {
+  if (!isValidTrackIndex({ index, playlist })) {
+    return false;
+  }
+
   const metadata = playlist[index];
   const type = 'image/jpeg';
   navigator.mediaSession.metadata = new MediaMetadata({
@@ -26,4 +31,5 @@ export function setupMediaSession({ index, playlist, handleAudio }) {
   navigator.mediaSession.setActionHandler('play', handleAudio.play);
   navigator.mediaSession.setActionHandler('pause', handleAudio.pause);
   navigator.mediaSession.setActionHandler('stop', handleAudio.stop);
+  return true;
 }
