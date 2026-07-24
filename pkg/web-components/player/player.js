@@ -136,18 +136,57 @@ function ComponentPlayer(element) {
   }
 
   function handleSessionPause() {
-    getMediaElement().pause();
+    const media = getMediaElement();
+    if (!media) {
+      return;
+    }
+    media.pause();
+    setIsPlaying(false);
     if (navigator.mediaSession) {
       navigator.mediaSession.playbackState = 'paused';
     }
-    setIsPlaying(false);
   }
 
-  function handleSessionPlay() {
-    getMediaElement().play();
+  async function playAudio(mediaElement) {
+    try {
+      await mediaElement.play();
+      setTotalTime(mediaElement.duration);
+    } catch (err) {
+      console.error('Playback failed:', err);
+      setIsPlaying(false);
+      if (navigator.mediaSession) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+    }
+  }
+
+  async function handleSessionPlay() {
+    const media = getMediaElement();
+    if (!media) {
+      return;
+    }
+    await playAudio(media);
+  }
+
+  function handleAudioNativePlay() {
     setIsPlaying(true);
     if (navigator.mediaSession) {
       navigator.mediaSession.playbackState = 'playing';
+    }
+  }
+
+  function handleAudioNativePause() {
+    setIsPlaying(false);
+    if (navigator.mediaSession) {
+      navigator.mediaSession.playbackState = 'paused';
+    }
+  }
+
+  function handleAudioNativeError(ev) {
+    console.error('Audio error:', ev.currentTarget?.error);
+    setIsPlaying(false);
+    if (navigator.mediaSession) {
+      navigator.mediaSession.playbackState = 'paused';
     }
   }
 
@@ -217,18 +256,8 @@ function ComponentPlayer(element) {
         return;
       }
       mediaElement.currentTime = 0;
-      setCurrentTime(0); // Set zero initial time
-
-      mediaElement
-        .play()
-        .then(function () {
-          setTotalTime(mediaElement.duration);
-          if (navigator.mediaSession) {
-            navigator.mediaSession.playbackState = 'playing';
-          }
-          setIsPlaying(true);
-        })
-        .catch(err => console.error('Autoplay blocked:', err));
+      setCurrentTime(0);
+      playAudio(mediaElement);
     },
     pause: handleSessionPause
   };
@@ -314,6 +343,9 @@ function ComponentPlayer(element) {
                 id="${mediaId}"
                 @ended="${handleAudioEnd}"
                 @timeupdate="${handleTimeUpdate}"
+                @play="${handleAudioNativePlay}"
+                @pause="${handleAudioNativePause}"
+                @error="${handleAudioNativeError}"
               ></audio>
             `
           : nothing}
