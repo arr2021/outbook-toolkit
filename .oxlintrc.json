@@ -13,6 +13,7 @@
     "constructor-super": "error",
     "for-direction": "error",
     "getter-return": "error",
+    "import/extensions": ["error", "always"],
     "no-async-promise-executor": "error",
     "no-case-declarations": "error",
     "no-class-assign": "error",
