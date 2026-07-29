@@ -10,9 +10,9 @@ $outline--light: color.$blue_700;
 $outline--dark: color.$blue_200;
 
 @mixin properties-link() {
-  --link-color: light-dark(var(#{$link--light}), var(#{$link--dark}));
+  --link-color: light-dark(#{$link--light}, #{$link--dark});
 }
 
 @mixin properties-outline() {
-  --outline-color: light-dark(var(#{$outline--light}), var(#{$outline--dark}));
+  --outline-color: light-dark(#{$outline--light}, #{$outline--dark});
 }
