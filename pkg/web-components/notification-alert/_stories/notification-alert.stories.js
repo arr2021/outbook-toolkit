@@ -17,6 +17,7 @@ export default {
   render: args => NotificationAlert(args),
   argTypes: {
     text: String,
+    testId: String,
     type: {
       options: ['info', 'success', 'error', 'warning'],
       control: { type: 'radio' }
@@ -31,7 +32,8 @@ export default {
 const defaultProps = {
   text: 'Alert example text',
   size: 'default',
-  type: 'info'
+  type: 'info',
+  testId: 'text-for-test-id'
 };
 
 const defaultParams = {

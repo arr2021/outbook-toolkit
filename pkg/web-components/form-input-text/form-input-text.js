@@ -256,6 +256,7 @@ if (!customElements.get('outbook-form-input-text')) {
     component(ComponentFormInputText, {
       observedAttributes: [
         'type',
+        'test-id',
         'input-name',
         'label',
         'description',

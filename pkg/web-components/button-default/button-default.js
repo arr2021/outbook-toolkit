@@ -12,7 +12,8 @@ class ComponentButtonDefault extends LitElement {
     icon: { type: String },
     icons: { type: Object },
     status: { type: String },
-    size: { type: String }
+    size: { type: String },
+    testId: { type: String, attribute: 'test-id' }
   };
 
   static styles = styleComponent;
@@ -53,6 +54,7 @@ class ComponentButtonDefault extends LitElement {
       <span
         tabindex="${isDisabled ? '-1' : '0'}"
         aria-label="${ifDefined(this.label)}"
+        data-test-id="${ifDefined(this.testId)}"
         role="button"
         class="${mainClasses}"
         aria-disabled="${ifDefined(isDisabled ? 'true' : undefined)}"
@@ -86,6 +88,7 @@ if (!customElements.get('outbook-button-default')) {
  * @param {string} props.text
  * @param {string} [props.icon]
  * @param {boolean} [props.isDisabled]
+ * @param {string} [props.testId]
  * @param {string} [props.size]
  * @param {string} [props.extraClasses]
  * @param {function} [props.eventFn] - event listener for button-interaction
@@ -99,6 +102,7 @@ export function ButtonDefault(props) {
     isDisabled,
     size = 'default',
     extraClasses,
+    testId = null,
     eventFn
   } = props;
 
@@ -110,6 +114,7 @@ export function ButtonDefault(props) {
     status="${ifDefined(isDisabled ? 'disabled' : undefined)}"
     size="${size}"
     class="${ifDefined(extraClasses)}"
+    test-id="${ifDefined(testId)}"
     @button-interaction="${ifDefined(
       eventFn && typeof eventFn === 'function' ? eventFn : undefined
     )}"

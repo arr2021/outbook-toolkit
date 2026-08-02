@@ -11,7 +11,7 @@ class ComponentNotificationAlert extends LitElement {
     text: { type: String },
     type: { type: String },
     size: { type: String },
-    testId: { type: String }
+    testId: { type: String, attribute: 'test-id' }
   };
 
   static styles = styleComponent;
