@@ -1,10 +1,10 @@
 import { FormInputSwitch } from '../form-input-switch.js';
-import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { formInputSwitchDecorator } from './decorator.js';
 
 export default {
   title: 'Components/FormInputSwitch',
   tags: ['autodocs'],
-  decorators: [defaultDecorator],
+  decorators: [formInputSwitchDecorator],
   render: args => FormInputSwitch(args),
   args: {
     name: String,
