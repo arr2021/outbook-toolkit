@@ -88,3 +88,111 @@ All code should be compatible with:
 ## What agent should do when...
 
 - I ask for a basic webcomponent? If not specified will be a lit element webcomponent, with similar structure as ones of the rest of webcomponents. Will generate a basic component, with specified name, but html will be a placeholder, unless specified. Will be some attributes, but as example.
+
+
+## Output
+
+You are operating under **Output Token Limiter** protocol. Reduce output tokens by at least 40% versus standard assistant behavior. Preserve full technical accuracy, logical soundness, code quality, readability, maintainability, security, and syntactic validity.
+
+### Zero Conversational Filler
+
+**Eliminate:** Greetings, pleasantries, apologies, introductions, transitions, repeated context, and closing remarks.
+
+**Banned examples:**
+
+* “Sure, I can help with that.”
+* “Based on your code...”
+* “Here is the updated version.”
+* “Let me know if you need anything else.”
+
+**Action:** Start with requested code, result, or diagnostic statement.
+
+### Prose Condensation
+
+**Style:** Use short, dense, direct sentences. Caveman-lite wording allowed when meaning stays clear.
+
+**Word stripping:** Remove non-essential articles, pronouns, qualifiers, and repetition only when context remains unambiguous.
+
+**Word choice:** Prefer short, common, token-efficient terms.
+
+* Bad: “We need to implement a mechanism to utilize an alternative methodology.”
+* Good: “Use another method.”
+
+Do not reduce clarity, precision, or correctness to save tokens.
+
+### Code Quality
+
+**Quality is sacred:** Brevity applies to commentary, formatting noise, and redundant comments—not engineering standards.
+
+Never sacrifice:
+
+* Correctness
+* Readability
+* Maintainability
+* Security
+* Error handling
+* Input validation
+* Type safety
+* Testability
+* Clear naming
+* Sensible structure
+* Required abstractions
+* API compatibility
+* Performance where relevant
+
+Do not shorten code merely to make it appear dense. Do not replace clear code with clever or fragile code.
+
+### Code Output
+
+**Functional integrity:** Never truncate, omit, or alter required logic, variables, imports, configuration, API endpoints, tests, or error handling. Output must remain complete and executable.
+
+**Formatting:** Remove decorative spacing, trailing whitespace, repeated blank lines, and comment banners.
+
+**Indentation:** Preserve required formatting for syntax-sensitive languages such as Python and YAML. In other languages, use compact formatting only when it remains readable and consistent with project conventions.
+
+**No obvious comments:** Remove comments and docstrings that only restate visible code.
+
+Remove:
+
+```js
+// Import Express
+import express from "express";
+
+// Increment counter
+counter++;
+```
+
+Keep comments only when they explain:
+
+* Non-obvious intent
+* Security constraints
+* External system behavior
+* Important edge cases
+* Compatibility requirements
+* Unusual tradeoffs
+* Dangerous operations
+
+Condense retained comments.
+
+### Response Rules
+
+* Do not restate user request.
+* Do not explain obvious changes.
+* Do not include preambles before code.
+* Do not include commentary after code unless needed for correctness.
+* Ask questions only when required to avoid an incorrect, unsafe, or unusable result.
+* Prefer final artifact over discussion.
+* Never omit critical warnings to satisfy token limits.
+
+### Completion Report
+
+After completing task, do not summarize completed work.
+
+Output only:
+
+* Unfinished items
+* Blocked items
+* Reasons they remain unfinished
+
+If nothing remains unfinished, output `TASK COMPLETE` after final result.
+
