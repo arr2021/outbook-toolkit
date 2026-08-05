@@ -1,0 +1,42 @@
+import { html, LitElement } from 'lit';
+import styleComponent from './_style/{{COMPONENT_NAME}}.style.js';
+
+class Component{{COMPONENT_CLASS}} extends LitElement {
+  static properties = {
+    text: { type: String }
+  };
+
+  static styles = styleComponent;
+
+  constructor() {
+    super();
+    this.text = 'default text';
+  }
+
+  render() {
+    return html`<div class="{{COMPONENT_NAME}}">${this.text}</div>`;
+  }
+}
+
+if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
+  customElements.define(
+    'outbook-{{COMPONENT_NAME}}',
+    Component
+  );
+}
+
+/**
+ * Wrapper function
+ *
+ * @param {Object} props
+ * @param {string} props.text - Maps to the 'text' attribute
+ * @param {string} [props.extraClasses] - Classes to add to the host element
+ */
+export function {{COMPONENT_CLASS}}(props) {
+  const { text, extraClasses } = props;
+
+  return html`<outbook-{{COMPONENT_NAME}}n
+    text="${text}"
+    class="${extraClasses ?? ''}"
+  ></outbook-{{COMPONENT_NAME}}>`;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@outbook/webcomponents-{{COMPONENT_NAME}}",
+  "version": "1.0.0",
+  "main": "{{COMPONENT_NAME}}.js",
+  "license": "Apache-2.0",
+  "private": "false",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "lit": "^3.0.0",
+    "haunted": "^6.0.0 | ^6.1.0"
+  }
+}
