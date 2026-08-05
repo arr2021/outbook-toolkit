@@ -25,13 +25,6 @@ if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
   );
 }
 
-/**
- * Wrapper function
- *
- * @param {Object} props
- * @param {string} props.text - Maps to the 'text' attribute
- * @param {string} [props.extraClasses] - Classes to add to the host element
- */
 export function {{COMPONENT_CLASS}}(props) {
   const { text, extraClasses } = props;
 
