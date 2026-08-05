@@ -8,9 +8,13 @@
     "registry": "https://registry.npmjs.com/",
     "access": "public"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@outbook/design-decisions": ">=1.1.9",
+    "@outbook/colorful": ">=1.1.4"
+  },
   "dependencies": {
     "lit": "^3.0.0",
-    "haunted": "^6.0.0 | ^6.1.0"
+    "haunted": "^6.0.0 | ^6.1.0",
+    "uuid": "^12.0.0 || ^13.0.0 || ^14.0.0"
   }
 }

@@ -1,4 +1,63 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/a11y";
+@use "@outbook/colorful/palettes-oklch" as colors;
+
+$-baseline: measures.$baseline;
+
 @mixin -style() {
+  :host {
+    display: block;
+    width: 100%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ul,
+  li {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .items {
+    display: flex;
+  }
+
+  .item {
+    aspect-ratio: 1 / 1;
+    width: #{$-baseline * 4};
+    display: block;
+    margin-left: #{$-baseline};
+    &:first-child {
+      margin-left: 0;
+    }
+    label {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  [type="radio"],
+  .item-name {
+    @include a11y.sr-only();
+  }
+
+  .item-color {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--_item-color);
+    display: inline-block;
+    border-radius: #{measures.$radius-xs};
+    cursor: pointer;
+    [type="radio"]:checked + & {
+      border: 2px solid
+        light-dark(#{colors.$neutral_800}, #{colors.$neutral_200});
+    }
+  }
 }
 
 @include -style();

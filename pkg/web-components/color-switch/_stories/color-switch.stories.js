@@ -21,11 +21,27 @@ export default {
 const defaultProps = {
   label: 'Select color',
   items: [
-    { name: 'Blue', value: 'blue', code: '#0000FF' },
-    { name: 'Red', value: 'red', code: '#FF0000' },
-    { name: 'Green', value: 'green', code: '#00FF00', isDisabled: true },
-    { name: 'Copper', value: 'copper', code: '#B87333' },
-    { name: 'Walnut', value: 'walnut', code: '#773F1A' }
+    { name: 'Red', value: 'red', code: 'oklch(63.7% 0.237 25.331)' },
+    { name: 'Orange', value: 'orange', code: 'oklch(70.5% 0.213 47.604)' },
+    { name: 'Yellow', value: 'yellow', code: 'oklch(79.5% 0.184 86.047)' },
+    { name: 'Lime', value: 'lime', code: 'oklch(76.8% 0.233 130.85)' },
+    { name: 'Green', value: 'green', code: 'oklch(72.3% 0.219 149.579)' },
+    {
+      name: 'Teal',
+      value: 'teal',
+      code: 'oklch(70.4% 0.14 182.503)',
+      disabled: true
+    },
+    { name: 'Blue', value: 'blue', code: 'oklch(62.3% 0.214 259.815)' },
+    { name: 'Purple', value: 'purple', code: 'oklch(62.7% 0.265 303.9)' },
+    {
+      name: 'Pink',
+      value: 'pink',
+      code: 'oklch(65.6% 0.241 354.308)',
+      disabled: true
+    },
+    { name: 'Gray', value: 'gray', code: 'oklch(55.1% 0.027 264.364)' },
+    { name: 'Olive', value: 'olive', code: 'oklch(58% 0.031 107.3)' }
   ]
 };
 
