@@ -85,7 +85,7 @@
     "@outbook/a11y": ">=1.2.1",
     "haunted": "6.1.0",
     "lit": "3.3.3",
-    "sass": "1.101.4",
+    "sass": "1.102.0",
     "uuid": "14.0.1"
   },
   "devDependencies": {
