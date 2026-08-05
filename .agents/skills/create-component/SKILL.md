@@ -26,6 +26,7 @@ This skill scaffolds a web component by running the automated generator script.
    - `.npmignore`
    - `LICENSE`
 4. Report the resulting file tree back to the user upon completion.
+5. Add to workspaces in main `package.json`
 
 ---
 

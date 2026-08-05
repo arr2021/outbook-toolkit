@@ -21,7 +21,7 @@ class Component{{COMPONENT_CLASS}} extends LitElement {
 if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
   customElements.define(
     'outbook-{{COMPONENT_NAME}}',
-    Component
+    Component{{COMPONENT_CLASS}}
   );
 }
 
@@ -35,7 +35,7 @@ if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
 export function {{COMPONENT_CLASS}}(props) {
   const { text, extraClasses } = props;
 
-  return html`<outbook-{{COMPONENT_NAME}}n
+  return html`<outbook-{{COMPONENT_NAME}}
     text="${text}"
     class="${extraClasses ?? ''}"
   ></outbook-{{COMPONENT_NAME}}>`;

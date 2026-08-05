@@ -49,6 +49,7 @@ async function run() {
   // Define target directory paths
   const targetDir = path.join(
     __dirname,
+    '../../..',
     'pkg',
     'web-components',
     componentName
@@ -89,7 +90,8 @@ async function run() {
   function processTemplate(content) {
     return content
       .replaceAll('{{COMPONENT_NAME}}', componentName)
-      .replaceAll('{{COMPONENT_NAME_PASCAL}}', componentPascal);
+      .replaceAll('{{COMPONENT_NAME_PASCAL}}', componentPascal)
+      .replaceAll('{{COMPONENT_CLASS}}', componentPascal);
   }
 
   try {
