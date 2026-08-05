@@ -32,16 +32,3 @@ This skill scaffolds a web component by running the automated generator script.
 ### Recommended Skill Folder Layout
 
 Keep the script, skill metadata, and templates together so the agent can execute the tool directly from the skill folder:
-
-```text
-.agent/skills/generate-web-component/
-├── SKILL.md
-├── create-component.js
-└── templates/
-    ├── component.js.template
-    ├── component.stories.js.template
-    ├── component.style.scss.template
-    ├── package.json.template
-    ├── npmignore.template
-    └── LICENSE
-```
