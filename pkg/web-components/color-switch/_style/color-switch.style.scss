@@ -50,6 +50,7 @@ $-baseline: measures.$baseline;
     width: 100%;
     height: 100%;
     background-color: var(--_item-color);
+    color: #{colors.$white};
     display: inline-block;
     border-radius: #{measures.$radius-xs};
     cursor: pointer;

@@ -1,5 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import { v4 as uuid } from 'uuid';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { done } from '@outbook/icons';
 import styleComponent from './_style/color-switch.style.js';
 
 const itemsConverter = {
@@ -14,7 +16,7 @@ const itemsConverter = {
     } catch {
       return [];
     }
-  },
+  }
 };
 
 class ComponentColorSwitch extends LitElement {
@@ -23,9 +25,9 @@ class ComponentColorSwitch extends LitElement {
     inputName: { type: String, attribute: 'input-name' },
     items: {
       attribute: 'items',
-      converter: itemsConverter,
+      converter: itemsConverter
     },
-    selectedValue: { type: String, attribute: 'selected-value' },
+    selectedValue: { type: String, attribute: 'selected-value' }
   };
 
   static styles = styleComponent;
@@ -49,7 +51,7 @@ class ComponentColorSwitch extends LitElement {
         item &&
         typeof item === 'object' &&
         typeof item.name === 'string' &&
-        item.value != null,
+        item.value != null
     );
   }
 
@@ -66,30 +68,31 @@ class ComponentColorSwitch extends LitElement {
       new CustomEvent('color-change', {
         detail: {
           value,
-          item,
+          item
         },
         bubbles: true,
-        composed: true,
-      }),
+        composed: true
+      })
     );
   }
 
   render() {
     const _items = this.normalizedItems;
     const selectedItem = _items.find(
-      item => String(item.value) === this.selectedValue,
+      item => String(item.value) === this.selectedValue
     );
     return html`
       <fieldset class="color-switch">
         <legend>${this.label}</legend>
         ${_items.length
           ? html`
-            <p aria-live="polite">
-              Color: ${selectedItem?.name ?? 'None selected'}
-            </p>
+              <p aria-live="polite">
+                Color: ${selectedItem?.name ?? 'None selected'}
+              </p>
               <ul class="items">
                 ${_items.map((item, index) => {
                   const itemId = `${this._generatedId}-${index}`;
+                  const isChecked = this.selectedValue === String(item.value);
                   return html`<li
                     class="item"
                     style="--_item-color: ${item.code};"
@@ -100,10 +103,17 @@ class ComponentColorSwitch extends LitElement {
                         type="radio"
                         name="${this.inputName}"
                         value="${item.value}"
-                        .checked=${this.selectedValue === String(item.value)}
+                        .checked=${isChecked}
                         @change=${() => this._selectItem(item)}
                       />
-                      <span class="item-color"></span>
+                      <span class="item-color">
+                        ${isChecked
+                          ? TypeIcon({
+                              icon: 'current',
+                              icons: { current: done }
+                            })
+                          : nothing}
+                      </span>
                       <span class="item-name">${item.name}</span>
                     </label>
                   </li>`;
@@ -121,7 +131,13 @@ if (!customElements.get('outbook-color-switch')) {
 }
 
 export function ColorSwitch(props) {
-  const { label, items = [], extraClasses, eventFn = () => {}, selectedValue = '' } = props;
+  const {
+    label,
+    items = [],
+    extraClasses,
+    eventFn = () => {},
+    selectedValue = ''
+  } = props;
 
   return html`<outbook-color-switch
     label="${label}"
