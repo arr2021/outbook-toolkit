@@ -11,6 +11,10 @@ export default {
       control: 'text',
       description: 'Label text'
     },
+    selectedValue: {
+      control: 'text',
+      description: 'Selected value'
+    },
     items: {
       control: 'object',
       description: 'Color list'
@@ -20,6 +24,7 @@ export default {
 
 const defaultProps = {
   label: 'Select color',
+  selectedValue: '',
   items: [
     { name: 'Red', value: 'red', code: 'oklch(63.7% 0.237 25.331)' },
     { name: 'Orange', value: 'orange', code: 'oklch(70.5% 0.213 47.604)' },
@@ -53,6 +58,16 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SelectedValue = {
+  args: {
+    ...defaultProps,
+    selectedValue: 'lime'
   },
   parameters: {
     ...defaultParams

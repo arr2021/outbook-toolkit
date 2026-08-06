@@ -2,13 +2,30 @@ import { html, LitElement, nothing } from 'lit';
 import { v4 as uuid } from 'uuid';
 import styleComponent from './_style/color-switch.style.js';
 
+const itemsConverter = {
+  fromAttribute(value) {
+    if (!value) {
+      return [];
+    }
+
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+};
+
 class ComponentColorSwitch extends LitElement {
   static properties = {
     label: { type: String },
     inputName: { type: String, attribute: 'input-name' },
-    items: { type: Array },
-    itemsAttr: { type: String, attribute: 'items' },
-    selectedColor: { type: String }
+    items: {
+      attribute: 'items',
+      converter: itemsConverter,
+    },
+    selectedValue: { type: String, attribute: 'selected-value' },
   };
 
   static styles = styleComponent;
@@ -17,64 +34,85 @@ class ComponentColorSwitch extends LitElement {
     super();
     this.label = 'default label';
     this.items = [];
-    this.itemsAttr = '';
     this.inputName = 'color-input';
-    this.selectedColor = 'none';
+    this.selectedValue = '';
     this._generatedId = `color-switch-${uuid()}`;
   }
 
-  get listItems() {
-    if (this.items && this.items.length > 0) {
-      return this.items;
-    }
-    try {
-      return JSON.parse(this.itemsAttr) || [];
-    } catch {
+  get normalizedItems() {
+    if (!Array.isArray(this.items)) {
       return [];
     }
+
+    return this.items.filter(
+      item =>
+        item &&
+        typeof item === 'object' &&
+        typeof item.name === 'string' &&
+        item.value != null,
+    );
   }
 
-  _getIndexFromId(id) {
-    const match = id.match(/-(\d+)$/);
-    return match ? parseInt(match[1], 10) : -1;
-  }
+  _selectItem(item) {
+    const value = String(item.value);
 
-  _handleColorChange(e) {
-    const index = this._getIndexFromId(e.target.id);
-    this.selectedColor = this.listItems[index]?.name ?? 'none';
+    if (value === this.selectedValue) {
+      return;
+    }
+
+    this.selectedValue = value;
+
+    this.dispatchEvent(
+      new CustomEvent('color-change', {
+        detail: {
+          value,
+          item,
+        },
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 
   render() {
-    const _items = this.listItems;
-    return html`<div class="color-switch">
-      <p>${this.label}</p>
-      ${_items.length
-        ? html`
-            <p>Color: ${this.selectedColor}</p>
-            <ul class="items">
-              ${_items.map((item, index) => {
-                const itemId = `${this._generatedId}-${index}`;
-                return html`<li
-                  class="item"
-                  style="--_item-color: ${item.code};"
-                >
-                  <label for="${itemId}">
-                    <input
-                      id="${itemId}"
-                      type="radio"
-                      name="${this.inputName}"
-                      value="${item.value}"
-                      @change="${this._handleColorChange}"
-                    />
-                    <span class="item-color"></span>
-                    <span class="item-name">${item.name}</span>
-                  </label>
-                </li>`;
-              })}
-            </ul>
-          `
-        : nothing}
-    </div>`;
+    const _items = this.normalizedItems;
+    const selectedItem = _items.find(
+      item => String(item.value) === this.selectedValue,
+    );
+    return html`
+      <fieldset class="color-switch">
+        <legend>${this.label}</legend>
+        ${_items.length
+          ? html`
+            <p aria-live="polite">
+              Color: ${selectedItem?.name ?? 'None selected'}
+            </p>
+              <ul class="items">
+                ${_items.map((item, index) => {
+                  const itemId = `${this._generatedId}-${index}`;
+                  return html`<li
+                    class="item"
+                    style="--_item-color: ${item.code};"
+                  >
+                    <label for="${itemId}">
+                      <input
+                        id="${itemId}"
+                        type="radio"
+                        name="${this.inputName}"
+                        value="${item.value}"
+                        .checked=${this.selectedValue === String(item.value)}
+                        @change=${() => this._selectItem(item)}
+                      />
+                      <span class="item-color"></span>
+                      <span class="item-name">${item.name}</span>
+                    </label>
+                  </li>`;
+                })}
+              </ul>
+            `
+          : nothing}
+      </fieldset>
+    `;
   }
 }
 
@@ -83,11 +121,13 @@ if (!customElements.get('outbook-color-switch')) {
 }
 
 export function ColorSwitch(props) {
-  const { label, items = [], extraClasses } = props;
+  const { label, items = [], extraClasses, eventFn = () => {}, selectedValue = '' } = props;
 
   return html`<outbook-color-switch
     label="${label}"
-    .items="${items}"
+    .items=${items}
     class="${extraClasses ?? ''}"
+    selected-value="${selectedValue}"
+    @color-change="${eventFn}"
   ></outbook-color-switch>`;
 }
