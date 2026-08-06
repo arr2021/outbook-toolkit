@@ -54,6 +54,7 @@ async function run() {
     'web-components',
     componentName
   );
+  const i18nDir = path.join(targetDir, '_i18n');
   const storiesDir = path.join(targetDir, '_stories');
   const styleDir = path.join(targetDir, '_style');
   const templatesDir = path.join(__dirname, 'templates');
@@ -83,6 +84,18 @@ async function run() {
     {
       template: 'LICENSE',
       dest: path.join(targetDir, 'LICENSE')
+    },
+    {
+      template: 'i18n.js.template',
+      dest: path.join(i18nDir, `i18n.js`)
+    },
+    {
+      template: 'i18n-en.json.template',
+      dest: path.join(i18nDir, `en.json`)
+    },
+    {
+      template: 'i18n-es.json.template',
+      dest: path.join(i18nDir, `es.json`)
     }
   ];
 
