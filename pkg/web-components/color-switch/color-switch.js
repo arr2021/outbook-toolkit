@@ -83,11 +83,16 @@ class ComponentColorSwitch extends LitElement {
     );
     return html`
       <fieldset class="color-switch">
-        <legend>${this.label}</legend>
+        <legend class="color-switch__label">${this.label}</legend>
         ${_items.length
           ? html`
-              <p aria-live="polite">
-                Color: ${selectedItem?.name ?? 'None selected'}
+              <p aria-live="polite" class="color-switch__selected">
+                <span class="color-switch__selected-label"
+                  >Color selected:</span
+                >
+                <span class="color-switch__selected-text">
+                  ${selectedItem?.name ?? 'None selected'}
+                </span>
               </p>
               <ul class="items">
                 ${_items.map((item, index) => {
