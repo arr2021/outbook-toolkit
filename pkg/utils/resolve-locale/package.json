@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/resolve-locale",
+  "version": "1.0.0",
+  "description": "Locale resolution utility for Lit web components",
+  "type": "module",
+  "private": false,
+  "main": "./resolve-locale.js",
+  "exports": {
+    ".": "./resolve-locale.js"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/utils/resolve-locale"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  }
+}
