@@ -1,4 +1,4 @@
-# @arr2019/resolve-locale
+# @outbook/resolve-locale
 
 Locale resolution utility for Lit web components.
 
@@ -37,9 +37,9 @@ resolveLocale(this, 'es');
 
 ### `resolveLocale(element, fallback?)`
 
-| Parameter  | Type          | Default | Description                          |
-|------------|---------------|---------|--------------------------------------|
-| `element`  | `LitElement`  | —       | The web component instance           |
-| `fallback` | `string`      | `'en'`  | Locale to use when nothing is found  |
+| Parameter  | Type         | Default | Description                         |
+| ---------- | ------------ | ------- | ----------------------------------- |
+| `element`  | `LitElement` | —       | The web component instance          |
+| `fallback` | `string`     | `'en'`  | Locale to use when nothing is found |
 
 Returns a `string` with the resolved locale.
