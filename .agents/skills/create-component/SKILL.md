@@ -27,9 +27,3 @@ This skill scaffolds a web component by running the automated generator script.
    - `LICENSE`
 4. Report the resulting file tree back to the user upon completion.
 5. Add to workspaces in main `package.json`
-
----
-
-### Recommended Skill Folder Layout
-
-Keep the script, skill metadata, and templates together so the agent can execute the tool directly from the skill folder:
