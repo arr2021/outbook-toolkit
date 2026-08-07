@@ -6,7 +6,13 @@ export default {
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => {{COMPONENT_NAME_PASCAL}}(args),
-  argTypes: {}
+  argTypes: {
+    lang: {
+      control: 'select',
+      options: availableLanguages,
+      description: 'Language for literals'
+    },
+  }
 };
 
 const defaultProps = {};

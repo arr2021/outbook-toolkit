@@ -5,7 +5,8 @@ import { resolveLocale } from '@outbook/resolve-locale';
 
 class Component{{COMPONENT_CLASS}} extends LitElement {
   static properties = {
-    text: { type: String }
+    text: { type: String },
+    lang: { type: String }
   };
 
   static styles = styleComponent;
@@ -13,6 +14,10 @@ class Component{{COMPONENT_CLASS}} extends LitElement {
   constructor() {
     super();
     this.text = 'default text';
+  }
+
+  get resolvedLocale() {
+    return resolveLocale(this);
   }
 
   render() {
@@ -29,10 +34,11 @@ if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
 }
 
 export function {{COMPONENT_CLASS}}(props) {
-  const { text, extraClasses } = props;
+  const { text, extraClasses, lang = 'en' } = props;
 
   return html`<outbook-{{COMPONENT_NAME}}
     text="${text}"
     class="${extraClasses ?? ''}"
+    lang="${lang}"
   ></outbook-{{COMPONENT_NAME}}>`;
 }

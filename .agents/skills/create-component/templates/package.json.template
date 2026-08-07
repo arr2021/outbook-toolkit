@@ -12,6 +12,6 @@
   "dependencies": {
     "lit": "^3.0.0",
     "haunted": "^6.0.0 | ^6.1.0",
-    "@arr2019/resolve-locale": "^1.0.0"
+    "@arr2019/resolve-locale": "^1.0.1"
   }
 }
