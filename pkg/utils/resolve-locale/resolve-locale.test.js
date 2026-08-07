@@ -1,9 +1,13 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { resolveLocale } from './resolve-locale.js';
 
-const createElement = ({ locale = '', parentLang = null } = {}) => {
+const createElement = ({ locale = '', lang = '', parentLang = null } = {}) => {
   const el = document.createElement('div');
-  el.locale = locale;
+  if (lang) {
+    el.lang = lang;
+  } else {
+    el.locale = locale;
+  }
 
   if (parentLang) {
     const parent = document.createElement('div');
@@ -31,6 +35,18 @@ describe('resolveLocale', () => {
 
     test('element.locale takes priority over ancestor lang', () => {
       const el = createElement({ locale: 'fr', parentLang: 'es' });
+      expect(resolveLocale(el)).toBe('fr');
+    });
+  });
+
+  describe('element.lang property', () => {
+    test('returns element.lang when set', () => {
+      const el = createElement({ lang: 'fr' });
+      expect(resolveLocale(el)).toBe('fr');
+    });
+
+    test('element.lang takes priority over ancestor lang', () => {
+      const el = createElement({ lang: 'fr', parentLang: 'es' });
       expect(resolveLocale(el)).toBe('fr');
     });
   });

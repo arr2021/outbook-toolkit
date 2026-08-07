@@ -9,6 +9,7 @@
  */
 export function resolveLocale(element, fallback = 'en') {
   return (
+    element.lang ||
     element.locale ||
     element.closest('[lang]')?.lang ||
     document.documentElement.lang ||
