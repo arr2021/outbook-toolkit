@@ -1,5 +1,6 @@
 import { {{COMPONENT_NAME_PASCAL}} } from '../{{COMPONENT_NAME}}.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { availableLanguages } from '../../../../config/available_translations.js';
 
 export default {
   title: 'Components/{{COMPONENT_NAME_PASCAL}}',
