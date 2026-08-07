@@ -1,5 +1,6 @@
 import { ColorSwitch } from '../color-switch.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { LIST_LOCALES } from '../../../../config/available_translations.js';
 
 export default {
   title: 'Components/ColorSwitch',
@@ -7,6 +8,11 @@ export default {
   decorators: [defaultDecorator],
   render: args => ColorSwitch(args),
   argTypes: {
+    lang: {
+      control: 'select',
+      options: LIST_LOCALES,
+      description: 'Language for literals'
+    },
     label: {
       control: 'text',
       description: 'Label text'

@@ -3,6 +3,8 @@ import { v4 as uuid } from 'uuid';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { done } from '@outbook/icons';
 import styleComponent from './_style/color-switch.style.js';
+import { getI18n } from './_i18n/i18n.js';
+import { resolveLocale } from '@outbook/resolve-locale';
 
 const itemsConverter = {
   fromAttribute(value) {
@@ -22,6 +24,7 @@ const itemsConverter = {
 class ComponentColorSwitch extends LitElement {
   static properties = {
     label: { type: String },
+    lang: { type: String },
     inputName: { type: String, attribute: 'input-name' },
     items: {
       attribute: 'items',
@@ -32,12 +35,17 @@ class ComponentColorSwitch extends LitElement {
 
   static styles = styleComponent;
 
+  get resolvedLocale() {
+    return resolveLocale(this);
+  }
+
   constructor() {
     super();
     this.label = 'default label';
     this.items = [];
     this.inputName = 'color-input';
     this.selectedValue = '';
+    this.lang = 'en';
     this._generatedId = `color-switch-${uuid()}`;
   }
 
@@ -77,6 +85,7 @@ class ComponentColorSwitch extends LitElement {
   }
 
   render() {
+    const literals = getI18n(this.resolvedLocale);
     const _items = this.normalizedItems;
     const selectedItem = _items.find(
       item => String(item.value) === this.selectedValue
@@ -88,7 +97,7 @@ class ComponentColorSwitch extends LitElement {
           ? html`
               <p aria-live="polite" class="color-switch__selected">
                 <span class="color-switch__selected-label"
-                  >Color selected:</span
+                  >${literals.selected}:</span
                 >
                 <span class="color-switch__selected-text">
                   ${selectedItem?.name ?? 'None selected'}
@@ -141,7 +150,8 @@ export function ColorSwitch(props) {
     items = [],
     extraClasses,
     eventFn = () => {},
-    selectedValue = ''
+    selectedValue = '',
+    lang = 'en'
   } = props;
 
   return html`<outbook-color-switch
@@ -149,6 +159,7 @@ export function ColorSwitch(props) {
     .items=${items}
     class="${extraClasses ?? ''}"
     selected-value="${selectedValue}"
+    lang="${lang}"
     @color-change="${eventFn}"
   ></outbook-color-switch>`;
 }
