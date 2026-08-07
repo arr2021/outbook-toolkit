@@ -1,5 +1,5 @@
 import { ButtonColorScheme } from '../button-color-scheme.js';
-import { availableLanguages } from '../../../../config/available_translations.js';
+import { LIST_LOCALES } from '../../../../config/available_translations.js';
 import { SIZE_DEFAULT, SIZE_LIST } from '../_lib/constants.js';
 import { decoratorThemeToggle } from './_lib/decorator-theme-toggle.js';
 
@@ -11,8 +11,8 @@ export default {
   argTypes: {
     lang: {
       control: 'select',
-      options: availableLanguages,
-      description: 'Language for aria labels'
+      options: LIST_LOCALES,
+      description: 'Language for literals'
     },
     size: {
       control: 'radio',
