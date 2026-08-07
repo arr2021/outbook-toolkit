@@ -42,3 +42,5 @@ export const availableLanguages = {
   zh: '中文',
   zu: 'isiZulu'
 };
+
+export const LIST_LOCALES = Object.keys(availableLanguages);
