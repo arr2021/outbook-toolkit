@@ -31,6 +31,7 @@ export default {
 
 const defaultProps = {
   label: 'Select color',
+  labelSelected: '',
   selectedValue: '',
   items: [
     { name: 'Red', value: 'red', code: 'oklch(63.7% 0.237 25.331)' },
@@ -76,6 +77,7 @@ export const Default = {
 export const SelectedValue = {
   args: {
     ...defaultProps,
+    labelSelected: 'Accent',
     selectedValue: 'lime',
     name: `input-${uuid()}`
   },
@@ -99,6 +101,7 @@ export const Accent = {
   args: {
     ...defaultProps,
     selectedValue: 'lime',
+    labelSelected: 'Accent',
     name: `input-${uuid()}`
   },
   parameters: {
@@ -111,6 +114,7 @@ export const AccentDark = {
   args: {
     ...defaultProps,
     selectedValue: 'lime',
+    labelSelected: 'Accent',
     name: `input-${uuid()}`
   },
   parameters: {

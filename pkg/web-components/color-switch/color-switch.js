@@ -24,6 +24,7 @@ const itemsConverter = {
 class ComponentColorSwitch extends LitElement {
   static properties = {
     label: { type: String },
+    labelSelected: { type: String, attribute: 'label-selected' },
     lang: { type: String },
     inputName: { type: String, attribute: 'input-name' },
     items: {
@@ -45,6 +46,7 @@ class ComponentColorSwitch extends LitElement {
   constructor() {
     super();
     this.label = '';
+    this.labelSelected = '';
     this.items = [];
     this.inputName = 'color-input';
     this.selectedValue = '';
@@ -94,18 +96,17 @@ class ComponentColorSwitch extends LitElement {
       item => String(item.value) === this.selectedValue
     );
     return html`
-      <fieldset class="color-switch">
-        <legend class="color-switch__label">${this.label}</legend>
+      <div class="color-switch">
         ${_items.length
           ? html`
-              <p aria-live="polite" class="color-switch__selected">
-                <span class="color-switch__selected-label"
-                  >${literals.selected}:</span
-                >
-                <span class="color-switch__selected-text">
-                  ${selectedItem?.name ?? literals.noSelected}
-                </span>
+              <p aria-live="polite" class="sr-only">
+                ${this.labelSelected || literals.selected}:
+                ${selectedItem?.name ?? literals.noSelected}. ${this.label}:
               </p>
+              <div class="color-switch__label" aria-hidden="true">
+                ${this.labelSelected ? `${this.labelSelected}: ` : ''}
+                ${selectedItem?.name ?? literals.noSelected}
+              </div>
               <ul class="items">
                 ${_items.map((item, index) => {
                   const itemId = `${this._generatedId}-${index}`;
@@ -138,7 +139,7 @@ class ComponentColorSwitch extends LitElement {
               </ul>
             `
           : nothing}
-      </fieldset>
+      </div>
     `;
   }
 }
@@ -154,12 +155,14 @@ export function ColorSwitch(props) {
     extraClasses,
     eventFn = () => {},
     selectedValue = '',
+    labelSelected,
     inputName = `input-${uuid()}`,
     lang = 'en'
   } = props;
 
   return html`<outbook-color-switch
     label="${label}"
+    label-selected="${labelSelected}"
     .items=${items}
     class="${extraClasses ?? ''}"
     selected-value="${selectedValue}"
