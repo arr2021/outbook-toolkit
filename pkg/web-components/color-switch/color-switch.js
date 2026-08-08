@@ -100,7 +100,7 @@ class ComponentColorSwitch extends LitElement {
                   >${literals.selected}:</span
                 >
                 <span class="color-switch__selected-text">
-                  ${selectedItem?.name ?? 'None selected'}
+                  ${selectedItem?.name ?? literals.noSelected}
                 </span>
               </p>
               <ul class="items">
