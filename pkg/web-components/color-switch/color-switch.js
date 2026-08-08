@@ -30,7 +30,10 @@ class ComponentColorSwitch extends LitElement {
       attribute: 'items',
       converter: itemsConverter
     },
-    selectedValue: { type: String, attribute: 'selected-value' }
+    selectedValue: {
+      type: String,
+      attribute: 'selected-value'
+    }
   };
 
   static styles = styleComponent;
