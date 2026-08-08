@@ -1,5 +1,6 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/a11y";
+@use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
@@ -8,6 +9,7 @@ $-baseline: measures.$baseline;
   :host {
     display: block;
     width: 100%;
+    --outbook-outline--color: var(--outbook-color-switch--outline-color);
   }
 
   * {
@@ -64,6 +66,9 @@ $-baseline: measures.$baseline;
     display: inline-block;
     border-radius: #{measures.$radius-xs};
     cursor: pointer;
+    [type="radio"]:focus-visible + & {
+      @include outline.outside();
+    }
     [type="radio"]:checked + & {
       border: 2px solid
         light-dark(#{colors.$neutral_800}, #{colors.$neutral_200});

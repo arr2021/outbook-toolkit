@@ -66,7 +66,8 @@ export const Default = {
     ...defaultProps
   },
   parameters: {
-    ...defaultParams
+    ...defaultParams,
+    accent: 'indigo'
   }
 };
 
@@ -86,6 +87,29 @@ export const Dark = {
   },
   parameters: {
     ...defaultParams,
+    isDark: true
+  }
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps,
+    selectedValue: 'lime'
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald'
+  }
+};
+
+export const AccentDark = {
+  args: {
+    ...defaultProps,
+    selectedValue: 'lime'
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'emerald',
     isDark: true
   }
 };
