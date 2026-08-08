@@ -154,6 +154,7 @@ export function ColorSwitch(props) {
     extraClasses,
     eventFn = () => {},
     selectedValue = '',
+    inputName = `input-${uuid()}`,
     lang = 'en'
   } = props;
 
@@ -163,6 +164,7 @@ export function ColorSwitch(props) {
     class="${extraClasses ?? ''}"
     selected-value="${selectedValue}"
     lang="${lang}"
+    input-name="${inputName}"
     @color-change="${eventFn}"
   ></outbook-color-switch>`;
 }

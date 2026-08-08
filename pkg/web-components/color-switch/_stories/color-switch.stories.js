@@ -1,6 +1,7 @@
 import { ColorSwitch } from '../color-switch.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { LIST_LOCALES } from '../../../../config/available_translations.js';
+import { v4 as uuid } from 'uuid';
 
 export default {
   title: 'Components/ColorSwitch',
@@ -63,7 +64,8 @@ const defaultParams = {
 
 export const Default = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    name: `input-${uuid()}`
   },
   parameters: {
     ...defaultParams,
@@ -74,7 +76,8 @@ export const Default = {
 export const SelectedValue = {
   args: {
     ...defaultProps,
-    selectedValue: 'lime'
+    selectedValue: 'lime',
+    name: `input-${uuid()}`
   },
   parameters: {
     ...defaultParams
@@ -83,7 +86,8 @@ export const SelectedValue = {
 
 export const Dark = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    name: `input-${uuid()}`
   },
   parameters: {
     ...defaultParams,
@@ -94,7 +98,8 @@ export const Dark = {
 export const Accent = {
   args: {
     ...defaultProps,
-    selectedValue: 'lime'
+    selectedValue: 'lime',
+    name: `input-${uuid()}`
   },
   parameters: {
     ...defaultParams,
@@ -105,7 +110,8 @@ export const Accent = {
 export const AccentDark = {
   args: {
     ...defaultProps,
-    selectedValue: 'lime'
+    selectedValue: 'lime',
+    name: `input-${uuid()}`
   },
   parameters: {
     ...defaultParams,
