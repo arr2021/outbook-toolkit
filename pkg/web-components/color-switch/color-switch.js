@@ -44,7 +44,7 @@ class ComponentColorSwitch extends LitElement {
 
   constructor() {
     super();
-    this.label = 'default label';
+    this.label = '';
     this.items = [];
     this.inputName = 'color-input';
     this.selectedValue = '';
