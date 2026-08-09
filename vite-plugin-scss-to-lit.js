@@ -1,5 +1,6 @@
 import * as sass from 'sass';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { glob } from 'glob';
 import postcss from 'postcss';
 import autoprefixer from 'autoprefixer';
@@ -13,13 +14,31 @@ export function scssToJs() {
   // Map<ParentPath, Set<LibPath>> - Used to clean up old connections
   const parentGraph = new Map();
 
+  function lintFixJsContent(jsPath, jsContent) {
+    const tmpPath = `${jsPath}.oxlint-fix-tmp`;
+    try {
+      writeFileSync(tmpPath, jsContent, 'utf-8');
+      execSync(`npx oxlint --fix ${tmpPath}`, { stdio: 'ignore' });
+      const fixedContent = readFileSync(tmpPath, 'utf-8');
+      unlinkSync(tmpPath);
+      return fixedContent;
+    } catch {
+      try {
+        unlinkSync(tmpPath);
+      } catch {
+        // ignore cleanup errors
+      }
+      return jsContent;
+    }
+  }
+
   async function compileScssFile(file) {
     const absoluteFilePath = path.resolve(file);
 
     try {
       const result = sass.compile(file, {
         loadPaths: ['node_modules'],
-        style: 'compressed'
+        style: 'expanded'
       });
       const processed = await postcss([autoprefixer]).process(result.css, {
         from: undefined
@@ -28,11 +47,11 @@ export function scssToJs() {
       updateGraph(absoluteFilePath, result.loadedUrls);
 
       const jsPath = file.replace(/\.scss$/, '.js');
-      const jsContent = `/* eslint-disable */
-import { css } from 'lit';
+      let jsContent = `import { css } from 'lit';
 
 export default css\`${processed.css}\`;
 `;
+      jsContent = lintFixJsContent(jsPath, jsContent);
       writeFileSync(jsPath, jsContent, 'utf-8');
       console.log(`✓ Generated: ${jsPath}`);
     } catch (error) {
