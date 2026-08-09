@@ -142,6 +142,18 @@ Standardized focus outlines.
 }
 ```
 
+#### Shadow
+
+Themed drop-shadow filter that adapts to light/dark color schemes.
+
+```scss
+@use '@outbook/design-decisions/shadow' as shadow;
+
+.icon {
+  @include shadow.filter-shadow();
+}
+```
+
 #### Table
 
 Standardized table styles.

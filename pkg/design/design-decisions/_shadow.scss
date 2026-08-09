@@ -1,0 +1,16 @@
+@use "@outbook/colorful/palettes-oklch" as color;
+
+$shadow--light: color.$neutral_950;
+$shadow--dark: color.$white;
+
+@mixin properties-filter-shadow() {
+  --filter-shadow-color: light-dark(
+    color-mix(in oklch, #{$shadow--light} 50%, transparent),
+    color-mix(in oklch, #{$shadow--dark} 50%, transparent)
+  );
+}
+
+@mixin filter-shadow() {
+  @include properties-filter-shadow();
+  filter: drop-shadow(0 0 1px var(--filter-shadow-color));
+}
