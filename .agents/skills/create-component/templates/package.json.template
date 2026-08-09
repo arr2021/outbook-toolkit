@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "{{COMPONENT_NAME}}.js",
   "license": "Apache-2.0",
-  "private": "false",
+  "private": false,
   "publishConfig": {
     "registry": "https://registry.npmjs.com/",
     "access": "public"
