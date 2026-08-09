@@ -99,44 +99,46 @@ class ComponentColorSwitch extends LitElement {
       <div class="color-switch">
         ${_items.length
           ? html`
-              <p aria-live="polite" class="sr-only">
+              <p aria-live="polite" aria-atomic="true" class="sr-only">
                 ${this.labelSelected || literals.selected}:
-                ${selectedItem?.name ?? literals.noSelected}. ${this.label}:
+                ${selectedItem?.name ?? literals.noSelected}
               </p>
               <div class="color-switch__label" aria-hidden="true">
                 ${this.labelSelected ? `${this.labelSelected}: ` : ''}
                 ${selectedItem?.name ?? literals.noSelected}
               </div>
-              <ul class="items">
+              <div class="items" role="radiogroup" aria-label="${this.label}">
                 ${_items.map((item, index) => {
                   const itemId = `${this._generatedId}-${index}`;
                   const isChecked = this.selectedValue === String(item.value);
-                  return html`<li
-                    class="item"
-                    style="--_item-color: ${item.code};"
-                  >
-                    <label for="${itemId}">
-                      <input
-                        id="${itemId}"
-                        type="radio"
-                        name="${this.inputName}"
-                        value="${item.value}"
-                        .checked=${isChecked}
-                        @change=${() => this._selectItem(item)}
-                      />
-                      <span class="item-color">
-                        ${isChecked
-                          ? TypeIcon({
-                              icon: 'current',
-                              icons: { current: done }
-                            })
-                          : nothing}
-                      </span>
-                      <span class="item-name">${item.name}</span>
-                    </label>
-                  </li>`;
+                  const isDisabled = Boolean(item.disabled);
+                  return html`
+                    <div class="item" style="--_item-color: ${item.code};">
+                      <label for="${itemId}">
+                        <input
+                          id="${itemId}"
+                          type="radio"
+                          name="${this.inputName}"
+                          value="${item.value}"
+                          .checked=${isChecked}
+                          ?disabled=${isDisabled}
+                          @change=${() => this._selectItem(item)}
+                        />
+                        <span class="item-color">
+                          ${isChecked
+                            ? TypeIcon({
+                                icon: 'current',
+                                icons: { current: done },
+                                extraClasses: 'item-check'
+                              })
+                            : nothing}
+                        </span>
+                        <span class="item-name">${item.name}</span>
+                      </label>
+                    </div>
+                  `;
                 })}
-              </ul>
+              </div>
             `
           : nothing}
       </div>

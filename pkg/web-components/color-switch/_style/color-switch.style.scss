@@ -72,6 +72,13 @@ $-baseline: measures.$baseline;
       border: 2px solid
         light-dark(#{colors.$neutral_800}, #{colors.$neutral_200});
     }
+    [type="radio"]:disabled + & {
+      opacity: 0.1;
+      cursor: not-allowed;
+    }
+    .item-check {
+      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+    }
   }
 }
 
