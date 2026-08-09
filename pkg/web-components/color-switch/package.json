@@ -4,6 +4,7 @@
   "main": "color-switch.js",
   "license": "Apache-2.0",
   "private": "false",
+  "description": "Switch colors web component",
   "publishConfig": {
     "registry": "https://registry.npmjs.com/",
     "access": "public"
