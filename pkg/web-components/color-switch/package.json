@@ -9,7 +9,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@outbook/design-decisions": ">=1.1.9",
+    "@outbook/design-decisions": ">=1.1.10",
     "@outbook/colorful": ">=1.1.4"
   },
   "dependencies": {

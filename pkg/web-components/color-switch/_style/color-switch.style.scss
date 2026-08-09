@@ -1,6 +1,7 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/a11y";
 @use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/shadow";
 @use "@outbook/colorful/palettes-oklch" as colors;
 
 $-baseline: measures.$baseline;
@@ -77,7 +78,7 @@ $-baseline: measures.$baseline;
       cursor: not-allowed;
     }
     .item-check {
-      filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+      @include shadow.filter-shadow();
     }
   }
 }
