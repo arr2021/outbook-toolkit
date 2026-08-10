@@ -81,6 +81,7 @@ Can be used with css `light-dark` function.
 | `--outbook-form-input-switch--track-border-color--on` | The border color of the switch track when checked.          |
 | `--outbook-form-input-switch--indicator-color`        | The color of the switch indicator (thumb) when not checked. |
 | `--outbook-form-input-switch--indicator-color--on`    | The color of the switch indicator (thumb) when checked.     |
+| `--outbook-form-input-switch--outline-color`          | The color of the focus outline.                             |
 
 ## License
 

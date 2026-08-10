@@ -27,6 +27,7 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
       --outbook-form-input-switch--indicator-color,
       light-dark(#{color.$neutral_700}, #{color.$neutral_700})
     );
+    --outbook-outline--color: var(--outbook-form-input-switch--outline-color);
   }
 
   .form-input-switch__input:checked + .form-input-switch__track {
