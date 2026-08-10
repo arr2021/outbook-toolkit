@@ -5,6 +5,8 @@
 $-baseline: measures.$baseline;
 $-speed: 0.25s;
 
+$-label-font-size: $-baseline * 2.5;
+
 $-switchIndicatorSize: $-baseline * 3;
 $-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75);
 $-trackWidth: $-switchIndicatorSize * 2.5;
@@ -64,7 +66,7 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
   }
 
   .form-input-switch__label-text {
-    font-size: #{$-baseline * 2.5};
+    font-size: #{$-label-font-size};
   }
 
   .form-input-switch__input {
