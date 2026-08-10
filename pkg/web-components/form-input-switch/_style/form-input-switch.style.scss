@@ -17,6 +17,10 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     display: block;
     color-scheme: inherit;
 
+    --_font-size: var(
+      --outbook-form-input-switch--font-size,
+      #{$-label-font-size}
+    );
     --_background-color: var(
       --outbook-form-input-switch--background-color,
       light-dark(#{color.$neutral_300}, #{color.$neutral_300})
@@ -66,7 +70,7 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
   }
 
   .form-input-switch__label-text {
-    font-size: #{$-label-font-size};
+    font-size: var(--_font-size);
   }
 
   .form-input-switch__input {

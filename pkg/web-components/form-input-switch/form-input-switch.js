@@ -4,11 +4,13 @@ import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { SWITCH_ICONS } from './_lib/list-icons.js';
+import { LIST_SIZES, DEFAULT_SIZE } from './_lib/constants.js';
 import styleComponent from './_style/form-input-switch.style.js';
 
 class ComponentFormInputSwitch extends LitElement {
   static properties = {
     label: { type: String },
+    size: { type: String },
     value: { type: String },
     name: { type: String },
     inputId: { type: String, attribute: 'input-id' },
@@ -32,6 +34,7 @@ class ComponentFormInputSwitch extends LitElement {
     super();
     this.status = 'enabled';
     this.checked = false;
+    this.size = DEFAULT_SIZE;
   }
 
   get baseId() {
@@ -58,8 +61,10 @@ class ComponentFormInputSwitch extends LitElement {
 
   render() {
     const isDisabled = this.status === 'disabled';
+    const _size = LIST_SIZES.includes(this.size) ? this.size : DEFAULT_SIZE;
     const mainClasses = classMap({
       'form-input-switch': true,
+      [`size-${_size}`]: true,
       'is-disabled': isDisabled
     });
     const _baseId = this.baseId;
@@ -111,6 +116,7 @@ export function FormInputSwitch(props) {
     testId,
     isDisabled = false,
     isChecked = false,
+    size = DEFAULT_SIZE,
     eventFn = () => {}
   } = props;
 
@@ -120,6 +126,7 @@ export function FormInputSwitch(props) {
       label="${ifDefined(label || undefined)}"
       value="${ifDefined(value || undefined)}"
       name="${ifDefined(name || undefined)}"
+      size="${ifDefined(size || undefined)}"
       class="${ifDefined(extraClasses || undefined)}"
       test-id="${ifDefined(testId || undefined)}"
       status="${isDisabled ? 'disabled' : 'enabled'}"

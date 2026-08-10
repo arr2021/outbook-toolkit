@@ -1,5 +1,6 @@
 import { FormInputSwitch } from '../form-input-switch.js';
 import { formInputSwitchDecorator } from './decorator.js';
+import { DEFAULT_SIZE, LIST_SIZES } from '../_lib/constants.js';
 
 export default {
   title: 'Components/FormInputSwitch',
@@ -12,7 +13,14 @@ export default {
     label: String,
     inputId: String,
     isChecked: Boolean,
-    isDisabled: Boolean
+    isDisabled: Boolean,
+    size: String
+  },
+  argTypes: {
+    size: {
+      control: 'select',
+      options: LIST_SIZES
+    }
   }
 };
 
@@ -22,7 +30,8 @@ const defaultProps = {
   label: 'Example switch',
   inputId: 'switch-default-id',
   isChecked: false,
-  isDisabled: false
+  isDisabled: false,
+  size: DEFAULT_SIZE
 };
 
 const defaultParams = {
@@ -98,6 +107,26 @@ export const CheckedDark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const SizeS = {
+  args: {
+    ...defaultProps,
+    size: 'S'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const SizeM = {
+  args: {
+    ...defaultProps,
+    size: 'M'
+  },
+  parameters: {
+    ...defaultParams
   }
 };
 
