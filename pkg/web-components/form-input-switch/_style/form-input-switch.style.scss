@@ -2,25 +2,36 @@
 @use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as color;
 
+/*
+size L
+--_font-size: #{$-baseline * 2.5}; // 20px
+$-switchIndicatorSize: $-baseline * 3; // 24px
+$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 24px+6px = 30px
+$-trackWidth: $-switchIndicatorSize * 2.5; // 24px*2.5= 60px
+$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 24px-4px = 20px
+
+size M
+--_font-size: #{$-baseline * 2}; // 16px
+$-switchIndicatorSize: $-baseline * 2.5; // 20px
+$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 20px+6px = 26px
+$-trackWidth: $-switchIndicatorSize * 2.5; // 20px*2.5= 50px
+$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 20px-4px = 16px
+
+size S
+--_font-size: #{$-baseline * 1.75}; // 14px
+$-switchIndicatorSize: $-baseline * 2.25; // 18px
+$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 18px+6px = 24px
+$-trackWidth: $-switchIndicatorSize * 2.5; // 18px*2.5= 44px
+$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 18px-4px = 14px
+*/
+
 $-baseline: measures.$baseline;
 $-speed: 0.25s;
-
-$-label-font-size: $-baseline * 2.5;
-
-$-switchIndicatorSize: $-baseline * 3;
-$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75);
-$-trackWidth: $-switchIndicatorSize * 2.5;
-$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
 
 @mixin style() {
   :host {
     display: block;
     color-scheme: inherit;
-
-    --_font-size: var(
-      --outbook-form-input-switch--font-size,
-      #{$-label-font-size}
-    );
     --_background-color: var(
       --outbook-form-input-switch--background-color,
       light-dark(#{color.$neutral_300}, #{color.$neutral_300})
@@ -56,6 +67,25 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
   }
 
   .form-input-switch {
+    --_font-size: #{$-baseline * 2.5};
+    --_switch-indicator-size: #{$-baseline * 3};
+    --_track-height: #{$-baseline * 3.75};
+    --_track-width: #{$-baseline * 7.5};
+    --_icon-size: #{$-baseline * 2.5};
+    &.size-M {
+      --_font-size: #{$-baseline * 2};
+      --_switch-indicator-size: #{$-baseline * 2.5};
+      --_track-height: #{$-baseline * 3.25};
+      --_track-width: #{$-baseline * 6.25};
+      --_icon-size: #{$-baseline * 2};
+    }
+    &.size-S {
+      --_font-size: #{$-baseline * 1.75};
+      --_switch-indicator-size: #{$-baseline * 2.25};
+      --_track-height: #{$-baseline * 3};
+      --_track-width: #{$-baseline * 5.5};
+      --_icon-size: #{$-baseline * 1.75};
+    }
     padding: #{$-baseline * 0.5};
   }
 
@@ -96,19 +126,19 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     border-radius: 100px;
     cursor: pointer;
     display: flex;
-    height: #{$-trackHeight};
+    height: var(--_track-height);
     margin-right: 12px;
     position: relative;
-    width: #{$-trackWidth};
+    width: var(--_track-width);
   }
 
   .form-input-switch__indicator {
     align-items: center;
     background: var(--_indicator-color);
-    border-radius: #{$-switchIndicatorSize};
+    border-radius: var(--_switch-indicator-size);
     bottom: 2px;
     display: flex;
-    height: #{$-switchIndicatorSize};
+    height: var(--_switch-indicator-size);
     justify-content: center;
     left: 2px;
     outline: solid 2px transparent;
@@ -116,16 +146,15 @@ $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5);
     transition:
       transform #{$-speed},
       background-color #{$-speed};
-    width: #{$-switchIndicatorSize};
+    width: var(--_switch-indicator-size);
     .form-input-switch__input:checked + .form-input-switch__track & {
-      transform: translateX(#{$-trackWidth - $-trackHeight});
+      transform: translateX(calc(var(--_track-width) - var(--_track-height)));
     }
   }
 
   .form-input-switch__icon {
-    font-size: #{$-iconSize};
-    width: #{$-iconSize};
-    height: #{$-iconSize};
+    width: var(--_icon-size);
+    height: var(--_icon-size);
     transition: all #{$-speed} ease-in-out;
     color: #{color.$white};
   }
