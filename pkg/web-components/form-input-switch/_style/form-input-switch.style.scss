@@ -2,28 +2,26 @@
 @use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as color;
 
-/*
-size L
---_font-size: #{$-baseline * 2.5}; // 20px
-$-switchIndicatorSize: $-baseline * 3; // 24px
-$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 24px+6px = 30px
-$-trackWidth: $-switchIndicatorSize * 2.5; // 24px*2.5= 60px
-$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 24px-4px = 20px
+// size L
+// $-font-size: #{$-baseline * 2.5}; // 20px
+// $-switchIndicatorSize: $-baseline * 3; // 24px
+// $-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 24px+6px = 30px
+// $-trackWidth: $-switchIndicatorSize * 2.5; // 24px*2.5= 60px
+// $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 24px-4px = 20px
 
-size M
---_font-size: #{$-baseline * 2}; // 16px
-$-switchIndicatorSize: $-baseline * 2.5; // 20px
-$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 20px+6px = 26px
-$-trackWidth: $-switchIndicatorSize * 2.5; // 20px*2.5= 50px
-$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 20px-4px = 16px
+// size M
+// $-font-size: #{$-baseline * 2}; // 16px
+// $-switchIndicatorSize: $-baseline * 2.5; // 20px
+// $-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 20px+6px = 26px
+// $-trackWidth: $-switchIndicatorSize * 2.5; // 20px*2.5= 50px
+// $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 20px-4px = 16px
 
-size S
---_font-size: #{$-baseline * 1.75}; // 14px
-$-switchIndicatorSize: $-baseline * 2.25; // 18px
-$-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 18px+6px = 24px
-$-trackWidth: $-switchIndicatorSize * 2.5; // 18px*2.5= 44px
-$-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 18px-4px = 14px
-*/
+// size S
+// $-font-size: #{$-baseline * 1.75}; // 14px
+// $-switchIndicatorSize: $-baseline * 2.25; // 18px
+// $-trackHeight: $-switchIndicatorSize + ($-baseline * 0.75); // 18px+6px = 24px
+// $-trackWidth: $-switchIndicatorSize * 2.5; // 18px*2.5= 44px
+// $-iconSize: $-switchIndicatorSize - ($-baseline * 0.5); // 18px-4px = 14px
 
 $-baseline: measures.$baseline;
 $-speed: 0.25s;
