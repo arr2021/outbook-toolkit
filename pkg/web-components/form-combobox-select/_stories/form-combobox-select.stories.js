@@ -1,6 +1,6 @@
 import { FormComboboxSelect } from '../form-combobox-select.js';
 import { decoratorListbox } from './_lib/decorator-listbox.js';
-import { availableLanguages } from '../../../../config/available_translations.js';
+import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 import { optionsDefault, optionsShort } from './_lib/options.js';
 
 export default {
@@ -15,8 +15,8 @@ export default {
     },
     labelledby: String,
     lang: {
-      options: Object.keys(availableLanguages),
-      control: { type: 'select', labels: availableLanguages }
+      options: LIST_LOCALES,
+      control: { type: 'select', labels: LOCALES }
     },
     placeholder: String,
     name: String,

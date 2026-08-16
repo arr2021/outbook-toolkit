@@ -1,4 +1,4 @@
-export const availableLanguages = {
+export const LOCALES = {
   af: 'Afrikaans',
   ar: 'العربية',
   bg: 'Български',
@@ -43,4 +43,4 @@ export const availableLanguages = {
   zu: 'isiZulu'
 };
 
-export const LIST_LOCALES = Object.keys(availableLanguages);
+export const LIST_LOCALES = Object.keys(LOCALES);

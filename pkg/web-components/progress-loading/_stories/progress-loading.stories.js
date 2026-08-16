@@ -1,7 +1,7 @@
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ProgressLoading } from '../progress-loading.js';
 import { SIZES } from '../_lib/constants.js';
-import { availableLanguages } from '../../../../config/available_translations.js';
+import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 
 export default {
   title: 'Components/ProgressLoading',
@@ -10,8 +10,8 @@ export default {
   render: ProgressLoading,
   argTypes: {
     lang: {
-      options: Object.keys(availableLanguages),
-      control: { type: 'select', labels: availableLanguages }
+      options: LIST_LOCALES,
+      control: { type: 'select', labels: LOCALES }
     },
     size: {
       control: { type: 'radio' },

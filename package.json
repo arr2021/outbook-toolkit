@@ -48,6 +48,7 @@
     "pkg/utils/format-file-size",
     "pkg/utils/format-string",
     "pkg/utils/format-time",
+    "pkg/utils/i18n",
     "pkg/utils/media-features",
     "pkg/utils/media-types",
     "pkg/utils/numbers",

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
-import { availableLanguages } from '../../../config/available_translations.js';
+import { LOCALES } from '@outbook/i18n';
 
-const locales = Object.entries(availableLanguages).map(([code, name]) => ({
+const locales = Object.entries(LOCALES).map(([code, name]) => ({
   code,
   name
 }));

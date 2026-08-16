@@ -1,6 +1,6 @@
 import { Player } from '../player.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
-import { availableLanguages } from '../../../../config/available_translations.js';
+import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 import { defaultPlaylist, longPlaylist } from './_lib/playlists.js';
 
 export default {
@@ -10,8 +10,8 @@ export default {
   render: args => Player(args),
   argTypes: {
     lang: {
-      options: Object.keys(availableLanguages),
-      control: { type: 'select', labels: availableLanguages }
+      options: LIST_LOCALES,
+      control: { type: 'select', labels: LOCALES }
     },
     playlistAlign: {
       options: ['right', 'left'],

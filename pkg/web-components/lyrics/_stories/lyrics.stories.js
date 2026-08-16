@@ -1,6 +1,6 @@
 import { Lyrics } from '../lyrics.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
-import { availableLanguages } from '../../../../config/available_translations.js';
+import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 
 const demoLrc = `[ti: Demo Song Title]
 [ar: Demo Artist]
@@ -33,8 +33,8 @@ export default {
   argTypes: {
     currentTime: Number,
     lang: {
-      options: Object.keys(availableLanguages),
-      control: { type: 'select', labels: availableLanguages }
+      options: LIST_LOCALES,
+      control: { type: 'select', labels: LOCALES }
     },
     route: String
   }
