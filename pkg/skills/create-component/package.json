@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/skill-create-component",
+  "version": "1.0.0",
+  "description": "Self-installable GitHub Copilot skill that scaffolds a web component.",
+  "type": "module",
+  "bin": "./_bin/install.js",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./create-component": "./create-component.js"
+  },
+  "files": [
+    "_bin",
+    "_skill/SKILL.md",
+    "_skill/create-component.js",
+    "_skill/templates"
+  ],
+  "dependencies": {
+    "@outbook/skill-installer": ">=1.0.0"
+  }
+}

@@ -7,7 +7,9 @@ const defaultIgnoredNames = new Set([
   'package.json',
   'package-lock.json',
   'npm-shrinkwrap.json',
-  'bin'
+  'bin',
+  '_bin',
+  '_skill'
 ]);
 
 export function installSkill({
@@ -22,6 +24,10 @@ export function installSkill({
     throw new Error('installSkill requires sourceRoot, targetRoot, packageName, and skillName.');
   }
 
+  const skillSourceRoot = fs.existsSync(path.join(sourceRoot, '_skill'))
+    ? path.join(sourceRoot, '_skill')
+    : sourceRoot;
+
   const ignoreSet = new Set([...defaultIgnoredNames, ...ignoredNames]);
 
   if (fs.existsSync(targetRoot) && !force) {
@@ -30,12 +36,12 @@ export function installSkill({
 
   fs.mkdirSync(targetRoot, { recursive: true });
 
-  for (const entry of fs.readdirSync(sourceRoot, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(skillSourceRoot, { withFileTypes: true })) {
     if (ignoreSet.has(entry.name)) {
       continue;
     }
 
-    const sourcePath = path.join(sourceRoot, entry.name);
+    const sourcePath = path.join(skillSourceRoot, entry.name);
     const destPath = path.join(targetRoot, entry.name);
 
     if (entry.isDirectory()) {

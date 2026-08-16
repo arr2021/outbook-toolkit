@@ -2,7 +2,7 @@
 
 Shared installer utility for self-contained GitHub Copilot skill packages.
 
-This package exports `installSkill`, which copies a skill package into a target project while skipping common metadata files such as `README.md`, `package.json`, and the package bin directory.
+This package exports `installSkill`, which copies a skill package into a target project while skipping common metadata files such as `README.md`, `package.json`, and the package bin directory. If the source package keeps its skill files under `_skill/`, the installer flattens that directory into the target and copies only the actual skill content.
 
 ## Usage
 

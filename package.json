@@ -42,6 +42,7 @@
     "pkg/design/images-wallpaper",
     "pkg/hooks",
     "pkg/commons/form",
+    "pkg/skills/create-component",
     "pkg/utils/a11y",
     "pkg/utils/empty",
     "pkg/utils/format-bitrate",
