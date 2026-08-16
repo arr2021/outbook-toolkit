@@ -17,6 +17,6 @@
     "_skill/templates"
   ],
   "dependencies": {
-    "@outbook/skill-installer": ">=1.0.0"
+    "@outbook/skill-installer": ">=1.0.1"
   }
 }

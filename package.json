@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "postinstall": "npx @outbook/skill-create-component --force",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -58,6 +59,7 @@
     "pkg/utils/router",
     "pkg/utils/router-navigate",
     "pkg/utils/shuffle",
+    "pkg/utils/skill-installer",
     "pkg/utils/stubs",
     "pkg/web-components/color-switch",
     "pkg/web-components/form-combobox-select",

@@ -34,6 +34,10 @@ export function installSkill({
     throw new Error(`Target already exists: ${targetRoot}. Re-run with --force to overwrite.`);
   }
 
+  if (force && fs.existsSync(targetRoot)) {
+    fs.rmSync(targetRoot, { recursive: true, force: true });
+  }
+
   fs.mkdirSync(targetRoot, { recursive: true });
 
   for (const entry of fs.readdirSync(skillSourceRoot, { withFileTypes: true })) {

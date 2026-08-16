@@ -6,15 +6,17 @@ import { installSkill } from '@outbook/skill-installer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const sourceRoot = path.resolve(__dirname, '..');
-const skillName = path.basename(sourceRoot);
+const sourceRoot = path.resolve(__dirname, '../_skill');
+const skillName = 'create-component';
 const targetRoot = path.join(process.cwd(), '.agents', 'skills', skillName);
 const packageName = '@outbook/skill-create-component';
 
 const printUsage = () => {
   console.log('Usage: npx @outbook/skill-create-component [--force]');
   console.log('');
-  console.log('Installs this skill into .agents/skills/create-component in the current project.');
+  console.log(
+    'Installs this skill into .agents/skills/create-component in the current project.'
+  );
 };
 
 try {

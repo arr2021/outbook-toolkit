@@ -28,3 +28,4 @@ package-lock.json
 storybook-static
 public/webicon.woff2
 .codex
+.agents/skills/create-component
