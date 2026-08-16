@@ -1,0 +1,13 @@
+{
+  "name": "@outbook/skill-installer",
+  "version": "1.0.0",
+  "description": "Shared installer logic for self-contained skill packages.",
+  "type": "module",
+  "main": "index.js",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0"
+}
