@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "postinstall": "npx @outbook/skill-create-component --force",
+    "postinstall": "npx @outbook/skill-create-component --force && npx @outbook/skill-create-readme-component --force && npx @outbook/skill-translate-component --force",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -44,6 +44,8 @@
     "pkg/hooks",
     "pkg/commons/form",
     "pkg/skills/create-component",
+    "pkg/skills/create-readme-component",
+    "pkg/skills/translate-component",
     "pkg/utils/a11y",
     "pkg/utils/empty",
     "pkg/utils/format-bitrate",
