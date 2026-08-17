@@ -28,6 +28,6 @@ package-lock.json
 storybook-static
 public/webicon.woff2
 .codex
-.agents/skills/create-component
-.agents/skills/create-readme-component
-.agents/skills/translate-component
+.agents/skills/outbook-create-component
+.agents/skills/outbook-create-readme-component
+.agents/skills/outbook-translate-component

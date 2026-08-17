@@ -12,7 +12,7 @@ const defaultIgnoredNames = new Set([
   '_skill'
 ]);
 
-export function installSkill({
+function _installSkill({
   sourceRoot,
   targetRoot,
   packageName,
@@ -21,7 +21,9 @@ export function installSkill({
   ignoredNames = []
 } = {}) {
   if (!sourceRoot || !targetRoot || !packageName || !skillName) {
-    throw new Error('installSkill requires sourceRoot, targetRoot, packageName, and skillName.');
+    throw new Error(
+      'installSkill requires sourceRoot, targetRoot, packageName, and skillName.'
+    );
   }
 
   const skillSourceRoot = fs.existsSync(path.join(sourceRoot, '_skill'))
@@ -31,7 +33,9 @@ export function installSkill({
   const ignoreSet = new Set([...defaultIgnoredNames, ...ignoredNames]);
 
   if (fs.existsSync(targetRoot) && !force) {
-    throw new Error(`Target already exists: ${targetRoot}. Re-run with --force to overwrite.`);
+    throw new Error(
+      `Target already exists: ${targetRoot}. Re-run with --force to overwrite.`
+    );
   }
 
   if (force && fs.existsSync(targetRoot)) {
@@ -40,7 +44,9 @@ export function installSkill({
 
   fs.mkdirSync(targetRoot, { recursive: true });
 
-  for (const entry of fs.readdirSync(skillSourceRoot, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(skillSourceRoot, {
+    withFileTypes: true
+  })) {
     if (ignoreSet.has(entry.name)) {
       continue;
     }
@@ -57,4 +63,45 @@ export function installSkill({
   }
 
   console.log(`Installed ${packageName} into ${targetRoot}`);
+}
+
+export function installSkill({
+  packageName,
+  skillName,
+  sourceRoot,
+  targetRoot
+}) {
+  const printUsage = () => {
+    console.log(`Usage: npx ${packageName} [--force]`);
+    console.log('');
+    console.log(
+      `Installs this skill into .agents/skills/${skillName} in the current project.`
+    );
+  };
+
+  try {
+    const args = process.argv.slice(2);
+    const force = args.includes('--force') || args.includes('-f');
+
+    if (
+      args.includes('help') ||
+      args.includes('--help') ||
+      args.includes('-h')
+    ) {
+      printUsage();
+      process.exit(0);
+    }
+
+    _installSkill({
+      sourceRoot,
+      targetRoot,
+      packageName,
+      skillName,
+      force
+    });
+  } catch (error) {
+    console.error(error.message);
+    printUsage();
+    process.exit(1);
+  }
 }

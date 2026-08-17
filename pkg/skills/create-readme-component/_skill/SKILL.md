@@ -1,5 +1,5 @@
 ---
-name: create-readme-component
+name: outbook-create-readme-component
 description: Generate a README.md for a JS/web component (Lit, Haunted, or plain custom element) in the exact house style used across the @outbook/webcomponents-* packages — installation, "As a Lit Element" + "Direct HTML Usage" sections, a Properties table, an Events section, a Styling note, and a Custom Properties table. Use this whenever the user asks for a README, docs, or usage guide for one of their outbook web components (e.g. outbook-color-switch, outbook-countdown, outbook-player, outbook-type-hero, or any new outbook-* custom element), or pastes/uploads component source and asks to "document this" or "write the README." Trigger even if they don't say "outbook" explicitly, as long as the component looks like a Lit/Haunted custom element meant to ship as a standalone @outbook/webcomponents-* package.
 ---
 

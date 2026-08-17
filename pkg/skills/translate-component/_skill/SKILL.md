@@ -1,5 +1,5 @@
 ---
-name: translate-component
+name: outbook-translate-component
 description: Translates a web component _i18n directory structure under pkg/web-components/<component-name>
 ---
 
@@ -31,7 +31,7 @@ This skill generates translation files for a web component's `_i18n` folder: `pk
 
    const literals = {
      en: defaultLiterals,
-     es,
+     es
      // ... one entry per locale
    };
 

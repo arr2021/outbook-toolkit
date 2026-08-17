@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "description": "Self-installable agent skill for translation-related component metadata.",
   "type": "module",
-  "bin": "./bin/install.js",
+  "bin": "./_bin/install.js",
   "main": "./list-i18n-locales.js",
   "exports": {
     ".": "./list-i18n-locales.js",
     "./package.json": "./package.json"
   },
   "files": [
-    "bin",
+    "_bin",
     "_skill/SKILL.md",
     "_skill/list-i18n-locales.js"
   ],

@@ -1,5 +1,5 @@
 ---
-name: create-component
+name: outbook-create-component
 description: Creates a web component directory structure under pkg/web-components/<component-name> populated with JavaScript, Storybook stories, SCSS styles, package.json, .npmignore, and Apache 2.0 license using an automated generator script.
 ---
 

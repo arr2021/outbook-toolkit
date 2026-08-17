@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "Self-installable skill that creates a component README scaffold.",
   "type": "module",
-  "bin": "./bin/install.js",
-  "main": "./index.js",
+  "bin": "./_bin/install.js",
+  "main": "index.js",
   "files": [
-    "bin",
+    "_bin",
     "_skill/SKILL.md",
     "_skill/assets"
   ],

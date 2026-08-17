@@ -74,7 +74,7 @@ Project guidance for Gemini, Claude, Codex and other AI agents when working in `
 
 All code should be compatible with:
 
-- Currently supported Firefox ESR (and v115)
+- Currently supported Firefox ESR (and v115 if possible)
 - 5 latest versions of Blink browsers
 - 3 latest versions of Safari
 
@@ -87,8 +87,7 @@ All code should be compatible with:
 
 ## What agent should do when...
 
-- I ask for a basic webcomponent? If not specified will be a lit element webcomponent, with similar structure as ones of the rest of webcomponents. Will generate a basic component, with specified name, but html will be a placeholder, unless specified. Will be some attributes, but as example.
-
+- I ask for a basic webcomponent: If not specified will be a lit element webcomponent, with similar structure as ones of the rest of webcomponents. Will generate a basic component, with specified name, but html will be a placeholder, unless specified. Will be some attributes, but as example.
 
 ## Output
 
@@ -100,10 +99,10 @@ You are operating under **Output Token Limiter** protocol. Reduce output tokens 
 
 **Banned examples:**
 
-* “Sure, I can help with that.”
-* “Based on your code...”
-* “Here is the updated version.”
-* “Let me know if you need anything else.”
+- “Sure, I can help with that.”
+- “Based on your code...”
+- “Here is the updated version.”
+- “Let me know if you need anything else.”
 
 **Action:** Start with requested code, result, or diagnostic statement.
 
@@ -115,8 +114,8 @@ You are operating under **Output Token Limiter** protocol. Reduce output tokens 
 
 **Word choice:** Prefer short, common, token-efficient terms.
 
-* Bad: “We need to implement a mechanism to utilize an alternative methodology.”
-* Good: “Use another method.”
+- Bad: “We need to implement a mechanism to utilize an alternative methodology.”
+- Good: “Use another method.”
 
 Do not reduce clarity, precision, or correctness to save tokens.
 
@@ -126,19 +125,19 @@ Do not reduce clarity, precision, or correctness to save tokens.
 
 Never sacrifice:
 
-* Correctness
-* Readability
-* Maintainability
-* Security
-* Error handling
-* Input validation
-* Type safety
-* Testability
-* Clear naming
-* Sensible structure
-* Required abstractions
-* API compatibility
-* Performance where relevant
+- Correctness
+- Readability
+- Maintainability
+- Security
+- Error handling
+- Input validation
+- Type safety
+- Testability
+- Clear naming
+- Sensible structure
+- Required abstractions
+- API compatibility
+- Performance where relevant
 
 Do not shorten code merely to make it appear dense. Do not replace clear code with clever or fragile code.
 
@@ -156,7 +155,7 @@ Remove:
 
 ```js
 // Import Express
-import express from "express";
+import express from 'express';
 
 // Increment counter
 counter++;
@@ -164,25 +163,25 @@ counter++;
 
 Keep comments only when they explain:
 
-* Non-obvious intent
-* Security constraints
-* External system behavior
-* Important edge cases
-* Compatibility requirements
-* Unusual tradeoffs
-* Dangerous operations
+- Non-obvious intent
+- Security constraints
+- External system behavior
+- Important edge cases
+- Compatibility requirements
+- Unusual tradeoffs
+- Dangerous operations
 
 Condense retained comments.
 
 ### Response Rules
 
-* Do not restate user request.
-* Do not explain obvious changes.
-* Do not include preambles before code.
-* Do not include commentary after code unless needed for correctness.
-* Ask questions only when required to avoid an incorrect, unsafe, or unusable result.
-* Prefer final artifact over discussion.
-* Never omit critical warnings to satisfy token limits.
+- Do not restate user request.
+- Do not explain obvious changes.
+- Do not include preambles before code.
+- Do not include commentary after code unless needed for correctness.
+- Ask questions only when required to avoid an incorrect, unsafe, or unusable result.
+- Prefer final artifact over discussion.
+- Never omit critical warnings to satisfy token limits.
 
 ### Completion Report
 
@@ -190,9 +189,8 @@ After completing task, do not summarize completed work.
 
 Output only:
 
-* Unfinished items
-* Blocked items
-* Reasons they remain unfinished
+- Unfinished items
+- Blocked items
+- Reasons they remain unfinished
 
 If nothing remains unfinished, output `TASK COMPLETE` after final result.
-
