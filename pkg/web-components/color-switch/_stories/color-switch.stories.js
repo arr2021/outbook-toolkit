@@ -1,6 +1,6 @@
 import { ColorSwitch } from '../color-switch.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
-import { LIST_LOCALES } from '../../../../config/available_translations.js';
+import { LIST_LOCALES } from '@outbook/i18n';
 import { v4 as uuid } from 'uuid';
 
 export default {
