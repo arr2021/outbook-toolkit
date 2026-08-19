@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'index.js'),
+      entry: resolve(import.meta.dirname, 'index.js'),
       formats: ['es'],
       fileName: 'index'
     },
