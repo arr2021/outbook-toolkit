@@ -70,4 +70,27 @@
       #{color.$purple_200}
     );
   }
+
+  .accent-sky {
+    --color-accent-50: #{color.$sky_50};
+    --color-accent-100: #{color.$sky_100};
+    --color-accent-200: #{color.$sky_200};
+    --color-accent-300: #{color.$sky_300};
+    --color-accent-400: #{color.$sky_400};
+    --color-accent-500: #{color.$sky_500};
+    --color-accent-600: #{color.$sky_600};
+    --color-accent-700: #{color.$sky_700};
+    --color-accent-800: #{color.$sky_800};
+    --color-accent-900: #{color.$sky_900};
+    --color-accent-950: #{color.$sky_950};
+    @include components-properties.mixin();
+    --outbook-button-color-scheme--color: light-dark(
+      #{color.$sky_700},
+      #{color.$sky_200}
+    );
+    --outbook-button-color-scheme--color-hover: light-dark(
+      #{color.$amber_700},
+      #{color.$amber_200}
+    );
+  }
 }

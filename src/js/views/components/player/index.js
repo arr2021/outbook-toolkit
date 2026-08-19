@@ -5,10 +5,13 @@ import '@outbook/webcomponents-color-switch';
 import { palettes } from '@outbook/colorful';
 import { defaultPlaylist } from '../../../../../pkg/web-components/player/_stories/_lib/playlists.js';
 
+const { oklch } = palettes;
+
 const colorItems = [
-  { name: 'Neutral', value: 'neutral', code: palettes.oklch.neutral['500'] },
-  { name: 'Indigo', value: 'indigo', code: palettes.oklch.indigo['500'] },
-  { name: 'Emerald', value: 'emerald', code: palettes.oklch.emerald['500'] }
+  { name: 'Neutral', value: 'neutral', code: oklch.neutral['500'] },
+  { name: 'Emerald', value: 'emerald', code: oklch.emerald['500'] },
+  { name: 'Sky', value: 'sky', code: oklch.sky['500'] },
+  { name: 'Indigo', value: 'indigo', code: oklch.indigo['500'] }
 ];
 
 export const ViewComponentPlayer = virtual(() => {
