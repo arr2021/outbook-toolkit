@@ -20,8 +20,9 @@ function render() {
   return html`
     ${TypeTitle({
       primary: 'Main Title',
-      secondary: 'Subtitle goes here'
-    })}
+     date: '2026-08-27',
+     secondary: 'Subtitle goes here'
+   })}
   `;
 }
 ```
@@ -37,6 +38,7 @@ import '@outbook/webcomponents-type-title';
 ```html
 <outbook-type-title
   primary="Main Title"
+  date="2026-08-27"
   secondary="Subtitle goes here"
 ></outbook-type-title>
 ```
@@ -51,6 +53,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | -------------- | -------------- | -------- | ----------- | ----------------------------------- |
 | `primary`      | `primary`      | `String` | `''`        | The main title text.                |
 | `secondary`    | `secondary`    | `String` | `undefined` | The optional subtitle text.         |
+| `date`         | `date`         | `String` | `undefined` | A date in ISO format to display as a human-readable secondary label. |
 | `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
 
 ### Styling

@@ -8,13 +8,15 @@ export default {
   render: args => TypeTitle(args),
   argTypes: {
     primary: String,
-    secondary: String
+    secondary: String,
+    date: String
   }
 };
 
 const defaultProps = {
   primary: 'Primary title',
-  secondary: 'Secondary title'
+  secondary: 'Secondary title',
+  date: ''
 };
 
 const defaultParams = {
@@ -22,7 +24,7 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const TypeTitleDefault = {
+export const Default = {
   args: {
     ...defaultProps
   },
@@ -31,7 +33,17 @@ export const TypeTitleDefault = {
   }
 };
 
-export const TypeTitleDark = {
+export const Date = {
+  args: {
+    ...defaultProps,
+    date: '2026-08-27 23:23:59'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Dark = {
   args: {
     ...defaultProps
   },
@@ -41,7 +53,7 @@ export const TypeTitleDark = {
   }
 };
 
-export const TypeTitleCustomProperties = {
+export const CustomProperties = {
   args: {
     ...defaultProps
   },
@@ -51,7 +63,7 @@ export const TypeTitleCustomProperties = {
   }
 };
 
-export const TypeTitleDarkCustomProperties = {
+export const DarkCustomProperties = {
   args: {
     ...defaultProps
   },
