@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player-timeline",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "main": "player-timeline.js",
   "type": "module",
   "private": false,
