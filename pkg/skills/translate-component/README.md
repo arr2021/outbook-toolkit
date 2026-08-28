@@ -38,7 +38,7 @@ node ./node_modules/@outbook/skill-translate-component/_bin/install.js
 Then, from the repo root, list available locales:
 
 ```bash
-node .agents/skills/translate-component/list-i18n-locales.js
+node .agents/skills/outbook-translate-component/list-i18n-locales.js
 ```
 
 The skill will:

@@ -1,12 +1,12 @@
 {
   "name": "@outbook/skill-translate-component",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Self-installable agent skill for translation-related component metadata.",
   "type": "module",
   "bin": "./_bin/install.js",
-  "main": "./list-i18n-locales.js",
+  "main": "./_skill/list-i18n-locales.js",
   "exports": {
-    ".": "./list-i18n-locales.js",
+    ".": "./_skill/list-i18n-locales.js",
     "./package.json": "./package.json"
   },
   "files": [
