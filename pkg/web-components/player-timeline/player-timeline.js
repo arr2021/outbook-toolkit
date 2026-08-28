@@ -25,14 +25,17 @@ function getChapter({ targetTime, chapters }) {
 }
 
 function ComponentPlayerTimeline(element) {
-  const { props, duration: totalTime } = element;
-  const { currentTime, currentItem } = props;
+  const { props = {}, duration } = element;
+  const totalTime = Number(duration) || 0;
+  const { currentTime = 0, currentItem } = props;
 
   const currentLang = useLangObserver(element);
   const [literals, setLiterals] = useState(_literals);
   const [timePosition, setTimePosition] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
-  const chapters = currentItem?.metadata?.chapters || [];
+  const chapters = Array.isArray(currentItem?.metadata?.chapters)
+    ? currentItem.metadata.chapters
+    : [];
   const [pendingTime, setPendingTime] = useState(null);
 
   const progress = useMemo(() => {
@@ -40,14 +43,10 @@ function ComponentPlayerTimeline(element) {
   }, [totalTime, currentTime, pendingTime]);
 
   const progressVisible = useMemo(() => {
-    return (
-      (100 / totalTime) *
-      (timePosition?.number ? timePosition.number : currentTime)
-    );
+    return (100 / totalTime) * (timePosition?.number ?? currentTime);
   }, [totalTime, currentTime, timePosition]);
 
   function dispatchReposition(newTime) {
-    // Ensure to not dispatch times outside bounds of media
     const safeTime = Math.max(0, Math.min(newTime, totalTime));
 
     element.dispatchEvent(
@@ -57,25 +56,21 @@ function ComponentPlayerTimeline(element) {
         detail: { currentTime: safeTime }
       })
     );
+    return safeTime;
   }
 
   function handleTimeline(ev) {
     if (isEventClick(ev)) {
       const percent = handleTimelinePosition(ev);
       const targetTime = (totalTime / 100) * percent;
-      setPendingTime(targetTime); // optimist update
-      setTimePosition(null); // clear tooltip
-      dispatchReposition(targetTime);
+      setPendingTime(dispatchReposition(targetTime));
+      setTimePosition(null);
     } else if (isKeyArrowLeft(ev)) {
       ev.preventDefault();
-      const newTime = currentTime - SKIP_TIME;
-      setPendingTime(newTime);
-      dispatchReposition(newTime);
+      setPendingTime(dispatchReposition(currentTime - SKIP_TIME));
     } else if (isKeyArrowRight(ev)) {
       ev.preventDefault();
-      const newTime = currentTime + SKIP_TIME;
-      setPendingTime(newTime);
-      dispatchReposition(newTime);
+      setPendingTime(dispatchReposition(currentTime + SKIP_TIME));
     }
   }
 
@@ -220,9 +215,13 @@ function ComponentPlayerTimeline(element) {
                     isTouch() ? handleThumbTouchEnd : undefined
                   )}"
                   aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="${progress}"
-                  aria-valuetext="${a11yTime({ time: currentTime, literals })}"
+                  aria-valuemax="${totalTime}"
+                  aria-valuenow="${pendingTime ?? currentTime}"
+                  aria-valuetext="${a11yTime({
+                    time: pendingTime ?? currentTime,
+                    literals
+                  })}"
+                  aria-label="${literals.timeline ?? 'Timeline'}"
                   role="slider"
                   tabindex="0"
                 ></div>
