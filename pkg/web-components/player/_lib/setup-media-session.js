@@ -44,18 +44,15 @@ export function setupMediaSession({ owner, index, playlist, handleAudio }) {
 
   mediaSessionOwner = owner;
   const metadata = playlist[index];
-  const type = 'image/jpeg';
+  const coverUrl = getCover(metadata.cover);
+  const extension = metadata.cover?.extension?.toLowerCase().replace(/^\./, '');
+  const subtype = { jpg: 'jpeg', svg: 'svg+xml' }[extension] || extension;
+  const type = subtype ? `image/${subtype}` : undefined;
   mediaSession.metadata = new MediaMetadata({
     title: metadata.title,
     artist: metadata.artist,
     album: metadata.album,
-    artwork: ['512', '384', '256', '192', '128', '96'].map(size => {
-      return {
-        src: metadata.cover ? getCover(metadata.cover) : null,
-        sizes: `${size}x${size}`,
-        type
-      };
-    })
+    artwork: coverUrl ? [{ src: coverUrl, ...(type ? { type } : {}) }] : []
   });
   mediaSession.setActionHandler(
     'nexttrack',

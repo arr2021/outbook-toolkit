@@ -20,11 +20,11 @@ export const Playlist = virtual(
   }) => {
     const { showArtwork, showTrackNumber, showFileExtension } = list;
     function handleButton(index) {
-      return ev => {
+      return (ev) => {
         if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
           handleAudio.setTrack({ index, fromControls: false });
         }
-      };
+      }
     }
     return html`
       <div class="player-playlist" id="${listId}">

@@ -8,7 +8,6 @@ import {
   stop
 } from '@outbook/icons';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { classMap } from 'lit/directives/class-map.js';
 
 export function Controls({ props, handleAudio, literals = {} }) {
@@ -53,14 +52,6 @@ export function Controls({ props, handleAudio, literals = {} }) {
     }
   ];
 
-  function handleControl(action) {
-    return ev => {
-      if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
-        action();
-      }
-    };
-  }
-
   return html`
     <div class="player-controls">
       <ul class="player-controls__items">
@@ -78,8 +69,7 @@ export function Controls({ props, handleAudio, literals = {} }) {
                   item.isDisabled ? 'disabled' : undefined
                 )}"
                 data-test-id="player-button-${item.id}"
-                @click="${handleControl(item.action)}"
-                @keydown="${handleControl(item.action)}"
+                @click="${item.action}"
               >
                 ${TypeIcon({
                   icon: item.icon,

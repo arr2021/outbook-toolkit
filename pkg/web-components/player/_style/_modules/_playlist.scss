@@ -71,9 +71,16 @@
 
   .player-playlist__item-button {
     display: flex;
+    width: 100%;
+    border: 0;
     padding: #{measures.$baseline};
     position: relative;
     align-items: center;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
     &:focus-visible {
       @include outline.inside();
     }

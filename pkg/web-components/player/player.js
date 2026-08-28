@@ -59,7 +59,7 @@ function ComponentPlayer(element) {
   const [indexSelected, setIndexSelected] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [totalTime, setTotalTime] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0); // Added state
+  const [currentTime, setCurrentTime] = useState(0);
   const [prominentColors, setProminentColors] = useState('');
   const [hasProminentColors, setHasProminentColors] = useState(false);
   const [coverUrl, setCoverUrl] = useState(null);
@@ -326,7 +326,7 @@ function ComponentPlayer(element) {
     }
 
     setTotalTime(0);
-    setCurrentTime(0); // Set zero on stop
+    setCurrentTime(0);
     setHasProminentColors(false);
     setIsPlaying(false);
     clearMediaSession({ owner: mediaSessionOwner.current });
@@ -453,7 +453,9 @@ function ComponentPlayer(element) {
             <div class="player__timeline" @reposition="${handleReposition}">
               ${PlayerTimeline({
                 duration: totalTime,
-                currentTime
+                currentTime,
+                currentItem: playlist[indexSelected],
+                lang: currentLang
               })}
             </div>
             <div class="player__controls">

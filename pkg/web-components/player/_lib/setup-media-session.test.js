@@ -71,7 +71,13 @@ describe('setupMediaSession', () => {
       setupMediaSession({
         owner: Symbol('player-owner'),
         index: 0,
-        playlist: [{ file: '/audio/valid.mp3', title: 'Valid track' }],
+        playlist: [
+          {
+            file: '/audio/valid.mp3',
+            title: 'Valid track',
+            cover: { path: '/images', name: 'cover', extension: 'png' }
+          }
+        ],
         handleAudio: {
           next: vi.fn(),
           previous: vi.fn(),
@@ -82,6 +88,9 @@ describe('setupMediaSession', () => {
       })
     ).toBe(true);
     expect(mediaSession.metadata.title).toBe('Valid track');
+    expect(mediaSession.metadata.artwork).toEqual([
+      { src: '/images/cover.png', type: 'image/png' }
+    ]);
     expect(mediaSession.setActionHandler).toHaveBeenCalledTimes(5);
   });
 
@@ -164,6 +173,7 @@ describe('setupMediaSession', () => {
     });
 
     expect(mediaSession.metadata.title).toBe('Track to clean up');
+    expect(mediaSession.metadata.artwork).toEqual([]);
 
     cleanup();
 
