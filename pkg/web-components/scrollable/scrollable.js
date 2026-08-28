@@ -7,30 +7,36 @@ import {
   useRef,
   component
 } from 'haunted';
-import { v4 as uuid } from 'uuid';
 import { INDICATOR_TOP, INDICATOR_BOTTOM } from './_lib/indicators.js';
+import { stableId } from './_lib/directives.js';
 import styleComponent from './_style/scrollable.style.js';
 
+const SCROLL_TOLERANCE = 1;
+
 function getScrollProperties(target) {
-  if (!target) return {};
+  if (!target) return { top: false, bottom: false };
 
   const { scrollTop, clientHeight, scrollHeight } = target;
   return {
-    top: scrollTop > 0,
-    bottom: Math.ceil(scrollTop) + clientHeight < scrollHeight
+    top: scrollTop > SCROLL_TOLERANCE,
+    bottom: scrollTop + clientHeight < scrollHeight - SCROLL_TOLERANCE
   };
 }
 
 function ScrollableComponent(element) {
-  const { props } = element;
-  const { eventScrollToPlayingItem = false, eventScrollToTop = false } = props;
+  const { props = {} } = element;
+  const eventScrollToPlayingItem =
+    props.eventScrollToPlayingItem ??
+    element.hasAttribute('event-scroll-to-playing-item');
+  const eventScrollToTop =
+    props.eventScrollToTop ?? element.hasAttribute('event-scroll-to-top');
   const [scrollIndicators, setScrollIndicators] = useState({});
   const scrollRef = useRef(null);
 
-  // Cache the scroll element reference
   const getScrollElement = () => {
     if (!scrollRef.current) {
-      scrollRef.current = element.shadowRoot.querySelector('[data-scroll]');
+      scrollRef.current =
+        element.shadowRoot?.querySelector('[data-scroll]') ?? null;
     }
     return scrollRef.current;
   };
@@ -41,24 +47,47 @@ function ScrollableComponent(element) {
     }
   }, []);
 
-  // Debounced indicator update
   const updateIndicators = () => {
-    setScrollIndicators(getScrollProperties(getScrollElement()));
+    const nextIndicators = getScrollProperties(getScrollElement());
+    setScrollIndicators(currentIndicators =>
+      currentIndicators.top === nextIndicators.top &&
+      currentIndicators.bottom === nextIndicators.bottom
+        ? currentIndicators
+        : nextIndicators
+    );
   };
 
   useLayoutEffect(() => {
-    requestAnimationFrame(() => {
-      setTimeout(updateIndicators, 500);
-    });
+    const list = getScrollElement();
+    const slot = element.shadowRoot?.querySelector('slot');
+    if (!list || !slot) return;
+
+    let resizeObserver;
+    const observeScrollableContent = () => {
+      resizeObserver?.disconnect();
+      resizeObserver?.observe(list);
+      slot
+        .assignedElements({ flatten: true })
+        .forEach(assignedElement => resizeObserver?.observe(assignedElement));
+      updateIndicators();
+    };
+
+    slot.addEventListener('slotchange', observeScrollableContent);
+    if (typeof ResizeObserver === 'function') {
+      resizeObserver = new ResizeObserver(updateIndicators);
+      observeScrollableContent();
+    } else {
+      window.addEventListener('resize', updateIndicators);
+      updateIndicators();
+    }
+
+    return () => {
+      slot.removeEventListener('slotchange', observeScrollableContent);
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateIndicators);
+    };
   }, []);
 
-  useEffect(() => {
-    const handleResize = () => updateIndicators();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Scroll to playing item handler
   useEffect(() => {
     if (!eventScrollToPlayingItem) return;
 
@@ -66,14 +95,38 @@ function ScrollableComponent(element) {
       const list = getScrollElement();
       if (!list) return;
 
-      const { scrollTop, offsetHeight } = list;
-      const { selectedPosition } = ev.detail;
+      const { selectedItem, selectedPosition } = ev.detail ?? {};
+      if (selectedItem) {
+        if (
+          !(selectedItem instanceof Element) ||
+          !element.contains(selectedItem)
+        ) {
+          return;
+        }
+
+        const listBounds = list.getBoundingClientRect();
+        const itemBounds = selectedItem.getBoundingClientRect();
+        if (
+          itemBounds.top < listBounds.top ||
+          itemBounds.bottom > listBounds.bottom
+        ) {
+          list.scrollTo({
+            top: Math.max(
+              0,
+              list.scrollTop + itemBounds.top - listBounds.top - 12
+            )
+          });
+        }
+        return;
+      }
+
+      if (!Number.isFinite(selectedPosition)) return;
 
       if (
-        selectedPosition < scrollTop ||
-        selectedPosition > scrollTop + offsetHeight
+        selectedPosition < list.scrollTop ||
+        selectedPosition > list.scrollTop + list.clientHeight
       ) {
-        list.scrollTo({ top: selectedPosition - 12 });
+        list.scrollTo({ top: Math.max(0, selectedPosition - 12) });
       }
     };
 
@@ -85,9 +138,10 @@ function ScrollableComponent(element) {
       );
   }, [eventScrollToPlayingItem]);
 
-  // Scroll to top handler
   useEffect(() => {
-    if (!eventScrollToTop) return;
+    if (!eventScrollToTop) {
+      return;
+    }
 
     const handleScrollToTop = () => {
       const list = getScrollElement();
@@ -98,7 +152,6 @@ function ScrollableComponent(element) {
     return () => document.removeEventListener('scrollToTop', handleScrollToTop);
   }, [eventScrollToTop]);
 
-  // Handle scroll event with direct property access
   const handleScroll = ev => {
     setScrollIndicators(getScrollProperties(ev.currentTarget));
   };
@@ -125,7 +178,10 @@ if (!customElements.get('outbook-scrollable')) {
   customElements.define(
     'outbook-scrollable',
     component(ScrollableComponent, {
-      observedAttributes: [],
+      observedAttributes: [
+        'event-scroll-to-playing-item',
+        'event-scroll-to-top'
+      ],
       useShadowDOM: true
     })
   );
@@ -137,7 +193,7 @@ export function Scrollable(props) {
   return html`
     <outbook-scrollable
       class="${ifDefined(extraClasses || undefined)}"
-      id="${id || `scrollable-${uuid()}`}"
+      id="${stableId(id)}"
       .props="${props}"
     >
       ${content()}
