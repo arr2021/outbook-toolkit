@@ -113,6 +113,9 @@ $-header-height-total: dialog.$header-height-total;
     font-size: #{$-baseline * 2.75};
     font-weight: normal;
     line-height: #{$-header-line-height};
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .dialog--scroll .dialog__content-wrapper {

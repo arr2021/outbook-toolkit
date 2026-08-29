@@ -106,6 +106,9 @@ export default css`:host {
   font-size: 1.375rem;
   font-weight: normal;
   line-height: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dialog--scroll .dialog__content-wrapper {

@@ -172,6 +172,17 @@ export const ShortContent = {
   }
 };
 
+export const LongTitle = {
+  args: {
+    ...defaultProps,
+    title:
+      'This is a very long title that should get truncated with an ellipsis if it exceeds the available space in the modal dialog header'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const ShortContentActions = {
   args: {
     ...defaultProps,
