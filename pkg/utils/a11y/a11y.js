@@ -7,4 +7,6 @@ export { isKeyArrowLeft } from './_lib/is-key-arrow-left.js';
 export { isKeyArrowRight } from './_lib/is-key-arrow-right.js';
 export { isKeyArrowDown } from './_lib/is-key-arrow-down.js';
 export { isKeyArrowUp } from './_lib/is-key-arrow-up.js';
+export { isKeyEnd } from './_lib/is-key-end.js';
+export { isKeyHome } from './_lib/is-key-home.js';
 export * from './_lib/focusable-elements.js';

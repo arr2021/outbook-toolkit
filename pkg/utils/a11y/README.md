@@ -59,6 +59,16 @@ function eventExampleFn(ev) {
 }
 ```
 
+## Home and End keys
+```javascript
+import { isKeyHome, isKeyEnd } from '@outbook/a11y';
+
+function eventExampleFn(ev) {
+  isKeyHome(ev);
+  isKeyEnd(ev);
+}
+```
+
 ## Arrow keys
 ```javascript
 import {
