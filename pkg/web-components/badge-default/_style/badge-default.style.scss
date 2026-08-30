@@ -1,0 +1,33 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
+
+$-baseline: measures.$baseline;
+
+@mixin style() {
+  :host {
+    color-scheme: inherit;
+    display: inline-block;
+    --_border-color: var(
+      --outbook-badge-default--border-color,
+      light-dark(#{color.$neutral_400}, #{color.$neutral_300})
+    );
+    --_text-color: var(
+      --outbook-badge-default--text-color,
+      light-dark(#{color.$neutral_700}, #{color.$white})
+    );
+  }
+  .badge-default {
+    box-sizing: border-box;
+    font-size: #{$-baseline * 1.5};
+    color: var(--_text-color);
+    border: 1px solid var(--_border-color);
+    border-radius: #{measures.$radius-xs};
+    padding: 0 #{$-baseline * 0.5};
+    height: #{$-baseline * 2.5};
+    line-height: #{$-baseline * 2.25};
+    display: block;
+    text-align: center;
+  }
+}
+
+@include style();

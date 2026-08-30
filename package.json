@@ -33,6 +33,7 @@
   "license": "Apache-2.0",
   "description": "Web components",
   "workspaces": [
+    "pkg/web-components/badge-default",
     "pkg/web-components/badge-file-extension",
     "pkg/web-components/button-color-scheme",
     "pkg/web-components/button-default",

@@ -81,12 +81,21 @@
   );
 }
 
-@mixin -badge-file-extension-properties() {
+@mixin -badge-default-properties() {
   --outbook-badge-file-extension--border-color: light-dark(
     var(--color-accent-400),
     var(--color-accent-300)
   );
   --outbook-badge-file-extension--text-color: light-dark(
+    var(--color-accent-700),
+    var(--color-accent-0)
+  );
+
+  --outbook-badge-default--border-color: light-dark(
+    var(--color-accent-400),
+    var(--color-accent-300)
+  );
+  --outbook-badge-default--text-color: light-dark(
     var(--color-accent-700),
     var(--color-accent-0)
   );
@@ -155,7 +164,7 @@
 
   @include -player-properties();
   @include -button-default-properties();
-  @include -badge-file-extension-properties();
+  @include -badge-default-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();
   @include -form-group-radio-properties();
