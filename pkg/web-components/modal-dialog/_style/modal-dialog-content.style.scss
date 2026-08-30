@@ -2,6 +2,7 @@
 @use "@outbook/design-decisions/dialog";
 @use "@outbook/design-decisions/container";
 @use "@outbook/design-decisions/transition";
+@use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as colors;
 @use "variables";
 @use "./_lib/actions";
@@ -69,7 +70,16 @@ $-header-height-total: dialog.$header-height-total;
   .dialog__close-button {
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: #{$-baseline};
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
+    &:focus-visible {
+      @include outline.inside();
+    }
   }
 
   .dialog__close-button-icon {

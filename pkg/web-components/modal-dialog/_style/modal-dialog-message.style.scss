@@ -1,4 +1,5 @@
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as colors;
 @use "./_lib/actions";
 
@@ -82,7 +83,16 @@ $-baseline: measures.$baseline;
   .dialog__close-button {
     display: flex;
     align-items: center;
+    justify-content: center;
+    padding: #{$-baseline};
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
+    &:focus-visible {
+      @include outline.inside();
+    }
   }
 
   .dialog__close-button-icon {
@@ -92,6 +102,11 @@ $-baseline: measures.$baseline;
 
   .dialog__close-button-text {
     display: none;
+  }
+
+  .dialog__content-wrapper {
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .dialog__footer {

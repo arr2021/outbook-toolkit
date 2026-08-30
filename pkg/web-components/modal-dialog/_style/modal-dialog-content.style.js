@@ -54,7 +54,17 @@ export default css`:host {
 .dialog__close-button {
   display: flex;
   align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+}
+.dialog__close-button:focus-visible {
+  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
+  outline-offset: -4px;
 }
 
 .dialog__close-button-icon {

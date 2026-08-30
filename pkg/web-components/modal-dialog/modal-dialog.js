@@ -118,6 +118,7 @@ function DialogUiComponent(element) {
         id="${dialogId}-main"
         @keydown="${handlers.escape}"
         role="dialog"
+        aria-modal="true"
         aria-labelledby="${dialogId}-title"
       >
         <div class="dialog__header">
@@ -131,13 +132,11 @@ function DialogUiComponent(element) {
             >
               ${title}
             </div>
-            <div
+            <button
+              type="button"
               class="dialog__close-button"
               id="${dialogId}-close"
-              tabindex="0"
-              role="button"
               @click="${handlers.close}"
-              @keydown="${handlers.close}"
               aria-label="${literals.close}"
               data-test-id="dialog-close"
             >
@@ -149,7 +148,7 @@ function DialogUiComponent(element) {
               <span class="dialog__close-button-text" aria-hidden="true">
                 ${literals.close}
               </span>
-            </div>
+            </button>
           </div>
         </div>
         ${hasScroll
