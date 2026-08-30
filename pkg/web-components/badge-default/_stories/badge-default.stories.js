@@ -24,7 +24,7 @@ const defaultProps = {
 
 const defaultParams = {
   isDark: false,
-  accent: 'indigo'
+  accent: ''
 };
 
 async function assertComponent(canvasElement, { text, isDark, accent }) {
@@ -63,6 +63,29 @@ export const Dark = {
   parameters: {
     ...defaultParams,
     isDark: true
+  },
+  play
+};
+
+export const Accent = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    accent: 'indigo'
+  },
+  play
+};
+
+export const AccentDark = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true,
+    accent: 'indigo'
   },
   play
 };
