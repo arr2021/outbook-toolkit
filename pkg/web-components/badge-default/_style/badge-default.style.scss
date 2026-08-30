@@ -15,6 +15,36 @@ $-baseline: measures.$baseline;
       --outbook-badge-default--text-color,
       light-dark(#{color.$neutral_700}, #{color.$white})
     );
+    .badge-default--status-success {
+      --_border-color: var(
+        --outbook-badge-default--status-success--border-color,
+        light-dark(#{color.$green_600}, #{color.$green_400})
+      );
+      --_text-color: var(
+        --outbook-badge-default--status-success--text-color,
+        light-dark(#{color.$green_600}, #{color.$green_400})
+      );
+    }
+    .badge-default--status-warning {
+      --_border-color: var(
+        --outbook-badge-default--status-warning--border-color,
+        light-dark(#{color.$yellow_600}, #{color.$yellow_400})
+      );
+      --_text-color: var(
+        --outbook-badge-default--status-warning--text-color,
+        light-dark(#{color.$yellow_600}, #{color.$yellow_400})
+      );
+    }
+    .badge-default--status-error {
+      --_border-color: var(
+        --outbook-badge-default--status-error--border-color,
+        light-dark(#{color.$red_600}, #{color.$red_400})
+      );
+      --_text-color: var(
+        --outbook-badge-default--status-error--text-color,
+        light-dark(#{color.$red_600}, #{color.$red_400})
+      );
+    }
   }
   .badge-default {
     box-sizing: border-box;

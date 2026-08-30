@@ -16,7 +16,7 @@ class ComponentBadgeDefault extends LitElement {
 
     const mainClasses = classMap({
       'badge-default': true,
-      [`badge-default--${status}`]: true
+      [`badge-default--status-${status}`]: true
     });
 
     return html`<div class="${mainClasses}">${this.text}</div>`;

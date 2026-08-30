@@ -14,26 +14,29 @@ export default {
   decorators: [defaultDecorator],
   render: args => BadgeDefault(args),
   argTypes: {
-    text: String
+    text: String,
+    status: {
+      control: 'select',
+      options: ['default', 'success', 'warning', 'error']
+    }
   }
 };
 
 const defaultProps = {
-  text: 'Badge text'
+  text: 'Badge text',
+  status: 'default'
 };
 
 const defaultParams = {
   isDark: false,
-  accent: ''
+  accent: 'default'
 };
 
-async function assertComponent(canvasElement, { text, isDark, accent }) {
-  const host = await getHostElement(
-    canvasElement,
-    'outbook-badge-file-extension'
-  );
+async function assertComponent(canvasElement, { text, status, isDark, accent }) {
+  const host = await getHostElement(canvasElement, 'outbook-badge-default');
   const shadow = await getShadowRoot(host);
-  const main = await getShadowElement(shadow, '.badge-file-extension');
+  const main = await getShadowElement(shadow, '.badge-default');
+  await getShadowElement(shadow, `.badge-default--status-${status}`);
   await expectText(main, text);
   await expectDecoratorTheme(canvasElement, { isDark, accent });
 }
@@ -41,6 +44,7 @@ async function assertComponent(canvasElement, { text, isDark, accent }) {
 const play = async ({ canvasElement, args, parameters }) => {
   await assertComponent(canvasElement, {
     text: args.text,
+    status: args.status,
     isDark: parameters.isDark,
     accent: parameters.accent
   });
@@ -59,6 +63,75 @@ export const Default = {
 export const Dark = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  },
+  play
+};
+
+export const StatusSuccess = {
+  args: {
+    ...defaultProps,
+    status: 'success'
+  },
+  parameters: {
+    ...defaultParams
+  },
+  play
+};
+
+export const StatusSuccessDark = {
+  args: {
+    ...defaultProps,
+    status: 'success'
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  },
+  play
+};
+
+export const StatusWarning = {
+  args: {
+    ...defaultProps,
+    status: 'warning'
+  },
+  parameters: {
+    ...defaultParams
+  },
+  play
+};
+
+export const StatusWarningDark = {
+  args: {
+    ...defaultProps,
+    status: 'warning'
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  },
+  play
+};
+
+export const StatusError = {
+  args: {
+    ...defaultProps,
+    status: 'error'
+  },
+  parameters: {
+    ...defaultParams
+  },
+  play
+};
+
+export const StatusErrorDark = {
+  args: {
+    ...defaultProps,
+    status: 'error'
   },
   parameters: {
     ...defaultParams,
