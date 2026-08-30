@@ -19,6 +19,7 @@ import { Tabs } from '@outbook/webcomponents-tabs';
 function render() {
   return html`
     ${Tabs({
+      ariaLabel: 'Account sections',
       items: [
         { title: 'Tab 1', content: () => html`<p>Content for Tab 1</p>` },
         { title: 'Tab 2', content: () => html`<p>Content for Tab 2</p>` }
@@ -62,10 +63,22 @@ The `Tabs` function accepts an object with the following properties:
 | `currentTabIndex` | `Number`  | `0`         | The 0-based index of the tab that should be initially selected.                                                                                                                                         |
 | `isInDialog`      | `Boolean` | `false`     | If `true`, applies specific styling for when the tabs are within a modal dialog.                                                                                                                        |
 | `extraClasses`    | `String`  | `undefined` | Additional CSS classes to apply to the host element.                                                                                                                                                    |
+| `ariaLabel`       | `String`  | `undefined` | Accessible name for the tab list. Recommended when the page contains more than one tab list.                                                                                                            |
 
 ### Slots
 
 The content for each tab is rendered into a named slot. The name of the slot follows the pattern `slot="slot-${item.id || index}"`, where `item.id` is the optional `id` provided in the `items` array, or the tab's index if no `id` is specified.
+
+### Accessibility and keyboard support
+
+The component follows the WAI-ARIA manual-activation tabs pattern:
+
+- `Tab` moves focus into the selected tab and then to its panel.
+- `Arrow Left` and `Arrow Right` move focus between tabs and wrap at the ends.
+- `Home` and `End` move focus to the first and last tab.
+- `Enter` and `Space` activate the focused tab.
+
+It exposes `tablist`, `tab`, and `tabpanel` roles with linked IDs, selection state, horizontal orientation, and one tab stop within the tab list. Use concise visible titles. Set an item's `ariaLabel` only when its visible title does not provide an adequate accessible name.
 
 ### Styling
 

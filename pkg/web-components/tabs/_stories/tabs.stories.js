@@ -9,9 +9,9 @@ const contentTab3 = html`<p>This is Tab 3</p>`;
 const tabsDecorator = (Story, { parameters }) => {
   const { accent = 'indigo', isDark = false } = parameters;
   return html` <div
-    class="storybook-decorator ${isDark
-      ? 'is-dark'
-      : 'is-light'} accent-${accent}"
+    class="storybook-decorator ${
+      isDark ? 'is-dark' : 'is-light'
+    } accent-${accent}"
   >
     <div
       class="storybook-decorator__inner"
@@ -33,6 +33,7 @@ export default {
 };
 
 const defaultProps = {
+  ariaLabel: 'Example sections',
   items: [
     {
       content: () => contentTab1,

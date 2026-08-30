@@ -7,7 +7,9 @@ import {
   isEventClick,
   isKeyArrowLeft,
   isKeyArrowRight,
-  isKeyEnterOrKeySpace
+  isKeyEnterOrKeySpace,
+  isKeyHome,
+  isKeyEnd
 } from '@outbook/a11y';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import styleComponent from './_style/tabs.style.js';
@@ -17,14 +19,24 @@ import styleComponent from './_style/tabs.style.js';
 function ComponentTabs(element) {
   const { props } = element;
   const {
-    items,
+    items = [],
     currentTabIndex: _currentTabIndex = 0,
-    isInDialog = false
-  } = props;
+    isInDialog = false,
+    ariaLabel
+  } = props || {};
 
   const baseIdRef = useRef(`tabs-${uuid()}`);
   const baseId = baseIdRef.current;
-  const [currentTabIndex, setCurrentTabIndex] = useState(_currentTabIndex);
+  const normalizeIndex = index =>
+    Number.isInteger(index) && index >= 0 && index < items.length ? index : 0;
+  const [currentTabIndex, setCurrentTabIndex] = useState(
+    normalizeIndex(_currentTabIndex)
+  );
+  const [focusedTabIndex, setFocusedTabIndex] = useState(
+    normalizeIndex(_currentTabIndex)
+  );
+  const selectedTabIndex = normalizeIndex(currentTabIndex);
+  const activeTabIndex = normalizeIndex(focusedTabIndex);
 
   useEffect(() => {
     if (element.shadowRoot) {
@@ -34,25 +46,35 @@ function ComponentTabs(element) {
 
   const handleTab = index => ev => {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+      ev.preventDefault();
+      setFocusedTabIndex(index);
       setCurrentTabIndex(index);
+      ev.currentTarget.focus();
       return;
     }
 
     const isLeft = isKeyArrowLeft(ev);
     const isRight = isKeyArrowRight(ev);
+    const isHome = isKeyHome(ev);
+    const isEnd = isKeyEnd(ev);
 
-    if (isLeft || isRight) {
+    if (isLeft || isRight || isHome || isEnd) {
       ev.preventDefault();
       const tabItems = element.shadowRoot.querySelectorAll('[role="tab"]');
       const totalTabs = tabItems.length;
       let nextIndex;
 
-      if (isLeft) {
+      if (isHome) {
+        nextIndex = 0;
+      } else if (isEnd) {
+        nextIndex = totalTabs - 1;
+      } else if (isLeft) {
         nextIndex = index === 0 ? totalTabs - 1 : index - 1;
       } else {
         nextIndex = index === totalTabs - 1 ? 0 : index + 1;
       }
 
+      setFocusedTabIndex(nextIndex);
       tabItems[nextIndex].focus();
     }
   };
@@ -63,7 +85,7 @@ function ComponentTabs(element) {
   });
 
   const renderTabContent = (item, index) => {
-    const isSelected = currentTabIndex === index;
+    const isSelected = selectedTabIndex === index;
     const contentClasses = classMap({
       tabs__content: true,
       'is-hidden': !isSelected
@@ -81,19 +103,23 @@ function ComponentTabs(element) {
         id="${baseId}-content-${index}"
         aria-labelledby="${baseId}-tab-${index}"
         role="tabpanel"
+        tabindex="0"
+        hidden="${ifDefined(isSelected ? undefined : '')}"
       >
-        ${isInDialog
-          ? Scrollable({
-              extraClasses: 'tabs__scrollable',
-              content: () => slotContent
-            })
-          : slotContent}
+        ${
+          isInDialog
+            ? Scrollable({
+                extraClasses: 'tabs__scrollable',
+                content: () => slotContent
+              })
+            : slotContent
+        }
       </div>
     `;
   };
 
   const renderTab = (item, index) => {
-    const isSelected = currentTabIndex === index;
+    const isSelected = selectedTabIndex === index;
     const tabClasses = classMap({
       tabs__tab: true,
       'is-selected': isSelected
@@ -105,7 +131,7 @@ function ComponentTabs(element) {
           class="tabs__tab-inner"
           role="tab"
           aria-selected="${isSelected}"
-          tabindex="${isSelected ? '0' : '-1'}"
+          tabindex="${activeTabIndex === index ? '0' : '-1'}"
           aria-controls="${baseId}-content-${index}"
           id="${baseId}-tab-${index}"
           @click="${handleTab(index)}"
@@ -121,7 +147,12 @@ function ComponentTabs(element) {
   return html`
     <div class="${mainClasses}">
       <div class="tabs__list">
-        <div class="tabs__list-inner">
+        <div
+          class="tabs__list-inner"
+          role="tablist"
+          aria-label="${ifDefined(ariaLabel || undefined)}"
+          aria-orientation="horizontal"
+        >
           <div class="tabs__border tabs__border--first"></div>
           ${items.map(renderTab)}
           <div class="tabs__border tabs__border--last"></div>
