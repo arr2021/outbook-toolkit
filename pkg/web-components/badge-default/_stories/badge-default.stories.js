@@ -7,6 +7,7 @@ import {
   getShadowElement,
   getShadowRoot
 } from '../../../../src/stories/js/story-test-helpers.js';
+import { STATUS_LIST, STATUS_DEFAULT } from '../_lib/constants.js'
 
 export default {
   title: 'Components/BadgeDefault',
@@ -15,16 +16,18 @@ export default {
   render: args => BadgeDefault(args),
   argTypes: {
     text: String,
+    isLive: Boolean,
     status: {
       control: 'select',
-      options: ['default', 'success', 'warning', 'error']
+      options: STATUS_LIST,
     }
   }
 };
 
 const defaultProps = {
   text: 'Badge text',
-  status: 'default'
+  isLive: false,
+  status: STATUS_DEFAULT
 };
 
 const defaultParams = {
@@ -44,6 +47,7 @@ async function assertComponent(canvasElement, { text, status, isDark, accent }) 
 const play = async ({ canvasElement, args, parameters }) => {
   await assertComponent(canvasElement, {
     text: args.text,
+    isLive: args.isLive,
     status: args.status,
     isDark: parameters.isDark,
     accent: parameters.accent
@@ -63,6 +67,52 @@ export const Default = {
 export const Dark = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  },
+  play
+};
+
+export const Live = {
+  args: {
+    ...defaultProps,
+    isLive: true
+  },
+  parameters: {
+    ...defaultParams
+  },
+  play
+};
+
+export const DarkLive = {
+  args: {
+    ...defaultProps,
+    isLive: true
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  },
+  play
+};
+
+export const StatusPrimary = {
+  args: {
+    ...defaultProps,
+    status: 'primary'
+  },
+  parameters: {
+    ...defaultParams
+  },
+  play
+};
+
+export const StatusPrimaryDark = {
+  args: {
+    ...defaultProps,
+    status: 'primary'
   },
   parameters: {
     ...defaultParams,
@@ -117,10 +167,10 @@ export const StatusWarningDark = {
   play
 };
 
-export const StatusError = {
+export const StatusDanger = {
   args: {
     ...defaultProps,
-    status: 'error'
+    status: 'danger'
   },
   parameters: {
     ...defaultParams
@@ -128,10 +178,10 @@ export const StatusError = {
   play
 };
 
-export const StatusErrorDark = {
+export const StatusDangerDark = {
   args: {
     ...defaultProps,
-    status: 'error'
+    status: 'danger'
   },
   parameters: {
     ...defaultParams,

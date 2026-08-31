@@ -1,4 +1,4 @@
 import { LitElement } from 'lit';
 
-export const STATUS_LIST = ['default', 'success', 'warning', 'error'];
-export const STATUS_DEFAULT = 'default';
+export const STATUS_LIST = ['neutral', 'primary', 'success', 'warning', 'danger'];
+export const STATUS_DEFAULT = 'neutral';

@@ -9,54 +9,117 @@ $-baseline: measures.$baseline;
     display: inline-block;
     --_border-color: var(
       --outbook-badge-default--border-color,
-      light-dark(#{color.$neutral_400}, #{color.$neutral_300})
+      light-dark(#{color.$neutral_600}, #{color.$neutral_300})
     );
     --_text-color: var(
       --outbook-badge-default--text-color,
-      light-dark(#{color.$neutral_700}, #{color.$white})
+      light-dark(#{color.$neutral_700}, #{color.$neutral_200})
     );
+    .badge-default--status-primary {
+      --_border-color: var(
+        --outbook-badge-default--status-primary--border-color,
+        light-dark(#{color.$blue_600}, #{color.$blue_300})
+      );
+      --_text-color: var(
+        --outbook-badge-default--status-primary--text-color,
+        light-dark(#{color.$blue_700}, #{color.$blue_200})
+      );
+    }
     .badge-default--status-success {
       --_border-color: var(
         --outbook-badge-default--status-success--border-color,
-        light-dark(#{color.$green_600}, #{color.$green_400})
+        light-dark(#{color.$green_600}, #{color.$green_300})
       );
       --_text-color: var(
         --outbook-badge-default--status-success--text-color,
-        light-dark(#{color.$green_600}, #{color.$green_400})
+        light-dark(#{color.$green_700}, #{color.$green_200})
       );
     }
     .badge-default--status-warning {
       --_border-color: var(
         --outbook-badge-default--status-warning--border-color,
-        light-dark(#{color.$yellow_600}, #{color.$yellow_400})
+        light-dark(#{color.$yellow_600}, #{color.$yellow_300})
       );
       --_text-color: var(
         --outbook-badge-default--status-warning--text-color,
-        light-dark(#{color.$yellow_600}, #{color.$yellow_400})
+        light-dark(#{color.$yellow_700}, #{color.$yellow_200})
       );
     }
-    .badge-default--status-error {
+    .badge-default--status-danger {
       --_border-color: var(
-        --outbook-badge-default--status-error--border-color,
-        light-dark(#{color.$red_600}, #{color.$red_400})
+        --outbook-badge-default--status-danger--border-color,
+        light-dark(#{color.$red_600}, #{color.$red_300})
       );
       --_text-color: var(
-        --outbook-badge-default--status-error--text-color,
-        light-dark(#{color.$red_600}, #{color.$red_400})
+        --outbook-badge-default--status-danger--text-color,
+        light-dark(#{color.$red_700}, #{color.$red_200})
       );
     }
   }
   .badge-default {
+    display: flex;
+    gap: #{$-baseline};
+    align-items: center;
     box-sizing: border-box;
-    font-size: #{$-baseline * 1.5};
-    color: var(--_text-color);
     border: 1px solid var(--_border-color);
     border-radius: #{measures.$radius-xs};
     padding: 0 #{$-baseline * 0.5};
     height: #{$-baseline * 2.5};
-    line-height: #{$-baseline * 2.25};
-    display: block;
     text-align: center;
+  }
+
+  .badge-default__text {
+    font-size: #{$-baseline * 1.5};
+    color: var(--_text-color);
+    line-height: #{$-baseline * 2.25};
+  }
+
+  .badge-default__live-indicator {
+    width: #{$-baseline};
+    height: #{$-baseline};
+    background-color: var(--_border-color);
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* Outer glow ring */
+  .badge-default__live-indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: #{$-baseline * 1.5};
+    height: #{$-baseline * 1.5};
+    border-radius: 50%;
+    background-color: var(--_text-color);
+    animation: ripple 2s ease-out infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ripple {
+    0% {
+      width: 100%;
+      height: 100%;
+      opacity: 0.4;
+    }
+    100% {
+      width: 200%;
+      height: 200%;
+      opacity: 0;
+    }
   }
 }
 
