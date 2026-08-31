@@ -58,6 +58,7 @@ export default css`:host {
   display: flex;
   gap: 0.5rem;
   align-items: center;
+  justify-content: center;
   box-sizing: border-box;
   border: 1px solid var(--_border-color);
   border-radius: 0.25rem;

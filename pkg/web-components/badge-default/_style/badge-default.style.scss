@@ -60,6 +60,7 @@ $-baseline: measures.$baseline;
     display: flex;
     gap: #{$-baseline};
     align-items: center;
+    justify-content: center;
     box-sizing: border-box;
     border: 1px solid var(--_border-color);
     border-radius: #{measures.$radius-xs};

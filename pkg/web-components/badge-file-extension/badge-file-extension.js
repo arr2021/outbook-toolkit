@@ -1,5 +1,6 @@
 import { html, LitElement } from 'lit';
 import styleComponent from './_style/badge-file-extension.style.js';
+import { BadgeDefault } from '@outbook/webcomponents-badge-default';
 
 class ComponentBadgeFileExtension extends LitElement {
   static properties = {
@@ -9,8 +10,12 @@ class ComponentBadgeFileExtension extends LitElement {
   static styles = styleComponent;
 
   render() {
-    return html`<div class="badge-file-extension">${this.text}</div>`;
-  }
+    return BadgeDefault({
+      text: this.text,
+      status: 'default',
+      isLive: false,
+      extraClasses: 'badge-file-extension'
+    })}
 }
 
 if (!customElements.get('outbook-badge-file-extension')) {
