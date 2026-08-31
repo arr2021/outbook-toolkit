@@ -51,6 +51,7 @@ if (!customElements.get('outbook-badge-default')) {
  * @param {Object} props
  * @param {string} props.text - Maps to the 'text' attribute
  * @param {string} [props.status] - Maps to the 'status' attribute
+ * @param {boolean} [props.isLive] - Maps to the 'live' attribute
  * @param {string} [props.extraClasses] - Classes to add to the host element
  */
 export function BadgeDefault(props) {
