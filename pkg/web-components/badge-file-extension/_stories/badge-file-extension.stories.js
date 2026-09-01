@@ -33,7 +33,7 @@ async function assertComponent(canvasElement, { text, isDark, accent }) {
     'outbook-badge-file-extension'
   );
   const shadow = await getShadowRoot(host);
-  const main = await getShadowElement(shadow, '.badge-file-extension');
+  const main = await getShadowElement(shadow, '.badge-default__text');
   await expectText(main, text);
   await expectDecoratorTheme(canvasElement, { isDark, accent });
 }
