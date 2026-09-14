@@ -61,6 +61,7 @@
     "pkg/utils/resolve-locale",
     "pkg/utils/router",
     "pkg/utils/router-navigate",
+    "pkg/utils/scss-to-js",
     "pkg/utils/shuffle",
     "pkg/utils/skill-installer",
     "pkg/utils/stubs",

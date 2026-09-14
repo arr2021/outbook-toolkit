@@ -1,0 +1,26 @@
+{
+  "name": "@arr2019/scss-to-js",
+  "version": "1.0.0",
+  "description": "Convert SCSS files to JavaScript Lit CSS templates with dependency tracking and watch mode",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "main": "./scss-to-js.js",
+  "dependencies": {
+    "autoprefixer": "^10.6.0",
+    "chokidar": "^5.0.0",
+    "sass": "^1.104.1",
+    "postcss": "^8.5.28",
+    "glob": "^13.0.6"
+  },
+  "author": "Antonio Rodríguez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-music.git",
+    "folder": "pkg/utils/scss-to-js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.digitalpapyrus.es/",
+    "access": "public"
+  }
+}
