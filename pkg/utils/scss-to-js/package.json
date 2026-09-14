@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Convert SCSS files to JavaScript Lit CSS templates with dependency tracking and watch mode",
   "type": "module",
-  "private": true,
+  "private": false,
   "license": "Apache-2.0",
   "main": "./scss-to-js.js",
   "dependencies": {
