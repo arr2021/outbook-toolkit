@@ -1,6 +1,7 @@
 import { ButtonDefault } from '../button-default.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
+import { LIST_ROLES, DEFAULT_ROLE } from '../_lib/constants.js';
 
 export default {
   title: 'Components/ButtonDefault',
@@ -9,6 +10,10 @@ export default {
   render: args => ButtonDefault(args),
   argTypes: {
     text: String,
+    role: {
+      control: 'select',
+      options: LIST_ROLES
+    },
     isDisabled: Boolean,
     icon: String,
     eventFn: Function
@@ -21,6 +26,7 @@ const defaultProps = {
   icon: 'login',
   icons: ICON_LIST,
   size: 'default',
+  role: DEFAULT_ROLE,
   eventFn: ({ detail }) => {
     alert(`button interaction -> ${detail.originalEvent.type}!`);
   }
@@ -34,6 +40,16 @@ const defaultParams = {
 export const Default = {
   args: {
     ...defaultProps
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const RoleLink = {
+  args: {
+    ...defaultProps,
+    role: 'link'
   },
   parameters: {
     ...defaultParams
