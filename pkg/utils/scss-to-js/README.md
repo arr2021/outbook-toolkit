@@ -8,7 +8,8 @@ Convert SCSS files to JavaScript Lit CSS templates with dependency tracking and 
 - 🔗 **Dependency Tracking**: Maintains a dependency graph to detect and recompile affected files when dependencies change
 - 👀 **Watch Mode**: Optional file watching for development workflows
 - 🔧 **PostCSS Integration**: Automatically applies autoprefixer for vendor prefixes
-- 📦 **Compressed Output**: Generates minified CSS using Sass compressed style
+- 🎨 **Configurable Output**: Generates CSS using Sass `expanded` by default, or `compressed` when requested
+- 🧹 **Linter Comment Control**: Emits the matching disable comment for `oxlint` or `eslint`
 
 ## Usage
 
@@ -26,11 +27,13 @@ await scssToJs();
 ```javascript
 import { scssToJs } from '@arr2019/scss-to-js';
 
-// Compile with custom patterns and watch mode
+// Compile with custom patterns, watch mode, and expanded/compressed output
 const watcher = await scssToJs({
   watch: true,
   entryPattern: 'src/**/*.style.scss',
-  watchPattern: 'src/**/*.scss'
+  watchPattern: 'src/**/*.scss',
+  style: 'compressed',
+  linter: 'eslint'
 });
 
 // Stop watching when done
@@ -42,6 +45,8 @@ watcher.close();
 - **`watch`** (boolean, default: `false`): Enable file watching for automatic recompilation
 - **`entryPattern`** (string, default: `'pkg/**/*.style.scss'`): Glob pattern for SCSS files to compile
 - **`watchPattern`** (string, default: `'pkg/**/*.scss'`): Glob pattern for files to watch (includes dependencies)
+- **`style`** (`'expanded' | 'compressed'`, default: `'expanded'`): Sass output style for generated CSS
+- **`linter`** (`'oxlint' | 'eslint'`, default: `'oxlint'`): Choose the disable comment emitted at the top of each generated JS file
 
 ## How It Works
 

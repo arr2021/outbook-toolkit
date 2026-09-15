@@ -6,17 +6,23 @@ import autoprefixer from 'autoprefixer';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import chokidar from 'chokidar';
+import { getDisableComment } from './_lib/get-disable-comment.js';
+import { OUTPUT_STYLES, OUTPUT_STYLE_DEFAULT } from './_lib/constants.js';
 
 const dependencyGraph = new Map();
 const parentGraph = new Map();
 
-async function compileScssFile(file) {
+async function compileScssFile(file, style = 'expanded', linter = 'oxlint') {
   const absoluteFilePath = path.resolve(file);
 
   try {
+    const outputStyle = OUTPUT_STYLES.includes(style)
+      ? style
+      : OUTPUT_STYLE_DEFAULT;
+
     const result = sass.compile(file, {
       loadPaths: ['node_modules'],
-      style: 'compressed'
+      style: outputStyle
     });
 
     const processed = await postcss([autoprefixer]).process(result.css, {
@@ -26,7 +32,7 @@ async function compileScssFile(file) {
     updateGraph(absoluteFilePath, result.loadedUrls);
 
     const jsPath = file.replace(/\.scss$/, '.js');
-    const jsContent = `/* eslint-disable */
+    const jsContent = `${getDisableComment(linter)}
 import { css } from 'lit';
 
 export default css\`${processed.css}\`;
@@ -85,17 +91,21 @@ function removeFromGraph(file) {
   dependencyGraph.delete(absoluteFile);
 }
 
-async function compileAllScss(entryPattern) {
+async function compileAllScss(
+  entryPattern,
+  style = 'expanded',
+  linter = 'oxlint'
+) {
   const files = glob.sync(entryPattern);
   console.log(`Compiling ${files.length} SCSS style files...`);
-  await Promise.all(files.map(compileScssFile));
+  await Promise.all(files.map(file => compileScssFile(file, style, linter)));
 }
 
-async function handleFileChange(file) {
+async function handleFileChange(file, style = 'expanded', linter = 'oxlint') {
   const absoluteFile = path.resolve(file);
 
   if (file.endsWith('.style.scss')) {
-    await compileScssFile(file);
+    await compileScssFile(file, style, linter);
   }
 
   if (dependencyGraph.has(absoluteFile)) {
@@ -104,7 +114,7 @@ async function handleFileChange(file) {
       console.log(
         `⟳ Lib changed (${path.basename(file)}). Recompiling: ${path.basename(dependent)}`
       );
-      await compileScssFile(dependent);
+      await compileScssFile(dependent, style, linter);
     }
   }
 }
@@ -129,11 +139,13 @@ export async function scssToJs(options = {}) {
   const {
     watch = false,
     entryPattern = 'pkg/**/*.style.scss',
-    watchPattern = 'pkg/**/*.scss'
+    watchPattern = 'pkg/**/*.scss',
+    style = 'expanded',
+    linter = 'oxlint'
   } = options;
 
   // Initial compilation
-  await compileAllScss(entryPattern);
+  await compileAllScss(entryPattern, style, linter);
 
   if (watch) {
     console.log(`\n👀 Watching ${watchPattern} for changes...\n`);
@@ -149,14 +161,14 @@ export async function scssToJs(options = {}) {
     watcher
       .on('change', file => {
         if (file.endsWith('.scss')) {
-          handleFileChange(file).catch(error => {
+          handleFileChange(file, style, linter).catch(error => {
             console.error(`✗ Error handling change for ${file}:`, error);
           });
         }
       })
       .on('add', file => {
         if (file.endsWith('.style.scss')) {
-          compileScssFile(file).catch(error => {
+          compileScssFile(file, style, linter).catch(error => {
             console.error(`✗ Error compiling added file ${file}:`, error);
           });
         }
