@@ -23,11 +23,11 @@ $-tooltip-border-color: colors.$neutral_950;
     container-type: inline-size;
     --_background: var(
       --outbook-player-timeline--background,
-      light-dark(var(--color-accent-200), var(--color-accent-800))
+      light-dark(#{colors.$neutral_200}, #{colors.$neutral_800})
     );
     --_background-completed: var(
       --outbook-player-timeline--background-completed,
-      light-dark(var(--color-accent-800), var(--color-accent-200))
+      light-dark(#{colors.$neutral_800}, #{colors.$neutral_200})
     );
     --_chapter-mark-color: var(
       --outbook-player-timeline--chapter-mark-color,

@@ -9,11 +9,11 @@ export default css`:host {
   container-type: inline-size;
   --_background: var(
     --outbook-player-timeline--background,
-    light-dark(var(--color-accent-200), var(--color-accent-800))
+    light-dark(oklch(92.2% 0 0deg), oklch(26.9% 0 0deg))
   );
   --_background-completed: var(
     --outbook-player-timeline--background-completed,
-    light-dark(var(--color-accent-800), var(--color-accent-200))
+    light-dark(oklch(26.9% 0 0deg), oklch(92.2% 0 0deg))
   );
   --_chapter-mark-color: var(
     --outbook-player-timeline--chapter-mark-color,
