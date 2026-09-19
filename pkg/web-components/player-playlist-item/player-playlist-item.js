@@ -19,14 +19,22 @@ class ComponentPlayerPlaylistItem extends LitElement {
   static styles = [styleComponent];
 
   static properties = {
-    playState: { type: String },
-    isCurrent: { type: Boolean },
-    showArtwork: { type: Boolean },
-    showTrackNumber: { type: Boolean },
-    showFileExtension: { type: Boolean },
+    playState: { type: String, reflect: true, attribute: 'play-state' },
+    isCurrent: { type: Boolean, reflect: true, attribute: 'is-current' },
+    showArtwork: { type: Boolean, reflect: true, attribute: 'show-artwork' },
+    showTrackNumber: {
+      type: Boolean,
+      reflect: true,
+      attribute: 'show-track-number'
+    },
+    showFileExtension: {
+      type: Boolean,
+      reflect: true,
+      attribute: 'show-file-extension'
+    },
     artwork: { type: String },
-    trackNumber: { type: String },
-    trackIndex: { type: Number },
+    trackNumber: { type: String, attribute: 'track-number' },
+    trackIndex: { type: Number, attribute: 'track-index' },
     title: { type: String },
     artist: { type: String },
     album: { type: String },
@@ -37,6 +45,20 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   constructor() {
     super();
+    this.playState = DEFAULT_STATE;
+    this.isCurrent = false;
+    this.showArtwork = true;
+    this.showTrackNumber = true;
+    this.showFileExtension = true;
+    this.artwork = '';
+    this.trackNumber = '';
+    this.trackIndex = 0;
+    this.title = '';
+    this.artist = '';
+    this.album = '';
+    this.duration = 0;
+    this.format = '';
+    this.lang = 'en';
   }
 
   _handleButtonInteraction(ev) {
@@ -53,45 +75,35 @@ class ComponentPlayerPlaylistItem extends LitElement {
   }
 
   render() {
-    const {
-      playState: _playState = DEFAULT_STATE,
-      isCurrent = false,
-      showArtwork = true,
-      showTrackNumber = true,
-      showFileExtension = true,
-      artwork = '',
-      trackNumber = '',
-      trackIndex = 0,
-      title = '',
-      artist = '',
-      album = '',
-      duration = 0,
-      format = ''
-    } = this.props;
-    const playState = LIST_STATE.includes(_playState)
-      ? _playState
+    const playState = LIST_STATE.includes(this.playState)
+      ? this.playState
       : DEFAULT_STATE;
-    const isPlaying = isCurrent && LIST_STATE_ACTIVE.includes(playState);
+    const isPlaying = this.isCurrent && LIST_STATE_ACTIVE.includes(playState);
     return html`
       <div
         class=${classMap({
           'player-playlist-item': true,
-          'is-current': isCurrent
+          'is-current': this.isCurrent
         })}
         tabindex="0"
         role="button"
         @click="${this._handleButtonInteraction}"
         @keydown="${this._handleButtonInteraction}"
       >
-        ${showArtwork && artwork ? ShowCover({ cover: artwork }) : nothing}
+        ${this.showArtwork && this.artwork ? ShowCover({ cover: this.artwork }) : nothing}
         ${
-          isCurrent
+          isPlaying
             ? html`
                 <div
                   class="player-playlist__item-block player-playlist__item-playing-icon"
                 >
                   ${TypeIcon({
-                    icon: isPlaying ? 'play_arrow' : 'pause',
+                    icon:
+                      playState === 'playing'
+                        ? 'play_arrow'
+                        : playState === 'paused'
+                          ? 'pause'
+                          : '',
                     icons: { play_arrow, pause },
                     extraClasses: 'player-playlist__item-playing-icon-inner'
                   })}
@@ -100,33 +112,33 @@ class ComponentPlayerPlaylistItem extends LitElement {
             : nothing
         }
         ${
-          showTrackNumber
+          this.showTrackNumber
             ? html`
                 <div
                   class="player-playlist__item-block track-text__item size-small"
                 >
-                  ${trackNumber || trackIndex + 1}
+                  ${this.trackNumber || this.trackIndex + 1}
                 </div>
               `
             : nothing
         }
         <div class="player-playlist__item-block">
           ${TrackText({
-            title,
-            artist,
-            album
+            title: this.title,
+            artist: this.artist,
+            album: this.album
           })}
         </div>
         ${
-          duration || showFileExtension
+          this.duration || this.showFileExtension
             ? html`
                 <div class="player-playlist__item-group is-last-right">
-                  ${ItemDuration({ duration })}
+                  ${ItemDuration({ duration: this.duration })}
                   ${
-                    showFileExtension
+                    this.showFileExtension
                       ? html`
                           <div class="player-playlist__item-block">
-                            ${BadgeFileExtension({ text: format })}
+                            ${BadgeFileExtension({ text: this.format })}
                           </div>
                         `
                       : nothing
@@ -144,13 +156,43 @@ if (!customElements.get('outbook-playlist-item')) {
   customElements.define('outbook-playlist-item', ComponentPlayerPlaylistItem);
 }
 
-export function PlayerPlaylistItem(props) {
-  const { lang = 'en', extraClasses, eventFn = () => {} } = props;
+export function PlayerPlaylistItem(props = {}) {
+  const {
+    lang = 'en',
+    extraClasses = '',
+    eventFn = () => {},
+    playState = DEFAULT_STATE,
+    isCurrent = false,
+    showArtwork = true,
+    showTrackNumber = true,
+    showFileExtension = true,
+    artwork = '',
+    trackNumber = '',
+    trackIndex = 0,
+    title = '',
+    artist = '',
+    album = '',
+    duration = 0,
+    format = ''
+  } = props;
+
   return html`
     <outbook-playlist-item
       lang="${lang}"
+      play-state="${playState}"
+      .isCurrent=${isCurrent}
+      .showArtwork=${showArtwork}
+      .showTrackNumber=${showTrackNumber}
+      .showFileExtension=${showFileExtension}
+      artwork="${artwork}"
+      track-number="${trackNumber}"
+      track-index="${trackIndex}"
+      title="${title}"
+      artist="${artist}"
+      album="${album}"
+      duration="${duration}"
+      format="${format}"
       class="${extraClasses}"
-      .props="${props}"
       @playlist-item-action="${eventFn}"
     ></outbook-playlist-item>
   `;

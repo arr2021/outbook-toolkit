@@ -32,9 +32,20 @@ export const Playlist = virtual(
               <li class="${itemClasses}" data-playlist-item="${index}">
                 ${PlayerPlaylistItem({
                   ...item,
+                  title: item.title,
+                  artist: item.artist,
+                  album: item.album,
+                  duration: item.duration,
+                  format: item.format,
+                  artwork: item.artwork,
+                  trackNumber: item.trackNumber,
                   trackIndex: index,
                   isCurrent: isPlayingItem,
-                  isPlaying,
+                  playState: isPlayingItem
+                    ? isPlaying
+                      ? 'playing'
+                      : 'paused'
+                    : 'stopped',
                   showArtwork,
                   showTrackNumber,
                   showFileExtension,
