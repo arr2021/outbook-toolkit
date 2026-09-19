@@ -57,6 +57,7 @@
     "pkg/utils/media-features",
     "pkg/utils/media-types",
     "pkg/utils/numbers",
+    "pkg/utils/player-get-artwork",
     "pkg/utils/random-integer",
     "pkg/utils/resolve-locale",
     "pkg/utils/router",

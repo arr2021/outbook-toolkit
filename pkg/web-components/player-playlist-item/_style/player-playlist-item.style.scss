@@ -1,4 +1,106 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+
+$-container-width-s: 512px;
+$-container-width-m: 640px;
+$-container-width-l: 896px;
+
+$-baseline: measures.$baseline;
+
 @mixin -style() {
+  :host {
+    container-name: playlist-item;
+    display: block;
+    --_playlist-font-weight: normal;
+    --_playlist-font-size: #{$-baseline * 1.5};
+    --_playlist-font-size-small: #{$-baseline * 1.25};
+    --_playlist-item-background-color: transparent;
+    --_playlist-item-image-size: #{$-baseline * 6};
+  }
+
+  @container playlist-item (width >= #{$-container-width-m}) {
+    .player-playlist-item {
+      --_playlist-font-size: #{measures.$baseline * 1.75};
+      --_playlist-font-size-small: #{measures.$baseline * 1.5};
+    }
+  }
+  @container playlist-item (width >= #{$-container-width-l}) {
+    .player-playlist-item {
+      --_playlist-font-size: #{measures.$baseline * 2};
+      --_playlist-font-size-small: #{measures.$baseline * 1.75};
+      --_playlist-item-image-size: #{measures.$baseline * 8};
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .track-text__item {
+    font-weight: var(--_playlist-font-weight);
+    font-size: var(--_playlist-font-size);
+    line-height: 150%;
+    &.size-small {
+      font-size: var(--_playlist-font-size-small);
+    }
+  }
+
+  .player-playlist-item {
+    display: flex;
+    width: 100%;
+    border: 0;
+    padding: #{$-baseline};
+    position: relative;
+    align-items: center;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    &:focus-visible {
+      @include outline.inside();
+    }
+    &.is-current {
+      --_playlist-font-weight: 600;
+      --_playlist-item-background-color: light-dark(
+        var(--_accent-200),
+        var(--_accent-700)
+      );
+    }
+  }
+
+  .player-playlist__item-group,
+  .player-playlist__item-block {
+    display: flex;
+    align-items: center;
+    margin-left: #{measures.$baseline * 2};
+    height: var(--_playlist-item-image-size);
+    &:first-child {
+      margin-left: 0;
+    }
+    &.is-last-right {
+      margin-left: auto;
+      padding-left: #{$-baseline};
+    }
+  }
+
+  .player-playlist__item-image {
+    width: var(--_playlist-item-image-size);
+    height: var(--_playlist-item-image-size);
+    flex-shrink: 0;
+  }
+
+  .player-playlist__item-playing-icon {
+    width: #{$-baseline * 2};
+    height: #{$-baseline * 2};
+    display: flex;
+    align-items: center;
+  }
+
+  .player-playlist__item-playing-icon-inner {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
 }
 
 @include -style();
