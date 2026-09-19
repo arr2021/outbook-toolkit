@@ -1,4 +1,4 @@
-export function getCover(data) {
+export function playerGetArtwork(data) {
   if (!data || typeof data !== 'object') {
     return undefined;
   }

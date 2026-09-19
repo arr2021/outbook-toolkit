@@ -1,16 +1,14 @@
-import { adoptStyles, html, nothing, LitElement } from 'lit';
+import { html, nothing, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
-import { ifDefined } from 'lit/directives/if-defined.js';
-import { component, useState, useMemo, useEffect } from 'haunted';
-import { readable as formatTime } from '@outbook/format-time';
-import { a11yTime } from './_lib/a11y-time.js';
-import { loadLiterals } from './_i18n/i18n.js';
-import _literals from './_i18n/en.json';
-import { useLangObserver } from '@outbook/hooks';
+//import { loadLiterals } from './_i18n/i18n.js';
+//import _literals from './_i18n/en.json';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { isKeyEnterOrKeySpace, isEventClick } from '@outbook/a11y';
 import { play_arrow, pause } from '@outbook/icons';
 import { ShowCover } from './_lib/show-cover.js';
 import { TrackText } from './_lib/track-text.js';
+import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
+import { ItemDuration } from './_lib/item-duration.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 
 const LIST_STATE = ['playing', 'paused', 'stopped'];
@@ -21,49 +19,59 @@ class ComponentPlayerPlaylistItem extends LitElement {
   static styles = [styleComponent];
 
   static properties = {
-    artwork: { type: String },
-    duration: { type: Number },
-    playState: { type: String, attribute: 'play-state' },
-    trackNumber: { type: String, attribute: 'track-number' },
-    trackIndex: { type: Number, attribute: 'track-index' },
-    lang: { type: String },
-    isCurrent: {
-      type: Boolean,
-      attribute: 'is-playing',
-      reflect: true,
-      converter: {
-        fromAttribute(value) {
-          if (value === null) return false;
-          return value.toLowerCase() !== 'false';
-        }
-      }
-    },
-    showArtwork: {
-      type: Boolean,
-      attribute: 'show-artwork',
-      reflect: true,
-      converter: {
-        fromAttribute(value) {
-          if (value === null) return false;
-          return value.toLowerCase() !== 'false';
-        }
-      }
-    },
+    playState: { type: String, reflect: true, attribute: 'play-state' },
+    isCurrent: { type: Boolean, reflect: true, attribute: 'is-current' },
+    showArtwork: { type: Boolean, reflect: true, attribute: 'show-artwork' },
     showTrackNumber: {
       type: Boolean,
-      attribute: 'show-track-number',
       reflect: true,
-      converter: {
-        fromAttribute(value) {
-          if (value === null) return false;
-          return value.toLowerCase() !== 'false';
-        }
-      }
-    }
+      attribute: 'show-track-number'
+    },
+    showFileExtension: {
+      type: Boolean,
+      reflect: true,
+      attribute: 'show-file-extension'
+    },
+    artwork: { type: String },
+    trackNumber: { type: String, attribute: 'track-number' },
+    trackIndex: { type: Number, attribute: 'track-index' },
+    title: { type: String },
+    artist: { type: String },
+    album: { type: String },
+    duration: { type: Number },
+    format: { type: String },
+    lang: { type: String }
   };
 
   constructor() {
     super();
+    this.playState = DEFAULT_STATE;
+    this.isCurrent = false;
+    this.showArtwork = true;
+    this.showTrackNumber = true;
+    this.showFileExtension = true;
+    this.artwork = '';
+    this.trackNumber = '';
+    this.trackIndex = 0;
+    this.title = '';
+    this.artist = '';
+    this.album = '';
+    this.duration = 0;
+    this.format = '';
+    this.lang = 'en';
+  }
+
+  _handleButtonInteraction(ev) {
+    if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+      ev.preventDefault();
+      this.dispatchEvent(
+        new CustomEvent('playlist-item-action', {
+          bubbles: true,
+          composed: true,
+          detail: { originalEvent: ev }
+        })
+      );
+    }
   }
 
   render() {
@@ -72,16 +80,30 @@ class ComponentPlayerPlaylistItem extends LitElement {
       : DEFAULT_STATE;
     const isPlaying = this.isCurrent && LIST_STATE_ACTIVE.includes(playState);
     return html`
-      <div class="player-playlist-item" tabindex="0" role="button">
+      <div
+        class=${classMap({
+          'player-playlist-item': true,
+          'is-current': this.isCurrent
+        })}
+        tabindex="0"
+        role="button"
+        @click="${this._handleButtonInteraction}"
+        @keydown="${this._handleButtonInteraction}"
+      >
         ${this.showArtwork && this.artwork ? ShowCover({ cover: this.artwork }) : nothing}
         ${
-          this.isCurrent
+          isPlaying
             ? html`
                 <div
                   class="player-playlist__item-block player-playlist__item-playing-icon"
                 >
                   ${TypeIcon({
-                    icon: isPlaying ? 'play_arrow' : 'pause',
+                    icon:
+                      playState === 'playing'
+                        ? 'play_arrow'
+                        : playState === 'paused'
+                          ? 'pause'
+                          : '',
                     icons: { play_arrow, pause },
                     extraClasses: 'player-playlist__item-playing-icon-inner'
                   })}
@@ -102,62 +124,76 @@ class ComponentPlayerPlaylistItem extends LitElement {
         }
         <div class="player-playlist__item-block">
           ${TrackText({
-            title: item.title,
-            artist: item.artist,
-            album: item.album
+            title: this.title,
+            artist: this.artist,
+            album: this.album
           })}
         </div>
+        ${
+          this.duration || this.showFileExtension
+            ? html`
+                <div class="player-playlist__item-group is-last-right">
+                  ${ItemDuration({ duration: this.duration })}
+                  ${
+                    this.showFileExtension
+                      ? html`
+                          <div class="player-playlist__item-block">
+                            ${BadgeFileExtension({ text: this.format })}
+                          </div>
+                        `
+                      : nothing
+                  }
+                </div>
+              `
+            : nothing
+        }
       </div>
     `;
   }
 }
 
-if (!customElements.get('outbook-player-playlist-item')) {
-  customElements.define(
-    'outbook-player-playlist-item',
-    component(ComponentPlayerPlaylistItem, {
-      observedAttributes: [
-        'lang',
-        'play-state',
-        'is-current',
-        'duration',
-        'show-artwork',
-        'show-track-number',
-        'artwork',
-        'track-number',
-        'track-index'
-      ],
-      useShadowDOM: true
-    })
-  );
+if (!customElements.get('outbook-playlist-item')) {
+  customElements.define('outbook-playlist-item', ComponentPlayerPlaylistItem);
 }
 
-export function PlayerPlaylistItem(props) {
+export function PlayerPlaylistItem(props = {}) {
   const {
-    duration,
     lang = 'en',
-    extraClasses,
+    extraClasses = '',
+    eventFn = () => {},
+    playState = DEFAULT_STATE,
+    isCurrent = false,
     showArtwork = true,
     showTrackNumber = true,
+    showFileExtension = true,
     artwork = '',
-    isCurrent = false,
-    playState = DEFAULT_STATE,
     trackNumber = '',
-    trackIndex
+    trackIndex = 0,
+    title = '',
+    artist = '',
+    album = '',
+    duration = 0,
+    format = ''
   } = props;
+
   return html`
-    <outbook-player-playlist-item
-      duration=${duration}
+    <outbook-playlist-item
       lang="${lang}"
-      class="${extraClasses}"
-      track-number="${ifDefined(trackNumber)}"
-      track-index="${ifDefined(trackIndex)}"
-      .show-artwork="${Boolean(showArtwork)}"
-      .show-track-number="${Boolean(showTrackNumber)}"
-      .is-current="${Boolean(isCurrent)}"
       play-state="${playState}"
+      .isCurrent=${isCurrent}
+      .showArtwork=${showArtwork}
+      .showTrackNumber=${showTrackNumber}
+      .showFileExtension=${showFileExtension}
       artwork="${artwork}"
-      .props="${props}"
-    ></outbook-player-playlist-item>
+      track-number="${trackNumber}"
+      track-index="${trackIndex}"
+      title="${title}"
+      artist="${artist}"
+      album="${album}"
+      duration="${duration}"
+      format="${format}"
+      class="${extraClasses}"
+      @playlist-item-action="${eventFn}"
+    ></outbook-playlist-item>
   `;
 }

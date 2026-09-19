@@ -283,43 +283,6 @@ button[disabled],
   height: var(--_controls-size);
 }
 
-.player-playlist {
-  --_playlist-font-weight: normal;
-  --_playlist-font-size: 0.75rem;
-  --_playlist-font-size-small: 0.625rem;
-  --_playlist-item-background-color: transparent;
-  --_playlist-item-image-size: 3rem;
-}
-.player-playlist .is-playing {
-  --_playlist-font-weight: 600;
-  --_playlist-item-background-color: var(--_accent-200);
-}
-.ambient-dark .player-playlist .is-playing {
-  --_playlist-item-background-color: var(--_accent-700);
-}
-
-@container player (width >= 768px) {
-  .player-playlist {
-    --_playlist-font-size: 0.875rem;
-    --_playlist-font-size-small: 0.75rem;
-  }
-}
-@container player (width >= 1024px) {
-  .player-playlist {
-    --_playlist-font-size: 1rem;
-    --_playlist-font-size-small: 0.875rem;
-    --_playlist-item-image-size: 4rem;
-  }
-}
-.player-playlist .track-text__item {
-  font-weight: var(--_playlist-font-weight);
-  font-size: var(--_playlist-font-size);
-  line-height: 150%;
-}
-.player-playlist .track-text__item.size-small {
-  font-size: var(--_playlist-font-size-small);
-}
-
 .player-playlist__items {
   padding: 0;
   position: relative;
@@ -353,59 +316,6 @@ button[disabled],
 }
 .player-playlist__item:last-child {
   border-bottom: 0;
-}
-
-.player-playlist__item-button {
-  display: flex;
-  width: 100%;
-  border: 0;
-  padding: 0.5rem;
-  position: relative;
-  align-items: center;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  text-align: inherit;
-  cursor: pointer;
-}
-.player-playlist__item-button:focus-visible {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: -4px;
-}
-
-.player-playlist__item-group,
-.player-playlist__item-block {
-  display: flex;
-  align-items: center;
-  margin-left: 1rem;
-  height: var(--_playlist-item-image-size);
-}
-.player-playlist__item-group:first-child,
-.player-playlist__item-block:first-child {
-  margin-left: 0;
-}
-.player-playlist__item-group.is-last-right,
-.player-playlist__item-block.is-last-right {
-  margin-left: auto;
-  padding-left: 0.5rem;
-}
-
-.player-playlist__item-image {
-  width: var(--_playlist-item-image-size);
-  height: var(--_playlist-item-image-size);
-  flex-shrink: 0;
-}
-
-.player-playlist__item-playing-icon {
-  width: 1rem;
-  height: 1rem;
-  display: flex;
-  align-items: center;
-}
-
-.player-playlist__item-playing-icon-inner {
-  width: 100%;
-  aspect-ratio: 1/1;
 }
 
 .track-info {

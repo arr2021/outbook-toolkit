@@ -10,7 +10,7 @@ import {
 } from './_lib/setup-media-session.js';
 import { isValidTrackIndex } from './_lib/is-valid-track-index.js';
 import { emptyBackground, getBackgroundColor } from './_lib/background.js';
-import { getCover } from './_lib/get-cover.js';
+import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { classMap } from 'lit/directives/class-map.js';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { Playlist as ComponentPlaylist } from './_lib/playlist/index.js';
@@ -219,7 +219,7 @@ function ComponentPlayer(element) {
 
     selectedTrackRef.current = selectedTrack;
     setCoverUrl(
-      selectedTrack.cover?.name ? getCover(selectedTrack.cover) : null
+      selectedTrack.cover?.name ? playerGetArtwork(selectedTrack.cover) : null
     );
   }, [indexSelected, playlist, playlistMediaSessionSignature]);
 
@@ -370,7 +370,9 @@ function ComponentPlayer(element) {
       }
 
       setCoverUrl(
-        playlist[index].cover?.name ? getCover(playlist[index].cover) : null
+        playlist[index].cover?.name
+          ? playerGetArtwork(playlist[index].cover)
+          : null
       );
       requestInitialPlayback();
       return true;
@@ -468,21 +470,23 @@ function ComponentPlayer(element) {
           </div>
         </div>
         ${isPlaying ? html`${PlayerAudioDecoy({ mode: 'auto' })}` : nothing}
-        ${Number.isInteger(indexSelected)
-          ? html`
-              <audio
-                src="${playlist[indexSelected]?.file}"
-                id="${mediaId}"
-                @ended="${handleAudioEnd}"
-                @timeupdate="${handleTimeUpdate}"
-                @loadedmetadata="${handleDurationChange}"
-                @durationchange="${handleDurationChange}"
-                @play="${handleAudioNativePlay}"
-                @pause="${handleAudioNativePause}"
-                @error="${handleAudioNativeError}"
-              ></audio>
-            `
-          : nothing}
+        ${
+          Number.isInteger(indexSelected)
+            ? html`
+                <audio
+                  src="${playlist[indexSelected]?.file}"
+                  id="${mediaId}"
+                  @ended="${handleAudioEnd}"
+                  @timeupdate="${handleTimeUpdate}"
+                  @loadedmetadata="${handleDurationChange}"
+                  @durationchange="${handleDurationChange}"
+                  @play="${handleAudioNativePlay}"
+                  @pause="${handleAudioNativePause}"
+                  @error="${handleAudioNativeError}"
+                ></audio>
+              `
+            : nothing
+        }
       `
     : html`Loading...`;
 }

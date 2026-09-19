@@ -1,4 +1,4 @@
-import { getCover } from './get-cover.js';
+import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { isValidTrackIndex } from './is-valid-track-index.js';
 
 const MEDIA_SESSION_ACTIONS = [
@@ -44,7 +44,7 @@ export function setupMediaSession({ owner, index, playlist, handleAudio }) {
 
   mediaSessionOwner = owner;
   const metadata = playlist[index];
-  const coverUrl = getCover(metadata.cover);
+  const coverUrl = playerGetArtwork(metadata.cover);
   const extension = metadata.cover?.extension?.toLowerCase().replace(/^\./, '');
   const subtype = { jpg: 'jpeg', svg: 'svg+xml' }[extension] || extension;
   const type = subtype ? `image/${subtype}` : undefined;

@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/player-get-artwork",
+  "version": "1.0.0",
+  "main": "player-get-artwork.js",
+  "private": false,
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/player-get-artwork#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/player-get-artwork"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Gets the artwork for a given player track"
+}
