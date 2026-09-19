@@ -7,7 +7,6 @@ export default css`:host {
   --_playlist-font-weight: normal;
   --_playlist-font-size: 0.75rem;
   --_playlist-font-size-small: 0.625rem;
-  --_playlist-item-background-color: transparent;
   --_playlist-item-image-size: 3rem;
 }
 
@@ -56,10 +55,6 @@ export default css`:host {
 }
 .player-playlist-item.is-current {
   --_playlist-font-weight: 600;
-  --_playlist-item-background-color: light-dark(
-    var(--_accent-200),
-    var(--_accent-700)
-  );
 }
 
 .player-playlist__item-group,
