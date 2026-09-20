@@ -9,7 +9,10 @@ import {
   syncMediaSession
 } from './_lib/setup-media-session.js';
 import { isValidTrackIndex } from './_lib/is-valid-track-index.js';
-import { emptyBackground, getBackgroundColor } from './_lib/background.js';
+import {
+  emptyBackground,
+  getBackgroundColor
+} from './_lib/get-background-color.js';
 import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { classMap } from 'lit/directives/class-map.js';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
