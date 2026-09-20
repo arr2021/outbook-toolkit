@@ -1,3 +1,5 @@
+// a11y-time.js
+
 export function a11yTime({ time: _time, literals }) {
   const time = Math.floor(_time);
   const hours = Math.floor(time / 3600);
