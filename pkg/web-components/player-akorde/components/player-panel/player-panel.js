@@ -1,85 +1,45 @@
-import { html, nothing } from 'lit';
-import { component, useEffect } from 'haunted';
+import { adoptStyles, html, nothing } from 'lit';
+import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
+import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item';
+import { loadLiterals } from './_i18n/i18n.js';
+import { useLangObserver } from '@outbook/hooks';
+import _literals from './_i18n/en.json';
+import styleComponent from './_style/player-panel.style.js';
 
 function AudioPlayerPanel(host) {
   const playerId = host.getAttribute('player-id') || 'default';
   const [player, state] = usePlayer(playerId);
+  const currentLang = useLangObserver(host);
+  const [literals, setLiterals] = useState(_literals);
   const current = player.current;
+  const currentIsActive = !!current && (state.playing || state.currentTime > 0);
 
   useEffect(() => {
     host.toggleAttribute('open', state.expanded);
   }, [state.expanded]);
 
+  useEffect(() => {
+    let isMounted = true;
+
+    loadLiterals(currentLang).then(data => {
+      if (isMounted) {
+        setLiterals(data);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [currentLang]);
+
+  useEffect(() => {
+    if (host.shadowRoot) {
+      adoptStyles(host.shadowRoot, [styleComponent]);
+    }
+  }, []);
+
   return html`
-    <style>
-      :host {
-        display: none;
-        width: 100%;
-        height: 100%;
-        box-sizing: border-box;
-      }
-
-      :host([open]) {
-        display: block;
-      }
-
-      .panel {
-        width: 100%;
-        height: 100%;
-        overflow: auto;
-        box-sizing: border-box;
-        padding: 20px;
-        background: #f5f5f5;
-        border-bottom: 1px solid #ccc;
-      }
-
-      header {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        align-items: start;
-        margin-bottom: 18px;
-      }
-
-      .current {
-        min-width: 0;
-      }
-
-      .artist {
-        margin-top: 4px;
-        font-size: 14px;
-      }
-
-      ol {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      li + li {
-        margin-top: 4px;
-      }
-
-      .track {
-        width: 100%;
-        padding: 10px;
-        text-align: left;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-      }
-
-      .track[aria-current='true'] {
-        font-weight: 700;
-        border-width: 2px;
-      }
-
-      button {
-        min-height: 36px;
-      }
-    </style>
-
     ${
       state.expanded
         ? html`
@@ -87,12 +47,12 @@ function AudioPlayerPanel(host) {
               <header>
                 <div class="current">
                   ${
-                    current
+                    currentIsActive
                       ? html`
                           <strong>${current.title}</strong>
                           <div class="artist">${current.artist ?? ''}</div>
                         `
-                      : html`Sin elemento seleccionado`
+                      : html`${literals.noPlaying}`
                   }
                 </div>
 
@@ -102,21 +62,35 @@ function AudioPlayerPanel(host) {
               </header>
 
               <ol>
-                ${state.playlist.map(
-                  (item, index) => html`
+                ${state.playlist.map((item, index) => {
+                  const isCurrent = index === state.index && (state.playing || state.currentTime > 0);
+                  const playState = isCurrent
+                    ? state.playing
+                      ? 'playing'
+                      : 'paused'
+                    : 'stopped';
+
+                  return html`
                     <li>
-                      <button
-                        type="button"
-                        class="track"
-                        aria-current=${index === state.index ? 'true' : 'false'}
-                        @click=${() => player.select(index)}
-                      >
-                        ${item.title}
-                        ${item.artist ? html` — ${item.artist}` : nothing}
-                      </button>
+                      ${PlayerPlaylistItem({
+                        isCurrent,
+                        playState,
+                        showArtwork: true,
+                        showTrackNumber: true,
+                        showFileExtension: true,
+                        artwork: item.artwork,
+                        trackNumber: item.trackNumber || index + 1,
+                        trackIndex: index,
+                        title: item.title,
+                        artist: item.artist,
+                        album: item.album,
+                        duration: item.duration,
+                        format: item.format,
+                        eventFn: () => player.select(index)
+                      })}
                     </li>
-                  `
-                )}
+                  `;
+                })}
               </ol>
             </section>
           `

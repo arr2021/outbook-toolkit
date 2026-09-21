@@ -1,29 +1,39 @@
 import { html } from 'lit';
 import { getPlayerController } from '../_lib/player-registry.js';
 import { PlayerAkordeBar, PlayerAkordePanel } from '../player-akorde.js';
+import { defaultPlaylist } from '../../player/_stories/_lib/playlists.js';
 
 const player = getPlayerController('main-player');
 
-player.setPlaylist([
+// oxlint-disable-next-line no-unused-vars
+const helixPlaylist = [
   {
     id: '1',
     title: 'SoundHelix Song 1',
     artist: 'SoundHelix',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+    format: 'mp3',
+    duration: 0,
+    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
   },
   {
     id: '2',
     title: 'SoundHelix Song 2',
     artist: 'SoundHelix',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+    format: 'mp3',
+    duration: 0,
+    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
   },
   {
     id: '3',
     title: 'SoundHelix Song 3',
     artist: 'SoundHelix',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+    format: 'mp3',
+    duration: 0,
+    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
   }
-]);
+];
+
+player.setPlaylist(defaultPlaylist);
 
 const compoundDecorator = Story => html`
   <style>

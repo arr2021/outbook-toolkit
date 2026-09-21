@@ -134,14 +134,15 @@ export class PlayerController extends EventTarget {
 
   _loadCurrent() {
     const current = this.current;
+    const source = current?.src ?? current?.file;
 
-    if (!current) {
+    if (!source) {
       this.audio.removeAttribute('src');
       this.audio.load();
       return;
     }
 
-    this.audio.src = current.src;
+    this.audio.src = source;
     this.audio.load();
   }
 

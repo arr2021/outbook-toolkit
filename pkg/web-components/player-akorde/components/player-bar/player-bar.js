@@ -15,6 +15,7 @@ function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
   const [player, state] = usePlayer(playerId);
   const current = player.current;
+  const currentIsActive = !!current && (state.playing || state.currentTime > 0);
 
   return html`
     <style>
@@ -109,7 +110,7 @@ function AudioPlayerBar(host) {
       </button>
 
       ${
-        !state.expanded && current
+        !state.expanded && currentIsActive
           ? html`
               <div class="current">
                 <div class="title">${current.title}</div>
