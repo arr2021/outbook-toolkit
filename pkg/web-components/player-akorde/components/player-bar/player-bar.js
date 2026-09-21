@@ -1,0 +1,154 @@
+import { html } from 'lit';
+import { component } from 'haunted';
+import { usePlayer } from '../../_lib/use-player.js';
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return '0:00';
+  const minutes = Math.floor(seconds / 60);
+  const rest = Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, '0');
+  return `${minutes}:${rest}`;
+}
+
+function AudioPlayerBar(host) {
+  const playerId = host.getAttribute('player-id') || 'default';
+  const [player, state] = usePlayer(playerId);
+  const current = player.current;
+
+  return html`
+    <style>
+      :host {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .player {
+        min-height: 72px;
+        display: grid;
+        grid-template-columns:
+          auto auto auto minmax(0, 1fr) minmax(140px, 260px)
+          auto;
+        align-items: center;
+        gap: 8px;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border-top: 1px solid #ccc;
+        background: #fff;
+      }
+
+      .current {
+        min-width: 0;
+      }
+
+      .title,
+      .artist {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .artist,
+      .time {
+        font-size: 12px;
+      }
+
+      .progress {
+        display: grid;
+        grid-template-columns: auto minmax(80px, 1fr) auto;
+        gap: 6px;
+        align-items: center;
+      }
+
+      input[type='range'] {
+        width: 100%;
+      }
+
+      button {
+        min-height: 36px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 700px) {
+        .player {
+          grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+        }
+
+        .progress {
+          display: none;
+        }
+      }
+    </style>
+
+    <div class="player" part="primary">
+      <button
+        type="button"
+        @click=${() => player.previous()}
+        ?disabled=${!current}
+        aria-label="Anterior"
+      >
+        ◀
+      </button>
+
+      <button
+        type="button"
+        @click=${() => player.togglePlay()}
+        ?disabled=${!current}
+      >
+        ${state.playing ? 'Pause' : 'Play'}
+      </button>
+
+      <button
+        type="button"
+        @click=${() => player.next()}
+        ?disabled=${!current}
+        aria-label="Siguiente"
+      >
+        ▶
+      </button>
+
+      ${
+        !state.expanded && current
+          ? html`
+              <div class="current">
+                <div class="title">${current.title}</div>
+                <div class="artist">${current.artist ?? ''}</div>
+              </div>
+            `
+          : html`<div></div>`
+      }
+
+      <div class="progress">
+        <span class="time">${formatTime(state.currentTime)}</span>
+        <input
+          type="range"
+          min="0"
+          max=${Math.max(0, state.duration)}
+          step="0.1"
+          .value=${String(Math.min(state.currentTime, state.duration || 0))}
+          ?disabled=${!current || !state.duration}
+          @input=${event => player.seek(event.currentTarget.value)}
+          aria-label="Posición"
+        />
+        <span class="time">${formatTime(state.duration)}</span>
+      </div>
+
+      <button
+        type="button"
+        aria-expanded=${String(state.expanded)}
+        @click=${() => player.toggleExpanded()}
+      >
+        ${state.expanded ? 'Cerrar' : 'Playlist'}
+      </button>
+    </div>
+  `;
+}
+
+customElements.define(
+  'audio-player-bar',
+  component(AudioPlayerBar, {
+    observedAttributes: ['player-id'],
+    useShadowDOM: true
+  })
+);

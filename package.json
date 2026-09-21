@@ -75,6 +75,7 @@
     "pkg/web-components/modal-dialog",
     "pkg/web-components/notification-alert",
     "pkg/web-components/player",
+    "pkg/web-components/player-akorde",
     "pkg/web-components/player-artwork",
     "pkg/web-components/player-audio-decoy",
     "pkg/web-components/player-playlist-item",
