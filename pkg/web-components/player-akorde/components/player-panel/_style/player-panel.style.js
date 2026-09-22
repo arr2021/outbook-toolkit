@@ -12,14 +12,28 @@ export default css`:host {
   display: block;
 }
 
-.panel {
+.akorde-panel {
   width: 100%;
   height: 100%;
   overflow: auto;
   box-sizing: border-box;
-  padding: 20px;
+  padding: 1rem;
   background: #f5f5f5;
   border-bottom: 1px solid #ccc;
+}
+
+.akorde-panel__body {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.akorde-panel__playlist {
+  flex: 1 0 0;
+}
+
+.akorde-panel__track-info {
+  width: 33%;
+  max-width: 16rem;
 }
 
 header {

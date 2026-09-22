@@ -35,74 +35,78 @@ const helixPlaylist = [
 
 player.setPlaylist(defaultPlaylist);
 
-const compoundDecorator = Story => html`
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+const compoundDecorator = (Story, { parameters }) => {
+  return html`
+    <style>
+      * {
+        box-sizing: border-box;
+      }
 
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
-      font-family: system-ui, sans-serif;
-      background: #fff;
-      color: #111;
-    }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: system-ui, sans-serif;
+        background: #fff;
+        color: #111;
+      }
 
-    body {
-      min-height: 40dvh;
-    }
+      body {
+        min-height: 50dvh;
+      }
 
-    .app {
-      min-height: 40dvh;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-    }
+      .app {
+        min-height: 50dvh;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+      }
 
-    main {
-      position: relative;
-      min-height: 0;
-      overflow: hidden;
-      padding: 24px;
-    }
+      main {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+        padding: 24px;
+      }
 
-    .content {
-      max-width: 760px;
-    }
+      .content {
+        max-width: 760px;
+      }
 
-    .secondary-area {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
+      .secondary-area {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
 
-    .secondary-area audio-player-panel[open] {
-      pointer-events: auto;
-    }
+      .secondary-area audio-player-panel[open] {
+        pointer-events: auto;
+      }
 
-    footer {
-      position: sticky;
-      bottom: 0;
-    }
-  </style>
-  <div class="app">
-    <main>
-      <div class="content">
-        <h1>Compound audio player</h1>
-        <p>
-          El área primaria vive en el footer y el panel secundario ocupa el área
-          principal. Ambos comparten el mismo controller mediante
-          <code>player-id="main-player"</code>.
-        </p>
-      </div>
+      footer {
+        position: sticky;
+        bottom: 0;
+      }
+    </style>
+    <div
+      class="app ${parameters.isDark === true ? 'is-dark' : 'is-light'} accent-${parameters.accent || 'default'}"
+    >
+      <main>
+        <div class="content">
+          <h1>Compound audio player</h1>
+          <p>
+            El área primaria vive en el footer y el panel secundario ocupa el
+            área principal. Ambos comparten el mismo controller mediante
+            <code>player-id="main-player"</code>.
+          </p>
+        </div>
 
-      <div class="secondary-area">${Story()}</div>
-    </main>
+        <div class="secondary-area">${Story()}</div>
+      </main>
 
-    <footer>${PlayerAkordeBar()}</footer>
-  </div>
-`;
+      <footer>${PlayerAkordeBar()}</footer>
+    </div>
+  `;
+};
 
 export default {
   title: 'Components/PlayerAkorde',
