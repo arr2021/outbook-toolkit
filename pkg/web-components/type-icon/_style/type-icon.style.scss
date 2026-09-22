@@ -18,28 +18,6 @@ $-baseline: measures.$baseline;
     }
   }
 
-  :host([size="XXS"]) {
-    --_size: #{$-baseline * 2};
-  }
-  :host([size="XS"]) {
-    --_size: #{$-baseline * 2.5};
-  }
-  :host([size="S"]) {
-    --_size: #{$-baseline * 3};
-  }
-  :host([size="M"]) {
-    --_size: #{$-baseline * 4};
-  }
-  :host([size="L"]) {
-    --_size: #{$-baseline * 6};
-  }
-  :host([size="XL"]) {
-    --_size: #{$-baseline * 8};
-  }
-  :host([size="XXL"]) {
-    --_size: #{$-baseline * 12};
-  }
-
   .type-icon,
   svg {
     width: 100%;
