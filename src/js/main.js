@@ -43,10 +43,16 @@ router
   .setName('dashboard');
 
 router
-  .get(`/components/player`, () => {
+  .get(`/components/player-basic`, () => {
     updateView(ViewComponentPlayer(), {});
   })
-  .setName('component');
+  .setName('component-player');
+
+router
+  .get(`/components/player-akorde`, () => {
+    updateView(ViewComponentPlayerAkorde(), {});
+  })
+  .setName('component-player');
 
 router.notFoundHandler(() => {
   console.log('page not found');
