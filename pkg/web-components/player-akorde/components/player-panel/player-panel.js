@@ -63,7 +63,9 @@ function AudioPlayerPanel(host) {
 
               <ol>
                 ${state.playlist.map((item, index) => {
-                  const isCurrent = index === state.index && (state.playing || state.currentTime > 0);
+                  const isCurrent =
+                    index === state.index &&
+                    (state.playing || state.currentTime > 0);
                   const playState = isCurrent
                     ? state.playing
                       ? 'playing'
