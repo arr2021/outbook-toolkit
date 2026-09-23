@@ -1,6 +1,6 @@
 {
   "name": "@outbook/design-decisions",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "main": "index.js",
   "exports": {
     ".": {
@@ -15,6 +15,7 @@
     "./container": "./_container.scss",
     "./crystal": "./_crystal.scss",
     "./dialog": "./_dialog.scss",
+    "./interaction-element": "./_interaction-element.scss",
     "./measures": "./_measures.scss",
     "./outline": "./_outline.scss",
     "./table": "./_table.scss",

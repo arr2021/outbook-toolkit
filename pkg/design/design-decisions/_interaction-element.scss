@@ -1,0 +1,17 @@
+@use "./outline";
+
+@mixin default() {
+  [role="link"],
+  [role="button"],
+  button {
+    cursor: pointer;
+    &:focus-visible {
+      @include outline.default();
+    }
+  }
+  button {
+    text-decoration: none;
+    background-color: transparent;
+    border: 0;
+  }
+}

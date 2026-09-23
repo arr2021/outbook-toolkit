@@ -23,7 +23,7 @@
   "description": "Web components button-default",
   "dependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7",
+    "@outbook/design-decisions": ">=1.1.11",
     "@outbook/webcomponents-type-icon": ">=1.1.4"
   },
   "peerDependencies": {

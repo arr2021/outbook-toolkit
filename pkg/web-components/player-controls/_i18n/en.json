@@ -1,0 +1,24 @@
+{
+  "moreControls": "More player controls",
+  "control": {
+    "previous": "Previous track",
+    "next": "Next track",
+    "play": "Play",
+    "pause": "Pause",
+    "stop": "Stop",
+    "fullScreen": "Full screen",
+    "enterPictureInPicture": "Enter picture in picture",
+    "exitPictureInPicture": "Exit picture in picture",
+    "removeFavorite": "Remove favorite",
+    "addFavorite": "Add favorite",
+    "shuffleOn": "Shuffle on",
+    "shuffleOff": "Shuffle off",
+    "repeat": "Repeat current track, currently no repeating",
+    "repeatOne": "Repeat all tracks, now repeating current track",
+    "repeatAll": "No repeat tracks, now repeating all tracks",
+    "subtitlesOn": "Subtitles on. Set subtitles off",
+    "subtitlesOff": "Subtitles off. Set subtitles on",
+    "activateWakeLock": "Screen always on inactive. Activate screen always on",
+    "deactivateWakeLock": "Screen always on active. Deactivate screen always on"
+  }
+}

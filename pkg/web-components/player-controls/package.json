@@ -1,0 +1,11 @@
+{
+  "name": "@local/webcomponents-player-controls",
+  "version": "1.0.0",
+  "main": "player-controls.js",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components player controls"
+}

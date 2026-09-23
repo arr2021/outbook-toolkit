@@ -22,7 +22,7 @@
   "license": "Apache-2.0",
   "description": "Web components type-title",
   "dependencies": {
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=1.1.11"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.9"
+    "@outbook/design-decisions": ">=1.1.11"
   },
   "peerDependencies": {
     "lit": "^3.0.0",

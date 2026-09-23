@@ -1,0 +1,24 @@
+{
+  "moreControls": "Thêm điều khiển trình phát",
+  "control": {
+    "previous": "Bài trước",
+    "next": "Bài tiếp",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "stop": "Dừng",
+    "fullScreen": "Toàn màn hình",
+    "enterPictureInPicture": "Bật chế độ thu nhỏ",
+    "exitPictureInPicture": "Thoát chế độ thu nhỏ",
+    "removeFavorite": "Xóa khỏi yêu thích",
+    "addFavorite": "Thêm vào yêu thích",
+    "shuffleOn": "Đã bật phát ngẫu nhiên",
+    "shuffleOff": "Đã tắt phát ngẫu nhiên",
+    "repeat": "Lặp lại bài hiện tại, hiện đang không lặp",
+    "repeatOne": "Lặp lại tất cả, hiện đang lặp bài hiện tại",
+    "repeatAll": "Không lặp, hiện đang lặp tất cả",
+    "subtitlesOn": "Phụ đề đang bật. Tắt phụ đề",
+    "subtitlesOff": "Phụ đề đang tắt. Bật phụ đề",
+    "activateWakeLock": "Màn hình luôn bật đang tắt. Bật màn hình luôn bật",
+    "deactivateWakeLock": "Màn hình luôn bật đang bật. Tắt màn hình luôn bật"
+  }
+}

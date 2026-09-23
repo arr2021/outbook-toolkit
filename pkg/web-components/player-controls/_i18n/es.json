@@ -1,0 +1,24 @@
+{
+  "moreControls": "Más controles del reproductor",
+  "control": {
+    "previous": "Pista anterior",
+    "next": "Pista siguiente",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "stop": "Parar reproducción",
+    "fullScreen": "Pantalla completa",
+    "enterPictureInPicture": "Entrar en imagen en imagen",
+    "exitPictureInPicture": "Salir de imagen en imagen",
+    "removeFavorite": "Eliminar favorito",
+    "addFavorite": "Añadir favorito",
+    "shuffleOn": "Orden aleatorio",
+    "shuffleOff": "Orden predeterminado",
+    "repeat": "Repetir pista actual, ahora no se repiten pistas",
+    "repeatOne": "Repetir todas las pistas, ahora se repite pista actual",
+    "repeatAll": "No repetir pistas, ahora se repite la lista entera",
+    "subtitlesOn": "Subtítulos activados. Desactivar subtítulos",
+    "subtitlesOff": "Subtítulos desactivados. Activar subtítulos",
+    "activateWakeLock": "Pantalla siempre encendida inactiva. Activar pantalla siempre encendida",
+    "deactivateWakeLock": "Pantalla siempre encendida activa. Desactivar pantalla siempre encendida"
+  }
+}

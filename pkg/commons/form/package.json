@@ -22,7 +22,7 @@
   "license": "Apache-2.0",
   "description": "Templates for form web components",
   "dependencies": {
-    "@outbook/design-decisions": ">=1.1.7",
+    "@outbook/design-decisions": ">=1.1.11",
     "@outbook/webcomponents-notification-alert": ">=1.1.2"
   },
   "peerDependencies": {
