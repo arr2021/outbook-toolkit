@@ -5,13 +5,18 @@ import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 
 export function TrackInfo({ track = {}, indexSelected, literals = {} }) {
   const hasTrackInfo = Number.isInteger(indexSelected);
-  const cover =
-    hasTrackInfo && track.cover ? playerGetArtwork(track.cover) : undefined;
+  const artwork =
+    hasTrackInfo && track.artwork
+      ? {
+          src1x: playerGetArtwork({ src: track.artwork, size: 256 }),
+          src2x: playerGetArtwork({ src: track.artwork, size: 512 })
+        }
+      : undefined;
   return html`
     <div class="track-info">
       <div class="track-info__inner">
         ${PlayerArtwork({
-          src1x: cover,
+          ...artwork,
           extraClasses: 'track-info__image'
         })}
         <div class="track-info__data">

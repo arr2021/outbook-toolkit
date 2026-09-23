@@ -90,7 +90,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
         @click="${this._handleButtonInteraction}"
         @keydown="${this._handleButtonInteraction}"
       >
-        ${this.showArtwork && this.artwork ? ShowCover({ cover: this.artwork }) : nothing}
+        ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork }) : nothing}
         ${
           isPlaying
             ? html`

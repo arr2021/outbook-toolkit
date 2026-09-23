@@ -124,7 +124,7 @@ function ComponentPlayer(element) {
     if (coverUrl) {
       setHasProminentColors(true);
 
-      getBackgroundColor(coverUrl)
+      getBackgroundColor(playerGetArtwork({ src: coverUrl, size: 48 }))
         .then(colorString => {
           if (isActive) {
             setProminentColors(colorString);
@@ -221,9 +221,7 @@ function ComponentPlayer(element) {
     }
 
     selectedTrackRef.current = selectedTrack;
-    setCoverUrl(
-      selectedTrack.cover?.name ? playerGetArtwork(selectedTrack.cover) : null
-    );
+    setCoverUrl(selectedTrack.artwork || null);
   }, [indexSelected, playlist, playlistMediaSessionSignature]);
 
   useEffect(() => {
@@ -372,11 +370,7 @@ function ComponentPlayer(element) {
         handleScroll({ index });
       }
 
-      setCoverUrl(
-        playlist[index].cover?.name
-          ? playerGetArtwork(playlist[index].cover)
-          : null
-      );
+      setCoverUrl(playlist[index].artwork || null);
       requestInitialPlayback();
       return true;
     },

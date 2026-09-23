@@ -1,22 +1,13 @@
-export function playerGetArtwork(data) {
-  if (!data || typeof data !== 'object') {
+// player-get-artwork.js
+
+export function playerGetArtwork({ src, size = 512 } = {}) {
+  if (typeof src !== 'string' || src.length === 0) {
     return undefined;
   }
 
-  const { path = '', extension, name } = data;
-  if (typeof name !== 'string' || !name.trim()) {
-    return undefined;
+  if (!src.includes('[size]')) {
+    return src;
   }
 
-  const normalizedName = name.trim();
-  const fileName =
-    typeof extension === 'string' && extension.trim()
-      ? `${normalizedName}.${extension.trim().replace(/^\./, '')}`
-      : normalizedName;
-  const normalizedPath =
-    typeof path === 'string' && path !== '/' ? path.replace(/\/+$/, '') : path;
-
-  return normalizedPath
-    ? `${normalizedPath}${normalizedPath === '/' ? '' : '/'}${fileName}`
-    : fileName;
+  return src.replaceAll('[size]', String(size));
 }
