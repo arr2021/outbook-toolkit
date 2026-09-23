@@ -2,7 +2,7 @@ import { PlayerControls } from '../player-controls.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'Music/PlayerControls',
+  title: 'Components/PlayerControls',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => PlayerControls(args),

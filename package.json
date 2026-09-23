@@ -78,6 +78,7 @@
     "pkg/web-components/player-akorde",
     "pkg/web-components/player-artwork",
     "pkg/web-components/player-audio-decoy",
+    "pkg/web-components/player-controls",
     "pkg/web-components/player-playlist-item",
     "pkg/web-components/player-timeline",
     "pkg/web-components/scrollable",
