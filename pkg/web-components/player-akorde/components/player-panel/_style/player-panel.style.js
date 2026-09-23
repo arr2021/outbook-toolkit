@@ -22,6 +22,11 @@ export default css`:host {
   border-bottom: 1px solid #ccc;
 }
 
+.akorde-panel__close {
+  height: 2rem;
+  width: 2rem;
+}
+
 .akorde-panel__body {
   display: flex;
   gap: 1.5rem;
@@ -36,31 +41,26 @@ export default css`:host {
   max-width: 16rem;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: start;
-  margin-bottom: 18px;
-}
-
-.current {
-  min-width: 0;
-}
-
 .artist {
   margin-top: 4px;
   font-size: 14px;
 }
 
-ol {
+ol,
+li {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-li + li {
-  margin-top: 4px;
+.akorde-panel__playlist-item {
+  border-top: 1px solid light-dark(oklch(37.1% 0 0deg), oklch(92.2% 0 0deg));
+}
+.akorde-panel__playlist-item:first-child {
+  border-top: none;
+}
+.akorde-panel__playlist-item.is-current {
+  background-color: light-dark(oklch(87% 0 0deg), oklch(37.1% 0 0deg));
 }
 
 button {

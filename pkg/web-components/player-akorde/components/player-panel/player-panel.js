@@ -51,6 +51,7 @@ function AudioPlayerPanel(host) {
                 type="button"
                 @click=${() => player.closePanel()}
                 aria-label="${literals.closePlaylist}"
+                class="akorde-panel__close"
               >
                 ${TypeIcon({
                   icons: { current: expand_more },
@@ -71,7 +72,9 @@ function AudioPlayerPanel(host) {
                       : 'stopped';
 
                     return html`
-                      <li>
+                      <li
+                        class="akorde-panel__playlist-item ${isCurrent ? 'is-current' : ''}"
+                      >
                         ${PlayerPlaylistItem({
                           isCurrent,
                           playState,

@@ -1,6 +1,8 @@
 @use "@outbook/colorful/palettes-oklch" as color;
 @use "@outbook/design-decisions/measures";
 
+$-baseline: measures.$baseline;
+
 @mixin -style() {
   :host {
     display: none;
@@ -18,33 +20,26 @@
     height: 100%;
     overflow: auto;
     box-sizing: border-box;
-    padding: #{measures.$baseline * 2};
+    padding: #{$-baseline * 2};
     background: #f5f5f5;
     border-bottom: 1px solid #ccc;
   }
 
+  .akorde-panel__close {
+    height: #{$-baseline * 4};
+    width: #{$-baseline * 4};
+  }
+
   .akorde-panel__body {
     display: flex;
-    gap: #{measures.$baseline * 3};
+    gap: #{$-baseline * 3};
   }
   .akorde-panel__playlist {
     flex: 1 0 0;
   }
   .akorde-panel__track-info {
     width: 33%;
-    max-width: #{measures.$baseline * 32};
-  }
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    align-items: start;
-    margin-bottom: 18px;
-  }
-
-  .current {
-    min-width: 0;
+    max-width: #{$-baseline * 32};
   }
 
   .artist {
@@ -52,14 +47,25 @@
     font-size: 14px;
   }
 
-  ol {
+  ol,
+  li {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  li + li {
-    margin-top: 4px;
+  .akorde-panel__playlist-item {
+    border-top: 1px solid
+      light-dark(#{color.$neutral_700}, #{color.$neutral_200});
+    &:first-child {
+      border-top: none;
+    }
+    &.is-current {
+      background-color: light-dark(
+        #{color.$neutral_300},
+        #{color.$neutral_700}
+      );
+    }
   }
 
   button {
