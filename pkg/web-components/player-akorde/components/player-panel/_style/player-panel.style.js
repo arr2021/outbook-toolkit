@@ -18,13 +18,24 @@ export default css`:host {
   overflow: auto;
   box-sizing: border-box;
   padding: 1rem;
-  background: #f5f5f5;
-  border-bottom: 1px solid #ccc;
+  background: light-dark(oklch(100% 0 0deg), oklch(26.9% 0 0deg));
+}
+
+.akorde-panel__header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 0.5rem 0;
+  height: 1.5rem;
 }
 
 .akorde-panel__close {
-  height: 2rem;
-  width: 2rem;
+  height: 100%;
+  aspect-ratio: 1/1;
+  padding: 0.0625rem;
+  cursor: pointer;
+  border-radius: 50%;
+  color: light-dark(oklch(14.5% 0 0deg), oklch(100% 0 0deg));
+  background-color: light-dark(oklch(87% 0 0deg), oklch(43.9% 0 0deg));
 }
 
 .akorde-panel__body {

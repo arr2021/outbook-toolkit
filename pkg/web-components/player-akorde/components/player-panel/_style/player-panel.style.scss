@@ -21,13 +21,24 @@ $-baseline: measures.$baseline;
     overflow: auto;
     box-sizing: border-box;
     padding: #{$-baseline * 2};
-    background: #f5f5f5;
-    border-bottom: 1px solid #ccc;
+    background: #{light-dark(#{color.$white}, #{color.$neutral_800})};
+  }
+
+  .akorde-panel__header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 0 #{$-baseline} 0;
+    height: #{$-baseline * 3};
   }
 
   .akorde-panel__close {
-    height: #{$-baseline * 4};
-    width: #{$-baseline * 4};
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    padding: #{$-baseline * 0.125};
+    cursor: pointer;
+    border-radius: 50%;
+    color: light-dark(#{color.$neutral_950}, #{color.$white});
+    background-color: light-dark(#{color.$neutral_300}, #{color.$neutral_600});
   }
 
   .akorde-panel__body {

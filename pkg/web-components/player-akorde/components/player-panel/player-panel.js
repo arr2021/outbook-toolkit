@@ -5,6 +5,7 @@ import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item'
 import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 import { expand_more } from '@outbook/icons';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { loadLiterals } from './_i18n/i18n.js';
 import { useLangObserver } from '@outbook/hooks';
 import _literals from './_i18n/en.json';
@@ -42,23 +43,34 @@ function AudioPlayerPanel(host) {
     }
   }, []);
 
+  function handleClose(ev) {
+    if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+      ev.preventDefault();
+      player.closePanel();
+    }
+  }
+
   return html`
     ${
       state.expanded
         ? html`
             <div class="akorde-panel" part="secondary">
-              <button
-                type="button"
-                @click=${() => player.closePanel()}
-                aria-label="${literals.closePlaylist}"
-                class="akorde-panel__close"
-              >
-                ${TypeIcon({
-                  icons: { current: expand_more },
-                  icon: 'current',
-                  size: 'auto'
-                })}
-              </button>
+              <div class="akorde-panel__header">
+                <div
+                  role="button"
+                  tabindex="0"
+                  @click=${handleClose}
+                  @keydown=${handleClose}
+                  aria-label="${literals.closePlaylist}"
+                  class="akorde-panel__close"
+                >
+                  ${TypeIcon({
+                    icons: { current: expand_more },
+                    icon: 'current',
+                    size: 'auto'
+                  })}
+                </div>
+              </div>
               <div class="akorde-panel__body">
                 <ol class="akorde-panel__playlist">
                   ${state.playlist.map((item, index) => {
@@ -106,7 +118,10 @@ function AudioPlayerPanel(host) {
                           <strong>${current.title}</strong>
                           <div class="artist">${current.artist ?? ''}</div>
                         `
-                      : html`${literals.noPlaying}`
+                      : html`
+                          ${PlayerArtwork({})}
+                          <strong>${literals.noPlaying}</strong>
+                        `
                   }
                 </div>
               </div>
