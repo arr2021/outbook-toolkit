@@ -17,7 +17,7 @@ export default css`:host {
   height: 100%;
   overflow: auto;
   box-sizing: border-box;
-  padding: 1rem;
+  padding: 0.125rem 0.5rem 0.5rem 0.5rem;
   background: light-dark(oklch(100% 0 0deg), oklch(26.9% 0 0deg));
 }
 

@@ -2,36 +2,10 @@ import { html } from 'lit';
 import { getPlayerController } from '../_lib/player-registry.js';
 import { PlayerAkordeBar, PlayerAkordePanel } from '../player-akorde.js';
 import { defaultPlaylist } from '../../player/_stories/_lib/playlists.js';
+import { palettes } from '@outbook/colorful';
 
+const { oklch: colorful } = palettes;
 const player = getPlayerController('main-player');
-
-// oxlint-disable-next-line no-unused-vars
-const helixPlaylist = [
-  {
-    id: '1',
-    title: 'SoundHelix Song 1',
-    artist: 'SoundHelix',
-    format: 'mp3',
-    duration: 0,
-    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
-  },
-  {
-    id: '2',
-    title: 'SoundHelix Song 2',
-    artist: 'SoundHelix',
-    format: 'mp3',
-    duration: 0,
-    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
-  },
-  {
-    id: '3',
-    title: 'SoundHelix Song 3',
-    artist: 'SoundHelix',
-    format: 'mp3',
-    duration: 0,
-    file: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
-  }
-];
 
 player.setPlaylist(defaultPlaylist);
 
@@ -47,7 +21,6 @@ const compoundDecorator = (Story, { parameters }) => {
         margin: 0;
         min-height: 100%;
         font-family: system-ui, sans-serif;
-        background: #fff;
         color: #111;
       }
 
@@ -59,6 +32,7 @@ const compoundDecorator = (Story, { parameters }) => {
         min-height: 50dvh;
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
+        padding: 8px;
       }
 
       main {
@@ -66,6 +40,7 @@ const compoundDecorator = (Story, { parameters }) => {
         min-height: 0;
         overflow: hidden;
         padding: 24px;
+        background: ${colorful.neutral['200']};
       }
 
       .content {

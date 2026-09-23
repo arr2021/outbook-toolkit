@@ -3,6 +3,7 @@ import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
 import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item';
 import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
+import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { expand_more } from '@outbook/icons';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
@@ -112,8 +113,14 @@ function AudioPlayerPanel(host) {
                     currentIsActive
                       ? html`
                           ${PlayerArtwork({
-                            src1x: current?.artwork?.src1x,
-                            src2x: current?.artwork?.src2x
+                            src1x: playerGetArtwork({
+                              src: current.artwork,
+                              size: 256
+                            }),
+                            src2x: playerGetArtwork({
+                              src: current.artwork,
+                              size: 512
+                            })
                           })}
                           <strong>${current.title}</strong>
                           <div class="artist">${current.artist ?? ''}</div>

@@ -20,7 +20,7 @@ $-baseline: measures.$baseline;
     height: 100%;
     overflow: auto;
     box-sizing: border-box;
-    padding: #{$-baseline * 2};
+    padding: #{$-baseline * 0.25} #{$-baseline} #{$-baseline} #{$-baseline};
     background: #{light-dark(#{color.$white}, #{color.$neutral_800})};
   }
 
