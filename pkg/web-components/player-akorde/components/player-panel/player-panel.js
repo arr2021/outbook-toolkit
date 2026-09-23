@@ -9,6 +9,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { loadLiterals } from './_i18n/i18n.js';
 import { useLangObserver } from '@outbook/hooks';
+import { Scrollable } from '@outbook/webcomponents-scrollable';
 import _literals from './_i18n/en.json';
 import styleComponent from './_style/player-panel.style.js';
 
@@ -73,41 +74,50 @@ function AudioPlayerPanel(host) {
                 </div>
               </div>
               <div class="akorde-panel__body">
-                <ol class="akorde-panel__playlist">
-                  ${state.playlist.map((item, index) => {
-                    const isCurrent =
-                      index === state.index &&
-                      (state.playing || state.currentTime > 0);
-                    const playState = isCurrent
-                      ? state.playing
-                        ? 'playing'
-                        : 'paused'
-                      : 'stopped';
+                <div class="akorde-panel__playlist">
+                  ${Scrollable({
+                    extraClasses: 'scrollable--default',
+                    content: () => {
+                      return html`
+                        <ol class="akorde-panel__playlist-items">
+                          ${state.playlist.map((item, index) => {
+                            const isCurrent =
+                              index === state.index &&
+                              (state.playing || state.currentTime > 0);
+                            const playState = isCurrent
+                              ? state.playing
+                                ? 'playing'
+                                : 'paused'
+                              : 'stopped';
 
-                    return html`
-                      <li
-                        class="akorde-panel__playlist-item ${isCurrent ? 'is-current' : ''}"
-                      >
-                        ${PlayerPlaylistItem({
-                          isCurrent,
-                          playState,
-                          showArtwork: true,
-                          showTrackNumber: true,
-                          showFileExtension: true,
-                          artwork: item.artwork,
-                          trackNumber: item.trackNumber || index + 1,
-                          trackIndex: index,
-                          title: item.title,
-                          artist: item.artist,
-                          album: item.album,
-                          duration: item.duration,
-                          format: item.format,
-                          eventFn: () => player.select(index)
-                        })}
-                      </li>
-                    `;
+                            return html`
+                              <li
+                                class="akorde-panel__playlist-item ${isCurrent ? 'is-current' : ''}"
+                              >
+                                ${PlayerPlaylistItem({
+                                  isCurrent,
+                                  playState,
+                                  showArtwork: true,
+                                  showTrackNumber: true,
+                                  showFileExtension: true,
+                                  artwork: item.artwork,
+                                  trackNumber: item.trackNumber || index + 1,
+                                  trackIndex: index,
+                                  title: item.title,
+                                  artist: item.artist,
+                                  album: item.album,
+                                  duration: item.duration,
+                                  format: item.format,
+                                  eventFn: () => player.select(index)
+                                })}
+                              </li>
+                            `;
+                          })}
+                        </ol>
+                      `;
+                    }
                   })}
-                </ol>
+                </div>
                 <div class="akorde-panel__track-info">
                   ${
                     currentIsActive

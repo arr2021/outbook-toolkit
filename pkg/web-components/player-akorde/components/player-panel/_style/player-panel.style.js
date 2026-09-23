@@ -15,10 +15,12 @@ export default css`:host {
 .akorde-panel {
   width: 100%;
   height: 100%;
-  overflow: auto;
+  overflow: hidden;
   box-sizing: border-box;
   padding: 0.125rem 0.5rem 0.5rem 0.5rem;
   background: light-dark(oklch(100% 0 0deg), oklch(26.9% 0 0deg));
+  display: flex;
+  flex-direction: column;
 }
 
 .akorde-panel__header {
@@ -40,11 +42,15 @@ export default css`:host {
 
 .akorde-panel__body {
   display: flex;
+  flex: 1 0 0;
+  overflow: hidden;
   gap: 1.5rem;
 }
 
 .akorde-panel__playlist {
   flex: 1 0 0;
+  overflow: hidden;
+  display: flex;
 }
 
 .akorde-panel__track-info {

@@ -1,13 +1,13 @@
 import { html } from 'lit';
 import { getPlayerController } from '../_lib/player-registry.js';
 import { PlayerAkordeBar, PlayerAkordePanel } from '../player-akorde.js';
-import { defaultPlaylist } from '../../player/_stories/_lib/playlists.js';
+import { longPlaylist } from '../../player/_stories/_lib/playlists.js';
 import { palettes } from '@outbook/colorful';
 
 const { oklch: colorful } = palettes;
 const player = getPlayerController('main-player');
 
-player.setPlaylist(defaultPlaylist);
+player.setPlaylist(longPlaylist);
 
 const compoundDecorator = (Story, { parameters }) => {
   return html`
