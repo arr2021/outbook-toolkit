@@ -38,14 +38,38 @@ const song4 = {
   file: '/media/audio/01_Harbor_Of_Glass_Part_2.mp3'
 };
 
-export const defaultPlaylist = [song1, song2, song3, song4];
+const song5 = {
+  title: '왕관의 칼날',
+  artist: 'Princess Slayer',
+  album: 'Crimson Coronation',
+  format: 'mp3',
+  duration: 63,
+  artwork: '/artwork/[size]/05_princess_slayer.jpg',
+  file: '/media/audio/05_princess_slayer.mp3'
+};
+
+const song6 = {
+  title: '運命の空へ',
+  artist: 'Castle Witch',
+  album: '天上の物語',
+  format: 'mp3',
+  duration: 176,
+  artwork: '/artwork/[size]/06_castle_witches.jpg',
+  file: '/media/audio/06_castle_witches.mp3'
+};
+
+export const defaultPlaylist = [song1, song2, song3, song4, song5, song6];
 export const longPlaylist = [
   song1,
   song2,
   song3,
   song4,
+  song5,
+  song6,
   song1,
   song2,
   song3,
-  song4
+  song4,
+  song5,
+  song6
 ];
