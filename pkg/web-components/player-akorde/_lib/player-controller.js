@@ -1,3 +1,5 @@
+// player-controller.js
+
 import { shuffle } from '@outbook/shuffle';
 
 export class PlayerController extends EventTarget {
@@ -120,7 +122,10 @@ export class PlayerController extends EventTarget {
 
     if (!this._state.shuffle) {
       const shuffledPlaylist = current
-        ? [current, ...shuffle(this._originalPlaylist.filter(item => item !== current))]
+        ? [
+            current,
+            ...shuffle(this._originalPlaylist.filter(item => item !== current))
+          ]
         : shuffle(this._originalPlaylist);
 
       this._patch({
