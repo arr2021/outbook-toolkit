@@ -1,8 +1,11 @@
+import { shuffle } from '@outbook/shuffle';
+
 export class PlayerController extends EventTarget {
   constructor() {
     super();
 
     this.audio = new Audio();
+    this._originalPlaylist = [];
 
     this._state = {
       playlist: [],
@@ -52,10 +55,11 @@ export class PlayerController extends EventTarget {
   }
 
   setPlaylist(playlist) {
+    this._originalPlaylist = [...playlist];
     const index = playlist.length ? 0 : -1;
 
     this._patch({
-      playlist,
+      playlist: [...playlist],
       index
     });
 
@@ -107,7 +111,43 @@ export class PlayerController extends EventTarget {
   }
 
   toggleShuffle() {
-    this._patch({ shuffle: !this._state.shuffle });
+    if (!this._originalPlaylist.length) {
+      return;
+    }
+
+    const current = this.current;
+    const wasPlaying = this._state.playing;
+
+    if (!this._state.shuffle) {
+      const shuffledPlaylist = current
+        ? [current, ...shuffle(this._originalPlaylist.filter(item => item !== current))]
+        : shuffle(this._originalPlaylist);
+
+      this._patch({
+        playlist: shuffledPlaylist,
+        index: current ? 0 : 0,
+        shuffle: true
+      });
+
+      if (wasPlaying) {
+        this.audio.play();
+      }
+      return;
+    }
+
+    const originalIndex = current
+      ? this._originalPlaylist.findIndex(item => item === current)
+      : 0;
+
+    this._patch({
+      playlist: [...this._originalPlaylist],
+      index: originalIndex >= 0 ? originalIndex : 0,
+      shuffle: false
+    });
+
+    if (wasPlaying) {
+      this.audio.play();
+    }
   }
 
   setRepeatMode(mode) {
@@ -141,7 +181,10 @@ export class PlayerController extends EventTarget {
       return;
     }
 
-    const previousIndex = this._state.index <= 0 ? this._state.playlist.length - 1 : this._state.index - 1;
+    const previousIndex =
+      this._state.index <= 0
+        ? this._state.playlist.length - 1
+        : this._state.index - 1;
     this.select(previousIndex);
   }
 
