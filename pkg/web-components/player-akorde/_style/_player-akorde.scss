@@ -1,0 +1,14 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
+
+$-baseline: measures.$baseline;
+
+@mixin toggle-button() {
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  padding: #{$-baseline * 0.125};
+  cursor: pointer;
+  border-radius: 50%;
+  color: light-dark(#{color.$neutral_950}, #{color.$white});
+  background-color: light-dark(#{color.$neutral_300}, #{color.$neutral_600});
+}

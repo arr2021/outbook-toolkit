@@ -1,5 +1,6 @@
 @use "@outbook/colorful/palettes-oklch" as color;
 @use "@outbook/design-decisions/measures";
+@use "../../../_style/player-akorde";
 
 $-baseline: measures.$baseline;
 
@@ -33,14 +34,8 @@ $-baseline: measures.$baseline;
     height: #{$-baseline * 3};
   }
 
-  .akorde-panel__close {
-    height: 100%;
-    aspect-ratio: 1 / 1;
-    padding: #{$-baseline * 0.125};
-    cursor: pointer;
-    border-radius: 50%;
-    color: light-dark(#{color.$neutral_950}, #{color.$white});
-    background-color: light-dark(#{color.$neutral_300}, #{color.$neutral_600});
+  .akorde-panel__toggle {
+    @include player-akorde.toggle-button();
   }
 
   .akorde-panel__body {

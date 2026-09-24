@@ -4,13 +4,11 @@ import { usePlayer } from '../../_lib/use-player.js';
 import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item';
 import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 import { playerGetArtwork } from '@outbook/player-get-artwork';
-import { expand_more } from '@outbook/icons';
-import { TypeIcon } from '@outbook/webcomponents-type-icon';
-import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { loadLiterals } from './_i18n/i18n.js';
 import { useLangObserver } from '@outbook/hooks';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import _literals from './_i18n/en.json';
+import { tmplToggle } from '../../_lib/tmpl-toggle.js';
 import styleComponent from './_style/player-panel.style.js';
 
 function AudioPlayerPanel(host) {
@@ -45,11 +43,8 @@ function AudioPlayerPanel(host) {
     }
   }, []);
 
-  function handleClose(ev) {
-    if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
-      ev.preventDefault();
-      player.closePanel();
-    }
+  function handleClose() {
+    player.closePanel();
   }
 
   return html`
@@ -58,20 +53,12 @@ function AudioPlayerPanel(host) {
         ? html`
             <div class="akorde-panel" part="secondary">
               <div class="akorde-panel__header">
-                <div
-                  role="button"
-                  tabindex="0"
-                  @click=${handleClose}
-                  @keydown=${handleClose}
-                  aria-label="${literals.closePlaylist}"
-                  class="akorde-panel__close"
-                >
-                  ${TypeIcon({
-                    icons: { current: expand_more },
-                    icon: 'current',
-                    size: 'auto'
-                  })}
-                </div>
+                ${tmplToggle({
+                  eventFn: handleClose,
+                  label: literals.togglePlaylist,
+                  isExpanded: state.expanded,
+                  itemClass: 'akorde-panel__toggle'
+                })}
               </div>
               <div class="akorde-panel__body">
                 <div class="akorde-panel__playlist">

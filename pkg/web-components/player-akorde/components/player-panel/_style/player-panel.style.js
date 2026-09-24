@@ -30,7 +30,7 @@ export default css`:host {
   height: 1.5rem;
 }
 
-.akorde-panel__close {
+.akorde-panel__toggle {
   height: 100%;
   aspect-ratio: 1/1;
   padding: 0.0625rem;
