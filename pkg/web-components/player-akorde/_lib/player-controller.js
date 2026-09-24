@@ -10,7 +10,9 @@ export class PlayerController extends EventTarget {
       playing: false,
       expanded: false,
       currentTime: 0,
-      duration: 0
+      duration: 0,
+      shuffle: false,
+      repeatMode: 'off'
     };
 
     this.audio.addEventListener('play', () => {
@@ -32,7 +34,7 @@ export class PlayerController extends EventTarget {
     });
 
     this.audio.addEventListener('ended', () => {
-      this.next();
+      this._handleEnded();
     });
   }
 
@@ -87,6 +89,13 @@ export class PlayerController extends EventTarget {
 
   pause() {
     this.audio.pause();
+    this._patch({ playing: false, currentTime: this.audio.currentTime });
+  }
+
+  stop() {
+    this.audio.pause();
+    this.audio.currentTime = 0;
+    this._patch({ currentTime: 0, playing: false });
   }
 
   togglePlay() {
@@ -97,12 +106,43 @@ export class PlayerController extends EventTarget {
     }
   }
 
+  toggleShuffle() {
+    this._patch({ shuffle: !this._state.shuffle });
+  }
+
+  setRepeatMode(mode) {
+    if (mode !== 'off' && mode !== 'one' && mode !== 'all') {
+      return;
+    }
+
+    this._patch({ repeatMode: mode });
+  }
+
+  toggleRepeatOne() {
+    const nextMode = this._state.repeatMode === 'one' ? 'off' : 'one';
+    this.setRepeatMode(nextMode);
+  }
+
+  toggleRepeatAll() {
+    const nextMode = this._state.repeatMode === 'all' ? 'off' : 'all';
+    this.setRepeatMode(nextMode);
+  }
+
   previous() {
     if (!this._state.playlist.length) {
       return;
     }
 
-    this.select(Math.max(0, this._state.index - 1));
+    if (this._state.shuffle) {
+      const index = this._getRandomIndex();
+      if (index !== null) {
+        this.select(index);
+      }
+      return;
+    }
+
+    const previousIndex = this._state.index <= 0 ? this._state.playlist.length - 1 : this._state.index - 1;
+    this.select(previousIndex);
   }
 
   next() {
@@ -110,14 +150,26 @@ export class PlayerController extends EventTarget {
       return;
     }
 
-    const index = this._state.index + 1;
-
-    if (index >= this._state.playlist.length) {
-      this.pause();
+    if (this._state.shuffle) {
+      const index = this._getRandomIndex();
+      if (index !== null) {
+        this.select(index);
+      }
       return;
     }
 
-    this.select(index);
+    const lastIndex = this._state.playlist.length - 1;
+
+    if (this._state.index >= lastIndex) {
+      if (this._state.repeatMode === 'all') {
+        this.select(0);
+      } else {
+        this.pause();
+      }
+      return;
+    }
+
+    this.select(this._state.index + 1);
   }
 
   seek(value) {
@@ -132,6 +184,52 @@ export class PlayerController extends EventTarget {
     this._patch({ expanded: false });
   }
 
+  _getRandomIndex(excludeIndex = this._state.index) {
+    if (!this._state.playlist.length) {
+      return null;
+    }
+
+    if (this._state.playlist.length === 1) {
+      return 0;
+    }
+
+    let nextIndex = excludeIndex;
+    while (nextIndex === excludeIndex) {
+      nextIndex = Math.floor(Math.random() * this._state.playlist.length);
+    }
+
+    return nextIndex;
+  }
+
+  _handleEnded() {
+    if (this._state.repeatMode === 'one') {
+      this.audio.currentTime = 0;
+      this.play();
+      return;
+    }
+
+    if (this._state.shuffle) {
+      const index = this._getRandomIndex();
+      if (index !== null) {
+        this.select(index);
+      }
+      return;
+    }
+
+    const lastIndex = this._state.playlist.length - 1;
+
+    if (this._state.index >= lastIndex) {
+      if (this._state.repeatMode === 'all') {
+        this.select(0);
+      } else {
+        this.pause();
+      }
+      return;
+    }
+
+    this.next();
+  }
+
   _loadCurrent() {
     const current = this.current;
     const source = current?.src ?? current?.file;
@@ -139,11 +237,14 @@ export class PlayerController extends EventTarget {
     if (!source) {
       this.audio.removeAttribute('src');
       this.audio.load();
+      this._patch({ currentTime: 0, duration: 0 });
       return;
     }
 
     this.audio.src = source;
+    this.audio.currentTime = 0;
     this.audio.load();
+    this._patch({ currentTime: 0, duration: 0 });
   }
 
   _patch(patch) {

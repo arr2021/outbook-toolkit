@@ -29,7 +29,7 @@ function AudioPlayerBar(host) {
         min-height: 72px;
         display: grid;
         grid-template-columns:
-          auto auto auto minmax(0, 1fr) minmax(140px, 260px)
+          auto auto auto auto auto auto auto minmax(0, 1fr) minmax(140px, 260px)
           auto;
         align-items: center;
         gap: 8px;
@@ -62,18 +62,24 @@ function AudioPlayerBar(host) {
         align-items: center;
       }
 
-      input[type='range'] {
-        width: 100%;
-      }
-
       button {
         min-height: 36px;
         cursor: pointer;
       }
 
+      button.is-active {
+        background: #efefef;
+        border-color: #666;
+        font-weight: 700;
+      }
+
+      input[type='range'] {
+        width: 100%;
+      }
+
       @media (max-width: 700px) {
         .player {
-          grid-template-columns: auto auto auto minmax(0, 1fr) auto;
+          grid-template-columns: auto auto auto auto auto minmax(0, 1fr) auto;
         }
 
         .progress {
@@ -107,6 +113,52 @@ function AudioPlayerBar(host) {
         aria-label="Siguiente"
       >
         ▶
+      </button>
+
+      <button
+        type="button"
+        @click=${() => player.stop()}
+        ?disabled=${!current}
+        aria-label="Detener"
+        title="Detener"
+      >
+        ■
+      </button>
+
+      <button
+        type="button"
+        class=${state.shuffle ? 'is-active' : ''}
+        @click=${() => player.toggleShuffle()}
+        ?disabled=${!current}
+        aria-label=${state.shuffle ? 'Desactivar aleatorio' : 'Activar aleatorio'}
+        aria-pressed=${String(state.shuffle)}
+        title="Aleatorio"
+      >
+        ⇄
+      </button>
+
+      <button
+        type="button"
+        class=${state.repeatMode === 'one' ? 'is-active' : ''}
+        @click=${() => player.toggleRepeatOne()}
+        ?disabled=${!current}
+        aria-label=${state.repeatMode === 'one' ? 'Desactivar repetición de una' : 'Activar repetición de una'}
+        aria-pressed=${String(state.repeatMode === 'one')}
+        title="Repetir una"
+      >
+        ↻1
+      </button>
+
+      <button
+        type="button"
+        class=${state.repeatMode === 'all' ? 'is-active' : ''}
+        @click=${() => player.toggleRepeatAll()}
+        ?disabled=${!current}
+        aria-label=${state.repeatMode === 'all' ? 'Desactivar repetición total' : 'Activar repetición total'}
+        aria-pressed=${String(state.repeatMode === 'all')}
+        title="Repetir todas"
+      >
+        ↻
       </button>
 
       ${
