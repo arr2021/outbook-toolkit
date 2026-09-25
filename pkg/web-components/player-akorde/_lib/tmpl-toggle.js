@@ -9,7 +9,7 @@ export function tmplToggle({
   isExpanded = true,
   itemClass = 'akorde-player__toggle'
 }) {
-  const currentIcon = isExpanded ? expand_less : expand_more;
+  const currentIcon = isExpanded ? expand_more : expand_less;
 
   const handleButton = ev => {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
@@ -24,6 +24,7 @@ export function tmplToggle({
       tabindex="0"
       @click=${handleButton}
       @keydown=${handleButton}
+      aria-expanded=${String(isExpanded)}
       aria-label="${label}"
       class="${itemClass}"
     >

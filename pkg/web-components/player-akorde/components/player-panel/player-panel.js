@@ -5,9 +5,9 @@ import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item'
 import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { loadLiterals } from './_i18n/i18n.js';
+import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
-import _literals from './_i18n/en.json';
 import { tmplToggle } from '../../_lib/tmpl-toggle.js';
 import styleComponent from './_style/player-panel.style.js';
 

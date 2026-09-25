@@ -1,5 +1,7 @@
 {
   "controls": {
+    "closePlaylist": "Close playlist",
+    "openPlaylist": "Open playlist",
     "nextTrack": "Next track",
     "pause": "Pause",
     "play": "Play",

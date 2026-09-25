@@ -1,5 +1,7 @@
 {
   "controls": {
+    "closePlaylist": "Cerrar lista de reproducción",
+    "openPlaylist": "Abrir lista de reproducción",
     "nextTrack": "Siguiente pista",
     "pause": "Pausar",
     "play": "Reproducir",

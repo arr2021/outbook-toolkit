@@ -1,6 +1,12 @@
-import { html } from 'lit';
-import { component } from 'haunted';
+import { adoptStyles, html } from 'lit';
+import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
+import { tmplToggle } from '../../_lib/tmpl-toggle.js';
+import { loadLiterals } from './_i18n/i18n.js';
+import _literals from './_i18n/en.json';
+import { useLangObserver } from '@outbook/hooks';
+import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
+import styleComponent from './_style/player-bar.style.js';
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return '0:00';
@@ -14,8 +20,34 @@ function formatTime(seconds) {
 function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
   const [player, state] = usePlayer(playerId);
+  const currentLang = useLangObserver(host);
+  const [literals, setLiterals] = useState(_literals);
   const current = player.current;
   const currentIsActive = !!current && (state.playing || state.currentTime > 0);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    loadLiterals(currentLang).then(data => {
+      if (isMounted) {
+        setLiterals(data);
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [currentLang]);
+
+  useEffect(() => {
+    if (host.shadowRoot) {
+      adoptStyles(host.shadowRoot, [styleComponent]);
+    }
+  }, []);
+
+  function handleTogglePanel() {
+    player.toggleExpanded();
+  }
 
   return html`
     <style>
@@ -187,13 +219,13 @@ function AudioPlayerBar(host) {
         <span class="time">${formatTime(state.duration)}</span>
       </div>
 
-      <button
-        type="button"
-        aria-expanded=${String(state.expanded)}
-        @click=${() => player.toggleExpanded()}
-      >
-        ${state.expanded ? 'Cerrar' : 'Playlist'}
-      </button>
+      ${tmplToggle({
+        eventFn: handleTogglePanel,
+        label:
+          literals.controls[state.expanded ? 'closePlaylist' : 'openPlaylist'],
+        isExpanded: state.expanded,
+        itemClass: 'akorde-bar__toggle'
+      })}
     </div>
   `;
 }

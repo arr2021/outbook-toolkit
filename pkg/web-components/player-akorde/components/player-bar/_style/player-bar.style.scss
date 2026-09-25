@@ -1,4 +1,15 @@
+@use "../../../_style/player-akorde";
+@use "@outbook/design-decisions/measures";
+
+$-baseline: measures.$baseline;
+
 @mixin -style() {
+  .akorde-bar__toggle {
+    @include player-akorde.toggle-button();
+    & {
+      height: #{$-baseline * 3};
+    }
+  }
 }
 
 @include -style();
