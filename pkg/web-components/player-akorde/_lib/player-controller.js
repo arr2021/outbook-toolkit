@@ -58,11 +58,14 @@ export class PlayerController extends EventTarget {
 
   setPlaylist(playlist) {
     this._originalPlaylist = [...playlist];
-    const index = playlist.length ? 0 : -1;
+    const index = -1;
 
     this._patch({
       playlist: [...playlist],
-      index
+      index,
+      currentTime: 0,
+      duration: 0,
+      playing: false
     });
 
     this._loadCurrent();

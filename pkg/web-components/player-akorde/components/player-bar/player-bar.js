@@ -1,5 +1,7 @@
+// player-bar.js
+
 import { adoptStyles, html } from 'lit';
-import { component, useEffect, useState } from 'haunted';
+import { component, useEffect, useState, useLayoutEffect } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
 import { tmplToggle } from '../../_lib/tmpl-toggle.js';
 import { loadLiterals } from './_i18n/i18n.js';
@@ -8,15 +10,6 @@ import { useLangObserver } from '@outbook/hooks';
 import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import styleComponent from './_style/player-bar.style.js';
 
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return '0:00';
-  const minutes = Math.floor(seconds / 60);
-  const rest = Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, '0');
-  return `${minutes}:${rest}`;
-}
-
 function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
   const [player, state] = usePlayer(playerId);
@@ -24,6 +17,10 @@ function AudioPlayerBar(host) {
   const [literals, setLiterals] = useState(_literals);
   const current = player.current;
   const currentIsActive = !!current && (state.playing || state.currentTime > 0);
+  const timelineDuration = current ? state.duration : 0;
+  const [currentTime, setCurrentTime] = useState(
+    current ? state.currentTime : 0
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -44,6 +41,22 @@ function AudioPlayerBar(host) {
       adoptStyles(host.shadowRoot, [styleComponent]);
     }
   }, []);
+
+  useLayoutEffect(() => {
+    setCurrentTime(player.state.currentTime);
+  }, [player.state.currentTime]);
+
+  function handleReposition(ev) {
+    const newTime = ev.detail.currentTime;
+    const media = player.audio;
+    const totalDuration = Number.isFinite(state.duration) ? state.duration : 0;
+    if (!current || !media || totalDuration <= 0 || !Number.isFinite(newTime)) {
+      return;
+    }
+    const safeTime = Math.max(0, Math.min(newTime, totalDuration));
+    media.currentTime = safeTime;
+    setCurrentTime(safeTime);
+  }
 
   function handleTogglePanel() {
     player.toggleExpanded();
@@ -88,10 +101,6 @@ function AudioPlayerBar(host) {
       }
 
       .progress {
-        display: grid;
-        grid-template-columns: auto minmax(80px, 1fr) auto;
-        gap: 6px;
-        align-items: center;
       }
 
       button {
@@ -203,20 +212,13 @@ function AudioPlayerBar(host) {
             `
           : html`<div></div>`
       }
-
-      <div class="progress">
-        <span class="time">${formatTime(state.currentTime)}</span>
-        <input
-          type="range"
-          min="0"
-          max=${Math.max(0, state.duration)}
-          step="0.1"
-          .value=${String(Math.min(state.currentTime, state.duration || 0))}
-          ?disabled=${!current || !state.duration}
-          @input=${event => player.seek(event.currentTarget.value)}
-          aria-label="Posición"
-        />
-        <span class="time">${formatTime(state.duration)}</span>
+      <div class="progress" @reposition=${handleReposition}>
+        ${PlayerTimeline({
+          duration: timelineDuration,
+          currentTime,
+          currentItem: current,
+          lang: currentLang
+        })}
       </div>
 
       ${tmplToggle({
