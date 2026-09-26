@@ -10,6 +10,31 @@ $-baseline: measures.$baseline;
       height: #{$-baseline * 3};
     }
   }
+
+  .akorde-bar__track-info {
+    display: flex;
+    gap: #{$-baseline * 2};
+    height: #{$-baseline * 12};
+  }
+
+  .akorde-bar__artwork {
+    height: 100%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .akorde-bar__track-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: #{$-baseline * 0.5};
+    flex: 1 0 0;
+  }
+
+  .akorde-bar__track-info-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: #{$-baseline * 1.5};
+  }
 }
 
 @include -style();

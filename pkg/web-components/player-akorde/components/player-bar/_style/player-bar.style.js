@@ -12,4 +12,29 @@ export default css`.akorde-bar__toggle {
 }
 .akorde-bar__toggle {
   height: 1.5rem;
+}
+
+.akorde-bar__track-info {
+  display: flex;
+  gap: 1rem;
+  height: 6rem;
+}
+
+.akorde-bar__artwork {
+  height: 100%;
+  aspect-ratio: 1/1;
+}
+
+.akorde-bar__track-info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 0 0;
+}
+
+.akorde-bar__track-info-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
 }`;
