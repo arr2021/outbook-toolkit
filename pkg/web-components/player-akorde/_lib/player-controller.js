@@ -102,9 +102,7 @@ export class PlayerController extends EventTarget {
   }
 
   stop() {
-    this.audio.pause();
-    this.audio.currentTime = 0;
-    this._patch({ currentTime: 0, playing: false });
+    this._clearSelection();
   }
 
   togglePlay() {
@@ -273,12 +271,25 @@ export class PlayerController extends EventTarget {
       if (this._state.repeatMode === 'all') {
         this.select(0);
       } else {
-        this.pause();
+        this._clearSelection();
       }
       return;
     }
 
     this.next();
+  }
+
+  _clearSelection() {
+    this.audio.pause();
+    this.audio.currentTime = 0;
+    this.audio.removeAttribute('src');
+    this.audio.load();
+    this._patch({
+      index: -1,
+      currentTime: 0,
+      duration: 0,
+      playing: false
+    });
   }
 
   _loadCurrent() {
