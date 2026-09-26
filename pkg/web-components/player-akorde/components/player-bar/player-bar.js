@@ -8,7 +8,10 @@ import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
+import { PlayerControls } from '@outbook/webcomponents-player-controls';
+import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 import styleComponent from './_style/player-bar.style.js';
+import { playerGetArtwork } from '@outbook/player-get-artwork';
 
 function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
@@ -72,27 +75,14 @@ function AudioPlayerBar(host) {
 
       .player {
         min-height: 72px;
-        display: grid;
-        grid-template-columns:
-          auto auto auto auto auto auto auto minmax(0, 1fr) minmax(140px, 260px)
-          auto;
+        display: flex;
+
         align-items: center;
         gap: 8px;
         box-sizing: border-box;
         padding: 10px 12px;
         border-top: 1px solid #ccc;
         background: #fff;
-      }
-
-      .current {
-        min-width: 0;
-      }
-
-      .title,
-      .artist {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
       }
 
       .artist,
@@ -130,84 +120,83 @@ function AudioPlayerBar(host) {
     </style>
 
     <div class="player" part="primary">
-      <button
-        type="button"
-        @click=${() => player.previous()}
-        ?disabled=${!current}
-        aria-label="Anterior"
-      >
-        ◀
-      </button>
-
-      <button
-        type="button"
-        @click=${() => player.togglePlay()}
-        ?disabled=${!current}
-      >
-        ${state.playing ? 'Pause' : 'Play'}
-      </button>
-
-      <button
-        type="button"
-        @click=${() => player.next()}
-        ?disabled=${!current}
-        aria-label="Siguiente"
-      >
-        ▶
-      </button>
-
-      <button
-        type="button"
-        @click=${() => player.stop()}
-        ?disabled=${!current}
-        aria-label="Detener"
-        title="Detener"
-      >
-        ■
-      </button>
-
-      <button
-        type="button"
-        class=${state.shuffle ? 'is-active' : ''}
-        @click=${() => player.toggleShuffle()}
-        ?disabled=${!current}
-        aria-label=${state.shuffle ? 'Desactivar aleatorio' : 'Activar aleatorio'}
-        aria-pressed=${String(state.shuffle)}
-        title="Aleatorio"
-      >
-        ⇄
-      </button>
-
-      <button
-        type="button"
-        class=${state.repeatMode === 'one' ? 'is-active' : ''}
-        @click=${() => player.toggleRepeatOne()}
-        ?disabled=${!current}
-        aria-label=${state.repeatMode === 'one' ? 'Desactivar repetición de una' : 'Activar repetición de una'}
-        aria-pressed=${String(state.repeatMode === 'one')}
-        title="Repetir una"
-      >
-        ↻1
-      </button>
-
-      <button
-        type="button"
-        class=${state.repeatMode === 'all' ? 'is-active' : ''}
-        @click=${() => player.toggleRepeatAll()}
-        ?disabled=${!current}
-        aria-label=${state.repeatMode === 'all' ? 'Desactivar repetición total' : 'Activar repetición total'}
-        aria-pressed=${String(state.repeatMode === 'all')}
-        title="Repetir todas"
-      >
-        ↻
-      </button>
+      ${PlayerControls({
+        items: [
+          {
+            id: 'previous',
+            isDisabled: !current,
+            eventFn: () => player.previous()
+          },
+          {
+            id: 'pause',
+            isDisabled: !current,
+            eventFn: () => player.togglePlay()
+          },
+          {
+            id: 'play',
+            isDisabled: !current,
+            eventFn: () => player.togglePlay()
+          },
+          {
+            id: 'next',
+            isDisabled: !current,
+            eventFn: () => player.next()
+          },
+          {
+            id: 'stop',
+            isDisabled: !current,
+            eventFn: () => player.stop()
+          },
+          {
+            id: 'shuffle',
+            state: state.shuffle ? 'shuffleOff' : 'shuffleOn',
+            isDisabled: !current,
+            eventFn: () => player.toggleShuffle()
+          },
+          {
+            id: 'repeat',
+            state:
+              state.repeatMode === 'one'
+                ? 'repeatOne'
+                : state.repeatMode === 'all'
+                  ? 'repeatAll'
+                  : 'repeat',
+            isDisabled: !current,
+            eventFn: () =>
+              state.repeatMode === 'one'
+                ? player.toggleRepeatAll()
+                : state.repeatMode === 'all'
+                  ? player.toggleRepeatOff()
+                  : player.toggleRepeatOne()
+          }
+        ],
+        isPlaying: state.playing
+      })}
 
       ${
         !state.expanded && currentIsActive
           ? html`
-              <div class="current">
-                <div class="title">${current.title}</div>
-                <div class="artist">${current.artist ?? ''}</div>
+              <div class="akorde-bar__track-info">
+                <div class="akorde-bar__artwork">
+                  ${PlayerArtwork({
+                    src1x: playerGetArtwork({
+                      src: current.artwork,
+                      size: 96
+                    }),
+                    src2x: playerGetArtwork({
+                      src: current.artwork,
+                      size: 192
+                    })
+                  })}
+                </div>
+                <div class="akorde-bar__track-info-items">
+                  <div class="akorde-bar__track-info-text">
+                    ${current.title}
+                  </div>
+                  <div class="akorde-bar__track-info-text">
+                    ${current.artist ?? ''}
+                  </div>
+                </div>
               </div>
             `
           : html`<div></div>`
