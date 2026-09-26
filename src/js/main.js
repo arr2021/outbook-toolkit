@@ -6,6 +6,7 @@ import { Footer } from './views/footer/index.js';
 import { Router } from '@outbook/router';
 import { ViewDashboard } from './views/dashboard/index.js';
 import { ViewComponentPlayer } from './views/components/player/index.js';
+import { ViewComponentPlayerAkorde } from './views/components/player-akorde/index.js';
 import '@fontsource-variable/roboto/wght.css';
 
 const router = new Router({ historyMode: true });
@@ -46,13 +47,13 @@ router
   .get(`/components/player-basic`, () => {
     updateView(ViewComponentPlayer(), {});
   })
-  .setName('component-player');
+  .setName('component-player-basic');
 
 router
   .get(`/components/player-akorde`, () => {
     updateView(ViewComponentPlayerAkorde(), {});
   })
-  .setName('component-player');
+  .setName('component-player-akorde');
 
 router.notFoundHandler(() => {
   console.log('page not found');
