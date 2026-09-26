@@ -1,3 +1,4 @@
+@use "./measures";
 @use "./outline";
 
 @mixin default() {
@@ -13,5 +14,23 @@
     text-decoration: none;
     background-color: transparent;
     border: 0;
+  }
+}
+
+@mixin button-control(
+  $property-default: --link-color-neutral,
+  $property-hover: --link-color--hover
+) {
+  color: var($property-default);
+  border-radius: #{measures.$radius-s};
+  &:hover {
+    color: var($property-hover);
+  }
+  &.is-disabled {
+    opacity: 0.4;
+    cursor: default;
+    &:hover {
+      color: var($property-default);
+    }
   }
 }
