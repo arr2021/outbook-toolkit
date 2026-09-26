@@ -12,17 +12,31 @@ export default css`:host {
   display: block;
 }
 
-.akorde-panel {
+.akorde-panel,
+.akorde-panel__inner {
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+
+.akorde-panel {
   box-sizing: border-box;
+  container-name: player-panel;
+  container-type: inline-size;
+}
+
+.akorde-panel__inner {
   padding: 0.125rem 0.5rem 0.5rem 0.5rem;
   background: light-dark(oklch(100% 0 0deg), oklch(26.9% 0 0deg));
   display: flex;
   flex-direction: column;
 }
 
+@container player-panel (width >= 620px) {
+  .akorde-panel__inner {
+    --_track-info-display: flex;
+  }
+}
 .akorde-panel__header {
   display: flex;
   justify-content: flex-end;
@@ -56,6 +70,9 @@ export default css`:host {
 .akorde-panel__track-info {
   width: 33%;
   max-width: 16rem;
+  display: var(--_track-info-display, none);
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .artist {

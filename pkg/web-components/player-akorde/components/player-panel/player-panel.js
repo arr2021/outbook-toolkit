@@ -52,81 +52,83 @@ function AudioPlayerPanel(host) {
       state.expanded
         ? html`
             <div class="akorde-panel" part="secondary">
-              <div class="akorde-panel__header">
-                ${tmplToggle({
-                  eventFn: handleClose,
-                  label: literals.togglePlaylist,
-                  isExpanded: state.expanded,
-                  itemClass: 'akorde-panel__toggle'
-                })}
-              </div>
-              <div class="akorde-panel__body">
-                <div class="akorde-panel__playlist">
-                  ${Scrollable({
-                    extraClasses: 'scrollable--default',
-                    content: () => {
-                      return html`
-                        <ol class="akorde-panel__playlist-items">
-                          ${state.playlist.map((item, index) => {
-                            const isCurrent =
-                              index === state.index &&
-                              (state.playing || state.currentTime > 0);
-                            const playState = isCurrent
-                              ? state.playing
-                                ? 'playing'
-                                : 'paused'
-                              : 'stopped';
-
-                            return html`
-                              <li
-                                class="akorde-panel__playlist-item ${isCurrent ? 'is-current' : ''}"
-                              >
-                                ${PlayerPlaylistItem({
-                                  isCurrent,
-                                  playState,
-                                  showArtwork: true,
-                                  showTrackNumber: true,
-                                  showFileExtension: true,
-                                  artwork: item.artwork,
-                                  trackNumber: item.trackNumber || index + 1,
-                                  trackIndex: index,
-                                  title: item.title,
-                                  artist: item.artist,
-                                  album: item.album,
-                                  duration: item.duration,
-                                  format: item.format,
-                                  eventFn: () => player.select(index)
-                                })}
-                              </li>
-                            `;
-                          })}
-                        </ol>
-                      `;
-                    }
+              <div class="akorde-panel__inner">
+                <div class="akorde-panel__header">
+                  ${tmplToggle({
+                    eventFn: handleClose,
+                    label: literals.togglePlaylist,
+                    isExpanded: state.expanded,
+                    itemClass: 'akorde-panel__toggle'
                   })}
                 </div>
-                <div class="akorde-panel__track-info">
-                  ${
-                    currentIsActive
-                      ? html`
-                          ${PlayerArtwork({
-                            src1x: playerGetArtwork({
-                              src: current.artwork,
-                              size: 256
-                            }),
-                            src2x: playerGetArtwork({
-                              src: current.artwork,
-                              size: 512
-                            })
-                          })}
-                          <strong>${current.title}</strong>
-                          <div class="artist">${current.artist ?? ''}</div>
-                        `
-                      : html`
-                          ${PlayerArtwork({})}
-                          <strong>${literals.noPlaying}</strong>
-                        `
-                  }
+                <div class="akorde-panel__body">
+                  <div class="akorde-panel__playlist">
+                    ${Scrollable({
+                      extraClasses: 'scrollable--default',
+                      content: () => {
+                        return html`
+                          <ol class="akorde-panel__playlist-items">
+                            ${state.playlist.map((item, index) => {
+                              const isCurrent =
+                                index === state.index &&
+                                (state.playing || state.currentTime > 0);
+                              const playState = isCurrent
+                                ? state.playing
+                                  ? 'playing'
+                                  : 'paused'
+                                : 'stopped';
+
+                              return html`
+                                <li
+                                  class="akorde-panel__playlist-item ${isCurrent ? 'is-current' : ''}"
+                                >
+                                  ${PlayerPlaylistItem({
+                                    isCurrent,
+                                    playState,
+                                    showArtwork: true,
+                                    showTrackNumber: true,
+                                    showFileExtension: true,
+                                    artwork: item.artwork,
+                                    trackNumber: item.trackNumber || index + 1,
+                                    trackIndex: index,
+                                    title: item.title,
+                                    artist: item.artist,
+                                    album: item.album,
+                                    duration: item.duration,
+                                    format: item.format,
+                                    eventFn: () => player.select(index)
+                                  })}
+                                </li>
+                              `;
+                            })}
+                          </ol>
+                        `;
+                      }
+                    })}
+                  </div>
+                  <div class="akorde-panel__track-info">
+                    ${
+                      currentIsActive
+                        ? html`
+                            ${PlayerArtwork({
+                              src1x: playerGetArtwork({
+                                src: current.artwork,
+                                size: 256
+                              }),
+                              src2x: playerGetArtwork({
+                                src: current.artwork,
+                                size: 512
+                              })
+                            })}
+                            <strong>${current.title}</strong>
+                            <div class="artist">${current.artist ?? ''}</div>
+                          `
+                        : html`
+                            ${PlayerArtwork({})}
+                            <strong>${literals.noPlaying}</strong>
+                          `
+                    }
+                  </div>
                 </div>
               </div>
             </div>

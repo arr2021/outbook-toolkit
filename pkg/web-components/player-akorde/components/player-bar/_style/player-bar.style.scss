@@ -4,17 +4,60 @@
 $-baseline: measures.$baseline;
 
 @mixin -style() {
+  :host {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    --outbook-player-controls--item-size: #{$-baseline * 5};
+  }
+
+  .akorde-bar {
+    padding: #{$-baseline} 0;
+    container-name: player-bar;
+    container-type: inline-size;
+  }
+
+  @container player-bar (width >= #{player-akorde.$break-s}) {
+    .akorde-bar__row--wrap {
+      --_row-flex-direction: row;
+      --_track-info-width: 33.33%;
+      --_track-info-min-width: #{$-baseline * 44};
+      .is-expanded & {
+        --_track-info-display: none;
+      }
+    }
+  }
+
+  .akorde-bar__row {
+    display: flex;
+    gap: #{$-baseline * 2};
+    padding: 0 #{$-baseline};
+    &.akorde-bar__row--wrap {
+      flex-direction: var(--_row-flex-direction, column);
+    }
+  }
+
+  .akorde-bar__track-info {
+    width: var(--_track-info-width, 100%);
+    min-width: var(--_track-info-min-width, 100%);
+    display: var(--_track-info-display, flex);
+    gap: #{$-baseline * 2};
+    height: #{$-baseline * 9};
+  }
+  .akorde-bar__controls {
+    flex: 1 0 0;
+    background-color: lime;
+  }
+
+  .akorde-bar__progress {
+    flex: 1 0 0;
+  }
+
   .akorde-bar__toggle {
     @include player-akorde.toggle-button();
     & {
       height: #{$-baseline * 3};
     }
-  }
-
-  .akorde-bar__track-info {
-    display: flex;
-    gap: #{$-baseline * 2};
-    height: #{$-baseline * 12};
   }
 
   .akorde-bar__artwork {

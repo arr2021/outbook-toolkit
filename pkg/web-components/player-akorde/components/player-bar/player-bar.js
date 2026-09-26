@@ -1,6 +1,7 @@
 // player-bar.js
 
 import { adoptStyles, html } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { component, useEffect, useState, useLayoutEffect } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
 import { tmplToggle } from '../../_lib/tmpl-toggle.js';
@@ -65,158 +66,118 @@ function AudioPlayerBar(host) {
     player.toggleExpanded();
   }
 
+  const mainClasses = classMap({
+    'akorde-bar': true,
+    'is-expanded': state.expanded
+  });
+
   return html`
-    <style>
-      :host {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-      }
+    <div class="${mainClasses}" part="primary">
+      <div class="akorde-bar__row">
+        <div class="akorde-bar__progress" @reposition=${handleReposition}>
+          ${PlayerTimeline({
+            duration: timelineDuration,
+            currentTime,
+            currentItem: current,
+            lang: currentLang
+          })}
+        </div>
 
-      .player {
-        min-height: 72px;
-        display: flex;
-
-        align-items: center;
-        gap: 8px;
-        box-sizing: border-box;
-        padding: 10px 12px;
-        border-top: 1px solid #ccc;
-        background: #fff;
-      }
-
-      .artist,
-      .time {
-        font-size: 12px;
-      }
-
-      .progress {
-      }
-
-      button {
-        min-height: 36px;
-        cursor: pointer;
-      }
-
-      button.is-active {
-        background: #efefef;
-        border-color: #666;
-        font-weight: 700;
-      }
-
-      input[type='range'] {
-        width: 100%;
-      }
-
-      @media (max-width: 700px) {
-        .player {
-          grid-template-columns: auto auto auto auto auto minmax(0, 1fr) auto;
-        }
-
-        .progress {
-          display: none;
-        }
-      }
-    </style>
-
-    <div class="player" part="primary">
-      ${PlayerControls({
-        items: [
-          {
-            id: 'previous',
-            isDisabled: !current,
-            eventFn: () => player.previous()
-          },
-          {
-            id: 'pause',
-            isDisabled: !current,
-            eventFn: () => player.togglePlay()
-          },
-          {
-            id: 'play',
-            isDisabled: !current,
-            eventFn: () => player.togglePlay()
-          },
-          {
-            id: 'next',
-            isDisabled: !current,
-            eventFn: () => player.next()
-          },
-          {
-            id: 'stop',
-            isDisabled: !current,
-            eventFn: () => player.stop()
-          },
-          {
-            id: 'shuffle',
-            state: state.shuffle ? 'shuffleOff' : 'shuffleOn',
-            isDisabled: !current,
-            eventFn: () => player.toggleShuffle()
-          },
-          {
-            id: 'repeat',
-            state:
-              state.repeatMode === 'one'
-                ? 'repeatOne'
-                : state.repeatMode === 'all'
-                  ? 'repeatAll'
-                  : 'repeat',
-            isDisabled: !current,
-            eventFn: () =>
-              state.repeatMode === 'one'
-                ? player.toggleRepeatAll()
-                : state.repeatMode === 'all'
-                  ? player.toggleRepeatOff()
-                  : player.toggleRepeatOne()
-          }
-        ],
-        isPlaying: state.playing
-      })}
-
-      ${
-        !state.expanded && currentIsActive
-          ? html`
-              <div class="akorde-bar__track-info">
-                <div class="akorde-bar__artwork">
-                  ${PlayerArtwork({
-                    src1x: playerGetArtwork({
-                      src: current.artwork,
-                      size: 96
-                    }),
-                    src2x: playerGetArtwork({
-                      src: current.artwork,
-                      size: 192
-                    })
-                  })}
-                </div>
-                <div class="akorde-bar__track-info-items">
-                  <div class="akorde-bar__track-info-text">
-                    ${current.title}
-                  </div>
-                  <div class="akorde-bar__track-info-text">
-                    ${current.artist ?? ''}
-                  </div>
-                </div>
-              </div>
-            `
-          : html`<div></div>`
-      }
-      <div class="progress" @reposition=${handleReposition}>
-        ${PlayerTimeline({
-          duration: timelineDuration,
-          currentTime,
-          currentItem: current,
-          lang: currentLang
+        ${tmplToggle({
+          eventFn: handleTogglePanel,
+          label:
+            literals.controls[
+              state.expanded ? 'closePlaylist' : 'openPlaylist'
+            ],
+          isExpanded: state.expanded,
+          itemClass: 'akorde-bar__toggle'
         })}
       </div>
 
-      ${tmplToggle({
-        eventFn: handleTogglePanel,
-        label:
-          literals.controls[state.expanded ? 'closePlaylist' : 'openPlaylist'],
-        isExpanded: state.expanded,
-        itemClass: 'akorde-bar__toggle'
-      })}
+      <div class="akorde-bar__row akorde-bar__row--wrap">
+        <div class="akorde-bar__track-info">
+          ${
+            currentIsActive
+              ? html`
+                  <div class="akorde-bar__artwork">
+                    ${PlayerArtwork({
+                      src1x: playerGetArtwork({
+                        src: current.artwork,
+                        size: 96
+                      }),
+                      src2x: playerGetArtwork({
+                        src: current.artwork,
+                        size: 192
+                      })
+                    })}
+                  </div>
+                  <div class="akorde-bar__track-info-items">
+                    <div class="akorde-bar__track-info-text">
+                      ${current.title}
+                    </div>
+                    <div class="akorde-bar__track-info-text">
+                      ${current.artist ?? ''}
+                    </div>
+                  </div>
+                `
+              : html`<div>No track</div>`
+          }
+        </div>
+        <div class="akorde-bar__controls">
+          ${PlayerControls({
+            items: [
+              {
+                id: 'previous',
+                isDisabled: !current,
+                eventFn: () => player.previous()
+              },
+              {
+                id: 'pause',
+                isDisabled: !current,
+                eventFn: () => player.togglePlay()
+              },
+              {
+                id: 'play',
+                isDisabled: !current,
+                eventFn: () => player.togglePlay()
+              },
+              {
+                id: 'next',
+                isDisabled: !current,
+                eventFn: () => player.next()
+              },
+              {
+                id: 'stop',
+                isDisabled: !current,
+                eventFn: () => player.stop()
+              },
+              {
+                id: 'shuffle',
+                state: state.shuffle ? 'shuffleOff' : 'shuffleOn',
+                isDisabled: !current,
+                eventFn: () => player.toggleShuffle()
+              },
+              {
+                id: 'repeat',
+                state:
+                  state.repeatMode === 'one'
+                    ? 'repeatOne'
+                    : state.repeatMode === 'all'
+                      ? 'repeatAll'
+                      : 'repeat',
+                isDisabled: !current,
+                eventFn: () =>
+                  state.repeatMode === 'one'
+                    ? player.toggleRepeatAll()
+                    : state.repeatMode === 'all'
+                      ? player.toggleRepeatOff()
+                      : player.toggleRepeatOne()
+              }
+            ],
+            isPlaying: state.playing
+          })}
+        </div>
+      </div>
     </div>
   `;
 }

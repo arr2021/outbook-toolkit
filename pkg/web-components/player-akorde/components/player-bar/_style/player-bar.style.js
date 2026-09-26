@@ -1,7 +1,56 @@
 /* oxlint-disable */
 import { css } from 'lit';
 
-export default css`.akorde-bar__toggle {
+export default css`:host {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  --outbook-player-controls--item-size: 2.5rem;
+}
+
+.akorde-bar {
+  padding: 0.5rem 0;
+  container-name: player-bar;
+  container-type: inline-size;
+}
+
+@container player-bar (width >= 620px) {
+  .akorde-bar__row--wrap {
+    --_row-flex-direction: row;
+    --_track-info-width: 33.33%;
+    --_track-info-min-width: 22rem;
+  }
+  .is-expanded .akorde-bar__row--wrap {
+    --_track-info-display: none;
+  }
+}
+.akorde-bar__row {
+  display: flex;
+  gap: 1rem;
+  padding: 0 0.5rem;
+}
+.akorde-bar__row.akorde-bar__row--wrap {
+  flex-direction: var(--_row-flex-direction, column);
+}
+
+.akorde-bar__track-info {
+  width: var(--_track-info-width, 100%);
+  min-width: var(--_track-info-min-width, 100%);
+  display: var(--_track-info-display, flex);
+  gap: 1rem;
+  height: 4.5rem;
+}
+
+.akorde-bar__controls {
+  flex: 1 0 0;
+  background-color: lime;
+}
+
+.akorde-bar__progress {
+  flex: 1 0 0;
+}
+
+.akorde-bar__toggle {
   height: 100%;
   aspect-ratio: 1/1;
   padding: 0.0625rem;
@@ -12,12 +61,6 @@ export default css`.akorde-bar__toggle {
 }
 .akorde-bar__toggle {
   height: 1.5rem;
-}
-
-.akorde-bar__track-info {
-  display: flex;
-  gap: 1rem;
-  height: 6rem;
 }
 
 .akorde-bar__artwork {

@@ -16,15 +16,30 @@ $-baseline: measures.$baseline;
     display: block;
   }
 
-  .akorde-panel {
+  .akorde-panel,
+  .akorde-panel__inner {
     width: 100%;
     height: 100%;
     overflow: hidden;
+  }
+
+  .akorde-panel {
     box-sizing: border-box;
+    container-name: player-panel;
+    container-type: inline-size;
+  }
+
+  .akorde-panel__inner {
     padding: #{$-baseline * 0.25} #{$-baseline} #{$-baseline} #{$-baseline};
     background: #{light-dark(#{color.$white}, #{color.$neutral_800})};
     display: flex;
     flex-direction: column;
+  }
+
+  @container player-panel (width >= #{player-akorde.$break-s}) {
+    .akorde-panel__inner {
+      --_track-info-display: flex;
+    }
   }
 
   .akorde-panel__header {
@@ -52,6 +67,9 @@ $-baseline: measures.$baseline;
   .akorde-panel__track-info {
     width: 33%;
     max-width: #{$-baseline * 32};
+    display: var(--_track-info-display, none);
+    flex-direction: column;
+    gap: #{$-baseline};
   }
 
   .artist {

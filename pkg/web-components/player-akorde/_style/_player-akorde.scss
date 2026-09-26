@@ -3,6 +3,8 @@
 
 $-baseline: measures.$baseline;
 
+$break-s: 620px;
+
 @mixin toggle-button() {
   height: 100%;
   aspect-ratio: 1 / 1;
