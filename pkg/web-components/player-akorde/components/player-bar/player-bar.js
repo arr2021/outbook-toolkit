@@ -120,7 +120,12 @@ function AudioPlayerBar(host) {
                     </div>
                   </div>
                 `
-              : html`<div>No track</div>`
+              : html`
+                  <div class="akorde-bar__artwork">${PlayerArtwork({})}</div>
+                  <div class="akorde-bar__track-info-items">
+                    <div class="akorde-bar__track-info-text">No track</div>
+                  </div>
+                `
           }
         </div>
         <div class="akorde-bar__controls">

@@ -15,13 +15,19 @@ $-baseline: measures.$baseline;
     padding: #{$-baseline} 0;
     container-name: player-bar;
     container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: #{$-baseline * 2};
   }
 
   @container player-bar (width >= #{player-akorde.$break-s}) {
+    .akorde-bar__row {
+      --outbook-player-controls--item-size: #{$-baseline * 8};
+    }
     .akorde-bar__row--wrap {
       --_row-flex-direction: row;
       --_track-info-width: 33.33%;
-      --_track-info-min-width: #{$-baseline * 44};
+      --_track-info-max-width: #{$-baseline * 36};
       .is-expanded & {
         --_track-info-display: none;
       }
@@ -39,7 +45,7 @@ $-baseline: measures.$baseline;
 
   .akorde-bar__track-info {
     width: var(--_track-info-width, 100%);
-    min-width: var(--_track-info-min-width, 100%);
+    max-width: var(--_track-info-max-width, 100%);
     display: var(--_track-info-display, flex);
     gap: #{$-baseline * 2};
     height: #{$-baseline * 9};
@@ -47,6 +53,8 @@ $-baseline: measures.$baseline;
   .akorde-bar__controls {
     flex: 1 0 0;
     background-color: lime;
+    display: flex;
+    align-items: center;
   }
 
   .akorde-bar__progress {

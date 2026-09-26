@@ -12,13 +12,19 @@ export default css`:host {
   padding: 0.5rem 0;
   container-name: player-bar;
   container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 @container player-bar (width >= 620px) {
+  .akorde-bar__row {
+    --outbook-player-controls--item-size: 4rem;
+  }
   .akorde-bar__row--wrap {
     --_row-flex-direction: row;
     --_track-info-width: 33.33%;
-    --_track-info-min-width: 22rem;
+    --_track-info-max-width: 18rem;
   }
   .is-expanded .akorde-bar__row--wrap {
     --_track-info-display: none;
@@ -35,7 +41,7 @@ export default css`:host {
 
 .akorde-bar__track-info {
   width: var(--_track-info-width, 100%);
-  min-width: var(--_track-info-min-width, 100%);
+  max-width: var(--_track-info-max-width, 100%);
   display: var(--_track-info-display, flex);
   gap: 1rem;
   height: 4.5rem;
@@ -44,6 +50,8 @@ export default css`:host {
 .akorde-bar__controls {
   flex: 1 0 0;
   background-color: lime;
+  display: flex;
+  align-items: center;
 }
 
 .akorde-bar__progress {

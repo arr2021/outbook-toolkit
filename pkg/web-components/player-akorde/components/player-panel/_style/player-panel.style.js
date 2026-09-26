@@ -17,10 +17,10 @@ export default css`:host {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .akorde-panel {
-  box-sizing: border-box;
   container-name: player-panel;
   container-type: inline-size;
 }
