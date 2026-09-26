@@ -34,6 +34,7 @@ button {
 ul,
 li {
   list-style: none;
+  margin: 0;
 }
 
 .player-controls {
