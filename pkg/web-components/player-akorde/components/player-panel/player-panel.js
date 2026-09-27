@@ -1,3 +1,5 @@
+// player-panel.js
+
 import { adoptStyles, html, nothing } from 'lit';
 import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';

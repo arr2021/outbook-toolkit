@@ -1,3 +1,5 @@
+// player-controls.js
+
 import { v4 as uuid } from 'uuid';
 import { html, nothing, adoptStyles } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
