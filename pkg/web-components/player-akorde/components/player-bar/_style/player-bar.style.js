@@ -6,6 +6,36 @@ export default css`:host {
   width: 100%;
   box-sizing: border-box;
   --outbook-player-controls--item-size: 2.5rem;
+  --_accent-0: oklch(100% 0 0deg);
+  --_accent-50: var(--akorde-player--color-accent-50, oklch(98.5% 0 0deg));
+  --_accent-100: var(--akorde-player--color-accent-100, oklch(97% 0 0deg));
+  --_accent-200: var(--akorde-player--color-accent-200, oklch(92.2% 0 0deg));
+  --_accent-300: var(--akorde-player--color-accent-300, oklch(87% 0 0deg));
+  --_accent-400: var(--akorde-player--color-accent-400, oklch(70.8% 0 0deg));
+  --_accent-500: var(--akorde-player--color-accent-500, oklch(55.6% 0 0deg));
+  --_accent-600: var(--akorde-player--color-accent-600, oklch(43.9% 0 0deg));
+  --_accent-700: var(--akorde-player--color-accent-700, oklch(37.1% 0 0deg));
+  --_accent-800: var(--akorde-player--color-accent-800, oklch(26.9% 0 0deg));
+  --_accent-900: var(--akorde-player--color-accent-900, oklch(20.5% 0 0deg));
+  --_accent-950: var(--akorde-player--color-accent-950, oklch(14.5% 0 0deg));
+  --_accent-1000: oklch(0% 0 0deg);
+  --_bg-color: light-dark(var(--_accent-0), var(--_accent-800));
+  --outbook-player-artwork--background-color: light-dark(
+    var(--_accent-200),
+    var(--_accent-700)
+  );
+  --outbook-player-artwork--text-color: light-dark(
+    var(--_accent-900),
+    var(--_accent-50)
+  );
+  --outbook-player-artwork--crystal-background: light-dark(
+    var(--_accent-100),
+    var(--_accent-900)
+  );
+  --outbook-player-artwork--crystal-border: light-dark(
+    var(--_accent-200),
+    var(--_accent-600)
+  );
 }
 
 .akorde-bar {
@@ -15,6 +45,7 @@ export default css`:host {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  background-color: var(--_bg-color);
 }
 
 @container player-bar (width >= 620px) {
@@ -49,7 +80,6 @@ export default css`:host {
 
 .akorde-bar__controls {
   flex: 1 0 0;
-  background-color: lime;
   display: flex;
   align-items: center;
 }

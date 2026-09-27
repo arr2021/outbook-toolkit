@@ -1,5 +1,6 @@
 @use "../../../_style/player-akorde";
 @use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 
@@ -9,6 +10,7 @@ $-baseline: measures.$baseline;
     width: 100%;
     box-sizing: border-box;
     --outbook-player-controls--item-size: #{$-baseline * 5};
+    @include player-akorde.custom-properties();
   }
 
   .akorde-bar {
@@ -18,6 +20,7 @@ $-baseline: measures.$baseline;
     display: flex;
     flex-direction: column;
     gap: #{$-baseline * 2};
+    background-color: var(--_bg-color);
   }
 
   @container player-bar (width >= #{player-akorde.$break-s}) {
@@ -52,7 +55,6 @@ $-baseline: measures.$baseline;
   }
   .akorde-bar__controls {
     flex: 1 0 0;
-    background-color: lime;
     display: flex;
     align-items: center;
   }

@@ -14,3 +14,38 @@ $break-s: 620px;
   color: light-dark(#{color.$neutral_950}, #{color.$white});
   background-color: light-dark(#{color.$neutral_300}, #{color.$neutral_600});
 }
+
+@mixin custom-properties() {
+  --_accent-0: #{color.$white};
+  --_accent-50: var(--akorde-player--color-accent-50, #{color.$neutral_50});
+  --_accent-100: var(--akorde-player--color-accent-100, #{color.$neutral_100});
+  --_accent-200: var(--akorde-player--color-accent-200, #{color.$neutral_200});
+  --_accent-300: var(--akorde-player--color-accent-300, #{color.$neutral_300});
+  --_accent-400: var(--akorde-player--color-accent-400, #{color.$neutral_400});
+  --_accent-500: var(--akorde-player--color-accent-500, #{color.$neutral_500});
+  --_accent-600: var(--akorde-player--color-accent-600, #{color.$neutral_600});
+  --_accent-700: var(--akorde-player--color-accent-700, #{color.$neutral_700});
+  --_accent-800: var(--akorde-player--color-accent-800, #{color.$neutral_800});
+  --_accent-900: var(--akorde-player--color-accent-900, #{color.$neutral_900});
+  --_accent-950: var(--akorde-player--color-accent-950, #{color.$neutral_950});
+  --_accent-1000: #{color.$black};
+
+  --_bg-color: light-dark(var(--_accent-0), var(--_accent-800));
+
+  --outbook-player-artwork--background-color: light-dark(
+    var(--_accent-200),
+    var(--_accent-700)
+  );
+  --outbook-player-artwork--text-color: light-dark(
+    var(--_accent-900),
+    var(--_accent-50)
+  );
+  --outbook-player-artwork--crystal-background: light-dark(
+    var(--_accent-100),
+    var(--_accent-900)
+  );
+  --outbook-player-artwork--crystal-border: light-dark(
+    var(--_accent-200),
+    var(--_accent-600)
+  );
+}

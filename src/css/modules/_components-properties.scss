@@ -29,6 +29,29 @@
   );
 }
 
+@mixin -akorder-player-properties() {
+  --akorde-player--color-accent-50: var(--color-accent-50);
+  --akorde-player--color-accent-100: var(--color-accent-100);
+  --akorde-player--color-accent-200: var(--color-accent-200);
+  --akorde-player--color-accent-300: var(--color-accent-300);
+  --akorde-player--color-accent-400: var(--color-accent-400);
+  --akorde-player--color-accent-500: var(--color-accent-500);
+  --akorde-player--color-accent-600: var(--color-accent-600);
+  --akorde-player--color-accent-700: var(--color-accent-700);
+  --akorde-player--color-accent-800: var(--color-accent-800);
+  --akorde-player--color-accent-900: var(--color-accent-900);
+  --akorde-player--color-accent-950: var(--color-accent-950);
+
+  --akorde-player--bg-color: light-dark(
+    var(--color-accent-100),
+    var(--color-accent-800)
+  );
+  --akorde-player--current-bg-color: light-dark(
+    var(--color-accent-200),
+    var(--color-accent-700)
+  );
+}
+
 @mixin -button-default-properties() {
   --outbook-button-default--text-color: light-dark(
     var(--color-accent-50),
@@ -162,6 +185,7 @@
     var(--color-accent-200)
   );
 
+  @include -akorder-player-properties();
   @include -player-properties();
   @include -button-default-properties();
   @include -badge-default-properties();

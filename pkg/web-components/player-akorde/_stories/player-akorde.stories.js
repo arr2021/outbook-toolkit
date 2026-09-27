@@ -16,12 +16,18 @@ const compoundDecorator = (Story, { parameters }) => {
         box-sizing: border-box;
       }
 
+      :root {
+        color-scheme: light;
+      }
+      :root:has(.is-dark) {
+        color-scheme: dark;
+      }
+
       html,
       body {
         margin: 0;
         min-height: 100%;
         font-family: system-ui, sans-serif;
-        color: #111;
       }
 
       body {
@@ -33,6 +39,7 @@ const compoundDecorator = (Story, { parameters }) => {
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
         padding: 8px;
+        color: light-dark(${colorful.neutral['900']}, ${colorful.basic.white});
       }
 
       main {
@@ -40,7 +47,10 @@ const compoundDecorator = (Story, { parameters }) => {
         min-height: 0;
         overflow: hidden;
         padding: 24px;
-        background: ${colorful.neutral['200']};
+        background: light-dark(
+          ${colorful.neutral['200']},
+          ${colorful.neutral['900']}
+        );
       }
 
       .content {
@@ -63,22 +73,24 @@ const compoundDecorator = (Story, { parameters }) => {
       }
     </style>
     <div
-      class="app ${parameters.isDark === true ? 'is-dark' : 'is-light'} accent-${parameters.accent || 'default'}"
+      class="${parameters.isDark === true ? 'is-dark' : 'is-light'} accent-${parameters.accent || 'default'}"
     >
-      <main>
-        <div class="content">
-          <h1>Compound audio player</h1>
-          <p>
-            El área primaria vive en el footer y el panel secundario ocupa el
-            área principal. Ambos comparten el mismo controller mediante
-            <code>player-id="main-player"</code>.
-          </p>
-        </div>
+      <div class="app">
+        <main>
+          <div class="content">
+            <h1>Compound audio player</h1>
+            <p>
+              El área primaria vive en el footer y el panel secundario ocupa el
+              área principal. Ambos comparten el mismo controller mediante
+              <code>player-id="main-player"</code>.
+            </p>
+          </div>
 
-        <div class="secondary-area">${Story()}</div>
-      </main>
+          <div class="secondary-area">${Story()}</div>
+        </main>
 
-      <footer>${PlayerAkordeBar()}</footer>
+        <footer>${PlayerAkordeBar()}</footer>
+      </div>
     </div>
   `;
 };
@@ -90,4 +102,21 @@ export default {
   render: () => PlayerAkordePanel()
 };
 
-export const Default = {};
+const defaultParams = {
+  isDark: false,
+  accent: 'default'
+};
+
+export const Default = {
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Dark = {
+  parameters: {
+    ...defaultParams,
+    isDark: true,
+    accent: 'indigo'
+  }
+};
