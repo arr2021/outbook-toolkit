@@ -156,21 +156,49 @@ export class PlayerController extends EventTarget {
     }
   }
 
+  repeatModel() {
+    return {
+      off: {
+        id: 'off',
+        next: 'repeatOne'
+      },
+      repeatOne: {
+        id: 'repeatOne',
+        next: 'repeatAll'
+      },
+      repeatAll: {
+        id: 'repeatAll',
+        next: 'off'
+      }
+    };
+  }
+
   setRepeatMode(mode) {
-    if (mode !== 'off' && mode !== 'one' && mode !== 'all') {
+    if (
+      mode !== 'off' &&
+      mode !== 'repeatOne' &&
+      mode !== 'repeatAll'
+    ) {
       return;
     }
 
     this._patch({ repeatMode: mode });
   }
 
+  handleRepeat() {
+    const nextMode = this.repeatModel()[this._state.repeatMode]?.next ?? 'off';
+    this.setRepeatMode(nextMode);
+  }
+
   toggleRepeatOne() {
-    const nextMode = this._state.repeatMode === 'one' ? 'off' : 'one';
+    const nextMode =
+      this._state.repeatMode === 'repeatOne' ? 'off' : 'repeatOne';
     this.setRepeatMode(nextMode);
   }
 
   toggleRepeatAll() {
-    const nextMode = this._state.repeatMode === 'all' ? 'off' : 'all';
+    const nextMode =
+      this._state.repeatMode === 'repeatAll' ? 'off' : 'repeatAll';
     this.setRepeatMode(nextMode);
   }
 
@@ -210,7 +238,7 @@ export class PlayerController extends EventTarget {
     const lastIndex = this._state.playlist.length - 1;
 
     if (this._state.index >= lastIndex) {
-      if (this._state.repeatMode === 'all') {
+      if (this._state.repeatMode === 'repeatAll') {
         this.select(0);
       } else {
         this.pause();
@@ -251,7 +279,7 @@ export class PlayerController extends EventTarget {
   }
 
   _handleEnded() {
-    if (this._state.repeatMode === 'one') {
+    if (this._state.repeatMode === 'repeatOne') {
       this.audio.currentTime = 0;
       this.play();
       return;
@@ -268,7 +296,7 @@ export class PlayerController extends EventTarget {
     const lastIndex = this._state.playlist.length - 1;
 
     if (this._state.index >= lastIndex) {
-      if (this._state.repeatMode === 'all') {
+      if (this._state.repeatMode === 'repeatAll') {
         this.select(0);
       } else {
         this._clearSelection();

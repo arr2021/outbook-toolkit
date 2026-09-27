@@ -66,6 +66,10 @@ function AudioPlayerBar(host) {
     player.toggleExpanded();
   }
 
+  function handleRepeat() {
+    player.handleRepeat();
+  }
+
   const mainClasses = classMap({
     'akorde-bar': true,
     'is-expanded': state.expanded
@@ -164,19 +168,9 @@ function AudioPlayerBar(host) {
               },
               {
                 id: 'repeat',
-                state:
-                  state.repeatMode === 'one'
-                    ? 'repeatOne'
-                    : state.repeatMode === 'all'
-                      ? 'repeatAll'
-                      : 'repeat',
+                state: state.repeatMode,
                 isDisabled: !current,
-                eventFn: () =>
-                  state.repeatMode === 'one'
-                    ? player.toggleRepeatAll()
-                    : state.repeatMode === 'all'
-                      ? player.toggleRepeatOff()
-                      : player.toggleRepeatOne()
+                eventFn: () => handleRepeat()
               }
             ],
             isPlaying: state.playing

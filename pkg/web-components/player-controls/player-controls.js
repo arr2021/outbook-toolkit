@@ -72,7 +72,7 @@ function ComponentPlayerControls(element) {
       stop: { icon: stop, label: literals.control.stop },
       next: { icon: skip_next, label: literals.control.next },
       repeat: {
-        repeat: { icon: repeat, label: literals.control.repeat },
+        off: { icon: repeat, label: literals.control.repeat },
         repeatOne: { icon: repeat_one_on, label: literals.control.repeatOne },
         repeatAll: { icon: repeat_on, label: literals.control.repeatAll }
       },
@@ -199,9 +199,9 @@ function ComponentPlayerControls(element) {
     }
     return html`
       <li
-        class="player-controls__item ${modifier
-          ? `player-controls__item--${modifier}`
-          : ''}"
+        class="player-controls__item ${
+          modifier ? `player-controls__item--${modifier}` : ''
+        }"
       >
         <button
           disabled="${ifDefined(item.isDisabled ? 'disabled' : undefined)}"
@@ -242,45 +242,49 @@ function ComponentPlayerControls(element) {
         >
           ${itemsVisible.map(fnControlItem)}
         </ul>
-        ${itemsOverflow.length
-          ? html`
-              <div class="player-controls__more-controls">
-                <div class="player-controls__item">
-                  <button
-                    aria-label="${literals.moreControls}"
-                    class="player-controls__item-button"
-                    aria-controls="${baseId}-overflow"
-                    aria-expanded="${String(showOverflow)}"
-                    @click="${() => setShowOVerflow(!showOverflow)}"
-                  >
-                    ${TypeIcon({
-                      icon: 'current',
-                      icons: { current: more_vert },
-                      extraClasses: 'player-controls__item-button-icon'
-                    })}
-                  </button>
-                </div>
-                ${showOverflow
-                  ? html`
-                      <div
-                        class="player-controls__more-controls-container"
-                        id="${baseId}-overflow"
-                      >
-                        <div
-                          class="player-controls__more-controls-container__inner"
-                        >
-                          <ul
-                            class="player-controls__list player-controls__list--overflow"
+        ${
+          itemsOverflow.length
+            ? html`
+                <div class="player-controls__more-controls">
+                  <div class="player-controls__item">
+                    <button
+                      aria-label="${literals.moreControls}"
+                      class="player-controls__item-button"
+                      aria-controls="${baseId}-overflow"
+                      aria-expanded="${String(showOverflow)}"
+                      @click="${() => setShowOVerflow(!showOverflow)}"
+                    >
+                      ${TypeIcon({
+                        icon: 'current',
+                        icons: { current: more_vert },
+                        extraClasses: 'player-controls__item-button-icon'
+                      })}
+                    </button>
+                  </div>
+                  ${
+                    showOverflow
+                      ? html`
+                          <div
+                            class="player-controls__more-controls-container"
+                            id="${baseId}-overflow"
                           >
-                            ${itemsOverflow.map(fnControlItem)}
-                          </ul>
-                        </div>
-                      </div>
-                    `
-                  : nothing}
-              </div>
-            `
-          : nothing}
+                            <div
+                              class="player-controls__more-controls-container__inner"
+                            >
+                              <ul
+                                class="player-controls__list player-controls__list--overflow"
+                              >
+                                ${itemsOverflow.map(fnControlItem)}
+                              </ul>
+                            </div>
+                          </div>
+                        `
+                      : nothing
+                  }
+                </div>
+              `
+            : nothing
+        }
       </div>
     </div>
   `;
