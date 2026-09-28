@@ -76,27 +76,6 @@ function AudioPlayerBar(host) {
 
   return html`
     <div class="${mainClasses}" part="primary">
-      <div class="akorde-bar__row">
-        <div class="akorde-bar__progress" @reposition=${handleReposition}>
-          ${PlayerTimeline({
-            duration: timelineDuration,
-            currentTime,
-            currentItem: current,
-            lang: currentLang
-          })}
-        </div>
-
-        ${tmplToggle({
-          eventFn: handleTogglePanel,
-          label:
-            literals.controls[
-              state.expanded ? 'closePlaylist' : 'openPlaylist'
-            ],
-          isExpanded: state.expanded,
-          itemClass: 'akorde-bar__toggle'
-        })}
-      </div>
-
       <div class="akorde-bar__row akorde-bar__row--wrap">
         <div class="akorde-bar__track-info">
           ${tmplInfo({
@@ -109,49 +88,73 @@ function AudioPlayerBar(host) {
               : ['No track']
           })}
         </div>
-        <div class="akorde-bar__controls">
-          ${PlayerControls({
-            items: [
-              {
-                id: 'previous',
-                isDisabled: !current,
-                eventFn: () => player.previous()
-              },
-              {
-                id: 'pause',
-                isDisabled: !current,
-                eventFn: () => player.togglePlay()
-              },
-              {
-                id: 'play',
-                isDisabled: !current,
-                eventFn: () => player.togglePlay()
-              },
-              {
-                id: 'next',
-                isDisabled: !current,
-                eventFn: () => player.next()
-              },
-              {
-                id: 'stop',
-                isDisabled: !current,
-                eventFn: () => player.stop()
-              },
-              {
-                id: 'shuffle',
-                state: state.shuffle ? 'shuffleOff' : 'shuffleOn',
-                isDisabled: !current,
-                eventFn: () => player.toggleShuffle()
-              },
-              {
-                id: 'repeat',
-                state: state.repeatMode,
-                isDisabled: !current,
-                eventFn: () => handleRepeat()
-              }
-            ],
-            isPlaying: state.playing
-          })}
+        <div class="akorde-bar__control-row">
+          <div class="akorde-bar__row">
+            <div class="akorde-bar__progress" @reposition=${handleReposition}>
+              ${PlayerTimeline({
+                duration: timelineDuration,
+                currentTime,
+                currentItem: current,
+                lang: currentLang
+              })}
+            </div>
+
+            ${tmplToggle({
+              eventFn: handleTogglePanel,
+              label:
+                literals.controls[
+                  state.expanded ? 'closePlaylist' : 'openPlaylist'
+                ],
+              isExpanded: state.expanded,
+              itemClass: 'akorde-bar__toggle'
+            })}
+          </div>
+          <div class="akorde-bar__row">
+            <div class="akorde-bar__controls">
+              ${PlayerControls({
+                items: [
+                  {
+                    id: 'previous',
+                    isDisabled: !current,
+                    eventFn: () => player.previous()
+                  },
+                  {
+                    id: 'pause',
+                    isDisabled: !current,
+                    eventFn: () => player.togglePlay()
+                  },
+                  {
+                    id: 'play',
+                    isDisabled: !current,
+                    eventFn: () => player.togglePlay()
+                  },
+                  {
+                    id: 'next',
+                    isDisabled: !current,
+                    eventFn: () => player.next()
+                  },
+                  {
+                    id: 'stop',
+                    isDisabled: !current,
+                    eventFn: () => player.stop()
+                  },
+                  {
+                    id: 'shuffle',
+                    state: state.shuffle ? 'shuffleOff' : 'shuffleOn',
+                    isDisabled: !current,
+                    eventFn: () => player.toggleShuffle()
+                  },
+                  {
+                    id: 'repeat',
+                    state: state.repeatMode,
+                    isDisabled: !current,
+                    eventFn: () => handleRepeat()
+                  }
+                ],
+                isPlaying: state.playing
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </div>

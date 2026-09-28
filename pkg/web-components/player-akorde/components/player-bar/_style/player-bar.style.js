@@ -61,13 +61,25 @@ export default css`:host {
     --_track-info-display: none;
   }
 }
+/*
 .akorde-bar__row {
   display: flex;
   gap: 1rem;
   padding: 0 0.5rem;
+  &.akorde-bar__row--wrap {
+    flex-direction: var(--_row-flex-direction, column);
+  }
+}*/
+.akorde-bar__row {
+  display: flex;
+  gap: 1rem;
+}
+.akorde-bar__row .akorde-bar__control-row {
+  flex: 1 0 0;
 }
 .akorde-bar__row.akorde-bar__row--wrap {
   flex-direction: var(--_row-flex-direction, column);
+  padding: 0 0.5rem;
 }
 
 .akorde-bar__track-info {
