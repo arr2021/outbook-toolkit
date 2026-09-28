@@ -50,7 +50,7 @@ export default css`:host {
 
 @container player-bar (width >= 620px) {
   .akorde-bar__row {
-    --outbook-player-controls--item-size: 4rem;
+    --outbook-player-controls--item-size: 3.5rem;
   }
   .akorde-bar__row--wrap {
     --_row-flex-direction: row;
@@ -102,7 +102,6 @@ export default css`:host {
 }
 
 .akorde-bar__artwork {
-  height: 100%;
   aspect-ratio: 1/1;
 }
 
@@ -118,4 +117,8 @@ export default css`:host {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.75rem;
+}
+
+.akorde-bar__artwork {
+  height: 100%;
 }`;

@@ -97,17 +97,34 @@ export default css`:host {
   display: flex;
 }
 
+.akorde-panel__artwork {
+  aspect-ratio: 1/1;
+}
+
+.akorde-panel__track-info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 0 0;
+}
+
+.akorde-panel__track-info-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.akorde-panel__artwork {
+  width: 100%;
+}
+
 .akorde-panel__track-info {
   width: 33%;
   max-width: 16rem;
   display: var(--_track-info-display, none);
   flex-direction: column;
   gap: 0.5rem;
-}
-
-.artist {
-  margin-top: 4px;
-  font-size: 14px;
 }
 
 ol,

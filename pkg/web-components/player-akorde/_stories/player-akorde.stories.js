@@ -9,6 +9,8 @@ const player = getPlayerController('main-player');
 
 player.setPlaylist(longPlaylist);
 
+const viewportHeight = '60dvh';
+
 const compoundDecorator = (Story, { parameters }) => {
   return html`
     <style>
@@ -31,11 +33,11 @@ const compoundDecorator = (Story, { parameters }) => {
       }
 
       body {
-        min-height: 50dvh;
+        min-height: ${viewportHeight};
       }
 
       .app {
-        min-height: 50dvh;
+        min-height: ${viewportHeight};
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
         padding: 8px;

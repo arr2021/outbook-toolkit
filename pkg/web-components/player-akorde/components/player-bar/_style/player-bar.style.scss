@@ -25,7 +25,7 @@ $-baseline: measures.$baseline;
 
   @container player-bar (width >= #{player-akorde.$break-s}) {
     .akorde-bar__row {
-      --outbook-player-controls--item-size: #{$-baseline * 8};
+      --outbook-player-controls--item-size: #{$-baseline * 7};
     }
     .akorde-bar__row--wrap {
       --_row-flex-direction: row;
@@ -70,23 +70,10 @@ $-baseline: measures.$baseline;
     }
   }
 
+  @include player-akorde.track-info($name: "akorde-bar");
+
   .akorde-bar__artwork {
     height: 100%;
-    aspect-ratio: 1 / 1;
-  }
-
-  .akorde-bar__track-info-items {
-    display: flex;
-    flex-direction: column;
-    gap: #{$-baseline * 0.5};
-    flex: 1 0 0;
-  }
-
-  .akorde-bar__track-info-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: #{$-baseline * 1.5};
   }
 }
 

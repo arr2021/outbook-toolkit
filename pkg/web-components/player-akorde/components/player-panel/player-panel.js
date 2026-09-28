@@ -4,13 +4,12 @@ import { adoptStyles, html, nothing } from 'lit';
 import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
 import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item';
-import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
-import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import { tmplToggle } from '../../_lib/tmpl-toggle.js';
+import { tmplInfo } from '../../_lib/tmpl-info.js';
 import styleComponent from './_style/player-panel.style.js';
 
 function AudioPlayerPanel(host) {
@@ -109,27 +108,15 @@ function AudioPlayerPanel(host) {
                     })}
                   </div>
                   <div class="akorde-panel__track-info">
-                    ${
-                      currentIsActive
-                        ? html`
-                            ${PlayerArtwork({
-                              src1x: playerGetArtwork({
-                                src: current.artwork,
-                                size: 256
-                              }),
-                              src2x: playerGetArtwork({
-                                src: current.artwork,
-                                size: 512
-                              })
-                            })}
-                            <strong>${current.title}</strong>
-                            <div class="artist">${current.artist ?? ''}</div>
-                          `
-                        : html`
-                            ${PlayerArtwork({})}
-                            <strong>${literals.noPlaying}</strong>
-                          `
-                    }
+                    ${tmplInfo({
+                      name: 'akorde-panel',
+                      size1x: 256,
+                      size2x: 512,
+                      artwork: current?.artwork,
+                      textItems: currentIsActive
+                        ? [current.title, current.artist ?? '']
+                        : ['No track']
+                    })}
                   </div>
                 </div>
               </div>

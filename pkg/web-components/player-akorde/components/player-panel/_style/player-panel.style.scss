@@ -65,17 +65,19 @@ $-baseline: measures.$baseline;
     overflow: hidden;
     display: flex;
   }
+
+  @include player-akorde.track-info($name: "akorde-panel", $font-multiplier: 2);
+
+  .akorde-panel__artwork {
+    width: 100%;
+  }
+
   .akorde-panel__track-info {
     width: 33%;
     max-width: #{$-baseline * 32};
     display: var(--_track-info-display, none);
     flex-direction: column;
     gap: #{$-baseline};
-  }
-
-  .artist {
-    margin-top: 4px;
-    font-size: 14px;
   }
 
   ol,

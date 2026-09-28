@@ -10,9 +10,8 @@ import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import { PlayerControls } from '@outbook/webcomponents-player-controls';
-import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 import styleComponent from './_style/player-bar.style.js';
-import { playerGetArtwork } from '@outbook/player-get-artwork';
+import { tmplInfo } from '../../_lib/tmpl-info.js';
 
 function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
@@ -100,37 +99,15 @@ function AudioPlayerBar(host) {
 
       <div class="akorde-bar__row akorde-bar__row--wrap">
         <div class="akorde-bar__track-info">
-          ${
-            currentIsActive
-              ? html`
-                  <div class="akorde-bar__artwork">
-                    ${PlayerArtwork({
-                      src1x: playerGetArtwork({
-                        src: current.artwork,
-                        size: 96
-                      }),
-                      src2x: playerGetArtwork({
-                        src: current.artwork,
-                        size: 192
-                      })
-                    })}
-                  </div>
-                  <div class="akorde-bar__track-info-items">
-                    <div class="akorde-bar__track-info-text">
-                      ${current.title}
-                    </div>
-                    <div class="akorde-bar__track-info-text">
-                      ${current.artist ?? ''}
-                    </div>
-                  </div>
-                `
-              : html`
-                  <div class="akorde-bar__artwork">${PlayerArtwork({})}</div>
-                  <div class="akorde-bar__track-info-items">
-                    <div class="akorde-bar__track-info-text">No track</div>
-                  </div>
-                `
-          }
+          ${tmplInfo({
+            name: 'akorde-bar',
+            size1x: 96,
+            size2x: 192,
+            artwork: current?.artwork,
+            textItems: currentIsActive
+              ? [current.title, current.artist ?? '']
+              : ['No track']
+          })}
         </div>
         <div class="akorde-bar__controls">
           ${PlayerControls({

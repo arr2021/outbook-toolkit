@@ -15,6 +15,26 @@ $break-s: 620px;
   background-color: light-dark(#{color.$neutral_300}, #{color.$neutral_600});
 }
 
+@mixin track-info($name, $font-multiplier: 1.5) {
+  .#{$name}__artwork {
+    aspect-ratio: 1 / 1;
+  }
+
+  .#{$name}__track-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: #{$-baseline * 0.5};
+    flex: 1 0 0;
+  }
+
+  .#{$name}__track-info-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: #{$-baseline * $font-multiplier};
+  }
+}
+
 @mixin custom-properties() {
   --_accent-0: #{color.$white};
   --_accent-50: var(--akorde-player--color-accent-50, #{color.$neutral_50});
