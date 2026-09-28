@@ -9,6 +9,6 @@
     "stop": "Stop"
   },
   "trackInfo": {
-    "noPlaying": "No playing track"
+    "noPlaying": "No media selected"
   }
 }

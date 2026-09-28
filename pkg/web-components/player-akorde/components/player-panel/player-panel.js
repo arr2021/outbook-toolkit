@@ -115,7 +115,7 @@ function AudioPlayerPanel(host) {
                       artwork: current?.artwork,
                       textItems: currentIsActive
                         ? [current.title, current.artist ?? '']
-                        : ['No track']
+                        : [literals.trackInfo.noPlaying]
                     })}
                   </div>
                 </div>

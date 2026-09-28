@@ -1,4 +1,6 @@
 {
   "closePlaylist": "Cerrar lista de reproducción",
-  "noPlaying": "Ninguna pista en reproducción"
+  "trackInfo": {
+    "noPlaying": "Ningún medio seleccionado"
+  }
 }

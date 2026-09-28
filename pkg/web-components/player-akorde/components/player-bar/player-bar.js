@@ -85,7 +85,7 @@ function AudioPlayerBar(host) {
             artwork: current?.artwork,
             textItems: currentIsActive
               ? [current.title, current.artist ?? '']
-              : ['No track']
+              : [literals.trackInfo.noPlaying]
           })}
         </div>
         <div class="akorde-bar__control-row">

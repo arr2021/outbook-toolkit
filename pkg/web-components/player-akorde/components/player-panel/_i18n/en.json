@@ -1,4 +1,6 @@
 {
   "closePlaylist": "Close playlist",
-  "noPlaying": "No playing track"
+  "trackInfo": {
+    "noPlaying": "No media selected"
+  }
 }
