@@ -58,7 +58,17 @@ const song6 = {
   file: '/media/audio/06_castle_witches.mp3'
 };
 
-export const defaultPlaylist = [song1, song2, song3, song4, song5, song6];
+const song7 = {
+  title: 'Crown of the Free',
+  artist: 'Linux Maniac',
+  album: 'Crown of the Free',
+  format: 'mp3',
+  duration: 180,
+  artwork: '/artwork/[size]/07_crown_of_the_free.jpg',
+  file: '/media/audio/07_Crown_of_the_Free.mp3'
+};
+
+export const defaultPlaylist = [song1, song2, song3, song4, song5, song6, song7];
 export const longPlaylist = [
   song1,
   song2,
@@ -66,10 +76,12 @@ export const longPlaylist = [
   song4,
   song5,
   song6,
+  song7,
   song1,
   song2,
   song3,
   song4,
   song5,
-  song6
+  song6,
+  song7
 ];
