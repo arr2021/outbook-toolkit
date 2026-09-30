@@ -16,7 +16,7 @@ import styleComponent from './_style/player-panel.style.js';
 
 function AudioPlayerPanel(host) {
   const playerId = host.getAttribute('player-id') || 'default';
-  const [player, state] = usePlayer(playerId);
+  const [player, state] = usePlayer(playerId, { trackProgress: false });
   const currentLang = useLangObserver(host);
   const [literals, setLiterals] = useState(_literals);
   const current = player.current;
@@ -34,11 +34,17 @@ function AudioPlayerPanel(host) {
   useEffect(() => {
     let isMounted = true;
 
-    loadLiterals(currentLang).then(data => {
-      if (isMounted) {
-        setLiterals(data);
-      }
-    });
+    loadLiterals(currentLang)
+      .then(data => {
+        if (isMounted) {
+          setLiterals(data);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setLiterals(_literals);
+        }
+      });
 
     return () => {
       isMounted = false;
@@ -64,7 +70,7 @@ function AudioPlayerPanel(host) {
                 <div class="akorde-panel__header">
                   ${tmplToggle({
                     eventFn: handleClose,
-                    label: literals.togglePlaylist,
+                    label: literals.closePlaylist,
                     isExpanded: state.expanded,
                     itemClass: 'akorde-panel__toggle'
                   })}

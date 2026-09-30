@@ -38,15 +38,6 @@ $-baseline: measures.$baseline;
     }
   }
 
-  /*
-  .akorde-bar__row {
-    display: flex;
-    gap: #{$-baseline * 2};
-    padding: 0 #{$-baseline};
-    &.akorde-bar__row--wrap {
-      flex-direction: var(--_row-flex-direction, column);
-    }
-  }*/
 
   .akorde-bar__row {
     display: flex;

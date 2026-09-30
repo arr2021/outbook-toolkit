@@ -73,15 +73,6 @@ export default css`:host {
     --_track-info-display: none;
   }
 }
-/*
-.akorde-bar__row {
-  display: flex;
-  gap: 1rem;
-  padding: 0 0.5rem;
-  &.akorde-bar__row--wrap {
-    flex-direction: var(--_row-flex-direction, column);
-  }
-}*/
 .akorde-bar__row {
   display: flex;
   gap: 1rem;

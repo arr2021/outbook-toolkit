@@ -22,7 +22,7 @@ export function tmplInfo({
         })
       })}
     </div>
-    <div class="${name}__track-info-items">
+    <div class="${name}__track-info-items" role="status" aria-live="polite">
       ${textItems.map(item => {
         return html`<div class="${name}__track-info-text">${item}</div>`;
       })}

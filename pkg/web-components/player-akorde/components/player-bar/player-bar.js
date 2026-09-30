@@ -30,11 +30,17 @@ function AudioPlayerBar(host) {
   useEffect(() => {
     let isMounted = true;
 
-    loadLiterals(currentLang).then(data => {
-      if (isMounted) {
-        setLiterals(data);
-      }
-    });
+    loadLiterals(currentLang)
+      .then(data => {
+        if (isMounted) {
+          setLiterals(data);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setLiterals(_literals);
+        }
+      });
 
     return () => {
       isMounted = false;
