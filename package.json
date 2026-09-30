@@ -16,6 +16,7 @@
     "build-storybook": "storybook build",
     "flags:optimize": "svgo -f src/flags -r",
     "icons:material": "node run-icons-material.js",
+    "images:thumbnails": "node run-images.js",
     "check-versions": "node run-check-versions.js"
   },
   "bugs": {
@@ -116,6 +117,7 @@
     "oxfmt": "0.67.0",
     "oxlint": "1.82.0",
     "postcss": "8.5.28",
+    "sharp": "^0.35.5",
     "storybook": "10.6.0",
     "svg-font-conjurer": "1.4.1",
     "svgo": "4.0.2",

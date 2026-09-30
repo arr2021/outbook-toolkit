@@ -1,0 +1,8 @@
+[
+  {
+    "name": "artwork",
+    "source": "public/artwork/original",
+    "target": "public/artwork",
+    "sizes": [48, 96, 256, 384, 512]
+  }
+]
