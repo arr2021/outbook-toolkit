@@ -1,4 +1,4 @@
-// get-background-color.test.js
+// get-prominent-colors.test.js
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
@@ -22,9 +22,9 @@ vi.mock('./order-by-luminance.js', () => ({
 import { prominent } from 'color.js';
 import { rgbToHex } from './rgb-to-hex.js';
 import { orderByLuminance } from './order-by-luminance.js';
-import { getBackgroundColor, emptyBackground } from './get-background-color.js';
+import { getProminentColors, emptyBackground } from './get-prominent-colors.js';
 
-describe('getBackgroundColor', () => {
+describe('getProminentColors', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -33,20 +33,20 @@ describe('getBackgroundColor', () => {
     vi.restoreAllMocks();
   });
 
-  it('returns emptyBackground when coverUrl is missing', async () => {
-    await expect(getBackgroundColor()).resolves.toBe(emptyBackground);
-    await expect(getBackgroundColor('')).resolves.toBe(emptyBackground);
-    await expect(getBackgroundColor(null)).resolves.toBe(emptyBackground);
+  it('returns emptyBackground when src is missing', async () => {
+    await expect(getProminentColors()).resolves.toBe(emptyBackground);
+    await expect(getProminentColors('')).resolves.toBe(emptyBackground);
+    await expect(getProminentColors(null)).resolves.toBe(emptyBackground);
     expect(prominent).not.toHaveBeenCalled();
   });
 
-  it('calls prominent with the expected options', async () => {
+  it('calls prominent with the default options', async () => {
     prominent.mockResolvedValue([[255, 0, 0]]);
 
-    await getBackgroundColor('https://example.com/cover.jpg');
+    await getProminentColors('https://example.com/photo.jpg');
 
     expect(prominent).toHaveBeenCalledTimes(1);
-    expect(prominent).toHaveBeenCalledWith('https://example.com/cover.jpg', {
+    expect(prominent).toHaveBeenCalledWith('https://example.com/photo.jpg', {
       amount: 5,
       format: 'rgb',
       group: 40,
@@ -54,18 +54,49 @@ describe('getBackgroundColor', () => {
     });
   });
 
-  it('converts each rgb tuple to a CSS custom property line', async () => {
+  it('merges custom options into the prominent call', async () => {
+    prominent.mockResolvedValue([[255, 0, 0]]);
+
+    await getProminentColors('photo.jpg', { amount: 3, group: 20, sample: 50 });
+
+    expect(prominent).toHaveBeenCalledWith('photo.jpg', {
+      amount: 3,
+      format: 'rgb',
+      group: 20,
+      sample: 50
+    });
+  });
+
+  it('converts each rgb tuple to a CSS custom property line with the default prefix', async () => {
     prominent.mockResolvedValue([
       [255, 0, 0],
       [0, 255, 0]
     ]);
 
-    const result = await getBackgroundColor('cover.jpg');
+    const result = await getProminentColors('photo.jpg');
 
     expect(result).toBe(
       [
-        '--player--main-color-0: #ff0000;',
-        '--player--main-color-1: #00ff00;'
+        '--prominent-color-0: #ff0000;',
+        '--prominent-color-1: #00ff00;'
+      ].join('\n')
+    );
+  });
+
+  it('uses a custom property prefix when provided', async () => {
+    prominent.mockResolvedValue([
+      [255, 0, 0],
+      [0, 255, 0]
+    ]);
+
+    const result = await getProminentColors('photo.jpg', {
+      prefix: '--hero--main-color'
+    });
+
+    expect(result).toBe(
+      [
+        '--hero--main-color-0: #ff0000;',
+        '--hero--main-color-1: #00ff00;'
       ].join('\n')
     );
   });
@@ -76,7 +107,7 @@ describe('getBackgroundColor', () => {
       [40, 50, 60]
     ]);
 
-    await getBackgroundColor('cover.jpg');
+    await getProminentColors('photo.jpg');
 
     expect(orderByLuminance).toHaveBeenCalledWith([
       { r: 10, g: 20, b: 30 },
@@ -94,12 +125,12 @@ describe('getBackgroundColor', () => {
       { r: 255, g: 255, b: 255 }
     ]);
 
-    const result = await getBackgroundColor('cover.jpg');
+    const result = await getProminentColors('photo.jpg');
 
     expect(result).toBe(
       [
-        '--player--main-color-0: #000000;',
-        '--player--main-color-1: #ffffff;'
+        '--prominent-color-0: #000000;',
+        '--prominent-color-1: #ffffff;'
       ].join('\n')
     );
     expect(rgbToHex).toHaveBeenCalledTimes(2);
@@ -109,13 +140,13 @@ describe('getBackgroundColor', () => {
     prominent.mockRejectedValue(new Error('network'));
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-    await expect(getBackgroundColor('bad.jpg')).resolves.toBe(emptyBackground);
+    await expect(getProminentColors('bad.jpg')).resolves.toBe(emptyBackground);
     expect(warn).toHaveBeenCalledOnce();
   });
 
   it('handles an empty color list', async () => {
     prominent.mockResolvedValue([]);
 
-    await expect(getBackgroundColor('cover.jpg')).resolves.toBe('');
+    await expect(getProminentColors('photo.jpg')).resolves.toBe('');
   });
 });

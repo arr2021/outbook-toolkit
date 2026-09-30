@@ -4,10 +4,6 @@
   "description": "Color utilities",
   "main": "index.js",
   "type": "module",
-  "scripts": {
-    "test": "jest --config=jest.config.cjs",
-    "generate-docs": "npx jsdoc -c jsdoc.json"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
@@ -22,5 +18,8 @@
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/color#readme"
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/color#readme",
+  "dependencies": {
+    "color.js": "1.2.0"
+  }
 }
