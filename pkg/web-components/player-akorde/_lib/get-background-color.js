@@ -1,8 +1,7 @@
 // get-background-color.js
 
 import { prominent } from 'color.js';
-import { rgbToHex } from './rgb-to-hex.js';
-import { orderByLuminance } from './order-by-luminance.js';
+import { rgbToHex, orderByLuminance } from '@outbook/utils-color';
 
 export const emptyBackground = '';
 
