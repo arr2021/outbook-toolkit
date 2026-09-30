@@ -15,13 +15,10 @@ const IMAGE_EXTENSIONS = new Set([
   '.tiff'
 ]);
 
-async function isUpToDate(sourcePath, targetPath) {
+async function targetExists(targetPath) {
   try {
-    const [sourceStat, targetStat] = await Promise.all([
-      fs.stat(sourcePath),
-      fs.stat(targetPath)
-    ]);
-    return targetStat.mtimeMs >= sourceStat.mtimeMs;
+    await fs.access(targetPath);
+    return true;
   } catch {
     return false;
   }
@@ -71,7 +68,7 @@ async function processType({ name, source, target, sizes }) {
       const outDir = path.join(targetDir, String(size));
       const targetPath = path.join(outDir, file.name);
 
-      if (await isUpToDate(sourcePath, targetPath)) {
+      if (await targetExists(targetPath)) {
         skipped += 1;
         continue;
       }
@@ -90,7 +87,7 @@ async function processType({ name, source, target, sizes }) {
   }
 
   console.log(
-    `[images] "${name}": ${generated} generated, ${skipped} up to date`
+    `[images] "${name}": ${generated} generated, ${skipped} already exists`
   );
   return { generated, skipped };
 }
@@ -115,7 +112,7 @@ if (
   generateImages()
     .then(({ generated, skipped }) => {
       console.log(
-        `[images] done: ${generated} generated, ${skipped} up to date`
+        `[images] done: ${generated} generated, ${skipped} already exists`
       );
     })
     .catch(error => {
