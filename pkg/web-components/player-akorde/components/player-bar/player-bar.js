@@ -12,6 +12,7 @@ import { PlayerTimeline } from '@outbook/webcomponents-player-timeline';
 import { PlayerControls } from '@outbook/webcomponents-player-controls';
 import styleComponent from './_style/player-bar.style.js';
 import { tmplInfo } from '../../_lib/tmpl-info.js';
+import { useCoverColors } from '../../_lib/use-cover-colors.js';
 
 function AudioPlayerBar(host) {
   const playerId = host.getAttribute('player-id') || 'default';
@@ -20,6 +21,7 @@ function AudioPlayerBar(host) {
   const [literals, setLiterals] = useState(_literals);
   const current = player.current;
   const currentIsActive = !!current && (state.playing || state.currentTime > 0);
+  const colorStyles = useCoverColors(current?.artwork);
   const timelineDuration = current ? state.duration : 0;
   const [currentTime, setCurrentTime] = useState(
     current ? state.currentTime : 0
@@ -71,11 +73,12 @@ function AudioPlayerBar(host) {
 
   const mainClasses = classMap({
     'akorde-bar': true,
-    'is-expanded': state.expanded
+    'is-expanded': state.expanded,
+    'has-gradient': !!colorStyles
   });
 
   return html`
-    <div class="${mainClasses}" part="primary">
+    <div class="${mainClasses}" part="primary" style="${colorStyles}">
       <div class="akorde-bar__row akorde-bar__row--wrap">
         <div class="akorde-bar__track-info">
           ${tmplInfo({

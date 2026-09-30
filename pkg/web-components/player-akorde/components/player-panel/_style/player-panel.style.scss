@@ -35,6 +35,7 @@ $-baseline: measures.$baseline;
     background: var(--_bg-color);
     display: flex;
     flex-direction: column;
+    @include player-akorde.cover-gradient();
   }
 
   @container player-panel (width >= #{player-akorde.$break-s}) {

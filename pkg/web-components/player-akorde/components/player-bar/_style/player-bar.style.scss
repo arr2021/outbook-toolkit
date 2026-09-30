@@ -21,6 +21,7 @@ $-baseline: measures.$baseline;
     flex-direction: column;
     gap: #{$-baseline * 2};
     background-color: var(--_bg-color);
+    @include player-akorde.cover-gradient();
   }
 
   @container player-bar (width >= #{player-akorde.$break-s}) {

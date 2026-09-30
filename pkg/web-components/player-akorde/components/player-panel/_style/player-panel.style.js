@@ -19,7 +19,7 @@ export default css`:host {
   --_accent-900: var(--akorde-player--color-accent-900, oklch(20.5% 0 0deg));
   --_accent-950: var(--akorde-player--color-accent-950, oklch(14.5% 0 0deg));
   --_accent-1000: oklch(0% 0 0deg);
-  --_bg-color: light-dark(var(--_accent-0), var(--_accent-800));
+  --_bg-color: light-dark(var(--_accent-0), var(--_accent-600));
   --outbook-player-artwork--background-color: light-dark(
     var(--_accent-200),
     var(--_accent-700)
@@ -60,6 +60,18 @@ export default css`:host {
   background: var(--_bg-color);
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+.akorde-panel__inner.has-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  pointer-events: none;
+  background: linear-gradient(145deg, var(--akorde--main-color-0) 0%, var(--akorde--main-color-1) 25%, var(--akorde--main-color-2) 50%, var(--akorde--main-color-3) 75%, var(--akorde--main-color-4) 100%);
+}
+.akorde-panel__inner > * {
+  position: relative;
 }
 
 @container player-panel (width >= 620px) {

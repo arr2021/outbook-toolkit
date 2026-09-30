@@ -35,6 +35,30 @@ $break-s: 620px;
   }
 }
 
+// Paints the cover-derived gradient (set via inline `--akorde--main-color-*`
+// custom properties) behind the element content.
+@mixin cover-gradient() {
+  position: relative;
+  &.has-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.65;
+    pointer-events: none;
+    background: linear-gradient(
+      145deg,
+      var(--akorde--main-color-0) 0%,
+      var(--akorde--main-color-1) 25%,
+      var(--akorde--main-color-2) 50%,
+      var(--akorde--main-color-3) 75%,
+      var(--akorde--main-color-4) 100%
+    );
+  }
+  > * {
+    position: relative;
+  }
+}
+
 @mixin custom-properties() {
   --_accent-0: #{color.$white};
   --_accent-50: var(--akorde-player--color-accent-50, #{color.$neutral_50});
@@ -50,7 +74,7 @@ $break-s: 620px;
   --_accent-950: var(--akorde-player--color-accent-950, #{color.$neutral_950});
   --_accent-1000: #{color.$black};
 
-  --_bg-color: light-dark(var(--_accent-0), var(--_accent-800));
+  --_bg-color: light-dark(var(--_accent-0), var(--_accent-600));
 
   --outbook-player-artwork--background-color: light-dark(
     var(--_accent-200),

@@ -1,8 +1,10 @@
 // player-panel.js
 
 import { adoptStyles, html, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import { component, useEffect, useState } from 'haunted';
 import { usePlayer } from '../../_lib/use-player.js';
+import { useCoverColors } from '../../_lib/use-cover-colors.js';
 import { PlayerPlaylistItem } from '@outbook/webcomponents-player-playlist-item';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
@@ -19,6 +21,11 @@ function AudioPlayerPanel(host) {
   const [literals, setLiterals] = useState(_literals);
   const current = player.current;
   const currentIsActive = !!current && (state.playing || state.currentTime > 0);
+  const colorStyles = useCoverColors(current?.artwork);
+  const innerClasses = classMap({
+    'akorde-panel__inner': true,
+    'has-gradient': !!colorStyles
+  });
 
   useEffect(() => {
     host.toggleAttribute('open', state.expanded);
@@ -53,7 +60,7 @@ function AudioPlayerPanel(host) {
       state.expanded
         ? html`
             <div class="akorde-panel" part="secondary">
-              <div class="akorde-panel__inner">
+              <div class="${innerClasses}" style="${colorStyles}">
                 <div class="akorde-panel__header">
                   ${tmplToggle({
                     eventFn: handleClose,
