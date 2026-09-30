@@ -1,4 +1,5 @@
 import { html, LitElement, nothing } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { v4 as uuid } from 'uuid';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { done } from '@outbook/icons';
@@ -33,7 +34,8 @@ class ComponentColorSwitch extends LitElement {
     },
     selectedValue: {
       type: String,
-      attribute: 'selected-value'
+      attribute: 'selected-value',
+      reflect: true
     }
   };
 
@@ -68,10 +70,14 @@ class ComponentColorSwitch extends LitElement {
     );
   }
 
+  get normalizedSelectedValue() {
+    return this.selectedValue == null ? '' : String(this.selectedValue);
+  }
+
   _selectItem(item) {
     const value = String(item.value);
 
-    if (value === this.selectedValue) {
+    if (value === this.normalizedSelectedValue) {
       return;
     }
 
@@ -92,8 +98,9 @@ class ComponentColorSwitch extends LitElement {
   render() {
     const literals = getI18n(this.resolvedLocale);
     const _items = this.normalizedItems;
+    const selectedValue = this.normalizedSelectedValue;
     const selectedItem = _items.find(
-      item => String(item.value) === this.selectedValue
+      item => String(item.value) === selectedValue
     );
     return html`
       <div class="color-switch">
@@ -107,13 +114,19 @@ class ComponentColorSwitch extends LitElement {
                 ${this.labelSelected ? `${this.labelSelected}: ` : ''}
                 ${selectedItem?.name ?? literals.noSelected}
               </div>
-              <div class="items" role="radiogroup" aria-label="${this.label}">
+              <div
+                class="items"
+                role="radiogroup"
+                aria-label="${this.label || literals.selected}"
+              >
                 ${_items.map((item, index) => {
                   const itemId = `${this._generatedId}-${index}`;
-                  const isChecked = this.selectedValue === String(item.value);
+                  const isChecked = selectedValue === String(item.value);
                   const isDisabled = Boolean(item.disabled);
+                  const colorCode =
+                    typeof item.code === 'string' ? item.code : 'transparent';
                   return html`
-                    <div class="item" style="--_item-color: ${item.code};">
+                    <div class="item" style="--_item-color: ${colorCode};">
                       <label for="${itemId}">
                         <input
                           id="${itemId}"
@@ -163,13 +176,13 @@ export function ColorSwitch(props) {
   } = props;
 
   return html`<outbook-color-switch
-    label="${label}"
-    label-selected="${labelSelected}"
+    .label=${label ?? ''}
+    .labelSelected=${labelSelected ?? ''}
     .items=${items}
     class="${extraClasses ?? ''}"
-    selected-value="${selectedValue}"
-    lang="${lang}"
-    input-name="${inputName}"
+    .selectedValue=${selectedValue == null ? '' : String(selectedValue)}
+    .lang=${lang}
+    .inputName=${ifDefined(inputName)}
     @color-change="${eventFn}"
   ></outbook-color-switch>`;
 }
