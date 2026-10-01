@@ -10,6 +10,7 @@ $-baseline: measures.$baseline;
     width: 100%;
     height: 100%;
     box-sizing: border-box;
+    --outbook-badge-default--text-color: ;
     @include player-akorde.custom-properties();
   }
 

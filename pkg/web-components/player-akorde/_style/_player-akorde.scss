@@ -39,11 +39,12 @@ $break-s: 620px;
 // custom properties) behind the element content.
 @mixin cover-gradient() {
   position: relative;
+  background: light-dark(#{color.$neutral_50}, #{color.$neutral_900});
   &.has-gradient::before {
     content: "";
     position: absolute;
     inset: 0;
-    opacity: 0.65;
+    opacity: 0.45;
     pointer-events: none;
     background: linear-gradient(
       145deg,

@@ -47,12 +47,13 @@ export default css`:host {
   gap: 1rem;
   background-color: var(--_bg-color);
   position: relative;
+  background: light-dark(oklch(98.5% 0 0deg), oklch(20.5% 0 0deg));
 }
 .akorde-bar.has-gradient::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.65;
+  opacity: 0.45;
   pointer-events: none;
   background: linear-gradient(145deg, var(--akorde--main-color-0) 0%, var(--akorde--main-color-1) 25%, var(--akorde--main-color-2) 50%, var(--akorde--main-color-3) 75%, var(--akorde--main-color-4) 100%);
 }
