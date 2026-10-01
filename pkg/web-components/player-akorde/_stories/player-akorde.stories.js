@@ -118,6 +118,20 @@ export const Default = {
 export const Dark = {
   parameters: {
     ...defaultParams,
+    isDark: true
+  }
+};
+
+export const Accent = {
+  parameters: {
+    ...defaultParams,
+    accent: 'indigo'
+  }
+};
+
+export const DarkAccent = {
+  parameters: {
+    ...defaultParams,
     isDark: true,
     accent: 'indigo'
   }
