@@ -1,0 +1,25 @@
+{
+  "name": "@outbook/utils-color",
+  "version": "1.0.0",
+  "description": "Color utilities",
+  "main": "index.js",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/color"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/color#readme",
+  "dependencies": {
+    "color.js": "1.2.0"
+  }
+}
