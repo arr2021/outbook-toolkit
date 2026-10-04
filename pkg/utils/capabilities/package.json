@@ -1,0 +1,22 @@
+{
+  "name": "@outbook/capabilities",
+  "version": "1.0.0",
+  "description": "Capabilities utility functions",
+  "main": "capabilities.js",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/utils/capabilities"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/capabilities#readme"
+}

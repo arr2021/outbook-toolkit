@@ -48,6 +48,7 @@
     "pkg/skills/create-readme-component",
     "pkg/skills/translate-component",
     "pkg/utils/a11y",
+    "pkg/utils/capabilities",
     "pkg/utils/empty",
     "pkg/utils/format-bitrate",
     "pkg/utils/format-file-size",
