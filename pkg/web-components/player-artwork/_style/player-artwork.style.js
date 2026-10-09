@@ -4,6 +4,7 @@ import { css } from 'lit';
 export default css`:host {
   display: block;
   --_ratio: 1 / 1;
+  --_radius: var(--outbook-player-artwork--radius, 0.375rem);
   --_background-color: var(
     --outbook-player-artwork--background-color,
     light-dark(oklch(92.2% 0 0deg), oklch(37.1% 0 0deg))
@@ -27,7 +28,7 @@ export default css`:host {
 }
 
 .player-artwork {
-  border-radius: 0.375rem;
+  border-radius: var(--_radius);
   display: flex;
   justify-content: center;
   align-items: center;

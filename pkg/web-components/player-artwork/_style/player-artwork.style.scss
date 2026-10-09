@@ -6,6 +6,7 @@
   :host {
     display: block;
     --_ratio: 1 / 1;
+    --_radius: var(--outbook-player-artwork--radius, #{measures.$radius-s});
     --_background-color: var(
       --outbook-player-artwork--background-color,
       light-dark(#{colors.$neutral_200}, #{colors.$neutral_700})
@@ -29,7 +30,7 @@
   }
 
   .player-artwork {
-    border-radius: #{measures.$radius-s};
+    border-radius: var(--_radius);
     display: flex;
     justify-content: center;
     align-items: center;
