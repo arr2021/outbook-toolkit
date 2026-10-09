@@ -1,7 +1,9 @@
 # images-wallpaper
 
-Import the packaged wallpapers from another project by importing a specific JPG directly:
+Import a wallpaper directly from the package:
 
 ```js
-import { bg0 } from '@arr2019/images-wallpaper/backgrounds/bg-0.jpg';
+import bg0 from '@arr2019/images-wallpaper/bg-0.jpg';
 ```
+
+

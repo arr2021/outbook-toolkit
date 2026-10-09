@@ -1,16 +1,14 @@
 {
   "name": "@arr2019/images-wallpaper",
-  "version": "0.1.0",
-  "main": "index.js",
+  "version": "0.1.1",
   "exports": {
-    ".": "./index.js",
     "./bg-0.jpg": "./files/bg-0.jpg",
     "./bg-1.jpg": "./files/bg-1.jpg",
     "./bg-2.jpg": "./files/bg-2.jpg",
     "./bg-3.jpg": "./files/bg-3.jpg"
   },
   "files": [
-    "files/backgrounds/*.jpg"
+    "files/*.jpg"
   ],
   "private": false,
   "scripts": {
