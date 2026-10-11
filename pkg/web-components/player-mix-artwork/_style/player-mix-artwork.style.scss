@@ -1,4 +1,5 @@
 @use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as colors;
 
 @mixin -style() {
   :host {
@@ -7,6 +8,10 @@
     --_radius: var(--outbook-player-mix-artwork--radius, #{measures.$radius-s});
     --outbook-player-artwork--radius: none;
     --_size: 2;
+    --_background: var(
+      --outbook-player-mix-artwork--background,
+      light-dark(#{colors.$neutral-300}, #{colors.$neutral-700})
+    );
   }
 
   .size-3 {
@@ -23,7 +28,8 @@
     display: grid;
     grid-template-columns: repeat(var(--_size), 1fr);
     grid-template-rows: repeat(var(--_size), 1fr);
-    gap: 0;
+    gap: #{measures.$baseline * 0.125};
+    background-color: var(--_background);
   }
 }
 

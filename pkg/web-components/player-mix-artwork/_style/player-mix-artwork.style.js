@@ -7,6 +7,10 @@ export default css`:host {
   --_radius: var(--outbook-player-mix-artwork--radius, 0.375rem);
   --outbook-player-artwork--radius: none;
   --_size: 2;
+  --_background: var(
+    --outbook-player-mix-artwork--background,
+    light-dark(oklch(87% 0 0deg), oklch(37.1% 0 0deg))
+  );
 }
 
 .size-3 {
@@ -24,5 +28,6 @@ export default css`:host {
   display: grid;
   grid-template-columns: repeat(var(--_size), 1fr);
   grid-template-rows: repeat(var(--_size), 1fr);
-  gap: 0;
+  gap: 0.0625rem;
+  background-color: var(--_background);
 }`;
