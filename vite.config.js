@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { scssToJs } from './vite-plugin-scss-to-lit.js';
 import { iconFont } from './vite-plugin-icon-font.js';
 import { flags } from './vite-plugin-flags.js';
+import { images } from './vite-plugin-images.js';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -28,5 +29,5 @@ export default defineConfig({
       }
     }
   },
-  plugins: [tailwindcss(), iconFont(), scssToJs(), flags()]
+  plugins: [tailwindcss(), iconFont(), scssToJs(), flags(), images()]
 });

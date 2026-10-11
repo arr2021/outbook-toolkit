@@ -40,7 +40,7 @@ function optimize(image, ext) {
   }
 }
 
-async function processType({ name, source, target, sizes }) {
+async function processType({ name, source, target, sizes, densities = ['1x'] }) {
   const sourceDir = path.resolve(ROOT, source);
   const targetDir = path.resolve(ROOT, target);
 
@@ -65,24 +65,28 @@ async function processType({ name, source, target, sizes }) {
     const sourcePath = path.join(sourceDir, file.name);
 
     for (const size of sizes) {
-      const outDir = path.join(targetDir, String(size));
-      const targetPath = path.join(outDir, file.name);
+      for (const density of densities) {
+        const densityMultiplier = parseInt(density) || 1;
+        const resizeSize = size * densityMultiplier;
+        const outDir = path.join(targetDir, String(size), density);
+        const targetPath = path.join(outDir, file.name);
 
-      if (await targetExists(targetPath)) {
-        skipped += 1;
-        continue;
+        if (await targetExists(targetPath)) {
+          skipped += 1;
+          continue;
+        }
+
+        await fs.mkdir(outDir, { recursive: true });
+        const ext = path.extname(file.name).toLowerCase();
+        const image = sharp(sourcePath).resize({
+          width: resizeSize,
+          height: resizeSize,
+          fit: 'inside',
+          withoutEnlargement: true
+        });
+        await optimize(image, ext).toFile(targetPath);
+        generated += 1;
       }
-
-      await fs.mkdir(outDir, { recursive: true });
-      const ext = path.extname(file.name).toLowerCase();
-      const image = sharp(sourcePath).resize({
-        width: size,
-        height: size,
-        fit: 'inside',
-        withoutEnlargement: true
-      });
-      await optimize(image, ext).toFile(targetPath);
-      generated += 1;
     }
   }
 
