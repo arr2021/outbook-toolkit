@@ -11,7 +11,7 @@ export function TrackInfo({ track = {}, indexSelected, literals = {} }) {
     <div class="track-info">
       <div class="track-info__inner">
         ${PlayerArtwork({
-          src1x: cover,
+          src: cover,
           extraClasses: 'track-info__image'
         })}
         <div class="track-info__data">

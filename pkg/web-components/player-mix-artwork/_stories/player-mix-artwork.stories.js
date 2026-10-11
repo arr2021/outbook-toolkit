@@ -19,13 +19,11 @@ export default {
 const defaultProps = {
   items: [
     {
-      src1x: '/artwork/256/a2279382300_10.jpg',
-      src2x: '/artwork/512/a2279382300_10.jpg',
+      src: '/artwork/[size]/[density]/a2279382300_10.jpg',
       naturalRatio: false
     },
     {
-      src1x: '/artwork/256/07_crown_of_the_free.jpg',
-      src2x: '/artwork/512/07_crown_of_the_free.jpg',
+      src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
       naturalRatio: false
     }
   ],
@@ -71,34 +69,28 @@ export const Complex = {
     ...defaultProps,
     items: [
       {
-        src1x: '/artwork/384/a2279382300_10.jpg',
-        src2x: null,
+        src: '/artwork/[size]/[density]/a2279382300_10.jpg',
         sources: [
           {
             media: '(min-width: 640px)',
-            src1x: '/artwork/256/a2279382300_10.jpg',
-            src2x: '/artwork/512/a2279382300_10.jpg'
+            sizes: [256, 384]
           },
           {
             media: '(min-width: 0px)',
-            src1x: '/artwork/48/a2279382300_10.jpg',
-            src2x: '/artwork/96/a2279382300_10.jpg'
+            sizes: [48, 96]
           }
         ]
       },
       {
-        src1x: '/artwork/384/a2279382300_10.jpg',
-        src2x: null,
+        src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
         sources: [
           {
             media: '(min-width: 640px)',
-            src1x: '/artwork/256/07_crown_of_the_free.jpg',
-            src2x: '/artwork/512/07_crown_of_the_free.jpg'
+            sizes: [256, 384]
           },
           {
             media: '(min-width: 0px)',
-            src1x: '/artwork/48/07_crown_of_the_free.jpg',
-            src2x: '/artwork/96/07_crown_of_the_free.jpg'
+            sizes: [48, 96]
           }
         ]
       }

@@ -1,4 +1,4 @@
-import { PlayerArtwork } from '../player-artwork.js';
+import { PlayerArtwork, DEFAULT_SIZES } from '../player-artwork.js';
 import { decoratorArtwork } from './_lib/decorator-artwork.js';
 
 export default {
@@ -7,16 +7,17 @@ export default {
   decorators: [decoratorArtwork],
   render: args => PlayerArtwork(args),
   argTypes: {
-    src1x: String,
-    src2x: String,
+    src: String,
+    sizes: Object,
     icon: Object,
     naturalRatio: Boolean
   }
 };
 
+const coverTemplate = '/artwork/[size]/[density]/a2279382300_10.jpg';
+
 const defaultProps = {
-  src1x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
-  src2x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
+  src: coverTemplate,
   naturalRatio: false
 };
 
@@ -34,21 +35,27 @@ export const Default = {
   }
 };
 
+export const CustomSizes = {
+  args: {
+    ...defaultProps,
+    sizes: [96, 192, 256]
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Complex = {
   args: {
     ...defaultProps,
-    src1x: '/artwork/384/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
-    src2x: null,
     sources: [
       {
         media: '(min-width: 640px)',
-        src1x: '/artwork/256/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
-        src2x: '/artwork/512/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+        sizes: [256, 384]
       },
       {
         media: '(min-width: 0px)',
-        src1x: '/artwork/96/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg',
-        src2x: '/artwork/192/a3ee5a54-3f48-4e03-ab88-fe29856f0701.jpg'
+        sizes: [48, 96]
       }
     ]
   },
@@ -60,8 +67,7 @@ export const Complex = {
 export const RatioSquare = {
   args: {
     ...defaultProps,
-    src1x: '/artwork/natural/7b08c405b88c9ba133b51c28671c1c41.jpg',
-    src2x: null
+    src: '/artwork/[size]/[density]/7b08c405b88c9ba133b51c28671c1c41.jpg'
   },
   parameters: {
     ...defaultParams
@@ -71,8 +77,7 @@ export const RatioSquare = {
 export const RatioNatural = {
   args: {
     ...defaultProps,
-    src1x: '/artwork/natural/7b08c405b88c9ba133b51c28671c1c41.jpg',
-    src2x: null,
+    src: '/artwork/[size]/[density]/7b08c405b88c9ba133b51c28671c1c41.jpg',
     naturalRatio: true
   },
   parameters: {
@@ -83,8 +88,7 @@ export const RatioNatural = {
 export const Fallback = {
   args: {
     ...defaultProps,
-    src1x: null,
-    src2x: null
+    src: null
   },
   parameters: {
     ...defaultParams
@@ -94,11 +98,20 @@ export const Fallback = {
 export const FallbackDark = {
   args: {
     ...defaultProps,
-    src1x: null,
-    src2x: null
+    src: null
   },
   parameters: {
     ...defaultParams,
     isDark: true
+  }
+};
+
+export const DefaultSizes = {
+  args: {
+    ...defaultProps,
+    sizes: DEFAULT_SIZES
+  },
+  parameters: {
+    ...defaultParams
   }
 };

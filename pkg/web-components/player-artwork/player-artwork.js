@@ -4,6 +4,11 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { music_note } from '@outbook/icons';
 import styleComponent from './_style/player-artwork.style.js';
+import {
+  DEFAULT_SIZES,
+  buildArtworkSrcSet,
+  buildArtworkFallbackUrl
+} from './_lib/artwork-src.js';
 
 function renderCoverFallback({ icon = music_note, hasCrystal }) {
   const fallbackClasses = classMap({
@@ -22,17 +27,29 @@ function renderCoverFallback({ icon = music_note, hasCrystal }) {
   `;
 }
 
-function buildSrcSet(src1x, src2x) {
-  return src2x ? `${src1x} 1x, ${src2x} 2x` : `${src1x} 1x`;
+function parseJsonArray(value) {
+  if (!value) return undefined;
+  if (Array.isArray(value)) return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return undefined;
+  }
 }
 
 class ComponentPlayerArtwork extends LitElement {
   static properties = {
-    src1x: { type: String },
-    src2x: { type: String },
+    src: { type: String },
+    sizes: {
+      converter: {
+        fromAttribute: value => parseJsonArray(value) ?? DEFAULT_SIZES,
+        toAttribute: value =>
+          Array.isArray(value) ? JSON.stringify(value) : null
+      }
+    },
     sources: {
       converter: {
-        fromAttribute: value => (value ? JSON.parse(value) : []),
+        fromAttribute: value => parseJsonArray(value) ?? [],
         toAttribute: value => (value?.length ? JSON.stringify(value) : null)
       }
     },
@@ -44,56 +61,68 @@ class ComponentPlayerArtwork extends LitElement {
   constructor() {
     super();
     this.icon = music_note;
+    this.sizes = DEFAULT_SIZES;
     this.sources = [];
   }
 
   static styles = styleComponent;
 
-  get resolvedSources() {
-    if (this.sources?.length) return this.sources;
-    if (this.src1x) return [{ src1x: this.src1x, src2x: this.src2x }];
-    return [];
+  get resolvedSizes() {
+    return this.sizes?.length ? this.sizes : DEFAULT_SIZES;
+  }
+
+  get hasImage() {
+    return Boolean(this.src || this.sources?.some(source => source?.src));
+  }
+
+  resolveSource(source = {}) {
+    const template = source.src ?? this.src;
+    const sizes = source.sizes?.length ? source.sizes : this.resolvedSizes;
+    return {
+      media: source.media,
+      srcset: buildArtworkSrcSet(template, sizes),
+      fallback: buildArtworkFallbackUrl(template, sizes)
+    };
   }
 
   render() {
-    const [artworkResolved] = this.resolvedSources;
-
-    if (artworkResolved) {
-      const artworkClasses = classMap({
-        'player-artwork player-artwork--image': true,
-        'player-artwork--natural-ratio': this.naturalRatio
+    if (!this.hasImage) {
+      return renderCoverFallback({
+        icon: this.icon,
+        hasCrystal: this.hasCrystal
       });
-      return html`
-        <picture class="${artworkClasses}">
-          ${
-            this.resolvedSources.length > 1
-              ? this.resolvedSources.map(
-                  ({ media, src1x, src2x }) => html`
-                    <source
-                      media="${ifDefined(media)}"
-                      srcset="${buildSrcSet(src1x, src2x)}"
-                    />
-                  `
-                )
-              : ''
-          }
-          <img
-            srcset="
-              ${buildSrcSet(artworkResolved.src1x, artworkResolved.src2x)}
-            "
-            src="${artworkResolved.src1x}"
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-          />
-        </picture>
-      `;
     }
 
-    return renderCoverFallback({
-      icon: this.icon,
-      hasCrystal: this.hasCrystal
+    const artworkClasses = classMap({
+      'player-artwork player-artwork--image': true,
+      'player-artwork--natural-ratio': this.naturalRatio
     });
+
+    const resolvedSources = (this.sources ?? [])
+      .map(source => this.resolveSource(source))
+      .filter(source => source.srcset);
+
+    const main = this.src
+      ? this.resolveSource({ src: this.src })
+      : (resolvedSources[0] ?? { srcset: '', fallback: undefined });
+
+    return html`
+      <picture class="${artworkClasses}">
+        ${resolvedSources.map(
+          ({ media, srcset }) => html`
+            <source media="${ifDefined(media)}" srcset="${srcset}" />
+          `
+        )}
+        <img
+          srcset="${main.srcset}"
+          src="${ifDefined(main.fallback)}"
+          sizes="100%"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+        />
+      </picture>
+    `;
   }
 }
 
@@ -103,8 +132,8 @@ if (!customElements.get('outbook-player-artwork')) {
 
 export function PlayerArtwork({
   extraClasses,
-  src1x,
-  src2x,
+  src,
+  sizes,
   sources,
   naturalRatio,
   hasCrystal,
@@ -113,8 +142,8 @@ export function PlayerArtwork({
   return html`
     <outbook-player-artwork
       class="${ifDefined(extraClasses)}"
-      src1x="${ifDefined(src1x)}"
-      src2x="${ifDefined(src2x)}"
+      src="${ifDefined(src)}"
+      .sizes="${sizes ?? DEFAULT_SIZES}"
       .sources="${sources ?? []}"
       .icon="${icon}"
       ?natural-ratio="${naturalRatio}"
@@ -122,3 +151,5 @@ export function PlayerArtwork({
     ></outbook-player-artwork>
   `;
 }
+
+export { DEFAULT_SIZES, hasSizeTemplate } from './_lib/artwork-src.js';

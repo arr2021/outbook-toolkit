@@ -1,6 +1,6 @@
 # @outbook/webcomponents-player-artwork
 
-This package provides a web component for displaying player artwork. It supports responsive images via `srcset`, multiple sources for `<picture>` elements, and a customizable fallback icon when no image is provided.
+Web component for displaying player artwork. Images resolve from a path template with `[size]` and `[density]` placeholders into a responsive `srcset`. Supports art direction via `<picture>` sources and a fallback icon when no image is provided.
 
 ## Installation
 
@@ -10,9 +10,7 @@ npm install @outbook/webcomponents-player-artwork
 
 ## Usage
 
-### As a Lit Element (using wrapper function)
-
-The `PlayerArtwork` wrapper function simplifies usage within Lit templates.
+### As a Lit Element (wrapper function)
 
 ```javascript
 import { html } from 'lit';
@@ -22,74 +20,114 @@ import { music_note } from '@outbook/icons';
 function render() {
   return html`
     ${PlayerArtwork({
-      src1x: 'path/to/image.jpg',
-      src2x: 'path/to/image@2x.jpg',
+      src: '/artwork/[size]/[density]/cover.jpg',
       icon: music_note
     })}
   `;
 }
 ```
 
-### Direct HTML Usage (using component tag)
-
-You can use the custom element directly in your HTML. Note that complex properties like `icon` must be set via JavaScript, while `sources` can be passed as a JSON string.
+### Direct HTML (custom element)
 
 ```javascript
 import '@outbook/webcomponents-player-artwork';
 ```
 
 ```html
-<!-- Simple usage -->
+<!-- Template with size/density placeholders -->
 <outbook-player-artwork
-  src1x="path/to/image.jpg"
-  src2x="path/to/image@2x.jpg"
+  src="/artwork/[size]/[density]/cover.jpg"
 ></outbook-player-artwork>
 
-<!-- With sources for <picture> element -->
+<!-- Custom base sizes -->
 <outbook-player-artwork
-  sources='[{"media": "(min-width: 600px)", "src1x": "large.jpg"}]'
+  src="/artwork/[size]/[density]/cover.jpg"
+  sizes="[96, 192, 256]"
 ></outbook-player-artwork>
 
-<!-- With fallback icon (default is music_note) -->
+<!-- Picture sources (art direction) -->
+<outbook-player-artwork
+  src="/artwork/[size]/[density]/cover.jpg"
+  sources='[{"media": "(min-width: 640px)", "sizes": [256, 384]}]'
+></outbook-player-artwork>
+
+<!-- Fallback icon (default is music_note) -->
 <outbook-player-artwork></outbook-player-artwork>
 ```
 
-## Component Usage
+## Image path template
 
-The component is best used via its wrapper function `PlayerArtwork`.
+`src` is a template. Placeholders:
 
-### Properties
+| Placeholder | Values              | Meaning                                             |
+| ----------- | ------------------- | --------------------------------------------------- |
+| `[size]`    | number (e.g. `192`) | Base slot size in px (same key for both densities). |
+| `[density]` | `1x` or `2x`        | Density variant of the asset.                       |
 
-The properties listed below are used by the `PlayerArtwork` wrapper function.
+For each base size `S` in `sizes`:
 
-| Attribute       | Property       | Type      | Default      | Description                                                                                                         |
-| --------------- | -------------- | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `class`         | `extraClasses` | `String`  | `undefined`  | CSS classes to apply to the host element.                                                                           |
-| `natural-ratio` | `naturalRatio` | `Boolean` | `false`      | Natural ratio preseves original image ratio.                                                                        |
-| `src1x`         | `src1x`        | `String`  | `undefined`  | The source URL for the 1x resolution image.                                                                         |
-| `src2x`         | `src2x`        | `String`  | `undefined`  | The source URL for the 2x resolution image.                                                                         |
-| `sources`       | `sources`      | `Array`   | `[]`         | An array of source objects for `<picture>` usage. Each object should have `media`, `src1x`, and optionally `src2x`. |
-| -               | `icon`         | `Object`  | `music_note` | The SVG icon object to display as a fallback. Must be passed as a property.                                         |
+| Variant | `[size]` | `[density]` | Real file width | `srcset` descriptor |
+| ------- | -------- | ----------- | --------------- | ------------------- |
+| 1x      | `S`      | `1x`        | `S`             | `S w`               |
+| 2x      | `S`      | `2x`        | `S * 2`         | `S * 2 w`           |
 
-### Sources Object Structure
+CDN layout example for slot `96`:
 
-The `sources` array expects objects with the following structure:
+```text
+/artwork/96/1x/cover.jpg   →  96px file
+/artwork/96/2x/cover.jpg   → 192px file
+```
+
+Generated `srcset` for `src="/artwork/[size]/[density]/cover.jpg"` and `sizes=[96, 128]`:
+
+```text
+/artwork/96/1x/cover.jpg 96w,
+/artwork/96/2x/cover.jpg 192w,
+/artwork/128/1x/cover.jpg 128w,
+/artwork/128/2x/cover.jpg 256w
+```
+
+Width collisions (2x of one slot equals 1x of another) are deduped.
+
+A `src` without placeholders is used as a single fixed image URL.
+
+## Properties
+
+Used by the `PlayerArtwork` wrapper function:
+
+| Attribute       | Property       | Type      | Default               | Description                                                                                         |
+| --------------- | -------------- | --------- | --------------------- | --------------------------------------------------------------------------------------------------- |
+| `class`         | `extraClasses` | `String`  | `undefined`           | CSS classes applied to the host element.                                                            |
+| `natural-ratio` | `naturalRatio` | `Boolean` | `false`               | Preserves original image ratio.                                                                     |
+| `src`           | `src`          | `String`  | `undefined`           | Path template with `[size]`/`[density]`, or a plain URL for a fixed image.                          |
+| `sizes`         | `sizes`        | `Array`   | `[48,96,128,192,256]` | Base (1x) slot sizes used to resolve the template. Override to match available CDN assets.          |
+| `sources`       | `sources`      | `Array`   | `[]`                  | Optional `<picture>` sources. Each object may have `media`, `sizes`, and `src` (template override). |
+| -               | `icon`         | `Object`  | `music_note`          | SVG icon object shown as fallback. Must be passed as a property.                                    |
+
+### Sources object
 
 ```javascript
 {
-  media: '(min-width: 600px)',
-  src1x: 'path/to/large-image.jpg',
-  src2x: 'path/to/large-image@2x.jpg'
+  media: '(min-width: 640px)',
+  sizes: [256, 384],
+  src: '/artwork/[size]/[density]/cover.jpg'
 }
+```
+
+`src` and `sizes` are optional per source. Missing values fall back to component-level `src` and `sizes`.
+
+### Helpers
+
+```javascript
+import {
+  DEFAULT_SIZES,
+  hasSizeTemplate
+} from '@outbook/webcomponents-player-artwork';
 ```
 
 ## Styling
 
-This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated.
-
-### Custom Properties
-
-You can customize the appearance using the following CSS custom properties:
+Shadow DOM, self-contained styles.
 
 | Custom Property                                | Description                                                |
 | ---------------------------------------------- | ---------------------------------------------------------- |
@@ -98,6 +136,108 @@ You can customize the appearance using the following CSS custom properties:
 | `--outbook-player-artwork--crystal-background` | Background styling for the crystal effect (fallback mode). |
 | `--outbook-player-artwork--crystal-border`     | Border styling for the crystal effect (fallback mode).     |
 
+## Migrating from 1.x to 2.0.0
+
+2.0.0 is a breaking change: full-URL density pairs are replaced by a single path template.
+
+### Property mapping
+
+| 1.x                                  | 2.0.0                                                                |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| `src1x`                              | `src` (template). 1x resolved as `[size]=S`, `[density]=1x`.         |
+| `src2x`                              | Removed. 2x resolved as `[size]=S`, `[density]=2x` with width `S*2`. |
+| `sources: [{ media, src1x, src2x }]` | `sources: [{ media, sizes?, src? }]`                                 |
+| -                                    | `sizes` (new). Base slot list, default `[48,96,128,192,256]`.        |
+
+`naturalRatio`, `hasCrystal`, `icon`, `extraClasses` are unchanged.
+
+### Simple image (was `src1x` + `src2x`)
+
+```javascript
+// 1.x
+PlayerArtwork({
+  src1x: '/artwork/96/cover.jpg',
+  src2x: '/artwork/192/cover.jpg'
+});
+
+// 2.0.0 — CDN layout /artwork/[size]/[density]/cover.jpg
+PlayerArtwork({
+  src: '/artwork/[size]/[density]/cover.jpg',
+  sizes: [96]
+});
+// srcset: /artwork/96/1x/cover.jpg 96w, /artwork/96/2x/cover.jpg 192w
+```
+
+If the CDN exposes several slots, drop `sizes` (or pass the list) and the component builds the full responsive `srcset`.
+
+### Picture sources (was `sources` with `src1x`/`src2x`)
+
+```javascript
+// 1.x
+PlayerArtwork({
+  sources: [
+    {
+      media: '(min-width: 640px)',
+      src1x: '/artwork/256/cover.jpg',
+      src2x: '/artwork/512/cover.jpg'
+    },
+    {
+      media: '(min-width: 0px)',
+      src1x: '/artwork/48/cover.jpg',
+      src2x: '/artwork/96/cover.jpg'
+    }
+  ]
+});
+
+// 2.0.0
+PlayerArtwork({
+  src: '/artwork/[size]/[density]/cover.jpg',
+  sources: [
+    { media: '(min-width: 640px)', sizes: [256] },
+    { media: '(min-width: 0px)', sizes: [48] }
+  ]
+});
+```
+
+Each source may override `src` (different crop/template) and `sizes` (slot subset).
+
+### Fixed image without variants
+
+```javascript
+// 1.x
+PlayerArtwork({ src1x: '/artwork/natural/cover.jpg' });
+
+// 2.0.0 — plain URL, no placeholders
+PlayerArtwork({ src: '/artwork/natural/cover.jpg' });
+```
+
+### CDN layout change
+
+1.x stored one file per real size:
+
+```text
+/artwork/48/cover.jpg
+/artwork/96/cover.jpg
+/artwork/192/cover.jpg
+```
+
+2.0.0 expects a size slot plus density folder. Same `[size]` key for both densities:
+
+```text
+/artwork/48/1x/cover.jpg    ←  48px
+/artwork/48/2x/cover.jpg    ←  96px
+/artwork/96/1x/cover.jpg    ←  96px
+/artwork/96/2x/cover.jpg    ← 192px
+```
+
+### Checklist
+
+1. Update CDN/static assets to `[size]/[density]/`.
+2. Replace `src1x`/`src2x` with `src` template.
+3. Convert `sources` entries to `{ media, sizes, src? }`.
+4. Align `sizes` with available slots (or use the default).
+5. Bump to `@outbook/webcomponents-player-artwork@2.0.0`.
+
 ## License
 
-This component is licensed under the Apache-2.0 License.
+Apache-2.0.

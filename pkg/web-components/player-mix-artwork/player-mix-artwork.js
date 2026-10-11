@@ -36,8 +36,8 @@ class ComponentPlayerMixArtwork extends LitElement {
       <div class="${mainClasses}">
         ${shuffle(tiles).map(item => {
           return PlayerArtwork({
-            src1x: item.src1x,
-            src2x: item.src2x,
+            src: item.src,
+            sizes: item.sizes,
             sources: item.sources,
             naturalRatio: false,
             hasCrystal: false,
