@@ -55,6 +55,7 @@ export const Size3 = {
     ...defaultParams
   }
 };
+
 export const Size4 = {
   args: {
     ...defaultProps,
@@ -105,5 +106,16 @@ export const Complex = {
   },
   parameters: {
     ...defaultParams
+  }
+};
+
+export const Dark = {
+  args: {
+    ...defaultProps,
+    size: 3
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
   }
 };
