@@ -12,7 +12,8 @@ export default {
     size: {
       options: SIZES,
       control: { type: 'select' }
-    }
+    },
+    shuffle: Boolean
   }
 };
 
@@ -27,6 +28,7 @@ const defaultProps = {
       naturalRatio: false
     }
   ],
+  shuffle: true,
   size: DEFAULT_SIZE
 };
 

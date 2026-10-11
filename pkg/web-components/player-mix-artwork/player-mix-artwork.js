@@ -8,7 +8,8 @@ import { SIZES, DEFAULT_SIZE } from './_lib/constants.js';
 class ComponentPlayerMixArtwork extends LitElement {
   static properties = {
     items: { type: Array },
-    size: { type: Number }
+    size: { type: Number },
+    shuffle: { type: Boolean }
   };
 
   static styles = styleComponent;
@@ -17,6 +18,7 @@ class ComponentPlayerMixArtwork extends LitElement {
     super();
     this.items = [];
     this.size = DEFAULT_SIZE;
+    this.shuffle = false;
   }
 
   render() {
@@ -32,9 +34,11 @@ class ComponentPlayerMixArtwork extends LitElement {
       [`size-${size}`]: SIZES.includes(size)
     });
 
+    const _tiles = this.shuffle ? shuffle(tiles) : tiles;
+
     return html`
       <div class="${mainClasses}">
-        ${shuffle(tiles).map(item => {
+        ${_tiles.map(item => {
           return PlayerArtwork({
             src: item.src,
             sizes: item.sizes,
@@ -56,11 +60,12 @@ if (!customElements.get('outbook-player-mix-artwork')) {
   );
 }
 
-export function PlayerMixArtwork({ items, size }) {
+export function PlayerMixArtwork({ items, size, shuffle = false }) {
   return html`
     <outbook-player-mix-artwork
       .items="${items}"
       size="${size}"
+      .shuffle="${shuffle}"
     ></outbook-player-mix-artwork>
   `;
 }
