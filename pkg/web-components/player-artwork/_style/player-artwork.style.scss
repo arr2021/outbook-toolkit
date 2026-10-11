@@ -57,9 +57,9 @@
   }
 
   .player-artwork--fallback {
-    @include crystal.default();
-    & {
-      aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 1;
+    &.has-crystal {
+      @include crystal.default();
     }
   }
 

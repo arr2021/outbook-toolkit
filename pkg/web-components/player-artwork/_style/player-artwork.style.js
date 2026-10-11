@@ -53,6 +53,9 @@ export default css`:host {
 }
 
 .player-artwork--fallback {
+  aspect-ratio: 1/1;
+}
+.player-artwork--fallback.has-crystal {
   /* From https://css.glass */
   background-color: oklch(from var(--crystal--background) l c h/0.57);
   border-radius: 0.75rem;
@@ -61,9 +64,6 @@ export default css`:host {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.125);
   box-shadow: inset 0 0 4px oklch(from var(--crystal--border) l c h/0.4);
-}
-.player-artwork--fallback {
-  aspect-ratio: 1/1;
 }
 
 .player-artwork__icon {

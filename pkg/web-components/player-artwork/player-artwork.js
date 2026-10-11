@@ -5,9 +5,14 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 import { music_note } from '@outbook/icons';
 import styleComponent from './_style/player-artwork.style.js';
 
-function renderCoverFallback({ icon = music_note }) {
+function renderCoverFallback({ icon = music_note, hasCrystal }) {
+  const fallbackClasses = classMap({
+    'player-artwork': true,
+    'player-artwork--fallback': true,
+    'has-crystal': hasCrystal
+  });
   return html`
-    <div class="player-artwork player-artwork--fallback">
+    <div class="${fallbackClasses}">
       ${TypeIcon({
         icon: 'current',
         icons: { current: icon },
@@ -32,6 +37,7 @@ class ComponentPlayerArtwork extends LitElement {
       }
     },
     naturalRatio: { type: Boolean, attribute: 'natural-ratio' },
+    hasCrystal: { type: Boolean, attribute: 'has-crystal' },
     icon: { type: Object }
   };
 
@@ -39,7 +45,6 @@ class ComponentPlayerArtwork extends LitElement {
     super();
     this.icon = music_note;
     this.sources = [];
-    this.naturalRatio = false;
   }
 
   static styles = styleComponent;
@@ -60,16 +65,18 @@ class ComponentPlayerArtwork extends LitElement {
       });
       return html`
         <picture class="${artworkClasses}">
-          ${this.resolvedSources.length > 1
-            ? this.resolvedSources.map(
-                ({ media, src1x, src2x }) => html`
-                  <source
-                    media="${ifDefined(media)}"
-                    srcset="${buildSrcSet(src1x, src2x)}"
-                  />
-                `
-              )
-            : ''}
+          ${
+            this.resolvedSources.length > 1
+              ? this.resolvedSources.map(
+                  ({ media, src1x, src2x }) => html`
+                    <source
+                      media="${ifDefined(media)}"
+                      srcset="${buildSrcSet(src1x, src2x)}"
+                    />
+                  `
+                )
+              : ''
+          }
           <img
             srcset="
               ${buildSrcSet(artworkResolved.src1x, artworkResolved.src2x)}
@@ -83,7 +90,10 @@ class ComponentPlayerArtwork extends LitElement {
       `;
     }
 
-    return renderCoverFallback({ icon: this.icon });
+    return renderCoverFallback({
+      icon: this.icon,
+      hasCrystal: this.hasCrystal
+    });
   }
 }
 
@@ -97,6 +107,7 @@ export function PlayerArtwork({
   src2x,
   sources,
   naturalRatio,
+  hasCrystal,
   icon
 }) {
   return html`
@@ -107,6 +118,7 @@ export function PlayerArtwork({
       .sources="${sources ?? []}"
       .icon="${icon}"
       ?natural-ratio="${naturalRatio}"
+      ?has-crystal="${hasCrystal}"
     ></outbook-player-artwork>
   `;
 }

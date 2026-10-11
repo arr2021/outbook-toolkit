@@ -1,0 +1,28 @@
+/* oxlint-disable */
+import { css } from 'lit';
+
+export default css`:host {
+  display: block;
+  width: 100%;
+  --_radius: var(--outbook-player-mix-artwork--radius, 0.375rem);
+  --outbook-player-artwork--radius: none;
+  --_size: 2;
+}
+
+.size-3 {
+  --_size: 3;
+}
+
+.size-4 {
+  --_size: 4;
+}
+
+.player-mix-artwork {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--_radius);
+  display: grid;
+  grid-template-columns: repeat(var(--_size), 1fr);
+  grid-template-rows: repeat(var(--_size), 1fr);
+  gap: 0;
+}`;

@@ -1,0 +1,35 @@
+{
+  "name": "@outbook/webcomponents-player-mix-artwork",
+  "version": "1.0.0",
+  "main": "player-mix-artwork.js",
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components player mix artwork",
+  "keywords": [],
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/player-mix-artwork#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/web-components/player-mix-artwork"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "dependencies": {
+    "@outbook/webcomponents-player-artwork": ">=1.1.4"
+  },
+  "devDependencies": {
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.7"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  }
+}
