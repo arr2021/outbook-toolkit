@@ -43,6 +43,7 @@ export * from './play_arrow.js';
 export * from './play_arrow_filled.js';
 export * from './queue_music.js';
 export * from './rss.js';
+export * from './reload.js';
 export * from './repeat.js';
 export * from './repeat_on.js';
 export * from './repeat_one.js';
