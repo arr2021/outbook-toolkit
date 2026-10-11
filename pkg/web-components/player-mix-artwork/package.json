@@ -23,7 +23,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@outbook/webcomponents-player-artwork": ">=1.1.4"
+    "@outbook/webcomponents-player-artwork": ">=2.0.0"
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
