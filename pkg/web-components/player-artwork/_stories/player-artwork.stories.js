@@ -1,4 +1,4 @@
-import { PlayerArtwork, DEFAULT_SIZES } from '../player-artwork.js';
+import { PlayerArtwork } from '../player-artwork.js';
 import { decoratorArtwork } from './_lib/decorator-artwork.js';
 
 export default {
@@ -18,6 +18,7 @@ const coverTemplate = '/artwork/[size]/[density]/a2279382300_10.jpg';
 
 const defaultProps = {
   src: coverTemplate,
+  sizes: [256],
   naturalRatio: false
 };
 
@@ -67,7 +68,8 @@ export const Complex = {
 export const RatioSquare = {
   args: {
     ...defaultProps,
-    src: '/artwork/[size]/[density]/7b08c405b88c9ba133b51c28671c1c41.jpg'
+    src: '/artwork/[size]/[density]/7b08c405b88c9ba133b51c28671c1c41.jpg',
+    sizes: [384]
   },
   parameters: {
     ...defaultParams
@@ -78,6 +80,7 @@ export const RatioNatural = {
   args: {
     ...defaultProps,
     src: '/artwork/[size]/[density]/7b08c405b88c9ba133b51c28671c1c41.jpg',
+    sizes: [384],
     naturalRatio: true
   },
   parameters: {
@@ -103,15 +106,5 @@ export const FallbackDark = {
   parameters: {
     ...defaultParams,
     isDark: true
-  }
-};
-
-export const DefaultSizes = {
-  args: {
-    ...defaultProps,
-    sizes: DEFAULT_SIZES
-  },
-  parameters: {
-    ...defaultParams
   }
 };
