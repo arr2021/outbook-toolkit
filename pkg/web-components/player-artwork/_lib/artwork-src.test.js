@@ -68,36 +68,24 @@ describe('buildArtworkUrl', () => {
 });
 
 describe('buildArtworkSrcSet', () => {
-  it('uses the same [size] slot for 1x and 2x with doubled width descriptor', () => {
+  it('uses 1x and 2x density descriptors based on first size', () => {
     expect(buildArtworkSrcSet(template, [96])).toBe(
-      '/artwork/96/1x/cover.jpg 96w, /artwork/96/2x/cover.jpg 192w'
+      '/artwork/96/1x/cover.jpg 1x, /artwork/96/2x/cover.jpg 2x'
     );
   });
 
-  it('dedupes widths when 2x of one size collides with 1x of another', () => {
+  it('ignores additional sizes and uses only first size for 1x and 2x', () => {
     const srcset = buildArtworkSrcSet(template, [96, 192]);
     expect(srcset).toBe(
-      [
-        '/artwork/96/1x/cover.jpg 96w',
-        '/artwork/96/2x/cover.jpg 192w',
-        '/artwork/192/2x/cover.jpg 384w'
-      ].join(', ')
+      '/artwork/96/1x/cover.jpg 1x, /artwork/96/2x/cover.jpg 2x'
     );
   });
 
-  it('uses default base sizes when omitted', () => {
+  it('uses default first size (48) for 1x and 2x', () => {
     const srcset = buildArtworkSrcSet(template);
     expect(DEFAULT_SIZES).toEqual([48, 96, 128, 192, 256]);
     expect(srcset).toBe(
-      [
-        '/artwork/48/1x/cover.jpg 48w',
-        '/artwork/48/2x/cover.jpg 96w',
-        '/artwork/128/1x/cover.jpg 128w',
-        '/artwork/96/2x/cover.jpg 192w',
-        '/artwork/128/2x/cover.jpg 256w',
-        '/artwork/192/2x/cover.jpg 384w',
-        '/artwork/256/2x/cover.jpg 512w'
-      ].join(', ')
+      '/artwork/48/1x/cover.jpg 1x, /artwork/48/2x/cover.jpg 2x'
     );
   });
 

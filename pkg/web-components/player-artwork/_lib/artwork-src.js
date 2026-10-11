@@ -18,21 +18,10 @@ export function buildArtworkSrcSet(template, sizes = DEFAULT_SIZES) {
     return template ? `${template} 1x` : '';
   }
 
-  const byWidth = new Map();
-  for (const size of sizes) {
-    if (!byWidth.has(size)) {
-      byWidth.set(size, buildArtworkUrl(template, size, '1x'));
-    }
-    const width2x = size * 2;
-    if (!byWidth.has(width2x)) {
-      byWidth.set(width2x, buildArtworkUrl(template, size, '2x'));
-    }
-  }
+  const url1x = buildArtworkUrl(template, sizes[0], '1x');
+  const url2x = buildArtworkUrl(template, sizes[0], '2x');
 
-  return [...byWidth.entries()]
-    .sort((a, b) => a[0] - b[0])
-    .map(([width, url]) => `${url} ${width}w`)
-    .join(', ');
+  return `${url1x} 1x, ${url2x} 2x`;
 }
 
 export function buildArtworkFallbackUrl(template, sizes = DEFAULT_SIZES) {
