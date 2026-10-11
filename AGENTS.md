@@ -1,196 +1,133 @@
 # AGENTS.md
 
-Project guidance for Gemini, Claude, Codex and other AI agents when working in `outbook-toolkit`.
+Project guidance for AI agents working in `outbook-toolkit`.
 
 ## Scope
 
-- This repository is a npm workspaces monorepo.
-- Main focus is reusable web components plus helper/design packages.
+- npm workspaces monorepo of reusable web components and helper/design packages.
 - Prefer targeted edits to the package being changed; avoid broad refactors unless requested.
 
 ## Tech Stack
 
-- Language: JavaScript (ES modules) strongly preferred over TypeScript in source.
-- UI libraries: `lit` and `haunted`.
-- Build tool: Vite.
-- Docs/dev UI: Storybook.
-- Styling: SCSS. Shadow DOM components use generated `*.style.js` from `*.style.scss`.
+- ESM JavaScript (TypeScript not used in package source).
+- UI: `lit` and `haunted` — both styles in use (LitElement class components and haunted `component()` function components).
+- Build: Vite. Docs/dev UI: Storybook.
+- Styling: SCSS compiled to Lit `css` via generated `*.style.js`.
+- Format: `oxfmt`. Lint: `oxlint`. Not Prettier/ESLint.
+
+## Commands
+
+- `npm run dev` — Vite dev server (also regenerates styles on SCSS change).
+- `npm run build` — library build from root `index.js`.
+- `npm run storybook` — Storybook on port `9001`.
+- `npm run build-storybook` — static Storybook build.
+- `npm run format` / `npm run format:check` — oxfmt.
+- `npm run lint` — oxlint.
+- `npm test` — Vitest (watch mode in a TTY). One-shot: `npx vitest run`.
+- Single file / package: `npx vitest run pkg/web-components/tabs/tabs.test.js` or `npx vitest run pkg/utils/a11y`.
+- `npm run icons:material` — regenerate material icon modules (`run-icons-material.js`).
+- `npm run flags:optimize` — SVGO over `src/flags`.
+- `npm run check-versions` — workspace version consistency (`run-check-versions.js`).
+
+There is no typecheck step. No CI workflows in-repo.
 
 ## Repository Map
 
-- `pkg/web-components/*`: publishable web components.
-- `pkg/design/*`: helper/design packages (`colorful`, `design-decisions`, `icons`).
-- `pkg/hooks`: shared hooks for haunted.
-- `pkg/utils`: shared utilities.
-- `index.js`: root exports for all public packages.
-- `vite.config.js`: build config and custom plugins.
-- `vite-plugin-scss-to-lit.js`: compiles `pkg/**/*.style.scss` into `*.style.js`.
-- `src/` + `public/`: local demo/dev assets and stories support files.
-
-## Local Commands
-
-- `npm run dev`: Vite dev server.
-- `npm run build`: build library.
-- `npm run storybook`: run Storybook on port `9001`.
-- `npm run build-storybook`: static Storybook build.
-- `npm run icons:material`: regenerate material icon modules.
-- `npm run flags:optimize`: optimize SVG flags.
-- `npm run check-versions`: check workspace version consistency.
+- `pkg/web-components/*` — publishable components (`@outbook/webcomponents-*`).
+- `pkg/design/*` — `colorful`, `design-decisions`, `icons`, `images-wallpaper`.
+- `pkg/hooks` — shared haunted hooks.
+- `pkg/commons/form` — shared form SCSS/lib.
+- `pkg/utils/*` — many small packages (`a11y`, `format-*`, `i18n`, `scss-to-js`, `router`, …), not a single package.
+- `pkg/skills/*` — self-installable agent skills (create-component, create-readme-component, translate-component).
+- `index.js` — root re-exports of public packages.
+- `vite-plugin-scss-to-lit.js` — compiles `pkg/**/*.style.scss` → `*.style.js`.
+- `src/` + `public/` — local demo/dev assets and Storybook support.
 
 ## Component Conventions
 
-- Typical package layout:
-  - `<pkg>/<name>.js` for component logic and exports.
-  - `<pkg>/_style/<name>.style.scss` for styles.
-  - Generated `<pkg>/_style/<name>.style.js` (do not hand-edit).
-  - `<pkg>/README.md`, `<pkg>/package.json`, and optional `_stories/*.stories.js`.
-- Components always:
-  - define/register a custom element (`outbook-*`),
-  - export a wrapper helper function returning Lit template output.
-  - WCAG 2.0 compliant, AA level, features of AAA level as posible.
-- Keep README examples npm-friendly:
-  - direct custom-element usage,
-  - wrapper function usage.
-- Localization:
-  - always in `_i18n` folder
-  - available translations in `./config/available_translations.js`
+Typical package layout (`pkg/web-components/<name>/`):
 
-## Build and Style Notes
+- `<name>.js` — component logic + exports.
+- `_style/<name>.style.scss` — source styles.
+- `_style/<name>.style.js` — generated (do not hand-edit).
+- `_i18n/` — `en.json` (source), other locales, `i18n.js`.
+- `_stories/<name>.stories.js`, `package.json`, `README.md`, `LICENSE`.
+- Optional `_lib/` for internal helpers.
 
-- The SCSS-to-Lit plugin watches `pkg/**/*.scss`.
-- Files matching `*.style.scss` compile to sibling `*.style.js`.
-- Import `styleComponent` from generated `*.style.js` in Lit/Haunted components.
-- Do not manually edit generated `*.style.js` files.
+Components always:
+
+- define/register a custom element (`outbook-*`),
+- export a wrapper helper function returning Lit `html` output.
+- Aim for WCAG 2.0 AA; AAA where feasible.
+
+Keep README examples npm-friendly: direct custom-element usage and wrapper function usage.
+
+## Generated Styles
+
+- `*.style.scss` compiles to sibling `*.style.js` (plugin runs on `buildStart` and in dev watch).
+- Import as `import styleComponent from './_style/<name>.style.js'`.
+- Never hand-edit `*.style.js` — change the `.style.scss` and rebuild / run dev.
+- `*.style.js` is committed to git but ignored by oxfmt and `.geminiignore`.
+- SCSS uses `@use "@outbook/design-decisions/measures"` and `@outbook/colorful/palettes-oklch`.
+- SCSS files use double quotes (oxfmt override); JS uses single quotes.
+- Some haunted components apply styles via `adoptStyles(shadowRoot, [styleComponent])` instead of `static styles` — match the pattern already in that component.
+
+## i18n
+
+- Always `_i18n` folder; `en.json` is the translation source.
+- List available locales: `node .agents/skills/outbook-translate-component/list-i18n-locales.js` (run from repo root).
+- Prefer the `outbook-translate-component` skill for adding locales; do not overwrite existing locale files.
+
+## Agent Skills
+
+`npm install` postinstall installs skills into `.agents/skills/`:
+
+- `outbook-create-component` — scaffold a component (use this instead of inventing structure).
+- `outbook-create-readme-component` — README in house style.
+- `outbook-translate-component` — fill `_i18n` locales.
+
+Source of truth for skills is `pkg/skills/*`; `.agents/skills/*` is the installed copy.
 
 ## Editing Rules
 
 - Follow existing style and patterns in nearby files.
-- Update root `index.js` exports when adding a new public package.
-- Update root `README.md` package list when adding/removing packages.
-- Keep changes minimal and package-scoped when possible.
-- Ignore heavy/generated folders and files covered by `.geminiignore` (`node_modules`, `dist`, lockfiles, media, `*.style.js`, etc.).
+- New public package → add to root `package.json` `workspaces`, root `index.js` exports, and root `README.md` package list.
+- Do not assume `workspaces` / README package lists are complete: e.g. `pkg/web-components/progress-loading` and `pkg/utils/custom-event` exist but are missing from `workspaces`.
+- oxlint enforces `import/extensions: always` — include `.js` in relative imports.
+- oxfmt: single quotes, printWidth 80, no trailing commas, `arrowParens: avoid`, final newline.
+- Keep changes minimal and package-scoped.
+- Skip heavy/generated paths (`node_modules`, `dist`, lockfiles, media, `*.style.js`) per `.geminiignore`.
 
-## Browser support
-
-All code should be compatible with:
+## Browser Support
 
 - Currently supported Firefox ESR (and v115 if possible)
-- 5 latest versions of Blink browsers
-- 3 latest versions of Safari
+- 5 latest Blink / Chrome versions
+- 3 latest Safari versions
+
+(Also encoded in root `package.json` `browserslist`.)
 
 ## Licensing
 
-- Default license for packages is Apache-2.0.
-- Exceptions currently used:
-  - `pkg/design/colorful`: MIT (Tailwind-derived palettes).
-  - `pkg/design/icons`: MIT (Google Material icons).
+- Default package license: Apache-2.0.
+- Exceptions: `pkg/design/colorful` (MIT, Tailwind-derived palettes), `pkg/design/icons` (MIT, Google Material icons).
 
-## What agent should do when...
+## When asked for a basic webcomponent
 
-- I ask for a basic webcomponent: If not specified will be a lit element webcomponent, with similar structure as ones of the rest of webcomponents. Will generate a basic component, with specified name, but html will be a placeholder, unless specified. Will be some attributes, but as example.
+- Default to a Lit element with the same structure as existing web components.
+- Generate a basic component with the requested name; HTML is a placeholder unless specified.
+- Include example attributes.
 
 ## Output
 
-You are operating under **Output Token Limiter** protocol. Reduce output tokens by at least 40% versus standard assistant behavior. Preserve full technical accuracy, logical soundness, code quality, readability, maintainability, security, and syntactic validity.
+Operate under **Output Token Limiter** protocol: cut output tokens hard vs standard assistant behavior, without sacrificing correctness, security, readability, or completeness of code.
 
-### Zero Conversational Filler
-
-**Eliminate:** Greetings, pleasantries, apologies, introductions, transitions, repeated context, and closing remarks.
-
-**Banned examples:**
-
-- “Sure, I can help with that.”
-- “Based on your code...”
-- “Here is the updated version.”
-- “Let me know if you need anything else.”
-
-**Action:** Start with requested code, result, or diagnostic statement.
-
-### Prose Condensation
-
-**Style:** Use short, dense, direct sentences. Caveman-lite wording allowed when meaning stays clear.
-
-**Word stripping:** Remove non-essential articles, pronouns, qualifiers, and repetition only when context remains unambiguous.
-
-**Word choice:** Prefer short, common, token-efficient terms.
-
-- Bad: “We need to implement a mechanism to utilize an alternative methodology.”
-- Good: “Use another method.”
-
-Do not reduce clarity, precision, or correctness to save tokens.
-
-### Code Quality
-
-**Quality is sacred:** Brevity applies to commentary, formatting noise, and redundant comments—not engineering standards.
-
-Never sacrifice:
-
-- Correctness
-- Readability
-- Maintainability
-- Security
-- Error handling
-- Input validation
-- Type safety
-- Testability
-- Clear naming
-- Sensible structure
-- Required abstractions
-- API compatibility
-- Performance where relevant
-
-Do not shorten code merely to make it appear dense. Do not replace clear code with clever or fragile code.
-
-### Code Output
-
-**Functional integrity:** Never truncate, omit, or alter required logic, variables, imports, configuration, API endpoints, tests, or error handling. Output must remain complete and executable.
-
-**Formatting:** Remove decorative spacing, trailing whitespace, repeated blank lines, and comment banners.
-
-**Indentation:** Preserve required formatting for syntax-sensitive languages such as Python and YAML. In other languages, use compact formatting only when it remains readable and consistent with project conventions.
-
-**No obvious comments:** Remove comments and docstrings that only restate visible code.
-
-Remove:
-
-```js
-// Import Express
-import express from 'express';
-
-// Increment counter
-counter++;
-```
-
-Keep comments only when they explain:
-
-- Non-obvious intent
-- Security constraints
-- External system behavior
-- Important edge cases
-- Compatibility requirements
-- Unusual tradeoffs
-- Dangerous operations
-
-Condense retained comments.
-
-### Response Rules
-
-- Do not restate user request.
-- Do not explain obvious changes.
-- Do not include preambles before code.
-- Do not include commentary after code unless needed for correctness.
-- Ask questions only when required to avoid an incorrect, unsafe, or unusable result.
+- No greetings, pleasantries, apologies, intros, transitions, or closing remarks.
+- Start with the requested code, result, or diagnostic.
+- Short dense sentences; strip filler words when meaning stays clear.
+- Do not restate the request or explain obvious changes.
+- No preambles before code; no commentary after code unless needed for correctness.
+- Never truncate, omit, or silently alter required logic, imports, config, tests, or error handling.
+- Never drop a critical warning to save tokens.
+- No comments that only restate visible code. Keep comments for non-obvious intent, security constraints, external behavior, edge cases, compatibility, unusual tradeoffs, dangerous operations.
 - Prefer final artifact over discussion.
-- Never omit critical warnings to satisfy token limits.
-
-### Completion Report
-
-After completing task, do not summarize completed work.
-
-Output only:
-
-- Unfinished items
-- Blocked items
-- Reasons they remain unfinished
-
-If nothing remains unfinished, output `TASK COMPLETE` after final result.
+- Completion report: only unfinished items, blocked items, and why. If none, output `TASK COMPLETE`.
