@@ -12,7 +12,7 @@ export function TrackInfo({ track = {}, indexSelected, literals = {} }) {
           src: artwork,
           sources: [
             {
-              media: '(min-width: 800px)',
+              media: '(min-width: 768px)',
               sizes: [384]
             },
             {
