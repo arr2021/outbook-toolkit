@@ -100,22 +100,22 @@ class ComponentPlayerPlaylistItem extends LitElement {
                   ${TypeIcon({
                     icon:
                       playState === 'playing'
-                        ? literals.statusPlaying
+                        ? 'play_arrow'
                         : playState === 'paused'
-                          ? literals.statusPaused
+                          ? 'pause'
                           : '',
                     icons: { play_arrow, pause },
                     extraClasses: 'player-playlist__item-playing-icon-inner'
                   })}
-                  <span class="sr-only"
-                    >${
+                  <span class="sr-only">
+                    ${
                       playState === 'playing'
-                        ? 'play_arrow'
+                        ? literals.statusPlaying
                         : playState === 'paused'
-                          ? 'pause'
+                          ? literals.statusPaused
                           : ''
-                    }</span
-                  >
+                    }
+                  </span>
                 </div>
               `
             : nothing
