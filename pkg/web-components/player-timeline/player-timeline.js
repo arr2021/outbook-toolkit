@@ -13,7 +13,7 @@ import {
   handleTimelinePosition,
   handleTimelinePositionTouch
 } from './_lib/handle-timeline-position.js';
-import { isTouch } from './_lib/is-touch.js';
+import { isTouch } from '@outbook/capabilities';
 import { SKIP_TIME } from './_lib/constants.js';
 
 function getChapter({ targetTime, chapters }) {
@@ -182,77 +182,87 @@ function ComponentPlayerTimeline(element) {
                 ></div>
               `;
             })}
-            ${totalTime > 0
+            ${
+              totalTime > 0
+                ? html`
+                    <div
+                      class="player-timeline__completed"
+                      style="--_completed-width: ${
+                        isDragging ? progressVisible : progress
+                      }%;"
+                    >
+                      <div class="player-timeline__thumb"></div>
+                    </div>
+                  `
+                : nothing
+            }
+          </div>
+          ${
+            totalTime > 0
               ? html`
                   <div
-                    class="player-timeline__completed"
-                    style="--_completed-width: ${isDragging
-                      ? progressVisible
-                      : progress}%;"
-                  >
-                    <div class="player-timeline__thumb"></div>
-                  </div>
+                    class="player-timeline__track-real"
+                    @click="${handleTimeline}"
+                    @keydown="${handleTimeline}"
+                    @mousemove="${handleThumbMouseMove}"
+                    @touchmove="${ifDefined(
+                      isTouch() ? handleThumbTouchMove : undefined
+                    )}"
+                    @mouseout="${handleTimelineOut}"
+                    @mousedown="${handleThumbMouseDown}"
+                    @touchstart="${ifDefined(
+                      isTouch() ? handleThumbMouseDown : undefined
+                    )}"
+                    @mouseup="${handleThumbMouseUp}"
+                    @touchend="${ifDefined(
+                      isTouch() ? handleThumbTouchEnd : undefined
+                    )}"
+                    aria-valuemin="0"
+                    aria-valuemax="${totalTime}"
+                    aria-valuenow="${pendingTime ?? currentTime}"
+                    aria-valuetext="${a11yTime({
+                      time: pendingTime ?? currentTime,
+                      literals
+                    })}"
+                    aria-label="${literals.timeline ?? 'Timeline'}"
+                    role="slider"
+                    tabindex="0"
+                  ></div>
                 `
-              : nothing}
-          </div>
-          ${totalTime > 0
-            ? html`
-                <div
-                  class="player-timeline__track-real"
-                  @click="${handleTimeline}"
-                  @keydown="${handleTimeline}"
-                  @mousemove="${handleThumbMouseMove}"
-                  @touchmove="${ifDefined(
-                    isTouch() ? handleThumbTouchMove : undefined
-                  )}"
-                  @mouseout="${handleTimelineOut}"
-                  @mousedown="${handleThumbMouseDown}"
-                  @touchstart="${ifDefined(
-                    isTouch() ? handleThumbMouseDown : undefined
-                  )}"
-                  @mouseup="${handleThumbMouseUp}"
-                  @touchend="${ifDefined(
-                    isTouch() ? handleThumbTouchEnd : undefined
-                  )}"
-                  aria-valuemin="0"
-                  aria-valuemax="${totalTime}"
-                  aria-valuenow="${pendingTime ?? currentTime}"
-                  aria-valuetext="${a11yTime({
-                    time: pendingTime ?? currentTime,
-                    literals
-                  })}"
-                  aria-label="${literals.timeline ?? 'Timeline'}"
-                  role="slider"
-                  tabindex="0"
-                ></div>
-              `
-            : nothing}
+              : nothing
+          }
         </div>
         <div class="player-timeline__numbers">
           <div>${formatTime(currentTime)}</div>
           <div>${formatTime(totalTime)}</div>
         </div>
-        ${timePosition && totalTime > 0
-          ? html`
-              <div
-                class="player-timeline__tooltip"
-                style="--timeline-tooltip-position: ${timePosition.left}px;"
-              >
-                <div class="player-timeline__tooltip-inner">
-                  ${timePosition.chapter
-                    ? html`
-                        <span class="player-timeline__tooltip-chapter-title">
-                          ${timePosition.chapter}
-                        </span>
-                      `
-                    : nothing}
-                  <span class="player-timeline__tooltip-time">
-                    ${timePosition.visual}
-                  </span>
+        ${
+          timePosition && totalTime > 0
+            ? html`
+                <div
+                  class="player-timeline__tooltip"
+                  style="--timeline-tooltip-position: ${timePosition.left}px;"
+                >
+                  <div class="player-timeline__tooltip-inner">
+                    ${
+                      timePosition.chapter
+                        ? html`
+                            <span
+                              class="player-timeline__tooltip-chapter-title"
+                            >
+                              ${timePosition.chapter}
+                            </span>
+                          `
+                        : nothing
+                    }
+                    <span class="player-timeline__tooltip-time">
+                      ${timePosition.visual}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            `
-          : nothing}
+              `
+            : nothing
+        }
       </div>
     </div>
   `;

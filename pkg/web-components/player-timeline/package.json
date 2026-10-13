@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player-timeline",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "main": "player-timeline.js",
   "type": "module",
   "private": false,
@@ -25,6 +25,7 @@
   "dependencies": {
     "@outbook/webcomponents-type-icon": ">=1.1.4",
     "@outbook/icons": ">=1.3.1",
+    "@outbook/capabilities": ">=1.0.0",
     "@outbook/hooks": ">=1.0.2",
     "@outbook/format-time": ">=1.0.5"
   },
