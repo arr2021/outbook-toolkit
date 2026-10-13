@@ -1,5 +1,6 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/a11y";
 
 $-container-width-s: 512px;
 $-container-width-m: 640px;
@@ -33,6 +34,10 @@ $-baseline: measures.$baseline;
 
   * {
     box-sizing: border-box;
+  }
+
+  .sr-only {
+    @include a11y.sr-only();
   }
 
   .track-text__item {

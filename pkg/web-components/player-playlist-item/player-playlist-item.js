@@ -1,7 +1,6 @@
 import { html, nothing, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
-//import { loadLiterals } from './_i18n/i18n.js';
-//import _literals from './_i18n/en.json';
+import { getStrings } from './_i18n/i18n.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isKeyEnterOrKeySpace, isEventClick } from '@outbook/a11y';
 import { play_arrow, pause } from '@outbook/icons';
@@ -75,6 +74,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
   }
 
   render() {
+    const literals = getStrings(this.lang);
     const playState = LIST_STATE.includes(this.playState)
       ? this.playState
       : DEFAULT_STATE;
@@ -100,13 +100,22 @@ class ComponentPlayerPlaylistItem extends LitElement {
                   ${TypeIcon({
                     icon:
                       playState === 'playing'
-                        ? 'play_arrow'
+                        ? literals.statusPlaying
                         : playState === 'paused'
-                          ? 'pause'
+                          ? literals.statusPaused
                           : '',
                     icons: { play_arrow, pause },
                     extraClasses: 'player-playlist__item-playing-icon-inner'
                   })}
+                  <span class="sr-only"
+                    >${
+                      playState === 'playing'
+                        ? 'play_arrow'
+                        : playState === 'paused'
+                          ? 'pause'
+                          : ''
+                    }</span
+                  >
                 </div>
               `
             : nothing
