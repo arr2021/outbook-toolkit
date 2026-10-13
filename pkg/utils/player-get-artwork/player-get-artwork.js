@@ -3,20 +3,22 @@ export function playerGetArtwork(data) {
     return undefined;
   }
 
-  const { path = '', extension, name } = data;
-  if (typeof name !== 'string' || !name.trim()) {
+  const { artwork, size, density } = data;
+  if (typeof artwork !== 'string' || !artwork.trim()) {
     return undefined;
   }
 
-  const normalizedName = name.trim();
-  const fileName =
-    typeof extension === 'string' && extension.trim()
-      ? `${normalizedName}.${extension.trim().replace(/^\./, '')}`
-      : normalizedName;
-  const normalizedPath =
-    typeof path === 'string' && path !== '/' ? path.replace(/\/+$/, '') : path;
+  const values = { size, density };
+  const placeholders = /\[(size|density)\]/g;
+  let missing = false;
+  const url = artwork.trim().replace(placeholders, (_, key) => {
+    const value = values[key];
+    if (value === undefined || value === null || `${value}`.trim() === '') {
+      missing = true;
+      return '';
+    }
+    return encodeURIComponent(`${value}`.trim());
+  });
 
-  return normalizedPath
-    ? `${normalizedPath}${normalizedPath === '/' ? '' : '/'}${fileName}`
-    : fileName;
+  return missing ? undefined : url;
 }

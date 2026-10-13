@@ -4,11 +4,7 @@ const song1 = {
   album: 'Electric Ambient',
   format: 'mp3',
   duration: 314,
-  cover: {
-    path: '/media/img/',
-    extension: 'png',
-    name: '02_Flying_Starligth'
-  },
+  artwork: '/artwork/[size]/[density]/02_Flying_Starligth.jpg',
   file: '/media/audio/02_Flying_Starligth.mp3'
 };
 
@@ -18,11 +14,7 @@ const song2 = {
   album: 'Ambient Songs',
   format: 'mp3',
   duration: 212,
-  cover: {
-    path: '/media/img/',
-    extension: 'png',
-    name: '01_Harbor_Of_Glass_Part_1'
-  },
+  artwork: '/artwork/[size]/[density]/01_Harbor_Of_Glass_Part_1.jpg',
   file: '/media/audio/01_Harbor_Of_Glass_Part_1.mp3'
 };
 
@@ -32,11 +24,7 @@ const song3 = {
   album: 'Electric Ambient',
   format: 'mp3',
   duration: 223,
-  cover: {
-    path: '/media/img/',
-    extension: 'jpg',
-    name: '01_Starlight_Keycode'
-  },
+  artwork: '/artwork/[size]/[density]/01_Starlight_Keycode.jpg',
   file: '/media/audio/01_Starlight_Keycode.mp3'
 };
 
@@ -46,11 +34,7 @@ const song4 = {
   album: 'Ambient Songs',
   format: 'mp3',
   duration: 259,
-  cover: {
-    path: '/media/img/',
-    extension: 'png',
-    name: '01_Harbor_Of_Glass_Part_2'
-  },
+  artwork: '/artwork/[size]/[density]/01_Harbor_Of_Glass_Part_2.jpg',
   file: '/media/audio/01_Harbor_Of_Glass_Part_2.mp3'
 };
 

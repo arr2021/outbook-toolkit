@@ -2,31 +2,45 @@ import { describe, expect, it } from 'vitest';
 import { playerGetArtwork } from './player-get-artwork.js';
 
 describe('playerGetArtwork', () => {
-  it('builds a cover URL from path, name, and extension', () => {
+  it('replaces [size] and [density] placeholders', () => {
     expect(
-      playerGetArtwork({ path: '/images/', name: 'cover', extension: '.png' })
-    ).toBe('/images/cover.png');
+      playerGetArtwork({
+        artwork: '/path/of/images/[size]/[density]/image.jpg',
+        size: 512,
+        density: '1x'
+      })
+    ).toBe('/path/of/images/512/1x/image.jpg');
   });
 
-  it('accepts a direct URL or file name', () => {
-    expect(playerGetArtwork({ name: 'https://example.com/cover.webp' })).toBe(
-      'https://example.com/cover.webp'
-    );
-  });
-
-  it('preserves a root path and removes repeated trailing slashes', () => {
+  it('replaces every occurrence of a placeholder', () => {
     expect(
-      playerGetArtwork({ path: '/', name: 'cover', extension: 'jpg' })
-    ).toBe('/cover.jpg');
-    expect(playerGetArtwork({ path: '/images///', name: 'cover.png' })).toBe(
-      '/images/cover.png'
-    );
+      playerGetArtwork({
+        artwork: '/[size]/[size]/[density].png',
+        size: 256,
+        density: '2x'
+      })
+    ).toBe('/256/256/2x.png');
   });
 
-  it.each([undefined, null, {}, { name: '' }, { name: '   ' }])(
-    'returns undefined for invalid cover data: %s',
-    cover => {
-      expect(playerGetArtwork(cover)).toBeUndefined();
+  it('keeps artwork without placeholders unchanged', () => {
+    expect(
+      playerGetArtwork({ artwork: 'https://example.com/cover.webp' })
+    ).toBe('https://example.com/cover.webp');
+  });
+
+  it('returns undefined when a placeholder has no value', () => {
+    expect(
+      playerGetArtwork({
+        artwork: '/images/[size]/[density]/image.jpg',
+        size: 512
+      })
+    ).toBeUndefined();
+  });
+
+  it.each([undefined, null, {}, { artwork: '' }, { artwork: '   ' }])(
+    'returns undefined for invalid artwork data: %s',
+    data => {
+      expect(playerGetArtwork(data)).toBeUndefined();
     }
   );
 });

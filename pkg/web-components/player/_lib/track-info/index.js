@@ -1,17 +1,25 @@
 import { html } from 'lit';
 import { TrackText } from '../track-text/index.js';
-import { playerGetArtwork } from '@outbook/player-get-artwork';
 import { PlayerArtwork } from '@outbook/webcomponents-player-artwork';
 
 export function TrackInfo({ track = {}, indexSelected, literals = {} }) {
   const hasTrackInfo = Number.isInteger(indexSelected);
-  const cover =
-    hasTrackInfo && track.cover ? playerGetArtwork(track.cover) : undefined;
+  const artwork = hasTrackInfo && track.artwork ? track.artwork : undefined;
   return html`
     <div class="track-info">
       <div class="track-info__inner">
         ${PlayerArtwork({
-          src: cover,
+          src: artwork,
+          sources: [
+            {
+              media: '(min-width: 800px)',
+              sizes: [384]
+            },
+            {
+              media: '(min-width: 0px)',
+              sizes: [96]
+            }
+          ],
           extraClasses: 'track-info__image'
         })}
         <div class="track-info__data">
