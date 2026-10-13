@@ -1,6 +1,6 @@
 # @outbook/webcomponents-player
 
-This package provides a web component for an audio player with playlist functionality.
+This package provides a web component for an audio player with playlist functionality. It includes playback controls, a timeline, track information with artwork, prominent-color backgrounds, and OS media controls through the [Media Session API](https://developer.mozilla.org/en-US/docs/Web/API/Media_Session_API) when supported.
 
 ## Installation
 
@@ -22,20 +22,14 @@ const myPlaylist = [
     title: 'Song Title 1',
     artist: 'Artist Name 1',
     album: 'Album Name 1',
-    cover: {
-      name: 'cover1.jpg' // or a URL
-      // Other cover properties if available
-    }
+    artwork: '/artwork/[size]/[density]/cover1.jpg'
   },
   {
     file: 'path/to/your/audio2.mp3',
     title: 'Song Title 2',
     artist: 'Artist Name 2',
     album: 'Album Name 2',
-    cover: {
-      name: 'cover2.png' // or a URL
-      // Other cover properties if available
-    }
+    artwork: '/artwork/[size]/[density]/cover2.jpg'
   }
 ];
 
@@ -74,18 +68,14 @@ import '@outbook/webcomponents-player';
       "title": "Song Title 1",
       "artist": "Artist Name 1",
       "album": "Album Name 1",
-      "cover": {
-        "name": "cover1.jpg"
-      }
+      "artwork": "/artwork/[size]/[density]/cover1.jpg"
     },
     {
       "file": "path/to/your/audio2.mp3",
       "title": "Song Title 2",
       "artist": "Artist Name 2",
       "album": "Album Name 2",
-      "cover": {
-        "name": "cover2.png"
-      }
+      "artwork": "/artwork/[size]/[density]/cover2.jpg"
     }
   ]'
 ></outbook-player>
@@ -93,21 +83,36 @@ import '@outbook/webcomponents-player';
 
 **Note:** When using the `playlist` property directly in HTML, you must pass a JSON string. Ensure the JSON is valid and properly escaped if necessary.
 
+### Track Object
+
+Each item in `playlist` describes one track:
+
+| Field     | Type     | Required | Description                                                                                                                                                                            |
+| --------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `file`    | `String` | Yes      | URL of the audio file. Used as the `src` of the underlying `<audio>` element.                                                                                                          |
+| `title`   | `String` | No       | Track title, shown in the playlist, track info, and OS media controls.                                                                                                                 |
+| `artist`  | `String` | No       | Artist name.                                                                                                                                                                           |
+| `album`   | `String` | No       | Album name.                                                                                                                                                                            |
+| `artwork` | `String` | No       | Artwork URL template. `[size]` and `[density]` placeholders are replaced with the requested size (e.g. `384`) and density (e.g. `1x`). Example: `/artwork/[size]/[density]/cover.jpg`. |
+| `cover`   | `Object` | No       | Optional. Only `cover.extension` (e.g. `'jpg'`, `'png'`) is read, to set the artwork MIME type for OS media controls.                                                                  |
+
+Tracks without `artwork` are shown without cover art, and the background falls back to the default color.
+
 ## Component: `outbook-player`
 
 This is the underlying web component. It can be used directly in HTML or in any framework.
 
 ### Properties
 
-| Attribute             | Property            | Type      | Default     | Description                                                                                      |
-| --------------------- | ------------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------ |
-| `lang`                | `lang`              | `String`  | `'en'`      | The language to use for localized strings.                                                       |
-| `playlist`            | `playlist`          | `Array`   | `[]`        | An array of track objects, each with `file`, `title`, `artist`, `album`, and `cover` properties. |
-| `extraClasses`        | `extraClasses`      | `String`  | `undefined` | Classes to add to the host element.                                                              |
-| `show-file-extension` | `showFileExtension` | `Boolean` | `true`      | Whether to display file extensions in the playlist.                                              |
-| `show-artwork`        | `showArtwork`       | `Boolean` | `true`      | Whether to display artwork in the playlist.                                                      |
-| `show-track-number`   | `showTrackNumber`   | `Boolean` | `true`      | Whether to display track numbers in the playlist.                                                |
-| `playlist-align`      | `playlistAlign`     | `String`  | `'right'`   | Aligns the playlist to 'left' or 'right' of the track info.                                      |
+| Attribute             | Property            | Type      | Default     | Description                                                                                                                            |
+| --------------------- | ------------------- | --------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `lang`                | `lang`              | `String`  | `'en'`      | The language to use for localized strings.                                                                                             |
+| `playlist`            | `playlist`          | `Array`   | `[]`        | An array of track objects, each with `file`, `title`, `artist`, `album`, and `artwork` properties (see [Track Object](#track-object)). |
+| `extraClasses`        | `extraClasses`      | `String`  | `undefined` | Classes to add to the host element.                                                                                                    |
+| `show-file-extension` | `showFileExtension` | `Boolean` | `true`      | Whether to display file extensions in the playlist.                                                                                    |
+| `show-artwork`        | `showArtwork`       | `Boolean` | `true`      | Whether to display artwork in the playlist.                                                                                            |
+| `show-track-number`   | `showTrackNumber`   | `Boolean` | `true`      | Whether to display track numbers in the playlist.                                                                                      |
+| `playlist-align`      | `playlistAlign`     | `String`  | `'right'`   | Aligns the playlist to 'left' or 'right' of the track info.                                                                            |
 
 ### Styling
 
