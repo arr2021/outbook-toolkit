@@ -12,6 +12,7 @@
       --outbook-player-mix-artwork--background,
       light-dark(#{colors.$neutral-300}, #{colors.$neutral-700})
     );
+    --_gap: var(--outbook-player-mix-artwork--gap, 0);
   }
 
   .size-3 {
@@ -28,7 +29,7 @@
     display: grid;
     grid-template-columns: repeat(var(--_size), 1fr);
     grid-template-rows: repeat(var(--_size), 1fr);
-    gap: #{measures.$baseline * 0.125};
+    gap: var(--_gap);
     background-color: var(--_background);
   }
 }

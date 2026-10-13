@@ -11,6 +11,7 @@ export default css`:host {
     --outbook-player-mix-artwork--background,
     light-dark(oklch(87% 0 0deg), oklch(37.1% 0 0deg))
   );
+  --_gap: var(--outbook-player-mix-artwork--gap, 0);
 }
 
 .size-3 {
@@ -28,6 +29,6 @@ export default css`:host {
   display: grid;
   grid-template-columns: repeat(var(--_size), 1fr);
   grid-template-rows: repeat(var(--_size), 1fr);
-  gap: 0.0625rem;
+  gap: var(--_gap);
   background-color: var(--_background);
 }`;
