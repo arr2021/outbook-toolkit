@@ -19,6 +19,5 @@ export * from './pkg/web-components/type-title/type-title.js';
 
 // Helpers
 export * from './pkg/design/colorful/index.js';
-export * from './pkg/design/design-decisions/index.js';
 export * from './pkg/design/icons/index.js';
 export * from './pkg/hooks/index.js';

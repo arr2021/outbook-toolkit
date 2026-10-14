@@ -1,16 +1,14 @@
 {
   "name": "@outbook/design-decisions",
-  "version": "1.1.10",
-  "main": "index.js",
+  "version": "1.1.11",
   "exports": {
     ".": {
-      "sass": "./_index.scss",
-      "import": "./index.js",
-      "default": "./index.js"
+      "sass": "./_index.scss"
     },
     "./a11y": "./_a11y.scss",
     "./animation-pulse": "./_animation-pulse.scss",
     "./breakpoints": "./_breakpoints.scss",
+    "./button": "./_button.scss",
     "./color": "./_color.scss",
     "./container": "./_container.scss",
     "./crystal": "./_crystal.scss",
