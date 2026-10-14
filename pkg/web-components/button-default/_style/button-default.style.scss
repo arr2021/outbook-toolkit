@@ -1,4 +1,5 @@
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/button";
 @use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
@@ -32,47 +33,48 @@ $-baseline: measures.$baseline;
   }
 
   .button-default {
-    font-size: var(--_text-size);
-    padding: var(--_padding);
-    color: var(--_text-color);
-    background-color: var(--_background);
-    border: 0;
-    display: flex;
-    align-items: center;
-    line-height: var(--_text-height);
-    border-radius: #{measures.$radius-s};
-    cursor: pointer;
+    @include button.reset();
+    & {
+      font-size: var(--_text-size);
+      padding: var(--_padding);
+      color: var(--_text-color);
+      background-color: var(--_background);
+      display: flex;
+      align-items: center;
+      line-height: var(--_text-height);
+      border-radius: #{measures.$radius-s};
 
-    &.button-default--square {
-      padding: #{$-baseline * 2};
-    }
+      &.button-default--square {
+        padding: #{$-baseline * 2};
+      }
 
-    &:hover {
-      background-color: var(--_background-hover);
-    }
-
-    &.is-disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-
-      &,
       &:hover {
-        background-color: var(
-          --_background,
-          light-dark(#{color.$neutral_700}, #{color.$neutral_100})
-        );
+        background-color: var(--_background-hover);
+      }
+
+      &.is-disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+
+        &,
+        &:hover {
+          background-color: var(
+            --_background,
+            light-dark(#{color.$neutral_700}, #{color.$neutral_100})
+          );
+        }
       }
     }
-  }
 
-  .button-default__icon {
-    margin-right: $-baseline;
-    height: var(--_icon-size);
-    width: var(--_icon-size);
-    font-size: var(--_icon-size);
+    .button-default__icon {
+      margin-right: $-baseline;
+      height: var(--_icon-size);
+      width: var(--_icon-size);
+      font-size: var(--_icon-size);
 
-    &:last-child {
-      margin-right: 0;
+      &:last-child {
+        margin-right: 0;
+      }
     }
   }
 }
