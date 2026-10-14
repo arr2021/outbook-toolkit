@@ -14,7 +14,7 @@ import styleComponentMessage from './_style/modal-dialog-message.style.js';
 export function ModalDialog(props) {
   DialogBase({
     ...props,
-    literals: getI18n(),
+    literals: getI18n(props.lang),
     localComponent: DialogUi
   });
 }
