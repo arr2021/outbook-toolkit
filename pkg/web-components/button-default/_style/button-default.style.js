@@ -29,16 +29,21 @@ export default css`:host {
 }
 
 .button-default {
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  background: none;
+}
+.button-default {
   font-size: var(--_text-size);
   padding: var(--_padding);
   color: var(--_text-color);
   background-color: var(--_background);
-  border: 0;
   display: flex;
   align-items: center;
   line-height: var(--_text-height);
   border-radius: 0.375rem;
-  cursor: pointer;
 }
 .button-default.button-default--square {
   padding: 1rem;
@@ -53,13 +58,12 @@ export default css`:host {
 .button-default.is-disabled, .button-default.is-disabled:hover {
   background-color: var(--_background, light-dark(oklch(37.1% 0 0deg), oklch(97% 0 0deg)));
 }
-
-.button-default__icon {
+.button-default .button-default__icon {
   margin-right: 0.5rem;
   height: var(--_icon-size);
   width: var(--_icon-size);
   font-size: var(--_icon-size);
 }
-.button-default__icon:last-child {
+.button-default .button-default__icon:last-child {
   margin-right: 0;
 }`;
