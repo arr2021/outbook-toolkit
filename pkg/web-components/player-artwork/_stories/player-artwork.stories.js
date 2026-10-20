@@ -98,6 +98,16 @@ export const Fallback = {
   }
 };
 
+export const BrokenImageFallback = {
+  args: {
+    ...defaultProps,
+    src: '/artwork/[size]/[density]/does-not-exist.jpg'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const FallbackDark = {
   args: {
     ...defaultProps,

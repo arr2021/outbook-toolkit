@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { music_note } from '@outbook/icons';
 import styleComponent from './_style/player-artwork.style.js';
 import {
@@ -55,7 +55,8 @@ class ComponentPlayerArtwork extends LitElement {
     },
     naturalRatio: { type: Boolean, attribute: 'natural-ratio' },
     hasCrystal: { type: Boolean, attribute: 'has-crystal' },
-    icon: { type: Object }
+    icon: { type: Object },
+    imageFailed: { state: true }
   };
 
   constructor() {
@@ -63,6 +64,13 @@ class ComponentPlayerArtwork extends LitElement {
     this.icon = music_note;
     this.sizes = DEFAULT_SIZES;
     this.sources = [];
+    this.imageFailed = false;
+  }
+
+  willUpdate(changed) {
+    if (changed.has('src') || changed.has('sources')) {
+      this.imageFailed = false;
+    }
   }
 
   static styles = styleComponent;
@@ -73,6 +81,10 @@ class ComponentPlayerArtwork extends LitElement {
 
   get hasImage() {
     return Boolean(this.src || this.sources?.some(source => source?.src));
+  }
+
+  handleImageError() {
+    this.imageFailed = true;
   }
 
   resolveSource(source = {}) {
@@ -86,7 +98,7 @@ class ComponentPlayerArtwork extends LitElement {
   }
 
   render() {
-    if (!this.hasImage) {
+    if (!this.hasImage || this.imageFailed) {
       return renderCoverFallback({
         icon: this.icon,
         hasCrystal: this.hasCrystal
@@ -120,6 +132,7 @@ class ComponentPlayerArtwork extends LitElement {
           alt=""
           aria-hidden="true"
           loading="lazy"
+          @error="${this.handleImageError}"
         />
       </picture>
     `;
