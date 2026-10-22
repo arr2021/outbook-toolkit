@@ -111,3 +111,22 @@ describe('buildArtworkFallbackUrl', () => {
     expect(buildArtworkFallbackUrl(undefined)).toBeUndefined();
   });
 });
+
+describe('outbook-player-artwork', () => {
+  it('keeps natural-ratio on fallback artwork', async () => {
+    await import('../player-artwork.js');
+    const element = document.createElement('outbook-player-artwork');
+    element.naturalRatio = true;
+    element.imageFailed = true;
+    document.body.appendChild(element);
+
+    await element.updateComplete;
+
+    const fallback = element.shadowRoot.querySelector('.player-artwork--fallback');
+    expect(fallback.classList.contains('player-artwork--natural-ratio')).toBe(
+      true
+    );
+
+    element.remove();
+  });
+});

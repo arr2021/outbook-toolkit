@@ -14,6 +14,7 @@ function renderCoverFallback({ icon = music_note, hasCrystal }) {
   const fallbackClasses = classMap({
     'player-artwork': true,
     'player-artwork--fallback': true,
+    'player-artwork--natural-ratio': true,
     'has-crystal': hasCrystal
   });
   return html`
@@ -71,6 +72,20 @@ class ComponentPlayerArtwork extends LitElement {
     if (changed.has('src') || changed.has('sources')) {
       this.imageFailed = false;
     }
+    if (this.isFallback) {
+      if (!this.forcedNaturalRatio) {
+        this.forcedNaturalRatio = true;
+        this.previousNaturalRatio = this.naturalRatio;
+      }
+      this.naturalRatio = true;
+    } else if (this.forcedNaturalRatio) {
+      this.forcedNaturalRatio = false;
+      this.naturalRatio = this.previousNaturalRatio;
+    }
+  }
+
+  get isFallback() {
+    return !this.hasImage || this.imageFailed;
   }
 
   static styles = styleComponent;
@@ -98,7 +113,7 @@ class ComponentPlayerArtwork extends LitElement {
   }
 
   render() {
-    if (!this.hasImage || this.imageFailed) {
+    if (this.isFallback) {
       return renderCoverFallback({
         icon: this.icon,
         hasCrystal: this.hasCrystal
