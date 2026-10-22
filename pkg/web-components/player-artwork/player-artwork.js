@@ -14,7 +14,6 @@ function renderCoverFallback({ icon = music_note, hasCrystal }) {
   const fallbackClasses = classMap({
     'player-artwork': true,
     'player-artwork--fallback': true,
-    'player-artwork--natural-ratio': true,
     'has-crystal': hasCrystal
   });
   return html`
@@ -77,7 +76,7 @@ class ComponentPlayerArtwork extends LitElement {
         this.forcedNaturalRatio = true;
         this.previousNaturalRatio = this.naturalRatio;
       }
-      this.naturalRatio = true;
+      this.naturalRatio = false;
     } else if (this.forcedNaturalRatio) {
       this.forcedNaturalRatio = false;
       this.naturalRatio = this.previousNaturalRatio;

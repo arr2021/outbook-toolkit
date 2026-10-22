@@ -3,6 +3,8 @@ import { css } from 'lit';
 
 export default css`:host {
   display: block;
+  width: 100%;
+  aspect-ratio: 1/1;
   --_ratio: 1 / 1;
   --_radius: var(--outbook-player-artwork--radius, 0.375rem);
   --_background-color: var(
@@ -25,6 +27,7 @@ export default css`:host {
 
 :host([natural-ratio]) {
   --_ratio: unset;
+  aspect-ratio: unset;
 }
 
 .player-artwork {

@@ -34,7 +34,9 @@ describe('buildArtworkUrl', () => {
   });
 
   it('replaces size as a bare number without px suffix', () => {
-    expect(buildArtworkUrl(template, 48, '1x')).toBe('/artwork/48/1x/cover.jpg');
+    expect(buildArtworkUrl(template, 48, '1x')).toBe(
+      '/artwork/48/1x/cover.jpg'
+    );
     expect(buildArtworkUrl('/cdn/[size]/cover.jpg', 256, '1x')).toBe(
       '/cdn/256/cover.jpg'
     );
@@ -54,12 +56,18 @@ describe('buildArtworkUrl', () => {
 
   it('replaces every occurrence of each placeholder', () => {
     expect(
-      buildArtworkUrl('/cdn/[size]/[density]/[size]/[density]/cover.jpg', 96, '2x')
+      buildArtworkUrl(
+        '/cdn/[size]/[density]/[size]/[density]/cover.jpg',
+        96,
+        '2x'
+      )
     ).toBe('/cdn/96/2x/96/2x/cover.jpg');
   });
 
   it('coerces numeric string sizes', () => {
-    expect(buildArtworkUrl(template, '64', '1x')).toBe('/artwork/64/1x/cover.jpg');
+    expect(buildArtworkUrl(template, '64', '1x')).toBe(
+      '/artwork/64/1x/cover.jpg'
+    );
   });
 
   it('returns templates without placeholders unchanged', () => {
@@ -113,7 +121,7 @@ describe('buildArtworkFallbackUrl', () => {
 });
 
 describe('outbook-player-artwork', () => {
-  it('keeps natural-ratio on fallback artwork', async () => {
+  it('disables natural-ratio on fallback artwork', async () => {
     await import('../player-artwork.js');
     const element = document.createElement('outbook-player-artwork');
     element.naturalRatio = true;
@@ -122,10 +130,13 @@ describe('outbook-player-artwork', () => {
 
     await element.updateComplete;
 
-    const fallback = element.shadowRoot.querySelector('.player-artwork--fallback');
-    expect(fallback.classList.contains('player-artwork--natural-ratio')).toBe(
-      true
+    const fallback = element.shadowRoot.querySelector(
+      '.player-artwork--fallback'
     );
+    expect(fallback.classList.contains('player-artwork--natural-ratio')).toBe(
+      false
+    );
+    expect(element.hasAttribute('natural-ratio')).toBe(false);
 
     element.remove();
   });
