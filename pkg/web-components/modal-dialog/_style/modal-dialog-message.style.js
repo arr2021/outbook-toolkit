@@ -40,6 +40,7 @@ export default css`:host {
   width: 100%;
   background-color: var(--_veil-background-color);
   opacity: 0.85;
+  z-index: 2;
 }
 
 .dialog__inner {
@@ -57,6 +58,7 @@ export default css`:host {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
+  z-index: 2;
 }
 
 .dialog__header {
