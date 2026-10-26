@@ -183,7 +183,7 @@ function ComponentFormInputText(element) {
 
   function handleKeydown(ev) {
     // IME composition Enter confirms a candidate, it is not a submit.
-    if (isKeyEnter(ev) || ev.isComposing) {
+    if (!isKeyEnter(ev) || ev.isComposing) {
       return;
     }
     element.dispatchEvent(
