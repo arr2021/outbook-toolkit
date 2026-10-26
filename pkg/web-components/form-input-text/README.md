@@ -27,12 +27,12 @@ function MyForm() {
     );
   };
 
-  const handleKeyup = event => {
-    if (event.target.inputName === 'email') {
-      setEmail(event.target.value);
-    } else if (event.target.inputName === 'password') {
-      setPassword(event.target.value);
-    }
+  const handleEmailInput = event => {
+    setEmail(event.detail.value);
+  };
+
+  const handlePasswordInput = event => {
+    setPassword(event.detail.value);
   };
 
   return html`
@@ -43,7 +43,7 @@ function MyForm() {
         label: 'Email Address',
         required: true,
         inputValue: email,
-        onKeyup: handleKeyup,
+        onInput: handleEmailInput,
         validateFn: handleValidation
       })}
       ${FormInputText({
@@ -52,7 +52,7 @@ function MyForm() {
         label: 'Password',
         required: true,
         inputValue: password,
-        onKeyup: handleKeyup,
+        onInput: handlePasswordInput,
         validateFn: handleValidation
       })}
     </form>
@@ -103,44 +103,39 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute          | Property          | Type     | Default      | Description                                                                    |
-| ------------------ | ----------------- | -------- | ------------ | ------------------------------------------------------------------------------ |
-| `type`             | `type`            | `String` | `'text'`     | The input type (e.g., `text`, `email`, `password`).                            |
-| `input-name`       | `inputName`       | `String` | `''`         | The `name` attribute for the internal `<input>` element.                       |
-| `label`            | `label`           | `String` | `''`         | The text for the input's label.                                                |
-| `labelledby`       | `labelledby`      | `String` | `undefined`  | `aria-labelledby` attribute for accessibility.                                 |
-| `placeholder`      | `placeholder`     | `String` | `undefined`  | The `placeholder` text for the input.                                          |
-| `input-id`         | `inputId`         | `String` | `null`       | The `id` for the internal `<input>`. A unique ID is generated if not provided. |
-| `icon`             | `icon`            | `String` | `null`       | The name of an icon to display inside the input.                               |
-| `.icons`           | `icons`           | `Object` | `{}`         | An object containing icon definitions.                                         |
-| `input-value`      | `inputValue`      | `String` | `''`         | The initial value of the input.                                                |
-| `required`         | `required`        | `String` | `'optional'` | Set to `'required'` to make the field mandatory.                               |
-| `disabled`         | `disabled`        | `String` | `false`      | Set to `'disabled'` to disable the input.                                      |
-| `validate-message` | `validateMessage` | `String` | `''`         | A custom error message to display on validation failure.                       |
-| `lang`             | `lang`            | `String` | `'en'`       | Sets the language for localization (e.g., "en", "es").                         |
-| `test-id`          | `testId`          | `String` | `null`       | A test identifier for testing purposes (`data-test-id`).                       |
+| Attribute          | Property          | Type     | Default      | Description                                                                                                    |
+| ------------------ | ----------------- | -------- | ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `type`             | `type`            | `String` | `'text'`     | The input type (e.g., `text`, `email`, `password`).                                                            |
+| `input-name`       | `inputName`       | `String` | `''`         | The `name` attribute for the internal `<input>` element.                                                       |
+| `label`            | `label`           | `String` | `''`         | The text for the input's label.                                                                                |
+| `labelledby`       | `labelledby`      | `String` | `undefined`  | `aria-labelledby` attribute for accessibility.                                                                 |
+| `placeholder`      | `placeholder`     | `String` | `undefined`  | The `placeholder` text for the input.                                                                          |
+| `input-id`         | `inputId`         | `String` | `null`       | The `id` for the internal `<input>`. A unique ID is generated if not provided.                                 |
+| `icon`             | `icon`            | `String` | `null`       | The name of an icon to display inside the input.                                                               |
+| `.icons`           | `icons`           | `Object` | `{}`         | An object containing icon definitions.                                                                         |
+| `input-value`      | `inputValue`      | `String` | `''`         | Value of the input. Synced when the attribute changes; identical user edits are not rewritten (caret is kept). |
+| `required`         | `required`        | `String` | `'optional'` | Set to `'required'` to make the field mandatory.                                                               |
+| `disabled`         | `disabled`        | `String` | `false`      | Set to `'disabled'` to disable the input.                                                                      |
+| `validate-message` | `validateMessage` | `String` | `''`         | A custom error message to display on validation failure.                                                       |
+| `lang`             | `lang`            | `String` | `'en'`       | Sets the language for localization (e.g., "en", "es").                                                         |
+| `test-id`          | `testId`          | `String` | `null`       | A test identifier for testing purposes (`data-test-id`).                                                       |
 
 ### Methods
 
 - **`reset()`**: Resets the input value and validation state.
 - **`getValue()`**: Returns the current value of the input.
+- **`focus()`**: Moves focus to the internal `<input>`.
 
 ### Events
 
 - **`validated`**: Dispatched whenever the input's validity changes. `event.detail.isValid` (boolean) indicates the current validity.
+- **`input-change`**: Dispatched on every native `input` event (typing, paste, autofill). `event.detail.value` contains the current value; `event.detail.originalEvent` the native event.
+- **`input-submit`**: Dispatched on `Enter` (not during IME composition). `event.detail.value` contains the current value; `event.detail.originalEvent` the native `keydown` event (call `preventDefault()` on it to block implicit form submission).
 - **`input-keyup`**: Dispatched on every `keyup` event inside the input. `event.detail.originalEvent` contains the original `keyup` event.
 
 ### Styling
 
-This component does not use Shadow DOM, so its internal elements can be styled directly using global stylesheets.
-
-You need to include the component's SCSS file in your project's main stylesheet.
-
-```scss
-@use '@outbook/webcomponents-form-input-text/form-input-text' as form-input-text;
-
-@include form-input-text.style();
-```
+This component renders in Shadow DOM and applies its styles internally from the bundled `*.style.js` theme. No global stylesheet include is required.
 
 ## License
 

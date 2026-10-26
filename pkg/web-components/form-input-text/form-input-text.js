@@ -3,7 +3,7 @@ import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
-import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
+import { isEventClick, isKeyEnter, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
@@ -22,6 +22,12 @@ function getValidateMessage({ literals, type, isRequired }) {
     : isRequired
       ? literals.validation.fieldMandatory
       : '';
+}
+
+// Template renders into the shadow root (useShadowDOM), so the internal input
+// is never in the element's light DOM.
+function getInternalInput(element) {
+  return element?.shadowRoot?.querySelector('input') ?? null;
 }
 
 function ComponentFormInputText(element) {
@@ -63,7 +69,7 @@ function ComponentFormInputText(element) {
   }, []);
 
   useEffect(() => {
-    const input = element.querySelector('input');
+    const input = getInternalInput(element);
     if (!input) return;
 
     // Expose methods in element
@@ -82,6 +88,8 @@ function ComponentFormInputText(element) {
 
     element.getValue = () => input.value;
 
+    element.focus = () => input.focus();
+
     // Initial validation
     const timer = setTimeout(() => {
       handleSoftValidation(null);
@@ -89,6 +97,15 @@ function ComponentFormInputText(element) {
 
     return () => clearTimeout(timer);
   }, [isRequired]);
+
+  // Controlled value sync: rewrite only when the attribute changes and the
+  // user has not already typed the same value (keeps the caret in place).
+  useEffect(() => {
+    const input = getInternalInput(element);
+    if (input && input.value !== inputValue) {
+      input.value = inputValue;
+    }
+  }, [inputValue]);
 
   // Load literals when language changes
   useEffect(() => {
@@ -116,8 +133,7 @@ function ComponentFormInputText(element) {
   }
 
   function handleSoftValidation(ev) {
-    const target =
-      ev?.currentTarget || element.querySelector(`[name="${inputName}"]`);
+    const target = ev?.currentTarget || getInternalInput(element);
     if (!target) return null;
 
     const isValid = target.validity.valid;
@@ -155,6 +171,30 @@ function ComponentFormInputText(element) {
     );
   }
 
+  function handleInput(ev) {
+    element.dispatchEvent(
+      new CustomEvent('input-change', {
+        bubbles: true,
+        composed: true,
+        detail: { value: ev.target.value, originalEvent: ev }
+      })
+    );
+  }
+
+  function handleKeydown(ev) {
+    // IME composition Enter confirms a candidate, it is not a submit.
+    if (isKeyEnter(ev) || ev.isComposing) {
+      return;
+    }
+    element.dispatchEvent(
+      new CustomEvent('input-submit', {
+        bubbles: true,
+        composed: true,
+        detail: { value: ev.target.value, originalEvent: ev }
+      })
+    );
+  }
+
   function handleBlur(ev) {
     handleValidation(ev);
   }
@@ -183,9 +223,11 @@ function ComponentFormInputText(element) {
           for="${_inputId}"
           data-test-id="${ifDefined(testId ? `label-${testId}` : undefined)}"
         >
-          ${label
-            ? html`<span class="form-element__label-text">${label}</span>`
-            : nothing}
+          ${
+            label
+              ? html`<span class="form-element__label-text">${label}</span>`
+              : nothing
+          }
           <span class="form-element__inner">
             <input
               class="form-element__input form-input-text__input"
@@ -195,44 +237,51 @@ function ComponentFormInputText(element) {
               aria-labelledby="${ifDefined(labelledby || undefined)}"
               ?required="${isRequired}"
               ?disabled="${isDisabled}"
-              .value="${inputValue}"
               placeholder="${ifDefined(placeholder || undefined)}"
               aria-invalid="${inputInvalid ? 'true' : 'false'}"
               aria-describedby="${ifDefined(describedBy || undefined)}"
+              @input="${handleInput}"
+              @keydown="${handleKeydown}"
               @keyup="${handleKeyup}"
               @blur="${handleBlur}"
             />
-            ${icon
-              ? TypeIcon({
-                  icon,
-                  icons,
-                  extraClasses:
-                    'form-input-text__icon form-input-text__icon--default'
-                })
-              : nothing}
+            ${
+              icon
+                ? TypeIcon({
+                    icon,
+                    icons,
+                    extraClasses:
+                      'form-input-text__icon form-input-text__icon--default'
+                  })
+                : nothing
+            }
           </span>
         </label>
-        ${type === 'password' && !isDisabled
-          ? html`
-              <span
-                class="form-input-text__toggle-password-visibility"
-                tabindex="0"
-                role="button"
-                aria-label="${passwordVisible
-                  ? literals?.password.visible
-                  : literals?.password.invisible}"
-                @click="${handlePasswordVisibility}"
-                @keydown="${handlePasswordVisibility}"
-              >
-                ${TypeIcon({
-                  icon: passwordVisible ? 'visibility_off' : 'visibility',
-                  icons: ICON_LIST_PASSWORD,
-                  extraClasses:
-                    'form-input-text__toggle-password-visibility-icon'
-                })}
-              </span>
-            `
-          : nothing}
+        ${
+          type === 'password' && !isDisabled
+            ? html`
+                <span
+                  class="form-input-text__toggle-password-visibility"
+                  tabindex="0"
+                  role="button"
+                  aria-label="${
+                    passwordVisible
+                      ? literals?.password.visible
+                      : literals?.password.invisible
+                  }"
+                  @click="${handlePasswordVisibility}"
+                  @keydown="${handlePasswordVisibility}"
+                >
+                  ${TypeIcon({
+                    icon: passwordVisible ? 'visibility_off' : 'visibility',
+                    icons: ICON_LIST_PASSWORD,
+                    extraClasses:
+                      'form-input-text__toggle-password-visibility-icon'
+                  })}
+                </span>
+              `
+            : nothing
+        }
       </div>
       ${renderError({
         inputInvalid,
@@ -294,7 +343,9 @@ export function FormInputText(props) {
     testId,
     theme = 'default',
     validateFn = () => true,
-    onKeyup = () => true
+    onKeyup = () => true,
+    onInput = () => true,
+    onSubmit = () => true
   } = props;
 
   return html`
@@ -317,6 +368,8 @@ export function FormInputText(props) {
       input-value="${inputValue}"
       @validated="${validateFn}"
       @input-keyup="${onKeyup}"
+      @input-change="${onInput}"
+      @input-submit="${onSubmit}"
     ></outbook-form-input-text>
   `;
 }
