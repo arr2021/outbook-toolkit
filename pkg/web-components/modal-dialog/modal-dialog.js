@@ -66,6 +66,7 @@ function DialogUiComponent(element) {
     content
   } = props;
   const [initialized, setInitialized] = useState(false);
+  const [disabledState, setDisabledState] = useState({});
   const hasScroll = tabs.length > 0 || type !== 'content' ? false : _hasScroll;
 
   useEffect(() => {
@@ -75,6 +76,23 @@ function DialogUiComponent(element) {
       ]);
     }
   }, []);
+
+  function onActionsState(ev) {
+    const { disabled, actions: byAction } = ev.detail || {};
+    ev.stopPropagation();
+    setDisabledState(prev => {
+      const next = { ...prev };
+      if (typeof disabled === 'boolean') {
+        actions.forEach((action, index) => {
+          next[action.id ?? index] = disabled;
+        });
+      }
+      Object.entries(byAction || {}).forEach(([key, value]) => {
+        next[key] = Boolean(value);
+      });
+      return next;
+    });
+  }
 
   function refocusStart() {
     element.shadowRoot.getElementById(`${dialogId}-main`).focus();
@@ -117,6 +135,7 @@ function DialogUiComponent(element) {
         tabindex="-1"
         id="${dialogId}-main"
         @keydown="${handlers.escape}"
+        @dialog-actions-state="${onActionsState}"
         role="dialog"
         aria-modal="true"
         aria-labelledby="${dialogId}-title"
@@ -151,46 +170,58 @@ function DialogUiComponent(element) {
             </button>
           </div>
         </div>
-        ${hasScroll
-          ? Scrollable({
-              extraClasses: 'dialog__content-scroll',
-              content: contentSlot
-            })
-          : contentSlot()}
-        ${actions.length > 0
-          ? html`
-              <div class="dialog__footer">
-                <ul class="dialog__footer-actions">
-                  ${actions.map(
-                    ({
-                      type: _type = 'neutral',
-                      text,
-                      handler,
-                      eventFn = () => {}
-                    }) => {
-                      const namedHandler =
-                        typeof handler === 'string'
-                          ? handlers?.[handler]
-                          : undefined;
-                      const buttonEventFn = namedHandler
-                        ? ev => namedHandler(ev?.detail?.originalEvent || ev)
-                        : eventFn;
+        ${
+          hasScroll
+            ? Scrollable({
+                extraClasses: 'dialog__content-scroll',
+                content: contentSlot
+              })
+            : contentSlot()
+        }
+        ${
+          actions.length > 0
+            ? html`
+                <div class="dialog__footer">
+                  <ul class="dialog__footer-actions">
+                    ${actions.map(
+                      (
+                        {
+                          id,
+                          isDisabled = false,
+                          type: _type = 'neutral',
+                          text,
+                          handler,
+                          eventFn = () => {}
+                        },
+                        index
+                      ) => {
+                        const disabled =
+                          disabledState[id ?? index] ?? isDisabled;
+                        const namedHandler =
+                          typeof handler === 'string'
+                            ? handlers?.[handler]
+                            : undefined;
+                        const buttonEventFn = namedHandler
+                          ? ev => namedHandler(ev?.detail?.originalEvent || ev)
+                          : eventFn;
 
-                      return html`
-                        <li class="dialog__action ${_type}">
-                          ${ButtonDefault({
-                            text,
-                            size: 'compact',
-                            eventFn: buttonEventFn
-                          })}
-                        </li>
-                      `;
-                    }
-                  )}
-                </ul>
-              </div>
-            `
-          : nothing}
+                        return html`
+                          <li class="dialog__action ${_type}">
+                            ${ButtonDefault({
+                              text,
+                              size: 'compact',
+                              isDisabled: disabled,
+                              eventFn: buttonEventFn
+                            })}
+                          </li>
+                        `;
+                      }
+                    )}
+                  </ul>
+                </div>
+              `
+            : nothing
+        }
       </div>
     </div>
     <div tabindex="0" @focus="${refocusStart}"></div>

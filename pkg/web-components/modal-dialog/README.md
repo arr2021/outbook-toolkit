@@ -94,12 +94,32 @@ Creates and renders an `outbook-modal-dialog`.
 
 Each action item supports the following properties:
 
-| Property  | Type       | Default     | Description                                                                       |
-| --------- | ---------- | ----------- | --------------------------------------------------------------------------------- |
-| `text`    | `String`   | `undefined` | Button label.                                                                     |
-| `type`    | `String`   | `'neutral'` | Visual variant. Supported values are `'neutral'`, `'positive'`, and `'negative'`. |
-| `handler` | `String`   | `undefined` | Name of an internal dialog handler. Currently `close` is supported.               |
-| `eventFn` | `Function` | `() => {}`  | Handler for the button `button-interaction` event when no `handler` is defined.   |
+| Property     | Type       | Default     | Description                                                                       |
+| ------------ | ---------- | ----------- | --------------------------------------------------------------------------------- |
+| `text`       | `String`   | `undefined` | Button label.                                                                     |
+| `type`       | `String`   | `'neutral'` | Visual variant. Supported values are `'neutral'`, `'positive'`, and `'negative'`. |
+| `handler`    | `String`   | `undefined` | Name of an internal dialog handler. Currently `close` is supported.               |
+| `eventFn`    | `Function` | `() => {}`  | Handler for the button `button-interaction` event when no `handler` is defined.   |
+| `id`         | `String`   | index       | Key used to target the action from content (see below).                           |
+| `isDisabled` | `Boolean`  | `false`     | Initial disabled state.                                                           |
+
+### Controlling actions from content
+
+Content (view, tabs, slotted inputs) dispatches a bubbling, composed `dialog-actions-state` event:
+
+```js
+// disable/enable all actions
+this.dispatchEvent(
+  new CustomEvent('dialog-actions-state', {
+    bubbles: true,
+    composed: true,
+    detail: { disabled: !this.value }
+  })
+);
+
+// target actions by `id` (or index)
+detail: { actions: { save: false, delete: true } } // value = disabled
+```
 
 Action handler resolution order:
 

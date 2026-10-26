@@ -2,6 +2,7 @@ import { html } from 'lit';
 import { virtual } from 'haunted';
 import { v4 as uuid } from 'uuid';
 import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
+import { FormInputText } from '@outbook/webcomponents-form-input-text';
 import { ModalDialog } from '../modal-dialog.js';
 import {
   contentLong,
@@ -264,5 +265,47 @@ export const AccentActions = {
   parameters: {
     ...defaultParams,
     accent: 'emerald'
+  }
+};
+
+const validatedToActionsState = ev => {
+  ev.target.dispatchEvent(
+    new CustomEvent('dialog-actions-state', {
+      bubbles: true,
+      composed: true,
+      detail: { actions: { save: !ev.detail.isValid } }
+    })
+  );
+};
+
+export const FormActionsControl = {
+  args: {
+    ...defaultProps,
+    view: virtual(() =>
+      FormInputText({
+        inputName: 'name',
+        label: 'Name (required)',
+        isRequired: true,
+        validateFn: validatedToActionsState
+      })
+    ),
+    actions: [
+      {
+        id: 'save',
+        text: 'Save',
+        type: 'positive',
+        isDisabled: true,
+        eventFn: buttonEventFn
+      },
+      {
+        id: 'cancel',
+        text: 'Cancel',
+        type: 'neutral',
+        handler: 'close'
+      }
+    ]
+  },
+  parameters: {
+    ...defaultParams
   }
 };
