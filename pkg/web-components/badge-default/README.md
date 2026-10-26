@@ -14,13 +14,13 @@ npm install @outbook/webcomponents-badge-default
 
 ```javascript
 import { html } from 'lit';
-import {BadgeDefault} from '@outbook/webcomponents-badge-default';
+import { BadgeDefault } from '@outbook/webcomponents-badge-default';
 
 function render() {
   return html`
     ${BadgeDefault({
-    text: 'pdf'
-  })}
+      text: 'pdf'
+    })}
   `;
 }
 ```
@@ -56,8 +56,8 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                                | Description       |
-| ---------------------------------------------- | ----------------- |
+| Custom Property                         | Description       |
+| --------------------------------------- | ----------------- |
 | `--outbook-badge-default--border-color` | The border color. |
 | `--outbook-badge-default--text-color`   | The text color.   |
 

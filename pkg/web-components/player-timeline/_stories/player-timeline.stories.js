@@ -7,9 +7,9 @@ const VirtualTimelineWrapper = virtual(({ Story, parameters }) => {
   const { accent = 'indigo', isDark = false } = parameters;
   return html`
     <div
-      class="storybook-decorator ${isDark
-        ? 'is-dark'
-        : 'is-light'} accent-${accent}"
+      class="storybook-decorator ${
+        isDark ? 'is-dark' : 'is-light'
+      } accent-${accent}"
     >
       <div class="storybook-decorator__inner">
         <div class="pt-32">${Story()}</div>

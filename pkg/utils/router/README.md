@@ -1,13 +1,12 @@
 # @outbook/router
 
-
-
 ```javascript
 import { Router } from '@outbook/router';
 
 const router = new Router({ historyMode: true });
 
-document.addEventListener('goToRoute', ev => { // example event to change route
+document.addEventListener('goToRoute', ev => {
+  // example event to change route
   router.goTo(ev.detail.url);
 });
 

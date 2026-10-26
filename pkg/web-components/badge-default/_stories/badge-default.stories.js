@@ -7,7 +7,7 @@ import {
   getShadowElement,
   getShadowRoot
 } from '../../../../src/stories/js/story-test-helpers.js';
-import { STATUS_LIST, STATUS_DEFAULT } from '../_lib/constants.js'
+import { STATUS_LIST, STATUS_DEFAULT } from '../_lib/constants.js';
 
 export default {
   title: 'Components/BadgeDefault',
@@ -19,7 +19,7 @@ export default {
     isLive: Boolean,
     status: {
       control: 'select',
-      options: STATUS_LIST,
+      options: STATUS_LIST
     }
   }
 };
@@ -35,7 +35,10 @@ const defaultParams = {
   accent: 'default'
 };
 
-async function assertComponent(canvasElement, { text, status, isDark, accent }) {
+async function assertComponent(
+  canvasElement,
+  { text, status, isDark, accent }
+) {
   const host = await getHostElement(canvasElement, 'outbook-badge-default');
   const shadow = await getShadowRoot(host);
   const main = await getShadowElement(shadow, '.badge-default');

@@ -15,7 +15,8 @@ class ComponentBadgeFileExtension extends LitElement {
       status: 'default',
       isLive: false,
       extraClasses: 'badge-file-extension'
-    })}
+    });
+  }
 }
 
 if (!customElements.get('outbook-badge-file-extension')) {

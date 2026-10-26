@@ -15,6 +15,6 @@ const list = [
 
 export const selectorFosusables = list.join(', ');
 
-export function getFocusableElements (element) {
+export function getFocusableElements(element) {
   return Array.from(element.querySelectorAll(selectorFosusables));
 }

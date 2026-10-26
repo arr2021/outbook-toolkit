@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
-import {classMap} from 'lit/directives/class-map.js';
+import { classMap } from 'lit/directives/class-map.js';
 import styleComponent from './_style/badge-default.style.js';
-import { STATUS_DEFAULT, STATUS_LIST } from './_lib/constants.js'
+import { STATUS_DEFAULT, STATUS_LIST } from './_lib/constants.js';
 
 class ComponentBadgeDefault extends LitElement {
   static properties = {
@@ -22,7 +22,9 @@ class ComponentBadgeDefault extends LitElement {
   static styles = styleComponent;
 
   render() {
-    const status = STATUS_LIST.includes(this.status) ? this.status : STATUS_DEFAULT;
+    const status = STATUS_LIST.includes(this.status)
+      ? this.status
+      : STATUS_DEFAULT;
 
     const mainClasses = classMap({
       'badge-default': true,
@@ -31,18 +33,14 @@ class ComponentBadgeDefault extends LitElement {
     });
 
     return html`<div class="${mainClasses}">
-      ${this.live ? html`<div class="badge-default__live-indicator"></div>`: nothing}
+      ${this.live ? html`<div class="badge-default__live-indicator"></div>` : nothing}
       <div class="badge-default__text">${this.text}</div>
-
     </div>`;
   }
 }
 
 if (!customElements.get('outbook-badge-default')) {
-  customElements.define(
-    'outbook-badge-default',
-    ComponentBadgeDefault
-  );
+  customElements.define('outbook-badge-default', ComponentBadgeDefault);
 }
 
 /**

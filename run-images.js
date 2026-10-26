@@ -40,7 +40,13 @@ function optimize(image, ext) {
   }
 }
 
-async function processType({ name, source, target, sizes, densities = ['1x'] }) {
+async function processType({
+  name,
+  source,
+  target,
+  sizes,
+  densities = ['1x']
+}) {
   const sourceDir = path.resolve(ROOT, source);
   const targetDir = path.resolve(ROOT, target);
 

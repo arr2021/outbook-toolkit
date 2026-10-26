@@ -68,4 +68,3 @@ pkg/web-components/user-avatar/
 ## License
 
 Apache 2.0
-

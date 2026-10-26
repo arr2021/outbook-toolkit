@@ -13,13 +13,17 @@ export const Header = virtual(({ isDashboard }) => {
         <img src="${imgLogo}" alt="" class="w-12 s:w-16" />
         <div class="flex flex-col ml-4">
           <h1 class="flex">
-            ${isDashboard
-              ? html`<span class="text-lg s:text-2xl font-bold">Outbook</span>`
-              : Link({
-                  text: 'Outbook',
-                  extraClasses: 'text-lg s:text-2xl font-bold',
-                  url: '/'
-                })}
+            ${
+              isDashboard
+                ? html`
+                    <span class="text-lg s:text-2xl font-bold">Outbook</span>
+                  `
+                : Link({
+                    text: 'Outbook',
+                    extraClasses: 'text-lg s:text-2xl font-bold',
+                    url: '/'
+                  })
+            }
           </h1>
           <p class="text-sm s:text-lg">Components</p>
         </div>

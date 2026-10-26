@@ -6,7 +6,7 @@ class TypeTitleComponent extends LitElement {
   static properties = {
     primary: { type: String },
     secondary: { type: String },
-    date: { type: String },
+    date: { type: String }
   };
 
   static styles = styleComponent;
@@ -21,35 +21,45 @@ class TypeTitleComponent extends LitElement {
       return this.date;
     }
 
-    return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(value);
+    return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(
+      value
+    );
   }
 
   render() {
     return html`
       <span class="type-title">
-        ${this.primary
-          ? html`
-            <span class="type-title__text-primary" part="primary-text">${this.primary}</span>
-          `
-          : nothing}
-        ${this.date ? html`
-          <time
-            datetime="${this.date}"
-            class="type-title__text-secondary"
-            part="secondary-text"
-          >
-            ${this.formattedDate}
-          </time>
-        ` : this.secondary
-          ? html`
-            <span
-              class="type-title__text-secondary"
-              part="secondary-text"
-            >
-              ${this.secondary}
-            </span>
-          `
-          : nothing}
+        ${
+          this.primary
+            ? html`
+                <span class="type-title__text-primary" part="primary-text">
+                  ${this.primary}
+                </span>
+              `
+            : nothing
+        }
+        ${
+          this.date
+            ? html`
+                <time
+                  datetime="${this.date}"
+                  class="type-title__text-secondary"
+                  part="secondary-text"
+                >
+                  ${this.formattedDate}
+                </time>
+              `
+            : this.secondary
+              ? html`
+                  <span
+                    class="type-title__text-secondary"
+                    part="secondary-text"
+                  >
+                    ${this.secondary}
+                  </span>
+                `
+              : nothing
+        }
       </span>
     `;
   }

@@ -26,14 +26,16 @@ export function renderOption({
       @click="${onClick}"
     >
       ${option.content}
-      ${isSelected
-        ? TypeIcon({
-            icons: { current: done },
-            icon: 'current',
-            extraClasses: 'listbox__icon-current',
-            size: 'M'
-          })
-        : nothing}
+      ${
+        isSelected
+          ? TypeIcon({
+              icons: { current: done },
+              icon: 'current',
+              extraClasses: 'listbox__icon-current',
+              size: 'M'
+            })
+          : nothing
+      }
     </div>
   `;
 }

@@ -58,6 +58,7 @@ watcher.close();
 ### Output Example
 
 For `button.style.scss`:
+
 ```scss
 $primary: #0066cc;
 
@@ -67,11 +68,16 @@ button {
 ```
 
 Generates `button.style.js`:
+
 ```javascript
 /* eslint-disable */
 import { css } from 'lit';
 
-export default css`button { color: #0066cc; }`;
+export default css`
+  button {
+    color: #0066cc;
+  }
+`;
 ```
 
 ## Requirements

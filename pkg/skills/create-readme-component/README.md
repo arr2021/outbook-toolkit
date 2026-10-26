@@ -60,4 +60,3 @@ The skill expects a real component implementation in context and derives the doc
 ## License
 
 Apache 2.0
-

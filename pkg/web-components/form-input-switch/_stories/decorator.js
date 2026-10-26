@@ -12,9 +12,9 @@ export const formInputSwitchDecorator = (Story, { args, parameters }) => {
   };
 
   return html` <div
-    class="storybook-decorator ${isDark
-      ? 'is-dark'
-      : 'is-light'} accent-${accent}"
+    class="storybook-decorator ${
+      isDark ? 'is-dark' : 'is-light'
+    } accent-${accent}"
     @input-change="${eventFn}"
   >
     <div class="storybook-decorator__inner">${Story()}</div>

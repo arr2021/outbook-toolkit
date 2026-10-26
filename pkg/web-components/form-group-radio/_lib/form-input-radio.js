@@ -39,39 +39,47 @@ export function FormInputRadioComponent(element) {
         checked="${ifDefined(isChecked || undefined)}"
       />
       <span class="radio-input__label">
-        ${isColorSelection
-          ? html`
-              <span class="radio-input__color">
-                <span class="radio-input__color-inner" part="color-${value}">
-                  ${TypeIcon({
-                    icon: 'done',
-                    icons: RADIO_ICONS,
-                    extraClasses: 'radio-input__color-checked-icon',
-                    size: 'S'
-                  })}
-                </span>
-              </span>
-            `
-          : nothing}
-        <span class="radio-input__label-body">
-          ${icon
-            ? TypeIcon({ icon, icons, extraClasses: 'radio-input__icon' })
-            : nothing}
-          ${flag
-            ? ClipFlag({ code: flag, extraClasses: 'radio-input__flag' })
-            : nothing}
-          ${image
+        ${
+          isColorSelection
             ? html`
-                <span class="radio-input__media">
-                  <img
-                    src="${image}"
-                    alt=""
-                    aria-hidden="true"
-                    class="radio-input__media-image"
-                  />
+                <span class="radio-input__color">
+                  <span class="radio-input__color-inner" part="color-${value}">
+                    ${TypeIcon({
+                      icon: 'done',
+                      icons: RADIO_ICONS,
+                      extraClasses: 'radio-input__color-checked-icon',
+                      size: 'S'
+                    })}
+                  </span>
                 </span>
               `
-            : nothing}
+            : nothing
+        }
+        <span class="radio-input__label-body">
+          ${
+            icon
+              ? TypeIcon({ icon, icons, extraClasses: 'radio-input__icon' })
+              : nothing
+          }
+          ${
+            flag
+              ? ClipFlag({ code: flag, extraClasses: 'radio-input__flag' })
+              : nothing
+          }
+          ${
+            image
+              ? html`
+                  <span class="radio-input__media">
+                    <img
+                      src="${image}"
+                      alt=""
+                      aria-hidden="true"
+                      class="radio-input__media-image"
+                    />
+                  </span>
+                `
+              : nothing
+          }
           <span class="radio-input__text">${label}</span>
         </span>
       </span>

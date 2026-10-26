@@ -15,7 +15,6 @@ const colorItems = [
 ];
 
 export const ViewComponentPlayer = virtual(() => {
-
   const [selectedAccent, setSelectedAccent] = useState('neutral');
 
   function handleColorSwitchChange(event) {
@@ -32,7 +31,9 @@ export const ViewComponentPlayer = virtual(() => {
       ></outbook-color-switch>
     </div>
 
-    <div class="rounded-lg relative overflow-hidden shadow-2xl accent-${selectedAccent}">
+    <div
+      class="rounded-lg relative overflow-hidden shadow-2xl accent-${selectedAccent}"
+    >
       <outbook-player .playlist="${defaultPlaylist}"></outbook-player>
     </div>
   `;

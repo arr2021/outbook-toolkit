@@ -171,4 +171,3 @@ describe('outbook-scrollable', () => {
     expect(observer.disconnect).toHaveBeenCalled();
   });
 });
-

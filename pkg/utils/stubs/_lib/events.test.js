@@ -1,9 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 
-import {
-  preventDefault,
-  stopPropagation
-} from './events.js';
+import { preventDefault, stopPropagation } from './events.js';
 
 describe('@outbook/stubs/events', () => {
   test('forwards event helper calls to the event object', () => {

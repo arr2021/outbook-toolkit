@@ -33,8 +33,9 @@ for arbitrary binary data.
 ### `mediaTypes(extension)`
 
 Returns the MIME type associated with `extension`.
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `extension` | `string` | A file extension, optionally including a leading dot. |
-**Returns:** `string` — the matching MIME type, or
-`application/octet-stream` when the extension is unknown.
+
+| Parameter                                                 | Type     | Description                                           |
+| --------------------------------------------------------- | -------- | ----------------------------------------------------- |
+| `extension`                                               | `string` | A file extension, optionally including a leading dot. |
+| **Returns:** `string` — the matching MIME type, or        |
+| `application/octet-stream` when the extension is unknown. |

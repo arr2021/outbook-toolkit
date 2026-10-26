@@ -325,19 +325,21 @@ function ComponentFormComboboxSelect(element) {
   return html`
     <div class="${mainClasses}">
       <div class="form-element__main">
-        ${label
-          ? html`
-              <div
-                id="${labelId}"
-                class="form-element__label"
-                data-test-id="${ifDefined(
-                  testId ? `label-${testId}` : undefined
-                )}"
-              >
-                <span class="form-element__label-text">${label}</span>
-              </div>
-            `
-          : nothing}
+        ${
+          label
+            ? html`
+                <div
+                  id="${labelId}"
+                  class="form-element__label"
+                  data-test-id="${ifDefined(
+                    testId ? `label-${testId}` : undefined
+                  )}"
+                >
+                  <span class="form-element__label-text">${label}</span>
+                </div>
+              `
+            : nothing
+        }
 
         <div class="form-element__inner">
           <div
@@ -378,31 +380,33 @@ function ComponentFormComboboxSelect(element) {
             style="position:absolute;opacity:0;pointer-events:none;width:0;height:0;"
             ?required="${isRequired}"
           />
-          ${isOpen && !isDisabled
-            ? html`
-                <div
-                  class="listbox"
-                  role="listbox"
-                  id="${listId}"
-                  aria-labelledby="${ifDefined(
-                    label ? labelId : labelledby || undefined
-                  )}"
-                  tabindex="-1"
-                >
-                  ${options.map((option, index) =>
-                    renderOption({
-                      option,
-                      index,
-                      inputId: _inputId,
-                      isActive: index === activeIndex,
-                      isSelected: index === selectedIndex,
-                      onMouseDown: preventBlurOnOptionClick,
-                      onClick: () => handleOptionClick(index)
-                    })
-                  )}
-                </div>
-              `
-            : nothing}
+          ${
+            isOpen && !isDisabled
+              ? html`
+                  <div
+                    class="listbox"
+                    role="listbox"
+                    id="${listId}"
+                    aria-labelledby="${ifDefined(
+                      label ? labelId : labelledby || undefined
+                    )}"
+                    tabindex="-1"
+                  >
+                    ${options.map((option, index) =>
+                      renderOption({
+                        option,
+                        index,
+                        inputId: _inputId,
+                        isActive: index === activeIndex,
+                        isSelected: index === selectedIndex,
+                        onMouseDown: preventBlurOnOptionClick,
+                        onClick: () => handleOptionClick(index)
+                      })
+                    )}
+                  </div>
+                `
+              : nothing
+          }
         </div>
 
         ${renderError({

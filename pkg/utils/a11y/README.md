@@ -3,16 +3,17 @@
 Check pressed keys and events. All of them returns `true` or `false`, and prevent default action if necessary.
 
 ## Click event
+
 ```javascript
 import { isEventClick } from '@outbook/a11y';
 
 function eventExampleFn(ev) {
   isEventClick(ev);
 }
-
 ```
 
 ## Enter key
+
 ```javascript
 import { isKeyEnter } from '@outbook/a11y';
 
@@ -22,6 +23,7 @@ function eventExampleFn(ev) {
 ```
 
 ## Space key
+
 ```javascript
 import { isKeySpace } from '@outbook/a11y';
 
@@ -31,26 +33,27 @@ function eventExampleFn(ev) {
 ```
 
 ## Enter key
+
 ```javascript
 import { isKeyEnter } from '@outbook/a11y';
 
 function eventExampleFn(ev) {
   isKeyEnter(ev);
 }
-
 ```
 
 ## Enter or Space key
+
 ```javascript
 import { isKeyEnterOrKeySpace } from '@outbook/a11y';
 
 function eventExampleFn(ev) {
   isKeyEnterOrKeySpace(ev);
 }
-
 ```
 
 ## Escape key
+
 ```javascript
 import { isKeyEscape } from '@outbook/a11y';
 
@@ -60,6 +63,7 @@ function eventExampleFn(ev) {
 ```
 
 ## Home and End keys
+
 ```javascript
 import { isKeyHome, isKeyEnd } from '@outbook/a11y';
 
@@ -70,6 +74,7 @@ function eventExampleFn(ev) {
 ```
 
 ## Arrow keys
+
 ```javascript
 import {
   isKeyArrowUp,

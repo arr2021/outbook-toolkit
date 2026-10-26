@@ -64,9 +64,11 @@ class ComponentProgressLoading extends LitElement {
         aria-label="${ifDefined(ariaLabel)}"
       >
         <div class="progress__item" aria-hidden="true"></div>
-        ${this.showText
-          ? html`<div class="progress__text">${displayText}</div>`
-          : nothing}
+        ${
+          this.showText
+            ? html`<div class="progress__text">${displayText}</div>`
+            : nothing
+        }
       </div>
     `;
   }

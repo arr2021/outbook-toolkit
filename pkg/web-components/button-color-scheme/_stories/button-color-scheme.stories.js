@@ -1,5 +1,5 @@
 import { ButtonColorScheme } from '../button-color-scheme.js';
-import { LIST_LOCALES } from '@outbook/i18n'
+import { LIST_LOCALES } from '@outbook/i18n';
 import { SIZE_DEFAULT, SIZE_LIST } from '../_lib/constants.js';
 import { decoratorThemeToggle } from './_lib/decorator-theme-toggle.js';
 

@@ -61,25 +61,25 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute        | Property       | Type     | Default              | Description                                                              |
-| ---------------- | -------------- | -------- | -------------------- | ------------------------------------------------------------------------ |
-| `label`          | `label`        | `String` | `''`                 | The accessible label for the radio group.                                |
-| `label-selected` | `labelSelected`| `String` | `''`                 | Optional prefix for the selected color label. Falls back to i18n string. |
-| `lang`           | `lang`         | `String` | `'en'`               | The language to use for internationalization.                            |
-| `input-name`     | `inputName`    | `String` | `'color-input'`      | The name attribute for the radio inputs.                                 |
-| `items`          | `items`        | `Array`  | `[]`                 | Array of color items. See [Items](#items) below.                         |
-| `selected-value` | `selectedValue`| `String` | `''`                 | The value of the currently selected color.                               |
+| Attribute        | Property        | Type     | Default         | Description                                                              |
+| ---------------- | --------------- | -------- | --------------- | ------------------------------------------------------------------------ |
+| `label`          | `label`         | `String` | `''`            | The accessible label for the radio group.                                |
+| `label-selected` | `labelSelected` | `String` | `''`            | Optional prefix for the selected color label. Falls back to i18n string. |
+| `lang`           | `lang`          | `String` | `'en'`          | The language to use for internationalization.                            |
+| `input-name`     | `inputName`     | `String` | `'color-input'` | The name attribute for the radio inputs.                                 |
+| `items`          | `items`         | `Array`  | `[]`            | Array of color items. See [Items](#items) below.                         |
+| `selected-value` | `selectedValue` | `String` | `''`            | The value of the currently selected color.                               |
 
 ### Items
 
 Each item in the `items` array is an object with the following properties:
 
-| Property   | Type      | Required | Description                                              |
-| ---------- | --------- | -------- | -------------------------------------------------------- |
-| `name`     | `String`  | Yes      | The accessible name of the color.                        |
-| `value`    | `String`  | Yes      | The value associated with the color.                     |
-| `code`     | `String`  | Yes      | The CSS color used to render the swatch.                 |
-| `disabled` | `Boolean` | No       | When `true`, the color option cannot be selected.        |
+| Property   | Type      | Required | Description                                       |
+| ---------- | --------- | -------- | ------------------------------------------------- |
+| `name`     | `String`  | Yes      | The accessible name of the color.                 |
+| `value`    | `String`  | Yes      | The value associated with the color.              |
+| `code`     | `String`  | Yes      | The CSS color used to render the swatch.          |
+| `disabled` | `Boolean` | No       | When `true`, the color option cannot be selected. |
 
 ### Events
 
@@ -93,10 +93,10 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 ### Custom Properties
 
-| Custom Property                              | Description                                              |
-| -------------------------------------------- | -------------------------------------------------------- |
-| `--outbook-color-switch--outline-color`      | The color of the focus outline around a swatch.          |
-| `--outbook-color-switch--label-display`      | Controls the display of the selected color label.        |
+| Custom Property                         | Description                                       |
+| --------------------------------------- | ------------------------------------------------- |
+| `--outbook-color-switch--outline-color` | The color of the focus outline around a swatch.   |
+| `--outbook-color-switch--label-display` | Controls the display of the selected color label. |
 
 ## License
 

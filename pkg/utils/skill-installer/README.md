@@ -14,7 +14,7 @@ installSkill({
   targetRoot: '.github/skills/my-skill',
   packageName: '@outbook/skill-my-skill',
   skillName: 'my-skill',
-  force: false,
+  force: false
 });
 ```
 

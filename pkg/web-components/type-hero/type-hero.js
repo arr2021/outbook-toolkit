@@ -46,16 +46,24 @@ class TypeHeroComponent extends LitElement {
     });
     return html`
       <span class="${mainClasses}">
-        ${this.primary
-          ? html`<span class="type-hero__text-primary" part="primary-text"
-              >${this.primary}</span
-            >`
-          : nothing}
-        ${this.secondary
-          ? html`<span class="type-hero__text-secondary" part="secondary-text"
-              >${this.secondary}</span
-            >`
-          : nothing}
+        ${
+          this.primary
+            ? html`
+                <span class="type-hero__text-primary" part="primary-text">
+                  ${this.primary}
+                </span>
+              `
+            : nothing
+        }
+        ${
+          this.secondary
+            ? html`
+                <span class="type-hero__text-secondary" part="secondary-text">
+                  ${this.secondary}
+                </span>
+              `
+            : nothing
+        }
       </span>
     `;
   }

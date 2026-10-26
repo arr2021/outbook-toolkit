@@ -78,11 +78,11 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 ### Custom Properties
 
-| Custom Property                            | Description                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------- |
-| `--outbook-player-mix-artwork--radius`     | Border radius of the grid container. Defaults to `radius-s`.                |
-| `--outbook-player-mix-artwork--background` | Background color of the grid container behind the tiles.                    |
-| `--outbook-player-mix-artwork--gap`        | Gap between tiles. Defaults to `0`.                                         |
+| Custom Property                            | Description                                                  |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| `--outbook-player-mix-artwork--radius`     | Border radius of the grid container. Defaults to `radius-s`. |
+| `--outbook-player-mix-artwork--background` | Background color of the grid container behind the tiles.     |
+| `--outbook-player-mix-artwork--gap`        | Gap between tiles. Defaults to `0`.                          |
 
 ## License
 

@@ -48,8 +48,8 @@ $-baseline: measures.$baseline;
   }
   @container groupRadio (min-width: #{variables.$width-m}) {
     outbook-form-input-radio {
-      --_item--padding: #{measures.$baseline * 1.75} #{measures.$baseline *
-        2.25};
+      --_item--padding: #{measures.$baseline * 1.75}
+        #{measures.$baseline * 2.25};
       --_item--text-size: #{measures.$baseline * 2.25};
       --_item--text-line-height: #{measures.$baseline * 2.75};
       --_item--icon-size: #{measures.$baseline * 2.75};

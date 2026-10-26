@@ -57,4 +57,3 @@ The skill will:
 ## License
 
 Apache 2.0
-
