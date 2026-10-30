@@ -24,6 +24,7 @@ import _literals from './_i18n/en.json';
 import { useLangObserver } from '@outbook/hooks';
 import { toBoolean } from './_lib/to-boolean.js';
 import { PlayerAudioDecoy } from '@outbook/webcomponents-player-audio-decoy';
+import { getCoverUrl } from './_lib/get-cover-url.js';
 
 function ComponentPlayer(element) {
   const {
@@ -220,7 +221,7 @@ function ComponentPlayer(element) {
     }
 
     selectedTrackRef.current = selectedTrack;
-    setCoverUrl(selectedTrack.artwork || null);
+    setCoverUrl(getCoverUrl(selectedTrack));
   }, [indexSelected, playlist, playlistMediaSessionSignature]);
 
   useEffect(() => {
@@ -369,7 +370,7 @@ function ComponentPlayer(element) {
         handleScroll({ index });
       }
 
-      setCoverUrl(playlist[index].artwork || null);
+      setCoverUrl(getCoverUrl(playlist[index]));
       requestInitialPlayback();
       return true;
     },
