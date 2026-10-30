@@ -119,7 +119,8 @@ outbook-form-input-radio {
 }
 @container groupRadio (min-width: 720px) {
   outbook-form-input-radio {
-    --_item--padding: 0.875rem 1.125rem;
+    --_item--padding: 0.875rem
+      1.125rem;
     --_item--text-size: 1.125rem;
     --_item--text-line-height: 1.375rem;
     --_item--icon-size: 1.375rem;
