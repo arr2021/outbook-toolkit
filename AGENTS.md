@@ -86,13 +86,13 @@ Keep README examples npm-friendly: direct custom-element usage and wrapper funct
 - `outbook-create-readme-component` — README in house style.
 - `outbook-translate-component` — fill `_i18n` locales.
 
-Source of truth for skills is `pkg/skills/*`; `.agents/skills/*` is the installed copy.
+Source of truth for skills is `pkg/skills/*` (actual skill files in `_skill/`, flattened by `pkg/utils/skill-installer`); `.agents/skills/outbook-*` is the installed copy. `.agents/skills/migrate-oxfmt` and `migrate-oxlint` are standalone, not installed by postinstall.
 
 ## Editing Rules
 
 - Follow existing style and patterns in nearby files.
 - New public package → add to root `package.json` `workspaces`, root `index.js` exports, and root `README.md` package list.
-- Do not assume `workspaces` / README package lists are complete: e.g. `pkg/web-components/progress-loading` and `pkg/utils/custom-event` exist but are missing from `workspaces`.
+- Do not assume `workspaces` / `index.js` / README package lists are complete: `pkg/web-components/progress-loading` and `pkg/utils/custom-event` are missing from `workspaces` and `index.js`; `custom-event` is also missing from README. `pkg/web-components/pkg/` is a stray empty-ish directory, not a package.
 - oxlint enforces `import/extensions: always` — include `.js` in relative imports.
 - oxfmt: single quotes, printWidth 80, no trailing commas, `arrowParens: avoid`, final newline.
 - Keep changes minimal and package-scoped.
@@ -101,7 +101,7 @@ Source of truth for skills is `pkg/skills/*`; `.agents/skills/*` is the installe
 ## Browser Support
 
 - Currently supported Firefox ESR (and v115 if possible)
-- 5 latest Blink / Chrome versions
+- 10 latest Chrome versions
 - 3 latest Safari versions
 
 (Also encoded in root `package.json` `browserslist`.)
