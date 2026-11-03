@@ -8,6 +8,7 @@ import { ShowCover } from './_lib/show-cover.js';
 import { TrackText } from './_lib/track-text.js';
 import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
 import { ItemDuration } from './_lib/item-duration.js';
+import { DEFAULT_SIZE, SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 
 const LIST_STATE = ['playing', 'paused', 'stopped'];
@@ -31,6 +32,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
       reflect: true,
       attribute: 'show-file-extension'
     },
+    size: { type: String, reflect: true },
     artwork: { type: String },
     trackNumber: { type: String, attribute: 'track-number' },
     trackIndex: { type: Number, attribute: 'track-index' },
@@ -49,6 +51,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
     this.showArtwork = true;
     this.showTrackNumber = true;
     this.showFileExtension = true;
+    this.size = DEFAULT_SIZE;
     this.artwork = '';
     this.trackNumber = '';
     this.trackIndex = 0;
@@ -75,22 +78,25 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   render() {
     const literals = getStrings(this.lang);
+    const listSizes = Object.keys(SIZES);
     const playState = LIST_STATE.includes(this.playState)
       ? this.playState
       : DEFAULT_STATE;
     const isPlaying = this.isCurrent && LIST_STATE_ACTIVE.includes(playState);
+    const size = listSizes.includes(this.size) ? this.size : DEFAULT_SIZE;
     return html`
       <div
         class=${classMap({
           'player-playlist-item': true,
-          'is-current': this.isCurrent
+          'is-current': this.isCurrent,
+          [`size-${size}`]: true
         })}
         tabindex="0"
         role="button"
         @click="${this._handleButtonInteraction}"
         @keydown="${this._handleButtonInteraction}"
       >
-        ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork }) : nothing}
+        ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork, size }) : nothing}
         ${
           isPlaying
             ? html`
@@ -175,6 +181,7 @@ export function PlayerPlaylistItem(props = {}) {
     showArtwork = true,
     showTrackNumber = true,
     showFileExtension = true,
+    size = DEFAULT_SIZE,
     artwork = '',
     trackNumber = '',
     trackIndex = 0,
@@ -193,6 +200,7 @@ export function PlayerPlaylistItem(props = {}) {
       .showArtwork=${showArtwork}
       .showTrackNumber=${showTrackNumber}
       .showFileExtension=${showFileExtension}
+      size="${size}"
       artwork="${artwork}"
       track-number="${trackNumber}"
       track-index="${trackIndex}"

@@ -1,5 +1,6 @@
 import { PlayerPlaylistItem } from '../player-playlist-item.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { SIZES } from '../_lib/constants.js';
 
 export default {
   title: 'Components/PlayerPlaylistItem',
@@ -7,6 +8,10 @@ export default {
   decorators: [defaultDecorator],
   render: args => PlayerPlaylistItem(args),
   argTypes: {
+    size: {
+      options: SIZES,
+      control: { type: 'select' }
+    },
     playState: {
       options: ['playing', 'paused', 'stopped'],
       control: { type: 'select' }
@@ -27,6 +32,7 @@ export default {
 };
 
 const defaultProps = {
+  size: 'M',
   artwork: '/artwork/[size]/[density]/01_Starlight_Keycode.jpg',
   trackIndex: 2,
   title: 'Starlight Keycode',
@@ -48,6 +54,26 @@ const defaultParams = {
 
 export const Default = {
   args: { ...defaultProps },
+  parameters: { ...defaultParams }
+};
+
+export const SizeS = {
+  args: { ...defaultProps, size: 'S' },
+  parameters: { ...defaultParams }
+};
+
+export const SizeM = {
+  args: { ...defaultProps, size: 'M' },
+  parameters: { ...defaultParams }
+};
+
+export const SizeL = {
+  args: { ...defaultProps, size: 'L' },
+  parameters: { ...defaultParams }
+};
+
+export const SizeXL = {
+  args: { ...defaultProps, size: 'XL' },
   parameters: { ...defaultParams }
 };
 
