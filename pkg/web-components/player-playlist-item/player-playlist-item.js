@@ -1,4 +1,4 @@
-import { html, nothing, LitElement } from 'lit';
+import { adoptStyles, html, nothing, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { getStrings } from './_i18n/i18n.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
@@ -43,6 +43,15 @@ class ComponentPlayerPlaylistItem extends LitElement {
     format: { type: String },
     lang: { type: String }
   };
+
+  createRenderRoot() {
+    const renderRoot = this.attachShadow({
+      mode: 'open',
+      delegatesFocus: true
+    });
+    adoptStyles(renderRoot, this.constructor.elementStyles);
+    return renderRoot;
+  }
 
   constructor() {
     super();
