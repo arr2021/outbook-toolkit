@@ -10,10 +10,26 @@ import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension'
 import { ItemDuration } from './_lib/item-duration.js';
 import { DEFAULT_SIZE, SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
+import { favorite, segment, explicit, lyrics } from '@outbook/icons';
 
 const LIST_STATE = ['playing', 'paused', 'stopped'];
 const LIST_STATE_ACTIVE = ['playing', 'paused'];
 const DEFAULT_STATE = 'stopped';
+
+const INDICATORS = {
+  favorite: {
+    icons: { current: favorite }
+  },
+  lyrics: {
+    icons: { current: lyrics }
+  },
+  chapters: {
+    icons: { current: segment }
+  },
+  explicit: {
+    icons: { current: explicit }
+  }
+};
 
 class ComponentPlayerPlaylistItem extends LitElement {
   static styles = [styleComponent];
@@ -22,6 +38,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
     playState: { type: String, reflect: true, attribute: 'play-state' },
     isCurrent: { type: Boolean, reflect: true, attribute: 'is-current' },
     showArtwork: { type: Boolean, reflect: true, attribute: 'show-artwork' },
+    indicators: { type: Array },
     showTrackNumber: {
       type: Boolean,
       reflect: true,
@@ -70,6 +87,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
     this.duration = 0;
     this.format = '';
     this.lang = 'en';
+    this.indicators = [];
   }
 
   _handleButtonInteraction(ev) {
@@ -154,15 +172,41 @@ class ComponentPlayerPlaylistItem extends LitElement {
           })}
         </div>
         ${
-          this.duration || this.showFileExtension
+          this.indicators.length || this.duration || this.showFileExtension
             ? html`
                 <div class="player-playlist__item-group is-last-right">
-                  ${ItemDuration({ duration: this.duration })}
                   ${
-                    this.showFileExtension
+                    this.indicators.length
                       ? html`
-                          <div class="player-playlist__item-block">
-                            ${BadgeFileExtension({ text: this.format })}
+                          <div class="player-playlist__item-group">
+                            ${this.indicators.map(indicator => {
+                              const icons = INDICATORS[indicator]?.icons;
+                              return icons
+                                ? html`
+                                    <div class="player-playlist__item-block">
+                                      ${TypeIcon({ icon: 'current', icons, size: 'XXS' })}
+                                    </div>
+                                  `
+                                : nothing;
+                            })}
+                          </div>
+                        `
+                      : nothing
+                  }
+                  ${
+                    this.duration || this.showFileExtension
+                      ? html`
+                          <div class="player-playlist__item-group">
+                            ${ItemDuration({ duration: this.duration })}
+                            ${
+                              this.showFileExtension
+                                ? html`
+                                    <div class="player-playlist__item-block">
+                                      ${BadgeFileExtension({ text: this.format })}
+                                    </div>
+                                  `
+                                : nothing
+                            }
                           </div>
                         `
                       : nothing
@@ -187,6 +231,7 @@ export function PlayerPlaylistItem(props = {}) {
     eventFn = () => {},
     playState = DEFAULT_STATE,
     isCurrent = false,
+    indicators = [],
     showArtwork = true,
     showTrackNumber = true,
     showFileExtension = true,
@@ -209,6 +254,7 @@ export function PlayerPlaylistItem(props = {}) {
       .showArtwork=${showArtwork}
       .showTrackNumber=${showTrackNumber}
       .showFileExtension=${showFileExtension}
+      .indicators="${indicators}"
       size="${size}"
       artwork="${artwork}"
       track-number="${trackNumber}"

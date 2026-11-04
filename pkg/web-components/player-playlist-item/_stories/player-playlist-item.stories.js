@@ -16,6 +16,7 @@ export default {
       options: ['playing', 'paused', 'stopped'],
       control: { type: 'select' }
     },
+    indicators: Array,
     isCurrent: Boolean,
     showArtwork: Boolean,
     showTrackNumber: Boolean,
@@ -44,7 +45,8 @@ const defaultProps = {
   isCurrent: false,
   showArtwork: true,
   showTrackNumber: true,
-  showFileExtension: true
+  showFileExtension: true,
+  indicators: []
 };
 
 const defaultParams = {
@@ -54,6 +56,14 @@ const defaultParams = {
 
 export const Default = {
   args: { ...defaultProps },
+  parameters: { ...defaultParams }
+};
+
+export const Indicators = {
+  args: {
+    ...defaultProps,
+    indicators: ['favorite', 'lyrics', 'chapters', 'explicit']
+  },
   parameters: { ...defaultParams }
 };
 
@@ -68,12 +78,19 @@ export const SizeM = {
 };
 
 export const SizeL = {
-  args: { ...defaultProps, size: 'L' },
+  args: {
+    ...defaultProps,
+    size: 'L',
+    indicators: ['favorite', 'lyrics']
+  },
   parameters: { ...defaultParams }
 };
 
 export const SizeXL = {
-  args: { ...defaultProps, size: 'XL' },
+  args: {
+    ...defaultProps,
+    size: 'XL',
+    indicators: ['favorite', 'lyrics']},
   parameters: { ...defaultParams }
 };
 

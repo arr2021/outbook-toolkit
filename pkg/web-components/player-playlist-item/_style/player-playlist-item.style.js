@@ -71,6 +71,7 @@ export default css`:host {
 
 .player-playlist-item {
   display: flex;
+  gap: 1rem;
   width: 100%;
   border: 0;
   padding: 0.5rem;
@@ -94,12 +95,8 @@ export default css`:host {
 .player-playlist__item-block {
   display: flex;
   align-items: center;
-  margin-left: 1rem;
+  gap: 1rem;
   height: var(--_playlist-item-image-size);
-}
-.player-playlist__item-group:first-child,
-.player-playlist__item-block:first-child {
-  margin-left: 0;
 }
 .player-playlist__item-group.is-last-right,
 .player-playlist__item-block.is-last-right {

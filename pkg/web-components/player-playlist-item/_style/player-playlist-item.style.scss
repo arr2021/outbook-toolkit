@@ -71,6 +71,7 @@ $-baseline: measures.$baseline;
 
   .player-playlist-item {
     display: flex;
+    gap: #{measures.$baseline * 2};
     width: 100%;
     border: 0;
     padding: #{$-baseline};
@@ -93,11 +94,8 @@ $-baseline: measures.$baseline;
   .player-playlist__item-block {
     display: flex;
     align-items: center;
-    margin-left: #{measures.$baseline * 2};
+    gap: #{measures.$baseline * 2};
     height: var(--_playlist-item-image-size);
-    &:first-child {
-      margin-left: 0;
-    }
     &.is-last-right {
       margin-left: auto;
       padding-left: #{$-baseline};
