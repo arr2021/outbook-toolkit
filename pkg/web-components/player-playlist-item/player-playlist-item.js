@@ -3,7 +3,6 @@ import { classMap } from 'lit/directives/class-map.js';
 import { getStrings } from './_i18n/i18n.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isKeyEnterOrKeySpace, isEventClick } from '@outbook/a11y';
-import { play_arrow, pause } from '@outbook/icons';
 import { ShowCover } from './_lib/show-cover.js';
 import { TrackText } from './_lib/track-text.js';
 import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
@@ -11,6 +10,7 @@ import { ItemDuration } from './_lib/item-duration.js';
 import { DEFAULT_SIZE, SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 import { favorite, segment, explicit, lyrics } from '@outbook/icons';
+import { playState } from './_lib/play-state.js';
 
 const LIST_STATE = ['playing', 'paused', 'stopped'];
 const LIST_STATE_ACTIVE = ['playing', 'paused'];
@@ -124,35 +124,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
         @keydown="${this._handleButtonInteraction}"
       >
         ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork, size }) : nothing}
-        ${
-          isPlaying
-            ? html`
-                <div
-                  class="player-playlist__item-block player-playlist__item-playing-icon"
-                >
-                  ${TypeIcon({
-                    icon:
-                      playState === 'playing'
-                        ? 'play_arrow'
-                        : playState === 'paused'
-                          ? 'pause'
-                          : '',
-                    icons: { play_arrow, pause },
-                    extraClasses: 'player-playlist__item-playing-icon-inner'
-                  })}
-                  <span class="sr-only">
-                    ${
-                      playState === 'playing'
-                        ? literals.statusPlaying
-                        : playState === 'paused'
-                          ? literals.statusPaused
-                          : ''
-                    }
-                  </span>
-                </div>
-              `
-            : nothing
-        }
+        ${playState({ playState, isPlaying, literals })}
         ${
           this.showTrackNumber
             ? html`
