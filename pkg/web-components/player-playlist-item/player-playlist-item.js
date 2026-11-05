@@ -10,7 +10,7 @@ import { ItemDuration } from './_lib/item-duration.js';
 import { DEFAULT_SIZE, SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 import { favorite, segment, explicit, lyrics } from '@outbook/icons';
-import { playState } from './_lib/play-state.js';
+import { playState as _playStateTmpl } from './_lib/play-state.js';
 
 const LIST_STATE = ['playing', 'paused', 'stopped'];
 const LIST_STATE_ACTIVE = ['playing', 'paused'];
@@ -124,7 +124,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
         @keydown="${this._handleButtonInteraction}"
       >
         ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork, size }) : nothing}
-        ${playState({ playState, isPlaying, literals })}
+        ${_playStateTmpl({ playState, isPlaying, literals })}
         ${
           this.showTrackNumber
             ? html`
