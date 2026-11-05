@@ -3,12 +3,14 @@ import { css } from 'lit';
 
 export default css`:host {
   container-name: playlist-item;
+  container-type: inline-size;
   display: block;
   --_playlist-font-weight: normal;
   --_playlist-size-factor: 1;
   --_playlist-font-size: 0.75rem;
   --_playlist-font-size-small: 0.625rem;
   --_playlist-item-image-size: 3rem;
+  --_block-time-format-direction: column;
 }
 
 :host([size=S]) {
@@ -32,13 +34,14 @@ export default css`:host {
 }
 
 @container playlist-item (width >= 640px) {
-  :host {
+  .player-playlist-item {
     --_playlist-font-size: 0.875rem;
     --_playlist-font-size-small: 0.75rem;
+    --_block-time-format-direction: row;
   }
 }
 @container playlist-item (width >= 896px) {
-  :host {
+  .player-playlist-item {
     --_playlist-font-size: 1rem;
     --_playlist-font-size-small: 0.875rem;
     --_playlist-item-image-size: 4rem;
@@ -120,4 +123,12 @@ export default css`:host {
 .player-playlist__item-playing-icon-inner {
   width: 100%;
   aspect-ratio: 1/1;
+}
+
+.group-items--time-format {
+  display: flex;
+  align-items: center;
+  flex-direction: var(--_block-time-format-direction);
+  justify-content: center;
+  gap: 0.5rem;
 }`;

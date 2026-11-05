@@ -168,12 +168,12 @@ class ComponentPlayerPlaylistItem extends LitElement {
                   ${
                     this.duration || this.showFileExtension
                       ? html`
-                          <div class="player-playlist__item-group">
+                          <div class="group-items group-items--time-format">
                             ${ItemDuration({ duration: this.duration })}
                             ${
                               this.showFileExtension
                                 ? html`
-                                    <div class="player-playlist__item-block">
+                                    <div class="">
                                       ${BadgeFileExtension({ text: this.format })}
                                     </div>
                                   `
