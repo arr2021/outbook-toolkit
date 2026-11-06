@@ -23,34 +23,34 @@ $-baseline: measures.$baseline;
   }
 
   :host([size="S"]) {
-    --_playlist-size-factor: 1;
-    --_playlist-item-image-size: #{$-baseline * 4};
+    --_playlist-font-size: #{$-baseline * 1.375};
+    --_playlist-font-size-small: #{$-baseline * 1.125};
+    --_playlist-item-image-size: #{$-baseline * 5};
   }
   :host([size="M"]) {
-    --_playlist-size-factor: 1;
+    --_playlist-font-size: #{$-baseline * 1.5};
+    --_playlist-font-size-small: #{$-baseline * 1.25};
     --_playlist-item-image-size: #{$-baseline * 6};
   }
   :host([size="L"]) {
-    --_playlist-size-factor: 1.25;
+    --_playlist-font-size: #{$-baseline * 2};
+    --_playlist-font-size-small: #{$-baseline * 1.5};
     --_playlist-item-image-size: #{$-baseline * 12};
   }
   :host([size="XL"]) {
-    --_playlist-size-factor: 1.5;
+    --_playlist-font-size: #{$-baseline * 2.5};
+    --_playlist-font-size-small: #{$-baseline * 1.75};
     --_playlist-item-image-size: #{$-baseline * 16};
   }
 
   @container playlist-item (width >= #{$-container-width-m}) {
     .player-playlist-item {
-      --_playlist-font-size: #{measures.$baseline * 1.75};
-      --_playlist-font-size-small: #{measures.$baseline * 1.5};
       --_block-time-format-direction: row;
       --_indicators-columns: 4;
     }
   }
   @container playlist-item (width >= #{$-container-width-l}) {
     .player-playlist-item {
-      --_playlist-font-size: #{measures.$baseline * 2};
-      --_playlist-font-size-small: #{measures.$baseline * 1.75};
     }
   }
 
@@ -64,12 +64,10 @@ $-baseline: measures.$baseline;
 
   .track-text__item {
     font-weight: var(--_playlist-font-weight);
-    font-size: calc(var(--_playlist-font-size) * var(--_playlist-size-factor));
+    font-size: var(--_playlist-font-size);
     line-height: 150%;
     &.size-small {
-      font-size: calc(
-        var(--_playlist-font-size-small) * var(--_playlist-size-factor)
-      );
+      font-size: var(--_playlist-font-size-small);
     }
   }
 

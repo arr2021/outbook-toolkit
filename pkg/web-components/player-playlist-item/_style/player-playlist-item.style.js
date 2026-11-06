@@ -15,39 +15,36 @@ export default css`:host {
 }
 
 :host([size=S]) {
-  --_playlist-size-factor: 1;
-  --_playlist-item-image-size: 2rem;
+  --_playlist-font-size: 0.6875rem;
+  --_playlist-font-size-small: 0.5625rem;
+  --_playlist-item-image-size: 2.5rem;
 }
 
 :host([size=M]) {
-  --_playlist-size-factor: 1;
+  --_playlist-font-size: 0.75rem;
+  --_playlist-font-size-small: 0.625rem;
   --_playlist-item-image-size: 3rem;
 }
 
 :host([size=L]) {
-  --_playlist-size-factor: 1.25;
+  --_playlist-font-size: 1rem;
+  --_playlist-font-size-small: 0.75rem;
   --_playlist-item-image-size: 6rem;
 }
 
 :host([size=XL]) {
-  --_playlist-size-factor: 1.5;
+  --_playlist-font-size: 1.25rem;
+  --_playlist-font-size-small: 0.875rem;
   --_playlist-item-image-size: 8rem;
 }
 
 @container playlist-item (width >= 640px) {
   .player-playlist-item {
-    --_playlist-font-size: 0.875rem;
-    --_playlist-font-size-small: 0.75rem;
     --_block-time-format-direction: row;
     --_indicators-columns: 4;
   }
 }
-@container playlist-item (width >= 896px) {
-  .player-playlist-item {
-    --_playlist-font-size: 1rem;
-    --_playlist-font-size-small: 0.875rem;
-  }
-}
+@container playlist-item (width >= 896px) {}
 * {
   box-sizing: border-box;
 }
@@ -66,11 +63,11 @@ export default css`:host {
 
 .track-text__item {
   font-weight: var(--_playlist-font-weight);
-  font-size: calc(var(--_playlist-font-size) * var(--_playlist-size-factor));
+  font-size: var(--_playlist-font-size);
   line-height: 150%;
 }
 .track-text__item.size-small {
-  font-size: calc(var(--_playlist-font-size-small) * var(--_playlist-size-factor));
+  font-size: var(--_playlist-font-size-small);
 }
 
 .player-playlist-item {
