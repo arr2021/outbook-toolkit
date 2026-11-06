@@ -7,7 +7,7 @@ import { ShowCover } from './_lib/show-cover.js';
 import { TrackText } from './_lib/track-text.js';
 import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
 import { ItemDuration } from './_lib/item-duration.js';
-import { DEFAULT_SIZE, SIZES } from './_lib/constants.js';
+import { DEFAULT_SIZE, SIZES, SIMPLE_SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 import { favorite, segment, explicit, lyrics } from '@outbook/icons';
 import { playState as _playStateTmpl } from './_lib/play-state.js';
@@ -103,14 +103,62 @@ class ComponentPlayerPlaylistItem extends LitElement {
     }
   }
 
+  _renderMeta({ indicators, showMeta }) {
+    if (!showMeta) return nothing;
+    return html`
+      <div class="player-playlist__item-group is-last-right">
+        ${
+          indicators.length
+            ? html`
+                <div class="group-items--indicators">
+                  ${indicators.map(
+                    indicator => html`
+                      <div class="player-playlist__item-indicator">
+                        ${TypeIcon({
+                          icon: 'current',
+                          icons: INDICATORS[indicator].icons,
+                          size: 'XXS'
+                        })}
+                      </div>
+                    `
+                  )}
+                </div>
+              `
+            : nothing
+        }
+        ${
+          this.duration || this.showFileExtension
+            ? html`
+                <div class="group-items--time-format">
+                  ${ItemDuration({ duration: this.duration })}
+                  ${
+                    this.showFileExtension
+                      ? BadgeFileExtension({ text: this.format })
+                      : nothing
+                  }
+                </div>
+              `
+            : nothing
+        }
+      </div>
+    `;
+  }
+
   render() {
     const literals = getStrings(this.lang);
     const listSizes = Object.keys(SIZES);
     const playState = LIST_STATE.includes(this.playState)
       ? this.playState
       : DEFAULT_STATE;
+    const isSimple = SIMPLE_SIZES.includes(this.size);
     const isPlaying = this.isCurrent && LIST_STATE_ACTIVE.includes(playState);
     const size = listSizes.includes(this.size) ? this.size : DEFAULT_SIZE;
+    const indicators = (this.indicators || []).filter(
+      indicator => INDICATORS[indicator]
+    );
+    const showMeta =
+      !isSimple &&
+      (indicators.length > 0 || this.duration || this.showFileExtension);
     return html`
       <div
         class=${classMap({
@@ -126,7 +174,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
         ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork, size }) : nothing}
         ${_playStateTmpl({ playState, isPlaying, literals })}
         ${
-          this.showTrackNumber
+          !isSimple && this.showTrackNumber
             ? html`
                 <div
                   class="player-playlist__item-block track-text__item size-small"
@@ -143,50 +191,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
             album: this.album
           })}
         </div>
-        ${
-          this.indicators.length || this.duration || this.showFileExtension
-            ? html`
-                <div class="player-playlist__item-group is-last-right">
-                  ${
-                    this.indicators.length
-                      ? html`
-                          <div class="player-playlist__item-group">
-                            ${this.indicators.map(indicator => {
-                              const icons = INDICATORS[indicator]?.icons;
-                              return icons
-                                ? html`
-                                    <div class="player-playlist__item-block">
-                                      ${TypeIcon({ icon: 'current', icons, size: 'XXS' })}
-                                    </div>
-                                  `
-                                : nothing;
-                            })}
-                          </div>
-                        `
-                      : nothing
-                  }
-                  ${
-                    this.duration || this.showFileExtension
-                      ? html`
-                          <div class="group-items group-items--time-format">
-                            ${ItemDuration({ duration: this.duration })}
-                            ${
-                              this.showFileExtension
-                                ? html`
-                                    <div class="">
-                                      ${BadgeFileExtension({ text: this.format })}
-                                    </div>
-                                  `
-                                : nothing
-                            }
-                          </div>
-                        `
-                      : nothing
-                  }
-                </div>
-              `
-            : nothing
-        }
+        ${this._renderMeta({ indicators, showMeta })}
       </div>
     `;
   }

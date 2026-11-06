@@ -6,3 +6,4 @@ export const SIZES = {
 };
 
 export const DEFAULT_SIZE = 'M';
+export const SIMPLE_SIZES = ['L', 'XL'];

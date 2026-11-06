@@ -11,6 +11,7 @@ export default css`:host {
   --_playlist-font-size-small: 0.625rem;
   --_playlist-item-image-size: 3rem;
   --_block-time-format-direction: column;
+  --_indicators-columns: 2;
 }
 
 :host([size=S]) {
@@ -38,13 +39,13 @@ export default css`:host {
     --_playlist-font-size: 0.875rem;
     --_playlist-font-size-small: 0.75rem;
     --_block-time-format-direction: row;
+    --_indicators-columns: 4;
   }
 }
 @container playlist-item (width >= 896px) {
   .player-playlist-item {
     --_playlist-font-size: 1rem;
     --_playlist-font-size-small: 0.875rem;
-    --_playlist-item-image-size: 4rem;
   }
 }
 * {
@@ -123,6 +124,19 @@ export default css`:host {
 .player-playlist__item-playing-icon-inner {
   width: 100%;
   aspect-ratio: 1/1;
+}
+
+.group-items--indicators {
+  display: grid;
+  grid-template-columns: repeat(var(--_indicators-columns), auto);
+  align-items: center;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.player-playlist__item-indicator {
+  display: flex;
+  align-items: center;
 }
 
 .group-items--time-format {
