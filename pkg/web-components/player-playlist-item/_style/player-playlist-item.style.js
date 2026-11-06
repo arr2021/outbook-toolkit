@@ -18,6 +18,7 @@ export default css`:host {
   --_playlist-font-size: 0.6875rem;
   --_playlist-font-size-small: 0.5625rem;
   --_playlist-item-image-size: 2.5rem;
+  --_format-scale: 0.75;
 }
 
 :host([size=M]) {
@@ -142,4 +143,8 @@ export default css`:host {
   flex-direction: var(--_block-time-format-direction);
   justify-content: center;
   gap: 0.5rem;
+}
+
+.group-items--file-format {
+  transform: scale(var(--_format-scale, 1));
 }`;

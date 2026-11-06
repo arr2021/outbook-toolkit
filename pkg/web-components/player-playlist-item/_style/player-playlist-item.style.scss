@@ -26,6 +26,7 @@ $-baseline: measures.$baseline;
     --_playlist-font-size: #{$-baseline * 1.375};
     --_playlist-font-size-small: #{$-baseline * 1.125};
     --_playlist-item-image-size: #{$-baseline * 5};
+    --_format-scale: 0.75;
   }
   :host([size="M"]) {
     --_playlist-font-size: #{$-baseline * 1.5};
@@ -141,6 +142,10 @@ $-baseline: measures.$baseline;
     flex-direction: var(--_block-time-format-direction);
     justify-content: center;
     gap: #{measures.$baseline};
+  }
+
+  .group-items--file-format {
+    transform: scale(var(--_format-scale, 1));
   }
 }
 

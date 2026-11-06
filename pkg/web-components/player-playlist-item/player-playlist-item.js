@@ -5,7 +5,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { isKeyEnterOrKeySpace, isEventClick } from '@outbook/a11y';
 import { ShowCover } from './_lib/show-cover.js';
 import { TrackText } from './_lib/track-text.js';
-import { BadgeFileExtension } from '@outbook/webcomponents-badge-file-extension';
+import { BadgeDefault } from '@outbook/webcomponents-badge-default';
 import { ItemDuration } from './_lib/item-duration.js';
 import { DEFAULT_SIZE, SIZES, SIMPLE_SIZES } from './_lib/constants.js';
 import styleComponent from './_style/player-playlist-item.style.js';
@@ -133,7 +133,10 @@ class ComponentPlayerPlaylistItem extends LitElement {
                   ${ItemDuration({ duration: this.duration })}
                   ${
                     this.showFileExtension
-                      ? BadgeFileExtension({ text: this.format })
+                      ? BadgeDefault({
+                          text: this.format,
+                          extraClasses: 'group-items--file-format'
+                        })
                       : nothing
                   }
                 </div>
