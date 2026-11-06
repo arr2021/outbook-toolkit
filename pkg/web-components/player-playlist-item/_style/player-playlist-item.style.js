@@ -15,27 +15,27 @@ export default css`:host {
 }
 
 :host([size=S]) {
-  --_playlist-font-size: 0.6875rem;
-  --_playlist-font-size-small: 0.5625rem;
+  --_playlist-font-size: 0.75rem;
+  --_playlist-font-size-small: 0.625rem;
   --_playlist-item-image-size: 2.5rem;
-  --_format-scale: 0.75;
+  --_format-scale: 0.85;
 }
 
 :host([size=M]) {
-  --_playlist-font-size: 0.75rem;
-  --_playlist-font-size-small: 0.625rem;
+  --_playlist-font-size: 1rem;
+  --_playlist-font-size-small: 0.75rem;
   --_playlist-item-image-size: 3rem;
 }
 
 :host([size=L]) {
-  --_playlist-font-size: 1rem;
-  --_playlist-font-size-small: 0.75rem;
+  --_playlist-font-size: 1.25rem;
+  --_playlist-font-size-small: 1rem;
   --_playlist-item-image-size: 6rem;
 }
 
 :host([size=XL]) {
-  --_playlist-font-size: 1.25rem;
-  --_playlist-font-size-small: 0.875rem;
+  --_playlist-font-size: 1.375rem;
+  --_playlist-font-size-small: 1.125rem;
   --_playlist-item-image-size: 8rem;
 }
 

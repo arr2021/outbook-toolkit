@@ -23,24 +23,24 @@ $-baseline: measures.$baseline;
   }
 
   :host([size="S"]) {
-    --_playlist-font-size: #{$-baseline * 1.375};
-    --_playlist-font-size-small: #{$-baseline * 1.125};
-    --_playlist-item-image-size: #{$-baseline * 5};
-    --_format-scale: 0.75;
-  }
-  :host([size="M"]) {
     --_playlist-font-size: #{$-baseline * 1.5};
     --_playlist-font-size-small: #{$-baseline * 1.25};
+    --_playlist-item-image-size: #{$-baseline * 5};
+    --_format-scale: 0.85;
+  }
+  :host([size="M"]) {
+    --_playlist-font-size: #{$-baseline * 2};
+    --_playlist-font-size-small: #{$-baseline * 1.5};
     --_playlist-item-image-size: #{$-baseline * 6};
   }
   :host([size="L"]) {
-    --_playlist-font-size: #{$-baseline * 2};
-    --_playlist-font-size-small: #{$-baseline * 1.5};
+    --_playlist-font-size: #{$-baseline * 2.5};
+    --_playlist-font-size-small: #{$-baseline * 2};
     --_playlist-item-image-size: #{$-baseline * 12};
   }
   :host([size="XL"]) {
-    --_playlist-font-size: #{$-baseline * 2.5};
-    --_playlist-font-size-small: #{$-baseline * 1.75};
+    --_playlist-font-size: #{$-baseline * 2.75};
+    --_playlist-font-size-small: #{$-baseline * 2.25};
     --_playlist-item-image-size: #{$-baseline * 16};
   }
 
