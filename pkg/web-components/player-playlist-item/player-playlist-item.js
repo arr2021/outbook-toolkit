@@ -179,7 +179,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
                 <div
                   class="player-playlist__item-block track-text__item size-small"
                 >
-                  ${this.trackNumber || this.trackIndex + 1}
+                  ${String(this.trackNumber || this.trackIndex + 1).padStart(2, '0')}
                 </div>
               `
             : nothing
