@@ -51,7 +51,7 @@ const defaultProps = {
 
 const defaultParams = {
   isDark: false,
-  accent: 'indigo'
+  accent: 'default'
 };
 
 export const Default = {
@@ -90,7 +90,8 @@ export const SizeXL = {
   args: {
     ...defaultProps,
     size: 'XL',
-    indicators: ['favorite', 'lyrics']},
+    indicators: ['favorite', 'lyrics']
+  },
   parameters: { ...defaultParams }
 };
 
