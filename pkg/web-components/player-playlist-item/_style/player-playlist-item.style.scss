@@ -1,6 +1,8 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/outline";
 @use "@outbook/design-decisions/a11y";
+@use "@outbook/design-decisions/animation-pulse";
+@use "@outbook/colorful/palettes-oklch" as color;
 
 $-container-width-s: 512px;
 $-container-width-m: 640px;
@@ -20,14 +22,17 @@ $-baseline: measures.$baseline;
     --_playlist-item-image-size: #{$-baseline * 6};
     --_block-time-format-direction: column;
     --_indicators-columns: 2;
+    --_more-options-size: #{$-baseline * 6};
+    --pulse-bg-start: var(
+      --player-playlist-item--pulse-bg-start,
+      light-dark(#{color.$neutral-100}, #{color.$neutral-600})
+    );
+    --pulse-bg-end: var(
+      --player-playlist-item--pulse-bg-end,
+      light-dark(#{color.$neutral-200}, #{color.$neutral-500})
+    );
   }
 
-  :host([size="S"]) {
-    --_playlist-font-size: #{$-baseline * 1.5};
-    --_playlist-font-size-small: #{$-baseline * 1.25};
-    --_playlist-item-image-size: #{$-baseline * 5};
-    --_format-scale: 0.85;
-  }
   :host([size="M"]) {
     --_playlist-font-size: #{$-baseline * 2};
     --_playlist-font-size-small: #{$-baseline * 1.5};
@@ -50,10 +55,6 @@ $-baseline: measures.$baseline;
       --_indicators-columns: 4;
     }
   }
-  @container playlist-item (width >= #{$-container-width-l}) {
-    .player-playlist-item {
-    }
-  }
 
   * {
     box-sizing: border-box;
@@ -72,10 +73,140 @@ $-baseline: measures.$baseline;
     }
   }
 
+  .player-playlist-item-wrapper {
+    border-top: 1px solid var(--border-separator-color, currentColor);
+    position: relative;
+    :host(:first-child) & {
+      border-top: 0;
+    }
+    &.is-current > .player-playlist-item__row:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      @include animation-pulse.background();
+    }
+  }
+
+  .player-playlist-item__row {
+    display: flex;
+    position: relative;
+  }
+
+  .more-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--_more-options-size);
+  }
+
+  .more-options__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: #{$-baseline};
+    cursor: pointer;
+    &:focus-visible {
+      @include outline.inside();
+    }
+  }
+
+  .expandable {
+    padding: #{$-baseline} #{$-baseline * 3} #{$-baseline} #{$-baseline};
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .chapter-list {
+    display: flex;
+    flex-direction: column;
+    padding: #{$-baseline} #{$-baseline} #{$-baseline} #{$-baseline * 4};
+  }
+
+  .chapter-list__toggle {
+    margin-bottom: #{$-baseline};
+  }
+
+  .chapter-list__toggle-button {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    &:focus-visible {
+      @include outline.inside();
+    }
+  }
+
+  .chapter-list__toggle-button-text {
+    margin-right: #{$-baseline};
+    font-size: #{$-baseline * 1.75};
+  }
+
+  .chapter-item {
+    --_chapter-weight: normal;
+    --_chapter-radius: 0;
+    position: relative;
+    margin-bottom: #{$-baseline * 0.5};
+    cursor: pointer;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    &.is-playing {
+      --_chapter-weight: 500;
+      --_chapter-radius: #{measures.$radius-s};
+      &:before {
+        content: "";
+        border-radius: var(--_chapter-radius);
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        @include animation-pulse.background();
+      }
+    }
+  }
+
+  .chapter-item__inner {
+    padding: #{$-baseline * 0.5} #{$-baseline * 0.75};
+    display: flex;
+    align-items: center;
+    position: relative;
+    &:focus-visible {
+      @include outline.inside();
+    }
+  }
+
+  .chapter-item__status-play {
+    margin-right: #{$-baseline};
+  }
+
+  .chapter-item__title {
+    font-weight: var(--_chapter-weight);
+    flex: 1 0 0;
+    font-size: #{$-baseline * 1.75};
+  }
+
+  .chapter-item__time-wrapper {
+    margin-left: auto;
+    display: flex;
+  }
+
+  .chapter-item__time {
+    font-size: #{$-baseline * 1.5};
+    line-height: #{$-baseline * 2.5};
+  }
+
+  .chapter-item__time--start {
+    margin-left: #{$-baseline};
+    font-size: #{$-baseline * 1.25};
+    padding-top: #{$-baseline * 0.5};
+  }
+
   .player-playlist-item {
     display: flex;
     gap: #{measures.$baseline * 2};
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
     border: 0;
     padding: #{$-baseline};
     position: relative;
@@ -125,7 +256,10 @@ $-baseline: measures.$baseline;
 
   .group-items--indicators {
     display: grid;
-    grid-template-columns: repeat(var(--_indicators-columns), auto);
+    grid-template-columns: repeat(
+      min(var(--_indicators-columns), var(--_indicators-count, 1)),
+      auto
+    );
     align-items: center;
     justify-items: center;
     gap: #{$-baseline};

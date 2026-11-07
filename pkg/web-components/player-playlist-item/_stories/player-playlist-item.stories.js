@@ -1,3 +1,4 @@
+import { html } from 'lit';
 import { PlayerPlaylistItem } from '../player-playlist-item.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { SIZES } from '../_lib/constants.js';
@@ -64,11 +65,6 @@ export const Indicators = {
     ...defaultProps,
     indicators: ['favorite', 'lyrics', 'chapters', 'explicit']
   },
-  parameters: { ...defaultParams }
-};
-
-export const SizeS = {
-  args: { ...defaultProps, size: 'S' },
   parameters: { ...defaultParams }
 };
 
@@ -167,4 +163,24 @@ export const Dark = {
 export const DarkStopped = {
   args: { ...defaultProps },
   parameters: { ...defaultParams, isDark: true }
+};
+
+const chapters = [
+  { time_base: '1/1000', start: 0, end: 90000, tags: { title: 'Intro' } },
+  { time_base: '1/1000', start: 90000, end: 200000, tags: { title: 'Verse' } },
+  { time_base: '1/1000', start: 200000, end: 223000, tags: { title: 'Outro' } }
+];
+
+export const ChaptersAndExpandable = {
+  args: {
+    ...defaultProps,
+    isCurrent: true,
+    playState: 'playing',
+    indicators: ['chapters'],
+    chapters,
+    currentTime: 120,
+    expanded: true,
+    content: html`<button>Favorite</button> <button>Share</button>`
+  },
+  parameters: { ...defaultParams }
 };

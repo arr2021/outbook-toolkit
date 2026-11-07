@@ -87,5 +87,5 @@ const locales = {
 };
 
 export function getStrings(lang = 'en') {
-  return locales[lang] ?? locales['en'];
+  return { ...defaultLiterals, ...locales[lang] };
 }
