@@ -145,7 +145,9 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   _renderChapters({ literals, isPlaying }) {
     const chapters = Array.isArray(this.chapters) ? this.chapters : [];
-    if (!this.isCurrent || !chapters.length) return nothing;
+    if (!this.isCurrent || !chapters.length) {
+      return nothing;
+    }
     const listId = 'chapter-list';
     return html`
       <div class="chapter-list">
@@ -340,9 +342,9 @@ class ComponentPlayerPlaylistItem extends LitElement {
           ${
             this._hasExpandable
               ? html`
-                  <div class="more-options">
+                  <div class="toggle-content">
                     <div
-                      class="more-options__button"
+                      class="toggle-content__button"
                       tabindex="0"
                       role="button"
                       aria-label="${formatString(
@@ -369,7 +371,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
         </div>
         <div
           id="expandable"
-          class="expandable"
+          class="content"
           ?hidden=${!(this.expanded && this._hasExpandable)}
         >
           <slot
@@ -383,8 +385,11 @@ class ComponentPlayerPlaylistItem extends LitElement {
   }
 }
 
-if (!customElements.get('outbook-playlist-item')) {
-  customElements.define('outbook-playlist-item', ComponentPlayerPlaylistItem);
+if (!customElements.get('outbook-player-playlist-item')) {
+  customElements.define(
+    'outbook-player-playlist-item',
+    ComponentPlayerPlaylistItem
+  );
 }
 
 export function PlayerPlaylistItem(props = {}) {
@@ -415,7 +420,7 @@ export function PlayerPlaylistItem(props = {}) {
   } = props;
 
   return html`
-    <outbook-playlist-item
+    <outbook-player-playlist-item
       lang="${lang}"
       play-state="${playState}"
       .isCurrent=${isCurrent}
@@ -444,6 +449,6 @@ export function PlayerPlaylistItem(props = {}) {
         })}"
     >
       ${content === nothing ? nothing : html`<div slot="expandable">${content}</div>`}
-    </outbook-playlist-item>
+    </outbook-player-playlist-item>
   `;
 }

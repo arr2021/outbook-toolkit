@@ -101,7 +101,7 @@ $-baseline: measures.$baseline;
     position: relative;
   }
 
-  .more-options {
+  .toggle-content {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,7 +109,7 @@ $-baseline: measures.$baseline;
     width: #{$-baseline * 6};
   }
 
-  .more-options__button {
+  .toggle-content__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -120,7 +120,7 @@ $-baseline: measures.$baseline;
     }
   }
 
-  .expandable {
+  .content {
     padding: #{$-baseline} #{$-baseline * 3} #{$-baseline} #{$-baseline};
     &[hidden] {
       display: none;
