@@ -10,6 +10,11 @@ $-container-width-l: 896px;
 
 $-baseline: measures.$baseline;
 
+@mixin -text-base() {
+  font-weight: var(--_playlist-font-weight);
+  line-height: 150%;
+}
+
 @mixin -style() {
   :host {
     container-name: playlist-item;
@@ -22,7 +27,6 @@ $-baseline: measures.$baseline;
     --_playlist-item-image-size: #{$-baseline * 6};
     --_block-time-format-direction: column;
     --_indicators-columns: 2;
-    --_more-options-size: #{$-baseline * 6};
     --pulse-bg-start: var(
       --player-playlist-item--pulse-bg-start,
       light-dark(#{color.$neutral-100}, #{color.$neutral-600})
@@ -50,7 +54,7 @@ $-baseline: measures.$baseline;
   }
 
   @container playlist-item (width >= #{$-container-width-m}) {
-    .player-playlist-item {
+    .player-playlist-item__main {
       --_block-time-format-direction: row;
       --_indicators-columns: 4;
     }
@@ -64,16 +68,20 @@ $-baseline: measures.$baseline;
     @include a11y.sr-only();
   }
 
-  .track-text__item {
-    font-weight: var(--_playlist-font-weight);
-    font-size: var(--_playlist-font-size);
-    line-height: 150%;
-    &.size-small {
+  .text-s {
+    @include -text-base();
+    & {
       font-size: var(--_playlist-font-size-small);
     }
   }
+  .text-m {
+    @include -text-base();
+    & {
+      font-size: var(--_playlist-font-size);
+    }
+  }
 
-  .player-playlist-item-wrapper {
+  .player-playlist-item {
     border-top: 1px solid var(--border-separator-color, currentColor);
     position: relative;
     :host(:first-child) & {
@@ -98,7 +106,7 @@ $-baseline: measures.$baseline;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: var(--_more-options-size);
+    width: #{$-baseline * 6};
   }
 
   .more-options__button {
@@ -134,7 +142,7 @@ $-baseline: measures.$baseline;
     align-items: center;
     cursor: pointer;
     &:focus-visible {
-      @include outline.inside();
+      @include outline.outside();
     }
   }
 
@@ -202,7 +210,7 @@ $-baseline: measures.$baseline;
     padding-top: #{$-baseline * 0.5};
   }
 
-  .player-playlist-item {
+  .player-playlist-item__main {
     display: flex;
     gap: #{measures.$baseline * 2};
     flex: 1 1 0;

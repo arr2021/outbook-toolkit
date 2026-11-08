@@ -30,7 +30,6 @@ export default css`.skeleton-loader {
   --_playlist-item-image-size: 3rem;
   --_block-time-format-direction: column;
   --_indicators-columns: 2;
-  --_more-options-size: 3rem;
   --pulse-bg-start: var(
     --player-playlist-item--pulse-bg-start,
     light-dark(oklch(97% 0 0deg), oklch(43.9% 0 0deg))
@@ -60,7 +59,7 @@ export default css`.skeleton-loader {
 }
 
 @container playlist-item (width >= 640px) {
-  .player-playlist-item {
+  .player-playlist-item__main {
     --_block-time-format-direction: row;
     --_indicators-columns: 4;
   }
@@ -81,23 +80,30 @@ export default css`.skeleton-loader {
   border-width: 0;
 }
 
-.track-text__item {
+.text-s {
   font-weight: var(--_playlist-font-weight);
-  font-size: var(--_playlist-font-size);
   line-height: 150%;
 }
-.track-text__item.size-small {
+.text-s {
   font-size: var(--_playlist-font-size-small);
 }
 
-.player-playlist-item-wrapper {
+.text-m {
+  font-weight: var(--_playlist-font-weight);
+  line-height: 150%;
+}
+.text-m {
+  font-size: var(--_playlist-font-size);
+}
+
+.player-playlist-item {
   border-top: 1px solid var(--border-separator-color, currentColor);
   position: relative;
 }
-:host(:first-child) .player-playlist-item-wrapper {
+:host(:first-child) .player-playlist-item {
   border-top: 0;
 }
-.player-playlist-item-wrapper.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current > .player-playlist-item__row:before {
   content: "";
   position: absolute;
   inset: 0;
@@ -111,7 +117,7 @@ export default css`.skeleton-loader {
     background-color: var(--pulse-bg-end);
   }
 }
-.player-playlist-item-wrapper.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current > .player-playlist-item__row:before {
   background-color: var(--pulse-bg-start);
   animation: colorPulse 3.2s ease infinite alternate-reverse;
   opacity: 0.3;
@@ -127,7 +133,7 @@ export default css`.skeleton-loader {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--_more-options-size);
+  width: 3rem;
 }
 
 .more-options__button {
@@ -166,7 +172,7 @@ export default css`.skeleton-loader {
 }
 .chapter-list__toggle-button:focus-visible {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: -4px;
+  outline-offset: 2px;
 }
 
 .chapter-list__toggle-button-text {
@@ -246,7 +252,7 @@ export default css`.skeleton-loader {
   padding-top: 0.25rem;
 }
 
-.player-playlist-item {
+.player-playlist-item__main {
   display: flex;
   gap: 1rem;
   flex: 1 1 0;
@@ -261,11 +267,11 @@ export default css`.skeleton-loader {
   text-align: inherit;
   cursor: pointer;
 }
-.player-playlist-item:focus-visible {
+.player-playlist-item__main:focus-visible {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: -4px;
 }
-.player-playlist-item.is-current {
+.player-playlist-item__main.is-current {
   --_playlist-font-weight: 600;
 }
 

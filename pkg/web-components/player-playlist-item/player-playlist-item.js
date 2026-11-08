@@ -301,14 +301,14 @@ class ComponentPlayerPlaylistItem extends LitElement {
     return html`
       <div
         class=${classMap({
-          'player-playlist-item-wrapper': true,
+          'player-playlist-item': true,
           'is-current': this.isCurrent
         })}
       >
         <div class="player-playlist-item__row">
           <div
             class=${classMap({
-              'player-playlist-item': true,
+              'player-playlist-item__main': true,
               'is-current': this.isCurrent,
               [`size-${size}`]: true
             })}
@@ -322,9 +322,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
             ${
               !isSimple && this.showTrackNumber
                 ? html`
-                    <div
-                      class="player-playlist__item-block track-text__item size-small"
-                    >
+                    <div class="player-playlist__item-block text-s">
                       ${String(this.trackNumber || this.trackIndex + 1).padStart(2, '0')}
                     </div>
                   `

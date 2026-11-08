@@ -4,12 +4,12 @@ export function TrackText({ artist, album, title, hasTrackInfo }) {
   return html`
     <div class="track-text">
       <div
-        class="track-text__item"
+        class="text-m"
         data-test-id="player-data-${hasTrackInfo ? 'title' : 'stopped'}"
       >
         ${title}
       </div>
-      <div class="track-text__item size-small">
+      <div class="text-s">
         ${artist ? html`<span>${artist}</span>` : nothing}
         ${artist && album ? html`<span> / </span>` : nothing}
         ${album ? html`<span>${album}</span>` : nothing}
