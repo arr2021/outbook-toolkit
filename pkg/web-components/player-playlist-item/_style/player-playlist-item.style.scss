@@ -87,7 +87,7 @@ $-baseline: measures.$baseline;
     :host(:first-child) & {
       border-top: 0;
     }
-    &.is-current > .player-playlist-item__row:before {
+    &.is-current::before {
       content: "";
       position: absolute;
       inset: 0;

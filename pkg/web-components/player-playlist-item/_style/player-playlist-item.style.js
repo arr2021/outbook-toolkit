@@ -103,7 +103,7 @@ export default css`.skeleton-loader {
 :host(:first-child) .player-playlist-item {
   border-top: 0;
 }
-.player-playlist-item.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -117,7 +117,7 @@ export default css`.skeleton-loader {
     background-color: var(--pulse-bg-end);
   }
 }
-.player-playlist-item.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current::before {
   background-color: var(--pulse-bg-start);
   animation: colorPulse 3.2s ease infinite alternate-reverse;
   opacity: 0.3;
