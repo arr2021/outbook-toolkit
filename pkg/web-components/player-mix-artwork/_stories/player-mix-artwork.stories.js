@@ -28,6 +28,11 @@ const getItems = (size = 96) => {
       src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
       naturalRatio: false,
       sizes: [size]
+    },
+    {
+      src: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
+      naturalRatio: false,
+      sizes: [size]
     }
   ];
 };
@@ -92,6 +97,19 @@ export const Complex = {
       },
       {
         src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
+        sources: [
+          {
+            media: '(min-width: 640px)',
+            sizes: [256, 384]
+          },
+          {
+            media: '(min-width: 0px)',
+            sizes: [48, 96]
+          }
+        ]
+      },
+      {
+        src: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
         sources: [
           {
             media: '(min-width: 640px)',
