@@ -38,14 +38,26 @@ const song4 = {
   file: '/media/audio/01_Harbor_Of_Glass_Part_2.mp3'
 };
 
-export const defaultPlaylist = [song1, song2, song3, song4];
+const song8 = {
+  title: 'Banner of the Pine',
+  artist: 'Fionnlagh MacGregor',
+  album: 'The Last of the Clans',
+  format: 'mp3',
+  duration: 160,
+  artwork: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
+  file: '/media/audio/08_banner_of_the_pine.mp3'
+};
+
+export const defaultPlaylist = [song1, song2, song3, song4, song8];
 export const longPlaylist = [
   song1,
   song2,
   song3,
   song4,
+  song8,
   song1,
   song2,
   song3,
-  song4
+  song4,
+  song8
 ];
