@@ -1,4 +1,5 @@
 import { adoptStyles, html, nothing, LitElement } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { getStrings } from './_i18n/i18n.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
@@ -8,6 +9,7 @@ import { TrackText } from './_lib/track-text.js';
 import { BadgeDefault } from '@outbook/webcomponents-badge-default';
 import { ItemDuration } from './_lib/item-duration.js';
 import { DEFAULT_SIZE, SIZES, SIMPLE_SIZES } from './_lib/constants.js';
+import { trackNumber } from './_lib/track-number.js';
 import styleComponent from './_style/player-playlist-item.style.js';
 import {
   favorite,
@@ -21,11 +23,11 @@ import {
 } from '@outbook/icons';
 import { formatString } from '@outbook/format-string';
 import { chapterTimeData } from './_lib/chapters.js';
-import { playState as _playStateTmpl } from './_lib/play-state.js';
+import { playState as renderPlayState } from './_lib/play-state.js';
 
-const LIST_STATE = ['playing', 'paused', 'stopped'];
-const LIST_STATE_ACTIVE = ['playing', 'paused'];
-const DEFAULT_STATE = 'stopped';
+const PLAY_STATES = ['playing', 'paused', 'stopped'];
+const ACTIVE_PLAY_STATES = ['playing', 'paused'];
+const DEFAULT_PLAY_STATE = 'stopped';
 
 const INDICATORS = {
   favorite: {
@@ -73,8 +75,10 @@ class ComponentPlayerPlaylistItem extends LitElement {
     chapters: { type: Array },
     currentTime: { type: Number, attribute: 'current-time' },
     expanded: { type: Boolean, reflect: true },
-    _hasExpandable: { state: true },
-    _showAllChapters: { state: true }
+    expandable: { type: Boolean, reflect: true },
+    toggleTestId: { type: String, attribute: 'toggle-test-id' },
+    _hasExpandableContent: { state: true },
+    _isChapterListExpanded: { state: true }
   };
 
   createRenderRoot() {
@@ -88,7 +92,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   constructor() {
     super();
-    this.playState = DEFAULT_STATE;
+    this.playState = DEFAULT_PLAY_STATE;
     this.isCurrent = false;
     this.showArtwork = true;
     this.showTrackNumber = true;
@@ -107,30 +111,40 @@ class ComponentPlayerPlaylistItem extends LitElement {
     this.chapters = [];
     this.currentTime = 0;
     this.expanded = false;
-    this._hasExpandable = false;
-    this._showAllChapters = false;
+    this.expandable = false;
+    this.toggleTestId = '';
+    this._hasExpandableContent = false;
+    this._isChapterListExpanded = false;
   }
 
   _handleExpandableSlotChange(ev) {
-    this._hasExpandable = ev.target.assignedNodes({ flatten: true }).length > 0;
+    this._hasExpandableContent =
+      ev.target.assignedNodes({ flatten: true }).length > 0;
   }
 
-  _handleToggleExpanded(ev) {
+  _handleExpandToggle(ev) {
     ev.stopPropagation();
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
       this.expanded = !this.expanded;
+      this.dispatchEvent(
+        new CustomEvent('playlist-item-toggle', {
+          bubbles: true,
+          composed: true,
+          detail: { expanded: this.expanded }
+        })
+      );
     }
   }
 
-  _handleToggleChapters(ev) {
+  _handleChapterListToggle(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
-      this._showAllChapters = !this._showAllChapters;
+      this._isChapterListExpanded = !this._isChapterListExpanded;
     }
   }
 
-  _handleChapter(ev, timeInit) {
+  _handleChapterActivate(ev, timeInit) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
       this.dispatchEvent(
@@ -145,7 +159,9 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   _renderChapters({ literals, isPlaying }) {
     const chapters = Array.isArray(this.chapters) ? this.chapters : [];
-    if (!this.isCurrent || !chapters.length) return nothing;
+    if (!this.isCurrent || !chapters.length) {
+      return nothing;
+    }
     const listId = 'chapter-list';
     return html`
       <div class="chapter-list">
@@ -154,20 +170,20 @@ class ComponentPlayerPlaylistItem extends LitElement {
             tabindex="0"
             role="button"
             aria-controls="${listId}"
-            aria-expanded="${String(this._showAllChapters)}"
+            aria-expanded="${String(this._isChapterListExpanded)}"
             class="chapter-list__toggle-button"
-            @click="${this._handleToggleChapters}"
-            @keydown="${this._handleToggleChapters}"
+            @click="${this._handleChapterListToggle}"
+            @keydown="${this._handleChapterListToggle}"
           >
             <div class="chapter-list__toggle-button-text">
               ${
-                this._showAllChapters
+                this._isChapterListExpanded
                   ? literals.chapters.showPlaying
                   : literals.chapters.showAll
               }
             </div>
             ${TypeIcon({
-              icon: this._showAllChapters ? 'expand_less' : 'expand_more',
+              icon: this._isChapterListExpanded ? 'expand_less' : 'expand_more',
               icons: { expand_less, expand_more },
               size: 'XS'
             })}
@@ -179,9 +195,10 @@ class ComponentPlayerPlaylistItem extends LitElement {
               chapter,
               currentTime: this.currentTime
             });
-            if (!this._showAllChapters && !data.isPlayingChapter)
+            if (!this._isChapterListExpanded && !data.isPlayingChapter)
               return nothing;
-            const handler = ev => this._handleChapter(ev, data.timeStartReal);
+            const handler = ev =>
+              this._handleChapterActivate(ev, data.timeStartReal);
             return html`
               <div
                 role="listitem"
@@ -223,7 +240,7 @@ class ComponentPlayerPlaylistItem extends LitElement {
     `;
   }
 
-  _handleButtonInteraction(ev) {
+  _handleItemActivate(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
       this.dispatchEvent(
@@ -249,7 +266,10 @@ class ComponentPlayerPlaylistItem extends LitElement {
                 >
                   ${indicators.map(
                     indicator => html`
-                      <div class="player-playlist__item-indicator">
+                      <div
+                        class="player-playlist__item-indicator"
+                        data-test-id="indicator-${indicator}"
+                      >
                         ${TypeIcon({
                           icon: 'current',
                           icons: INDICATORS[indicator].icons,
@@ -285,16 +305,21 @@ class ComponentPlayerPlaylistItem extends LitElement {
 
   render() {
     const literals = getStrings(this.lang);
-    const listSizes = Object.keys(SIZES);
-    const playState = LIST_STATE.includes(this.playState)
+    const validSizes = Object.keys(SIZES);
+    const playState = PLAY_STATES.includes(this.playState)
       ? this.playState
-      : DEFAULT_STATE;
+      : DEFAULT_PLAY_STATE;
     const isSimple = SIMPLE_SIZES.includes(this.size);
-    const isPlaying = this.isCurrent && LIST_STATE_ACTIVE.includes(playState);
-    const size = listSizes.includes(this.size) ? this.size : DEFAULT_SIZE;
+    const isPlaying = this.isCurrent && ACTIVE_PLAY_STATES.includes(playState);
+    const size = validSizes.includes(this.size) ? this.size : DEFAULT_SIZE;
+    const hasChapters =
+      Array.isArray(this.chapters) && this.chapters.length > 0;
     const indicators = (this.indicators || []).filter(
       indicator => INDICATORS[indicator]
     );
+    if (hasChapters && !indicators.includes('chapters')) {
+      indicators.push('chapters');
+    }
     const showMeta =
       !isSimple &&
       (indicators.length > 0 || this.duration || this.showFileExtension);
@@ -314,16 +339,20 @@ class ComponentPlayerPlaylistItem extends LitElement {
             })}
             tabindex="0"
             role="button"
-            @click="${this._handleButtonInteraction}"
-            @keydown="${this._handleButtonInteraction}"
+            @click="${this._handleItemActivate}"
+            @keydown="${this._handleItemActivate}"
           >
-            ${this.showArtwork && this.artwork ? ShowCover({ artwork: this.artwork, size }) : nothing}
-            ${_playStateTmpl({ playState, isPlaying, literals })}
+            ${
+              this.showArtwork && this.artwork
+                ? ShowCover({ artwork: this.artwork, size })
+                : nothing
+            }
+            ${renderPlayState({ playState, isPlaying, literals })}
             ${
               !isSimple && this.showTrackNumber
                 ? html`
                     <div class="player-playlist__item-block text-s">
-                      ${String(this.trackNumber || this.trackIndex + 1).padStart(2, '0')}
+                      ${trackNumber(this.trackNumber || this.trackIndex + 1)}
                     </div>
                   `
                 : nothing
@@ -338,11 +367,11 @@ class ComponentPlayerPlaylistItem extends LitElement {
             ${this._renderMeta({ indicators, showMeta })}
           </div>
           ${
-            this._hasExpandable
+            this._hasExpandableContent || this.expandable
               ? html`
-                  <div class="more-options">
+                  <div class="toggle-content">
                     <div
-                      class="more-options__button"
+                      class="toggle-content__button"
                       tabindex="0"
                       role="button"
                       aria-label="${formatString(
@@ -352,9 +381,10 @@ class ComponentPlayerPlaylistItem extends LitElement {
                         [this.title]
                       )}"
                       aria-controls="expandable"
+                      data-test-id="${ifDefined(this.toggleTestId || undefined)}"
                       aria-expanded="${String(this.expanded)}"
-                      @click="${this._handleToggleExpanded}"
-                      @keydown="${this._handleToggleExpanded}"
+                      @click="${this._handleExpandToggle}"
+                      @keydown="${this._handleExpandToggle}"
                     >
                       ${TypeIcon({
                         icon: this.expanded ? 'expand_less' : 'expand_more',
@@ -369,8 +399,8 @@ class ComponentPlayerPlaylistItem extends LitElement {
         </div>
         <div
           id="expandable"
-          class="expandable"
-          ?hidden=${!(this.expanded && this._hasExpandable)}
+          class="content"
+          ?hidden=${!(this.expanded && (this._hasExpandableContent || this.expandable))}
         >
           <slot
             name="expandable"
@@ -383,8 +413,11 @@ class ComponentPlayerPlaylistItem extends LitElement {
   }
 }
 
-if (!customElements.get('outbook-playlist-item')) {
-  customElements.define('outbook-playlist-item', ComponentPlayerPlaylistItem);
+if (!customElements.get('outbook-player-playlist-item')) {
+  customElements.define(
+    'outbook-player-playlist-item',
+    ComponentPlayerPlaylistItem
+  );
 }
 
 export function PlayerPlaylistItem(props = {}) {
@@ -392,7 +425,7 @@ export function PlayerPlaylistItem(props = {}) {
     lang = 'en',
     extraClasses = '',
     eventFn = () => {},
-    playState = DEFAULT_STATE,
+    playState = DEFAULT_PLAY_STATE,
     isCurrent = false,
     indicators = [],
     showArtwork = true,
@@ -410,12 +443,16 @@ export function PlayerPlaylistItem(props = {}) {
     chapters = [],
     currentTime = 0,
     expanded = false,
+    expandable = false,
+    toggleTestId = '',
+    testId = '',
+    toggleFn = () => {},
     content = nothing,
     chapterFn = () => {}
   } = props;
 
   return html`
-    <outbook-playlist-item
+    <outbook-player-playlist-item
       lang="${lang}"
       play-state="${playState}"
       .isCurrent=${isCurrent}
@@ -425,6 +462,9 @@ export function PlayerPlaylistItem(props = {}) {
       .indicators="${indicators}"
       .chapters=${chapters}
       .expanded=${expanded}
+      .expandable=${expandable}
+      toggle-test-id="${toggleTestId}"
+      data-test-id="${ifDefined(testId || undefined)}"
       current-time="${currentTime}"
       size="${size}"
       artwork="${artwork}"
@@ -437,6 +477,7 @@ export function PlayerPlaylistItem(props = {}) {
       format="${format}"
       class="${extraClasses}"
       @playlist-item-action="${eventFn}"
+      @playlist-item-toggle="${ev => toggleFn(ev.detail.expanded)}"
       @playlist-item-chapter="${ev =>
         chapterFn({
           timeInit: ev.detail.timeInit,
@@ -444,6 +485,6 @@ export function PlayerPlaylistItem(props = {}) {
         })}"
     >
       ${content === nothing ? nothing : html`<div slot="expandable">${content}</div>`}
-    </outbook-playlist-item>
+    </outbook-player-playlist-item>
   `;
 }

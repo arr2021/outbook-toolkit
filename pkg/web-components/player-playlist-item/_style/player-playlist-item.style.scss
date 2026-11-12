@@ -87,7 +87,7 @@ $-baseline: measures.$baseline;
     :host(:first-child) & {
       border-top: 0;
     }
-    &.is-current > .player-playlist-item__row:before {
+    &.is-current::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -101,7 +101,7 @@ $-baseline: measures.$baseline;
     position: relative;
   }
 
-  .more-options {
+  .toggle-content {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,7 +109,7 @@ $-baseline: measures.$baseline;
     width: #{$-baseline * 6};
   }
 
-  .more-options__button {
+  .toggle-content__button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -120,8 +120,10 @@ $-baseline: measures.$baseline;
     }
   }
 
-  .expandable {
+  .content {
     padding: #{$-baseline} #{$-baseline * 3} #{$-baseline} #{$-baseline};
+    z-index: 1;
+    position: relative;
     &[hidden] {
       display: none;
     }
@@ -134,6 +136,7 @@ $-baseline: measures.$baseline;
   }
 
   .chapter-list__toggle {
+    z-index: 1;
     margin-bottom: #{$-baseline};
   }
 

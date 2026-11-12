@@ -103,7 +103,7 @@ export default css`.skeleton-loader {
 :host(:first-child) .player-playlist-item {
   border-top: 0;
 }
-.player-playlist-item.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -117,7 +117,7 @@ export default css`.skeleton-loader {
     background-color: var(--pulse-bg-end);
   }
 }
-.player-playlist-item.is-current > .player-playlist-item__row:before {
+.player-playlist-item.is-current::before {
   background-color: var(--pulse-bg-start);
   animation: colorPulse 3.2s ease infinite alternate-reverse;
   opacity: 0.3;
@@ -128,7 +128,7 @@ export default css`.skeleton-loader {
   position: relative;
 }
 
-.more-options {
+.toggle-content {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,22 +136,24 @@ export default css`.skeleton-loader {
   width: 3rem;
 }
 
-.more-options__button {
+.toggle-content__button {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
   cursor: pointer;
 }
-.more-options__button:focus-visible {
+.toggle-content__button:focus-visible {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: -4px;
 }
 
-.expandable {
+.content {
   padding: 0.5rem 1.5rem 0.5rem 0.5rem;
+  z-index: 1;
+  position: relative;
 }
-.expandable[hidden] {
+.content[hidden] {
   display: none;
 }
 
@@ -162,6 +164,7 @@ export default css`.skeleton-loader {
 }
 
 .chapter-list__toggle {
+  z-index: 1;
   margin-bottom: 0.5rem;
 }
 
