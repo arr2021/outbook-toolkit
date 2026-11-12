@@ -45,7 +45,7 @@ const song8 = {
   format: 'mp3',
   duration: 160,
   artwork: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
-  file: '/media/audio/08_banner_of_the_pine.mp3'
+  file: '/media/audio/08_Banner_of_the_Pine.mp3'
 };
 
 export const defaultPlaylist = [song1, song2, song3, song4, song8];
