@@ -1,4 +1,10 @@
 {
   "statusPlaying": "En lecture",
-  "statusPaused": "En pause"
+  "statusPaused": "En pause",
+  "showMoreOptions": "Afficher plus d'options pour [0]",
+  "showLessOptions": "Afficher moins d'options pour [0]",
+  "chapters": {
+    "showPlaying": "Afficher uniquement le chapitre en cours",
+    "showAll": "Afficher tous les chapitres"
+  }
 }

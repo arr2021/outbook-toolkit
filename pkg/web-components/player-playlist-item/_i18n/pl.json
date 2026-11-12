@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Odtwarzanie",
-  "statusPaused": "Wstrzymano"
+  "statusPaused": "Wstrzymano",
+  "showMoreOptions": "Pokaż więcej opcji dla [0]",
+  "showLessOptions": "Pokaż mniej opcji dla [0]",
+  "chapters": {
+    "showPlaying": "Pokaż tylko odtwarzany rozdział",
+    "showAll": "Pokaż wszystkie rozdziały"
+  }
 }

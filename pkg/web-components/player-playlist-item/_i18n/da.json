@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Afspilles",
-  "statusPaused": "Pauset"
+  "statusPaused": "Pauset",
+  "showMoreOptions": "Vis flere valgmuligheder for [0]",
+  "showLessOptions": "Vis færre valgmuligheder for [0]",
+  "chapters": {
+    "showPlaying": "Vis kun det aktuelle kapitel",
+    "showAll": "Vis alle kapitler"
+  }
 }

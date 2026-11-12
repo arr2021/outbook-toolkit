@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Воспроизведение",
-  "statusPaused": "Пауза"
+  "statusPaused": "Пауза",
+  "showMoreOptions": "Показать больше опций для [0]",
+  "showLessOptions": "Показать меньше опций для [0]",
+  "chapters": {
+    "showPlaying": "Показывать только текущую главу",
+    "showAll": "Показать все главы"
+  }
 }

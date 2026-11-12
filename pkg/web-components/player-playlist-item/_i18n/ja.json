@@ -1,4 +1,10 @@
 {
   "statusPlaying": "再生中",
-  "statusPaused": "一時停止"
+  "statusPaused": "一時停止",
+  "showMoreOptions": "[0] のその他のオプションを表示",
+  "showLessOptions": "[0] のオプションを減らして表示",
+  "chapters": {
+    "showPlaying": "再生中のチャプターのみ表示",
+    "showAll": "すべてのチャプターを表示"
+  }
 }

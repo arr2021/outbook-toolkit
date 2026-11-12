@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Відтворюється",
-  "statusPaused": "Пауза"
+  "statusPaused": "Пауза",
+  "showMoreOptions": "Показати більше параметрів для [0]",
+  "showLessOptions": "Показати менше параметрів для [0]",
+  "chapters": {
+    "showPlaying": "Показувати лише поточний розділ",
+    "showAll": "Показати всі розділи"
+  }
 }

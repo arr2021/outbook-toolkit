@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Nagpe-play",
-  "statusPaused": "Naka-pause"
+  "statusPaused": "Naka-pause",
+  "showMoreOptions": "Ipakita ang higit pang opsyon para sa [0]",
+  "showLessOptions": "Ipakita ang mas kaunting opsyon para sa [0]",
+  "chapters": {
+    "showPlaying": "Ipakita lamang ang kasalukuyang kabanata",
+    "showAll": "Ipakita ang lahat ng kabanata"
+  }
 }

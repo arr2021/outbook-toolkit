@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Lejátszás",
-  "statusPaused": "Szünet"
+  "statusPaused": "Szünet",
+  "showMoreOptions": "További beállítások megjelenítése ehhez: [0]",
+  "showLessOptions": "Kevesebb beállítás megjelenítése ehhez: [0]",
+  "chapters": {
+    "showPlaying": "Csak a lejátszott fejezet megjelenítése",
+    "showAll": "Összes fejezet megjelenítése"
+  }
 }

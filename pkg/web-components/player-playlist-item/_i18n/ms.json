@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Sedang dimainkan",
-  "statusPaused": "Dijeda"
+  "statusPaused": "Dijeda",
+  "showMoreOptions": "Tunjukkan lebih banyak pilihan untuk [0]",
+  "showLessOptions": "Tunjukkan lebih sedikit pilihan untuk [0]",
+  "chapters": {
+    "showPlaying": "Tunjukkan bab yang sedang dimainkan sahaja",
+    "showAll": "Tunjukkan semua bab"
+  }
 }

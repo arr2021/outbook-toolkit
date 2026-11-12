@@ -1,4 +1,10 @@
 {
   "statusPlaying": "กำลังเล่น",
-  "statusPaused": "หยุดชั่วคราว"
+  "statusPaused": "หยุดชั่วคราว",
+  "showMoreOptions": "แสดงตัวเลือกเพิ่มเติมสำหรับ [0]",
+  "showLessOptions": "แสดงตัวเลือกน้อยลงสำหรับ [0]",
+  "chapters": {
+    "showPlaying": "แสดงเฉพาะบทที่กำลังเล่น",
+    "showAll": "แสดงบททั้งหมด"
+  }
 }

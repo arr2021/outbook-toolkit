@@ -1,4 +1,10 @@
 {
   "statusPlaying": "ກຳລັງຫຼິ້ນ",
-  "statusPaused": "ຢຸດຊົ່ວຄາວ"
+  "statusPaused": "ຢຸດຊົ່ວຄາວ",
+  "showMoreOptions": "ສະແດງຕົວເລືອກເພີ່ມເຕີມສຳລັບ [0]",
+  "showLessOptions": "ສະແດງຕົວເລືອກໜ້ອຍລົງສຳລັບ [0]",
+  "chapters": {
+    "showPlaying": "ສະແດງສະເພາະບົດທີ່ກຳລັງຫຼິ້ນ",
+    "showAll": "ສະແດງທຸກບົດ"
+  }
 }

@@ -1,4 +1,10 @@
 {
   "statusPlaying": "កំពុងចាក់",
-  "statusPaused": "ផ្អាក"
+  "statusPaused": "ផ្អាក",
+  "showMoreOptions": "បង្ហាញជម្រើសបន្ថែមសម្រាប់ [0]",
+  "showLessOptions": "បង្ហាញជម្រើសតិចជាងសម្រាប់ [0]",
+  "chapters": {
+    "showPlaying": "បង្ហាញតែជំពូកដែលកំពុងចាក់",
+    "showAll": "បង្ហាញជំពូកទាំងអស់"
+  }
 }

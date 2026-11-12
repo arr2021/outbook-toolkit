@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Toistetaan",
-  "statusPaused": "Tauko"
+  "statusPaused": "Tauko",
+  "showMoreOptions": "Näytä lisää vaihtoehtoja kohteelle [0]",
+  "showLessOptions": "Näytä vähemmän vaihtoehtoja kohteelle [0]",
+  "chapters": {
+    "showPlaying": "Näytä vain toistuva luku",
+    "showAll": "Näytä kaikki luvut"
+  }
 }

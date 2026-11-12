@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Đang phát",
-  "statusPaused": "Đã tạm dừng"
+  "statusPaused": "Đã tạm dừng",
+  "showMoreOptions": "Hiển thị thêm tùy chọn cho [0]",
+  "showLessOptions": "Hiển thị ít tùy chọn hơn cho [0]",
+  "chapters": {
+    "showPlaying": "Chỉ hiển thị chương đang phát",
+    "showAll": "Hiển thị tất cả các chương"
+  }
 }

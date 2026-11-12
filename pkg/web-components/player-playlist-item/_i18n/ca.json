@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Reproduint",
-  "statusPaused": "En pausa"
+  "statusPaused": "En pausa",
+  "showMoreOptions": "Mostra més opcions per a [0]",
+  "showLessOptions": "Mostra menys opcions per a [0]",
+  "chapters": {
+    "showPlaying": "Mostra només el capítol en reproducció",
+    "showAll": "Mostra tots els capítols"
+  }
 }

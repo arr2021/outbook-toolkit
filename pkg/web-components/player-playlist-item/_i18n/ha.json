@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Ana kunnawa",
-  "statusPaused": "An dakatar"
+  "statusPaused": "An dakatar",
+  "showMoreOptions": "Nuna ƙarin zaɓuɓɓuka don [0]",
+  "showLessOptions": "Nuna ƙananan zaɓuɓɓuka don [0]",
+  "chapters": {
+    "showPlaying": "Nuna babin da ake kunnawa kawai",
+    "showAll": "Nuna duk babi"
+  }
 }

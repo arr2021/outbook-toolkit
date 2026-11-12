@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Iyadlala",
-  "statusPaused": "Imisiwe"
+  "statusPaused": "Imisiwe",
+  "showMoreOptions": "Bonisa izinketho eziningi ze-[0]",
+  "showLessOptions": "Bonisa izinketho ezimbalwa ze-[0]",
+  "chapters": {
+    "showPlaying": "Bonisa isahluko esidlalwayo kuphela",
+    "showAll": "Bonisa zonke izahluko"
+  }
 }
