@@ -231,7 +231,7 @@ $-baseline: measures.$baseline;
       @include outline.inside();
     }
     &.is-current {
-      --_playlist-font-weight: 600;
+      --_playlist-font-weight: 500;
     }
   }
 

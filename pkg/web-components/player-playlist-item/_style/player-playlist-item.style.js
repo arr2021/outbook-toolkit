@@ -275,7 +275,7 @@ export default css`.skeleton-loader {
   outline-offset: -4px;
 }
 .player-playlist-item__main.is-current {
-  --_playlist-font-weight: 600;
+  --_playlist-font-weight: 500;
 }
 
 .player-playlist__item-group,
