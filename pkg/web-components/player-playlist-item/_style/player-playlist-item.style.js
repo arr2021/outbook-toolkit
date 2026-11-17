@@ -331,5 +331,5 @@ export default css`.skeleton-loader {
 }
 
 .group-items--file-format {
-  width: 2.25rem;
+  width: 2.375rem;
 }`;
