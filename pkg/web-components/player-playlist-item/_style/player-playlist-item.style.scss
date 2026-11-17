@@ -290,7 +290,7 @@ $-baseline: measures.$baseline;
   }
 
   .group-items--file-format {
-    transform: scale(var(--_format-scale, 1));
+    width: #{measures.$baseline * 4.5};
   }
 }
 
