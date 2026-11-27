@@ -1,4 +1,10 @@
 {
   "statusPlaying": "재생 중",
-  "statusPaused": "일시정지"
+  "statusPaused": "일시정지",
+  "showMoreOptions": "[0]의 추가 옵션 표시",
+  "showLessOptions": "[0]의 옵션 줄이기",
+  "chapters": {
+    "showPlaying": "재생 중인 챕터만 표시",
+    "showAll": "모든 챕터 표시"
+  }
 }

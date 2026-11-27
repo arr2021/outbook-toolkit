@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Inacheza",
-  "statusPaused": "Imesitishwa"
+  "statusPaused": "Imesitishwa",
+  "showMoreOptions": "Onyesha chaguo zaidi za [0]",
+  "showLessOptions": "Onyesha chaguo chache za [0]",
+  "chapters": {
+    "showPlaying": "Onyesha sura inayochezwa pekee",
+    "showAll": "Onyesha sura zote"
+  }
 }

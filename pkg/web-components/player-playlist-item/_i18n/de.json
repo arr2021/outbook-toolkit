@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Wird abgespielt",
-  "statusPaused": "Pausiert"
+  "statusPaused": "Pausiert",
+  "showMoreOptions": "Weitere Optionen für [0] anzeigen",
+  "showLessOptions": "Weniger Optionen für [0] anzeigen",
+  "chapters": {
+    "showPlaying": "Nur das aktuelle Kapitel anzeigen",
+    "showAll": "Alle Kapitel anzeigen"
+  }
 }

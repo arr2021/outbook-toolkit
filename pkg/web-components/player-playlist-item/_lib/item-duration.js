@@ -6,10 +6,7 @@ import {
 
 export function ItemDuration({ duration }) {
   return html`
-    <time
-      class="player-playlist__item-block track-text__item size-small"
-      datetime="${formatTimeDuration(duration)}"
-    >
+    <time class="text-s" datetime="${formatTimeDuration(duration)}">
       ${formatTime(duration)}
     </time>
   `;

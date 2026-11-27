@@ -1,4 +1,10 @@
 {
   "statusPlaying": "正在播放",
-  "statusPaused": "已暂停"
+  "statusPaused": "已暂停",
+  "showMoreOptions": "显示 [0] 的更多选项",
+  "showLessOptions": "显示 [0] 的较少选项",
+  "chapters": {
+    "showPlaying": "仅显示正在播放的章节",
+    "showAll": "显示所有章节"
+  }
 }

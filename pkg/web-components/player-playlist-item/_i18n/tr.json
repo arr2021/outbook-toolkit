@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Oynatılıyor",
-  "statusPaused": "Duraklatıldı"
+  "statusPaused": "Duraklatıldı",
+  "showMoreOptions": "[0] için daha fazla seçenek göster",
+  "showLessOptions": "[0] için daha az seçenek göster",
+  "chapters": {
+    "showPlaying": "Yalnızca oynatılan bölümü göster",
+    "showAll": "Tüm bölümleri göster"
+  }
 }

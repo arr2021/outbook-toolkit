@@ -1,4 +1,10 @@
 {
   "statusPlaying": "চলছে",
-  "statusPaused": "বিরতি"
+  "statusPaused": "বিরতি",
+  "showMoreOptions": "[0]-এর জন্য আরও বিকল্প দেখুন",
+  "showLessOptions": "[0]-এর জন্য কম বিকল্প দেখুন",
+  "chapters": {
+    "showPlaying": "শুধু চলমান অধ্যায় দেখুন",
+    "showAll": "সব অধ্যায় দেখুন"
+  }
 }

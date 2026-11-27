@@ -1,4 +1,10 @@
 {
   "statusPlaying": "يتم التشغيل",
-  "statusPaused": "متوقف مؤقتاً"
+  "statusPaused": "متوقف مؤقتاً",
+  "showMoreOptions": "إظهار المزيد من الخيارات لـ [0]",
+  "showLessOptions": "إظهار خيارات أقل لـ [0]",
+  "chapters": {
+    "showPlaying": "إظهار الفصل الجاري فقط",
+    "showAll": "إظهار جميع الفصول"
+  }
 }

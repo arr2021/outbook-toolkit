@@ -1,4 +1,10 @@
 {
   "statusPlaying": "चल रहा है",
-  "statusPaused": "रुका हुआ"
+  "statusPaused": "रुका हुआ",
+  "showMoreOptions": "[0] के लिए और विकल्प दिखाएँ",
+  "showLessOptions": "[0] के लिए कम विकल्प दिखाएँ",
+  "chapters": {
+    "showPlaying": "केवल चल रहा अध्याय दिखाएँ",
+    "showAll": "सभी अध्याय दिखाएँ"
+  }
 }

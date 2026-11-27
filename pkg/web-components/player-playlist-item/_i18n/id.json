@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Diputar",
-  "statusPaused": "Dijeda"
+  "statusPaused": "Dijeda",
+  "showMoreOptions": "Tampilkan lebih banyak opsi untuk [0]",
+  "showLessOptions": "Tampilkan lebih sedikit opsi untuk [0]",
+  "chapters": {
+    "showPlaying": "Tampilkan hanya bab yang sedang diputar",
+    "showAll": "Tampilkan semua bab"
+  }
 }

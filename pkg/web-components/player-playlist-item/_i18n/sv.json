@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Spelas upp",
-  "statusPaused": "Pausad"
+  "statusPaused": "Pausad",
+  "showMoreOptions": "Visa fler alternativ för [0]",
+  "showLessOptions": "Visa färre alternativ för [0]",
+  "chapters": {
+    "showPlaying": "Visa endast det kapitel som spelas",
+    "showAll": "Visa alla kapitel"
+  }
 }

@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Erreproduzitzen",
-  "statusPaused": "Pausatuta"
+  "statusPaused": "Pausatuta",
+  "showMoreOptions": "Erakutsi aukera gehiago [0]rentzat",
+  "showLessOptions": "Erakutsi aukera gutxiago [0]rentzat",
+  "chapters": {
+    "showPlaying": "Erakutsi erreproduzitzen ari den kapitulua soilik",
+    "showAll": "Erakutsi kapitulu guztiak"
+  }
 }

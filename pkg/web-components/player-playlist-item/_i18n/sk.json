@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Prehráva sa",
-  "statusPaused": "Pozastavené"
+  "statusPaused": "Pozastavené",
+  "showMoreOptions": "Zobraziť ďalšie možnosti pre [0]",
+  "showLessOptions": "Zobraziť menej možností pre [0]",
+  "chapters": {
+    "showPlaying": "Zobraziť iba prehrávanú kapitolu",
+    "showAll": "Zobraziť všetky kapitoly"
+  }
 }

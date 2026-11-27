@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Se redă",
-  "statusPaused": "Pus pe pauză"
+  "statusPaused": "Pus pe pauză",
+  "showMoreOptions": "Afișează mai multe opțiuni pentru [0]",
+  "showLessOptions": "Afișează mai puține opțiuni pentru [0]",
+  "chapters": {
+    "showPlaying": "Afișează doar capitolul care se redă",
+    "showAll": "Afișează toate capitolele"
+  }
 }

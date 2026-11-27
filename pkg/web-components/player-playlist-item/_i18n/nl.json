@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Afspelen",
-  "statusPaused": "Gepauzeerd"
+  "statusPaused": "Gepauzeerd",
+  "showMoreOptions": "Meer opties tonen voor [0]",
+  "showLessOptions": "Minder opties tonen voor [0]",
+  "chapters": {
+    "showPlaying": "Alleen het huidige hoofdstuk tonen",
+    "showAll": "Alle hoofdstukken tonen"
+  }
 }

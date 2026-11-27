@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player-mix-artwork",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "player-mix-artwork.js",
   "type": "module",
   "private": false,
@@ -24,11 +24,11 @@
   },
   "dependencies": {
     "@outbook/shuffle": ">=1.0.2",
-    "@outbook/webcomponents-player-artwork": ">=2.0.0"
+    "@outbook/webcomponents-player-artwork": ">=2.0.2"
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=1.1.12"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

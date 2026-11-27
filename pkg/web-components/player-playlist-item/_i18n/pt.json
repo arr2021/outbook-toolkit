@@ -1,4 +1,10 @@
 {
   "statusPlaying": "A reproduzir",
-  "statusPaused": "Em pausa"
+  "statusPaused": "Em pausa",
+  "showMoreOptions": "Mostrar mais opções para [0]",
+  "showLessOptions": "Mostrar menos opções para [0]",
+  "chapters": {
+    "showPlaying": "Mostrar apenas o capítulo em reprodução",
+    "showAll": "Mostrar todos os capítulos"
+  }
 }

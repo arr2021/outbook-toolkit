@@ -1,4 +1,10 @@
 {
   "statusPlaying": "در حال پخش",
-  "statusPaused": "متوقف شده"
+  "statusPaused": "متوقف شده",
+  "showMoreOptions": "نمایش گزینه‌های بیشتر برای [0]",
+  "showLessOptions": "نمایش گزینه‌های کمتر برای [0]",
+  "chapters": {
+    "showPlaying": "نمایش فقط فصل در حال پخش",
+    "showAll": "نمایش همه فصل‌ها"
+  }
 }

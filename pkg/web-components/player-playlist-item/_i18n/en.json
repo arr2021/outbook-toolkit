@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Playing",
-  "statusPaused": "Paused"
+  "statusPaused": "Paused",
+  "showMoreOptions": "Show more options for [0]",
+  "showLessOptions": "Show less options for [0]",
+  "chapters": {
+    "showPlaying": "Show only playing chapter",
+    "showAll": "Show all chapters"
+  }
 }

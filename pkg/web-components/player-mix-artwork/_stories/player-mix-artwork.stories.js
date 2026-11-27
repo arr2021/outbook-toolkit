@@ -17,17 +17,28 @@ export default {
   }
 };
 
-const defaultProps = {
-  items: [
+const getItems = (size = 96) => {
+  return [
     {
       src: '/artwork/[size]/[density]/a2279382300_10.jpg',
-      naturalRatio: false
+      naturalRatio: false,
+      sizes: [size]
     },
     {
       src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
-      naturalRatio: false
+      naturalRatio: false,
+      sizes: [size]
+    },
+    {
+      src: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
+      naturalRatio: false,
+      sizes: [size]
     }
-  ],
+  ];
+};
+
+const defaultProps = {
+  items: getItems(),
   shuffle: true,
   size: DEFAULT_SIZE
 };
@@ -59,7 +70,8 @@ export const Size3 = {
 export const Size4 = {
   args: {
     ...defaultProps,
-    size: 4
+    size: 4,
+    items: getItems(48)
   },
   parameters: {
     ...defaultParams
@@ -85,6 +97,19 @@ export const Complex = {
       },
       {
         src: '/artwork/[size]/[density]/07_crown_of_the_free.jpg',
+        sources: [
+          {
+            media: '(min-width: 640px)',
+            sizes: [256, 384]
+          },
+          {
+            media: '(min-width: 0px)',
+            sizes: [48, 96]
+          }
+        ]
+      },
+      {
+        src: '/artwork/[size]/[density]/banner_of_the_pine.jpg',
         sources: [
           {
             media: '(min-width: 640px)',

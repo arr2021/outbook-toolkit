@@ -1,4 +1,10 @@
 {
   "statusPlaying": "Speel",
-  "statusPaused": "Gepauseer"
+  "statusPaused": "Gepauseer",
+  "showMoreOptions": "Wys meer opsies vir [0]",
+  "showLessOptions": "Wys minder opsies vir [0]",
+  "chapters": {
+    "showPlaying": "Wys net die huidige hoofstuk",
+    "showAll": "Wys alle hoofstukke"
+  }
 }
