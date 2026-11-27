@@ -27,6 +27,7 @@ $-baseline: measures.$baseline;
     --_playlist-item-image-size: #{$-baseline * 6};
     --_block-time-format-direction: column;
     --_indicators-columns: 2;
+    --_gap: #{$-baseline * 0.75};
     --pulse-bg-start: var(
       --player-playlist-item--pulse-bg-start,
       light-dark(#{color.$neutral-100}, #{color.$neutral-600})
@@ -57,6 +58,7 @@ $-baseline: measures.$baseline;
     .player-playlist-item__main {
       --_block-time-format-direction: row;
       --_indicators-columns: 4;
+      --_gap: #{$-baseline * 2};
     }
   }
 
@@ -215,7 +217,7 @@ $-baseline: measures.$baseline;
 
   .player-playlist-item__main {
     display: flex;
-    gap: #{measures.$baseline * 2};
+    gap: var(--_gap);
     flex: 1 1 0;
     min-width: 0;
     border: 0;
@@ -239,11 +241,10 @@ $-baseline: measures.$baseline;
   .player-playlist__item-block {
     display: flex;
     align-items: center;
-    gap: #{measures.$baseline * 2};
-    height: var(--_playlist-item-image-size);
+    gap: var(--_gap);
+    min-height: var(--_playlist-item-image-size);
     &.is-last-right {
       margin-left: auto;
-      padding-left: #{$-baseline};
     }
   }
 
@@ -258,6 +259,7 @@ $-baseline: measures.$baseline;
     height: #{$-baseline * 2};
     display: flex;
     align-items: center;
+    flex-shrink: 0;
   }
 
   .player-playlist__item-playing-icon-inner {

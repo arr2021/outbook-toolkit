@@ -30,6 +30,7 @@ export default css`.skeleton-loader {
   --_playlist-item-image-size: 3rem;
   --_block-time-format-direction: column;
   --_indicators-columns: 2;
+  --_gap: 0.375rem;
   --pulse-bg-start: var(
     --player-playlist-item--pulse-bg-start,
     light-dark(oklch(97% 0 0deg), oklch(43.9% 0 0deg))
@@ -62,6 +63,7 @@ export default css`.skeleton-loader {
   .player-playlist-item__main {
     --_block-time-format-direction: row;
     --_indicators-columns: 4;
+    --_gap: 1rem;
   }
 }
 * {
@@ -257,7 +259,7 @@ export default css`.skeleton-loader {
 
 .player-playlist-item__main {
   display: flex;
-  gap: 1rem;
+  gap: var(--_gap);
   flex: 1 1 0;
   min-width: 0;
   border: 0;
@@ -282,13 +284,12 @@ export default css`.skeleton-loader {
 .player-playlist__item-block {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  height: var(--_playlist-item-image-size);
+  gap: var(--_gap);
+  min-height: var(--_playlist-item-image-size);
 }
 .player-playlist__item-group.is-last-right,
 .player-playlist__item-block.is-last-right {
   margin-left: auto;
-  padding-left: 0.5rem;
 }
 
 .player-playlist__item-image {
@@ -302,6 +303,7 @@ export default css`.skeleton-loader {
   height: 1rem;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .player-playlist__item-playing-icon-inner {
