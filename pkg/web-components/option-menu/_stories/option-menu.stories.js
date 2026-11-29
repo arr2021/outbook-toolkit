@@ -1,0 +1,57 @@
+import { OptionMenu } from '../option-menu.js';
+import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+
+export default {
+  title: 'Components/OptionMenu',
+  tags: ['autodocs'],
+  decorators: [defaultDecorator],
+  render: args => OptionMenu(args),
+  args: {
+    label: String,
+    options: Array
+  }
+};
+
+const buildLanguages = current =>
+  [
+    { locale: 'en', name: 'English', href: '#' },
+    { locale: 'es', name: 'Español', href: '#' },
+    { locale: 'vi', name: 'Tiếng Việt', href: '#' }
+  ].map(lang => ({ ...lang, isCurrent: lang.locale === current }));
+
+const defaultProps = {
+  label: 'Language',
+  options: buildLanguages('en')
+};
+
+const defaultParams = {
+  isDark: false,
+  accent: 'indigo'
+};
+
+export const Default = {
+  args: { ...defaultProps },
+  parameters: { ...defaultParams }
+};
+
+export const Spanish = {
+  args: { ...defaultProps, options: buildLanguages('es') },
+  parameters: { ...defaultParams }
+};
+
+export const Theme = {
+  args: {
+    label: 'Theme',
+    options: [
+      { value: 'auto', name: 'Automatic', isCurrent: true },
+      { value: 'light', name: 'Light' },
+      { value: 'dark', name: 'Dark' }
+    ]
+  },
+  parameters: { ...defaultParams }
+};
+
+export const Dark = {
+  args: { ...defaultProps },
+  parameters: { ...defaultParams, isDark: true }
+};

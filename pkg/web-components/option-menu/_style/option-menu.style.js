@@ -1,0 +1,99 @@
+/* oxlint-disable */
+import { css } from 'lit';
+
+export default css`:host {
+  display: block;
+  position: relative;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  color: var(--navigation--link-color);
+  background-color: var(--navigation--link-bg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover {
+  color: var(--navigation--link-color--hover);
+}
+summary:focus {
+  outline: none;
+}
+summary:focus-visible {
+  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
+  outline-offset: 2px;
+}
+
+.option-menu__chevron {
+  margin-left: 0.25rem;
+  transition: transform 0.15s ease;
+}
+
+.is-open .option-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.option-menu__list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid currentcolor;
+  border-radius: 0.125rem;
+  background-color: var(--body-bg-color);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.option-menu__link {
+  display: block;
+  padding: 0.5rem;
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  color: var(--navigation--link-color);
+  background-color: var(--navigation--link-bg);
+}
+.option-menu__link:hover {
+  color: var(--navigation--link-color--hover);
+}
+.option-menu__link:focus {
+  outline: none;
+}
+.option-menu__link:focus-visible {
+  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
+  outline-offset: 2px;
+}
+.option-menu__link[aria-current=true] {
+  color: var(--navigation--link-color--hover);
+  background-color: var(--navigation--link-bg--hover);
+}`;
