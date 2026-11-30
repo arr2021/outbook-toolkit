@@ -1,10 +1,10 @@
 import { OptionMenu } from '../option-menu.js';
-import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { tallDecorator } from '../../../../src/stories/js/decorators.js';
 
 export default {
   title: 'Components/OptionMenu',
   tags: ['autodocs'],
-  decorators: [defaultDecorator],
+  decorators: [tallDecorator],
   render: args => OptionMenu(args),
   args: {
     label: String,
@@ -31,11 +31,6 @@ const defaultParams = {
 
 export const Default = {
   args: { ...defaultProps },
-  parameters: { ...defaultParams }
-};
-
-export const Spanish = {
-  args: { ...defaultProps, options: buildLanguages('es') },
   parameters: { ...defaultParams }
 };
 
