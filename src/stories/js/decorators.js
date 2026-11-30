@@ -30,6 +30,17 @@ export const defaultDecorator = (Story, { args, parameters }) => {
   </div>`;
 };
 
+export const tallDecorator = (Story, { parameters }) => {
+  const { accent = 'indigo', isDark = false } = parameters;
+  return html` <div
+    class="storybook-decorator ${
+      isDark ? 'is-dark' : 'is-light'
+    } accent-${accent} h-96 p-8"
+  >
+    <div class="storybook-decorator__inner">${Story()}</div>
+  </div>`;
+};
+
 export const externalLabel = ({ labelledby, text = 'External label' }) => {
   return html`<p id="${labelledby}">${text}</p>`;
 };
