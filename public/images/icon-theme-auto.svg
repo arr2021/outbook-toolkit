@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="dayHalf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE259" />
+      <stop offset="100%" stop-color="#FFA751" />
+    </linearGradient>
+    <linearGradient id="nightHalf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4FACFE" />
+      <stop offset="100%" stop-color="#1E2A78" />
+    </linearGradient>
+  </defs>
+
+  <path d="M32 8 A24 24 0 0 0 32 56 Z" fill="url(#dayHalf)" />
+
+  <path d="M32 8 A24 24 0 0 1 32 56 Z" fill="url(#nightHalf)" />
+
+  <circle cx="42" cy="25" r="2" fill="#FFD166" />
+  <circle cx="45" cy="36" r="1.5" fill="#FFFFFF" />
+
+  <circle cx="22" cy="32" r="5" fill="#FFF3B0" opacity="0.8" />
+</svg>

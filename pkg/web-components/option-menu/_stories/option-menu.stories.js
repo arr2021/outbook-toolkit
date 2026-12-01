@@ -38,9 +38,9 @@ export const Theme = {
   args: {
     label: 'Theme',
     options: [
-      { value: 'auto', name: 'Automatic', isCurrent: true },
-      { value: 'light', name: 'Light' },
-      { value: 'dark', name: 'Dark' }
+      { value: 'auto', name: 'Automatic', image: '/assets/images/icon-theme-auto.svg', isCurrent: true },
+      { value: 'light', name: 'Light', image: '/assets/images/icon-theme-light.svg' },
+      { value: 'dark', name: 'Dark', image: '/assets/images/icon-theme-dark.svg' }
     ]
   },
   parameters: { ...defaultParams }

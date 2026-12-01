@@ -35,9 +35,9 @@ export const tallDecorator = (Story, { parameters }) => {
   return html` <div
     class="storybook-decorator ${
       isDark ? 'is-dark' : 'is-light'
-    } accent-${accent} h-96 p-8"
+    } accent-${accent}"
   >
-    <div class="storybook-decorator__inner">${Story()}</div>
+    <div class="storybook-decorator__inner h-96 py-8 pr-8 pl-48">${Story()}</div>
   </div>`;
 };
 

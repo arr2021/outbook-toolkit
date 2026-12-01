@@ -69,8 +69,18 @@ summary:focus-visible {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
+.option-menu__image {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  aspect-ratio: 1/1;
+  margin-right: 0.5rem;
+  object-fit: contain;
+}
+
 .option-menu__link {
-  display: block;
+  display: flex;
+  align-items: center;
   padding: 0.5rem;
   width: 100%;
   border: 0;

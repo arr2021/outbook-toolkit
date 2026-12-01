@@ -63,31 +63,54 @@ class ComponentOptionMenu extends LitElement {
     );
   };
 
+  _renderVisual(option) {
+    if (option.image) {
+      return html`<img
+        class="option-menu__image"
+        src="${option.image}"
+        alt=""
+        aria-hidden="true"
+      />`;
+    }
+    if (option.icon) {
+      return TypeIcon({
+        icon: 'current',
+        icons: { current: option.icon },
+        size: 'S',
+        extraClasses: 'option-menu__image'
+      });
+    }
+    return nothing;
+  }
+
   _renderOption(option) {
     const value = option.value ?? option.locale;
     const testId = `option-${value}`;
     const current = option.isCurrent ? 'true' : nothing;
     if (option.href) {
       return html`<a
-          class="option-menu__link"
-          href="${option.href}"
-          hreflang="${ifDefined(option.locale)}"
-          lang="${ifDefined(option.locale)}"
-          data-test-id="${testId}"
-          aria-current="${current}"
-          @click="${this._handleSelect(option)}"
-          >${option.name}</a
-        >`;
-    }
-    return html`<button
-        type="button"
         class="option-menu__link"
+        href="${option.href}"
+        hreflang="${ifDefined(option.locale)}"
+        lang="${ifDefined(option.locale)}"
         data-test-id="${testId}"
         aria-current="${current}"
         @click="${this._handleSelect(option)}"
-      >
-        ${option.name}
-      </button>`;
+        >${this._renderVisual(option)}<span class="option-menu__text"
+          >${option.name}</span
+        ></a
+      >`;
+    }
+    return html`<button
+      type="button"
+      class="option-menu__link"
+      data-test-id="${testId}"
+      aria-current="${current}"
+      @click="${this._handleSelect(option)}"
+    >
+      ${this._renderVisual(option)}
+      <span class="option-menu__text">${option.name}</span>
+    </button>`;
   }
 
   render() {
@@ -107,6 +130,7 @@ class ComponentOptionMenu extends LitElement {
           ${
             current
               ? html`
+                  ${this._renderVisual(current)}
                   <span lang="${ifDefined(current.locale)}">
                     ${current.name}
                   </span>
