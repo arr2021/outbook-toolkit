@@ -14,6 +14,7 @@ export default [
   { name: 'delete', style: 'rounded', aliases: ['trash'] },
   { name: 'download', style: 'rounded' },
   { name: 'edit', style: 'rounded' },
+  { name: 'equalizer', style: 'rounded' },
   { name: 'error', style: 'rounded' },
   { name: 'expand_less', style: 'rounded' },
   { name: 'expand_more', style: 'rounded' },

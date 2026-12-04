@@ -13,6 +13,7 @@ export * from './dark_mode.js';
 export * from './delete.js';
 export * from './download.js';
 export * from './edit.js';
+export * from './equalizer.js';
 export * from './error.js';
 export * from './expand_less.js';
 export * from './expand_more.js';
