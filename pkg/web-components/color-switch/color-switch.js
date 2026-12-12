@@ -21,7 +21,7 @@ const itemsConverter = {
   }
 };
 
-class ComponentColorSwitch extends LitElement {
+export class ComponentColorSwitch extends LitElement {
   static properties = {
     label: { type: String },
     labelSelected: { type: String, attribute: 'label-selected' },

@@ -1,7 +1,15 @@
 {
   "name": "@outbook/webcomponents-color-switch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "color-switch.js",
+  "types": "color-switch.d.ts",
+  "exports": {
+    ".": {
+      "types": "./color-switch.d.ts",
+      "import": "./color-switch.js"
+    }
+  },
+  "type": "module",
   "license": "Apache-2.0",
   "private": false,
   "description": "Switch colors web component",
@@ -14,8 +22,10 @@
     "@outbook/colorful": ">=1.1.4"
   },
   "dependencies": {
-    "lit": "^3.0.0",
     "uuid": "^12.0.0 || ^13.0.0 || ^14.0.0",
     "@outbook/resolve-locale": ">=1.0.1"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
   }
 }
