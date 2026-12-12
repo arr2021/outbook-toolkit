@@ -1,0 +1,47 @@
+import { LitElement, TemplateResult } from 'lit';
+
+export type ButtonDefaultRole = 'button' | 'link';
+export type ButtonDefaultSize = 'default' | 'compact';
+export type ButtonDefaultStatus = 'disabled';
+
+export type ButtonDefaultIcons = Record<string, string>;
+
+export interface ButtonDefaultProps {
+  text?: string;
+  label?: string;
+  icon?: string;
+  icons?: ButtonDefaultIcons;
+  isDisabled?: boolean;
+  role?: ButtonDefaultRole;
+  size?: ButtonDefaultSize;
+  extraClasses?: string;
+  testId?: string;
+  eventFn?: (event: ButtonDefaultInteractionEvent) => void;
+}
+
+export interface ButtonDefaultInteractionDetail {
+  originalEvent: Event;
+}
+
+export type ButtonDefaultInteractionEvent =
+  CustomEvent<ButtonDefaultInteractionDetail>;
+
+export class ComponentButtonDefault extends LitElement {
+  text: string;
+  label: string;
+  icon: string;
+  icons: ButtonDefaultIcons;
+  status: ButtonDefaultStatus | '';
+  size: ButtonDefaultSize;
+  buttonRole: ButtonDefaultRole;
+  testId: string;
+  render(): TemplateResult;
+}
+
+export function ButtonDefault(props: ButtonDefaultProps): TemplateResult;
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'outbook-button-default': ComponentButtonDefault;
+  }
+}

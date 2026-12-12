@@ -6,7 +6,7 @@ import { isEventClick, isKeyEnterOrKeySpace, isKeyEnter } from '@outbook/a11y';
 import styleComponent from './_style/button-default.style.js';
 import { LIST_ROLES, DEFAULT_ROLE } from './_lib/constants.js';
 
-class ComponentButtonDefault extends LitElement {
+export class ComponentButtonDefault extends LitElement {
   static properties = {
     text: { type: String },
     label: { type: String },

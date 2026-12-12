@@ -1,7 +1,14 @@
 {
   "name": "@outbook/webcomponents-button-default",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "main": "button-default.js",
+  "types": "button-default.d.ts",
+  "exports": {
+    ".": {
+      "types": "./button-default.d.ts",
+      "import": "./button-default.js"
+    }
+  },
   "type": "module",
   "private": false,
   "scripts": {},
