@@ -3,7 +3,19 @@ import { classMap } from 'lit/directives/class-map.js';
 import styleComponent from './_style/badge-default.style.js';
 import { STATUS_DEFAULT, STATUS_LIST } from './_lib/constants.js';
 
-class ComponentBadgeDefault extends LitElement {
+/**
+ * @typedef {'neutral'|'primary'|'success'|'warning'|'danger'} BadgeDefaultStatus
+ */
+
+/**
+ * @typedef {Object} BadgeDefaultProps
+ * @property {string} text
+ * @property {BadgeDefaultStatus} [status]
+ * @property {boolean} [isLive]
+ * @property {string} [extraClasses]
+ */
+
+export class ComponentBadgeDefault extends LitElement {
   static properties = {
     text: { type: String },
     status: { type: String },
@@ -46,11 +58,8 @@ if (!customElements.get('outbook-badge-default')) {
 /**
  * Wrapper function
  *
- * @param {Object} props
- * @param {string} props.text - Maps to the 'text' attribute
- * @param {string} [props.status] - Maps to the 'status' attribute
- * @param {boolean} [props.isLive] - Maps to the 'live' attribute
- * @param {string} [props.extraClasses] - Classes to add to the host element
+ * @param {BadgeDefaultProps} props
+ * @returns {import('lit').TemplateResult}
  */
 export function BadgeDefault(props) {
   const { text, status = STATUS_DEFAULT, extraClasses, isLive = false } = props;

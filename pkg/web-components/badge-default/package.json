@@ -1,7 +1,14 @@
 {
   "name": "@outbook/webcomponents-badge-default",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "badge-default.js",
+  "types": "badge-default.d.ts",
+  "exports": {
+    ".": {
+      "types": "./badge-default.d.ts",
+      "import": "./badge-default.js"
+    }
+  },
   "type": "module",
   "private": false,
   "scripts": {},
