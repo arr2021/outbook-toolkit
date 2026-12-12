@@ -4,6 +4,22 @@ import { flags } from './_lib/list-flags.js';
 import styleComponent from './_style/clip-flag.style.js';
 import { RATIO_DEFAULT, SIZE_DEFAULT } from './_lib/constants.js';
 
+/**
+ * @typedef {'natural'|'square'} ClipFlagRatio
+ */
+
+/**
+ * @typedef {'CUSTOM'|'XS'|'S'|'M'|'L'|'XL'} ClipFlagSize
+ */
+
+/**
+ * @typedef {Object} ClipFlagProps
+ * @property {string} code
+ * @property {ClipFlagRatio} [ratio]
+ * @property {ClipFlagSize} [size]
+ * @property {string} [extraClasses]
+ */
+
 const LIST_FLAGS = {
   ...flags,
   en: flags.gb,
@@ -12,7 +28,7 @@ const LIST_FLAGS = {
   zh: flags.cn
 };
 
-class ComponentClipFlag extends LitElement {
+export class ComponentClipFlag extends LitElement {
   static get properties() {
     return {
       code: { type: String },
@@ -66,8 +82,8 @@ if (!customElements.get('outbook-clip-flag')) {
 /**
  * Wrapper function
  *
- * @param {{code: *, extraClasses: string, ratio: string}} props
- * @param {string} [props.extraClasses] - Classes to add to the host element
+ * @param {ClipFlagProps} props
+ * @returns {import('lit').TemplateResult}
  */
 export function ClipFlag(props) {
   const { code, ratio = 'natural', size = SIZE_DEFAULT, extraClasses } = props;

@@ -43,10 +43,12 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                         |
-| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
-| `code`         | `code`         | `String` | `''`        | The country code for flag.          |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| Attribute      | Property       | Type     | Default     | Description                                   |
+| -------------- | -------------- | -------- | ----------- | --------------------------------------------- |
+| `code`         | `code`         | `String` | `''`        | The country code for flag.                    |
+| `ratio`        | `ratio`        | `String` | `'natural'` | Flag ratio: `natural` or `square`.            |
+| `size`         | `size`         | `String` | `'CUSTOM'`  | Size: `CUSTOM`, `XS`, `S`, `M`, `L`, or `XL`. |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.           |
 
 ### Styling
 

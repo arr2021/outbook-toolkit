@@ -1,7 +1,14 @@
 {
   "name": "@outbook/webcomponents-clip-flag",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "main": "clip-flag.js",
+  "types": "clip-flag.d.ts",
+  "exports": {
+    ".": {
+      "types": "./clip-flag.d.ts",
+      "import": "./clip-flag.js"
+    }
+  },
   "type": "module",
   "private": false,
   "scripts": {},
