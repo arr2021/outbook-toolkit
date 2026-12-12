@@ -1,6 +1,6 @@
 {
   "name": "@outbook/skill-create-component",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Self-installable agent skill that scaffolds a web component.",
   "type": "module",
   "bin": "./_bin/install.js",

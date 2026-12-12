@@ -1,0 +1,22 @@
+import { LitElement, TemplateResult } from 'lit';
+
+export interface {{COMPONENT_NAME_PASCAL}}Props {
+  text: string;
+  extraClasses?: string;
+  lang?: string;
+}
+
+export class Component{{COMPONENT_CLASS}} extends LitElement {
+  text: string;
+  lang: string;
+  readonly resolvedLocale: string;
+  render(): TemplateResult;
+}
+
+export function {{COMPONENT_CLASS}}(props: {{COMPONENT_NAME_PASCAL}}Props): TemplateResult;
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'outbook-{{COMPONENT_NAME}}': Component{{COMPONENT_CLASS}};
+  }
+}

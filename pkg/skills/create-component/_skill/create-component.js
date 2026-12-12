@@ -78,6 +78,10 @@ async function run() {
       dest: path.join(targetDir, 'package.json')
     },
     {
+      template: 'component.d.ts.template',
+      dest: path.join(targetDir, `${componentName}.d.ts`)
+    },
+    {
       template: 'npmignore.template',
       dest: path.join(targetDir, '.npmignore')
     },
@@ -109,6 +113,7 @@ async function run() {
 
   try {
     // Ensure target directories exist
+    fs.mkdirSync(i18nDir, { recursive: true });
     fs.mkdirSync(storiesDir, { recursive: true });
     fs.mkdirSync(styleDir, { recursive: true });
 

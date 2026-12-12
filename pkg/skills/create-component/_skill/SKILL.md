@@ -20,6 +20,7 @@ This skill scaffolds a web component by running the automated generator script.
 2. If NO component name was provided, run the script interactively or ask the user for the component name first, then pass it to the script.
 3. Verify that the files were generated under `pkg/web-components/<component-name>/`:
    - `<component-name>.js`
+   - `<component-name>.d.ts`
    - `_i18n/i18n.js`
    - `_i18n/es.json`
    - `_i18n/en.json`

@@ -3,7 +3,7 @@ import styleComponent from './_style/{{COMPONENT_NAME}}.style.js';
 import { getI18n } from './_i18n/i18n.js';
 import { resolveLocale } from '@outbook/resolve-locale';
 
-class Component{{COMPONENT_CLASS}} extends LitElement {
+export class Component{{COMPONENT_CLASS}} extends LitElement {
   static properties = {
     text: { type: String },
     lang: { type: String }

@@ -2,6 +2,14 @@
   "name": "@outbook/webcomponents-{{COMPONENT_NAME}}",
   "version": "1.0.0",
   "main": "{{COMPONENT_NAME}}.js",
+  "types": "{{COMPONENT_NAME}}.d.ts",
+  "exports": {
+    ".": {
+      "types": "./{{COMPONENT_NAME}}.d.ts",
+      "import": "./{{COMPONENT_NAME}}.js"
+    }
+  },
+  "type": "module",
   "license": "Apache-2.0",
   "private": false,
   "publishConfig": {
