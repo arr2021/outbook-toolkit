@@ -9,7 +9,30 @@ import { LuminMystic } from '@outbook/lumin-mystic';
 import { getStrings } from './_i18n/i18n.js';
 import { SIZE_DEFAULT, SIZE_LIST } from './_lib/constants.js';
 
-class ComponentButtonColorScheme extends LitElement {
+/**
+ * @typedef {'auto'|'XS'|'S'|'M'|'L'} ButtonColorSchemeSize
+ */
+
+/**
+ * @typedef {'label'|'visible'} ButtonColorSchemeTextVisibility
+ */
+
+/**
+ * @typedef {'session'|'local'} ButtonColorSchemeStorageContext
+ */
+
+/**
+ * @typedef {Object} ButtonColorSchemeProps
+ * @property {string} [extraClasses]
+ * @property {string} [classDark]
+ * @property {string} [classLight]
+ * @property {ButtonColorSchemeStorageContext} [storageContext]
+ * @property {ButtonColorSchemeTextVisibility} [textVisibility]
+ * @property {string} [lang]
+ * @property {ButtonColorSchemeSize} [size]
+ */
+
+export class ComponentButtonColorScheme extends LitElement {
   static properties = {
     isDark: { type: Boolean },
     textVisibility: { type: String, attribute: 'text-visibility' },
@@ -124,6 +147,12 @@ if (!customElements.get('outbook-button-color-scheme')) {
   );
 }
 
+/**
+ * Wrapper function
+ *
+ * @param {ButtonColorSchemeProps} props
+ * @returns {import('lit').TemplateResult}
+ */
 export function ButtonColorScheme(props) {
   const {
     extraClasses,
