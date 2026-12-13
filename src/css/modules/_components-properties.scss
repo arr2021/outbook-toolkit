@@ -44,6 +44,15 @@
   );
 }
 
+@mixin -button-action-properties() {
+  --outbook-button-action-accent-50: var(--color-accent-50);
+  --outbook-button-action-accent-100: var(--color-accent-100);
+  --outbook-button-action-accent-300: var(--color-accent-300);
+  --outbook-button-action-accent-600: var(--color-accent-600);
+  --outbook-button-action-accent-800: var(--color-accent-800);
+  --outbook-button-action-accent-950: var(--color-accent-950);
+}
+
 @mixin -lyrics-properties() {
   --outbook-lyrics--color-text: light-dark(
     var(--color-accent-900),
@@ -164,6 +173,7 @@
 
   @include -player-properties();
   @include -button-default-properties();
+  @include -button-action-properties();
   @include -badge-default-properties();
   @include -type-title-properties();
   @include -form-input-switch-properties();
