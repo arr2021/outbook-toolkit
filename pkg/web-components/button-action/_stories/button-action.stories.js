@@ -2,7 +2,7 @@ import { ButtonAction } from '../button-action.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 
 export default {
-  title: 'Music/ButtonAction',
+  title: 'Components/ButtonAction',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
   render: args => ButtonAction(args),
