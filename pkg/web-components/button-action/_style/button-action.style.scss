@@ -1,0 +1,61 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/button";
+
+$-baseline: measures.$baseline;
+
+@mixin -style() {
+  :host {
+    display: inline-flex;
+  }
+
+  button {
+    @include button.reset();
+  }
+
+  .button-action {
+    display: flex;
+    align-items: center;
+    gap: #{$-baseline};
+    border-radius: #{measures.$radius-s};
+    padding: #{$-baseline} #{$-baseline * 2};
+    background-color: light-dark(
+      var(--color-accent-100),
+      var(--color-accent-800)
+    );
+    color: light-dark(var(--color-accent-950), var(--color-accent-50));
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover:not(:disabled) {
+      background-color: light-dark(
+        var(--color-accent-300),
+        var(--color-accent-600)
+      );
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      @include outline.default();
+    }
+  }
+}
+
+@include -style();

@@ -10,6 +10,7 @@ This project is a monorepo that contains the following packages:
 
 - [`@outbook/webcomponents-badge-file-extension`](pkg/web-components/badge-file-extension/README.md)
 - [`@outbook/webcomponents-button-color-scheme`](pkg/web-components/button-color-scheme/README.md)
+- [`@outbook/webcomponents-button-action`](pkg/web-components/button-action/README.md)
 - [`@outbook/webcomponents-button-default`](pkg/web-components/button-default/README.md)
 - [`@outbook/webcomponents-clip-flag`](pkg/web-components/clip-flag/README.md)
 - [`@outbook/webcomponents-form-group-radio`](pkg/web-components/form-group-radio/README.md)

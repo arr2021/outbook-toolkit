@@ -38,6 +38,7 @@
     "pkg/web-components/badge-default",
     "pkg/web-components/badge-file-extension",
     "pkg/web-components/button-color-scheme",
+    "pkg/web-components/button-action",
     "pkg/web-components/button-default",
     "pkg/web-components/clip-flag",
     "pkg/design/colorful",

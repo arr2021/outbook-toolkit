@@ -1,0 +1,38 @@
+{
+  "name": "@outbook/webcomponents-button-action",
+  "version": "1.0.0",
+  "main": "button-action.js",
+  "types": "button-action.d.ts",
+  "exports": {
+    ".": {
+      "types": "./button-action.d.ts",
+      "import": "./button-action.js"
+    }
+  },
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/button-action#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/web-components/button-action"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components button-action",
+  "dependencies": {
+    "@outbook/design-decisions": ">=1.1.12",
+    "@outbook/webcomponents-type-icon": ">=1.1.5"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  }
+}
