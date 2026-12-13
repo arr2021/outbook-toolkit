@@ -65,4 +65,8 @@ button {
 .button-action:focus-visible {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: 2px;
+}
+
+.button-action__text {
+  line-height: 1.5rem;
 }`;

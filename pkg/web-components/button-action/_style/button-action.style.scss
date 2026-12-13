@@ -72,6 +72,10 @@ $-baseline: measures.$baseline;
       @include outline.default();
     }
   }
+
+  .button-action__text {
+    line-height: #{$-baseline * 3};
+  }
 }
 
 @include -style();

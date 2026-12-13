@@ -60,7 +60,7 @@ export class ComponentButtonAction extends LitElement {
               })
             : nothing
         }
-        ${this.text ? html`<span>${this.text}</span>` : nothing}
+        ${this.text ? html`<span class="button-action__text">${this.text}</span>` : nothing}
       </button>
     `;
   }

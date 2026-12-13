@@ -39,6 +39,17 @@ export const Default = {
   }
 };
 
+export const NoIcon = {
+  args: {
+    ...defaultProps,
+    icon: null,
+    icons: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
 export const Dark = {
   args: {
     ...defaultProps
