@@ -1,5 +1,6 @@
 import { ButtonAction } from '../button-action.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 
 export default {
   title: 'Components/ButtonAction',
@@ -17,7 +18,8 @@ export default {
 const defaultProps = {
   text: 'Download',
   isDisabled: false,
-  icon: 'play_arrow',
+  icon: 'download',
+  icons: ICON_LIST,
   eventFn: () => {
     alert('Button action clicked!');
   }
