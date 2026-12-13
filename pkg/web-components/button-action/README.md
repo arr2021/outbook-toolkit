@@ -1,6 +1,6 @@
 # @outbook/webcomponents-button-action
 
-This package provides an action button component with optional icon and text.
+An action button component for icon and text actions.
 
 ## Installation
 
@@ -21,6 +21,7 @@ function render() {
     ${ButtonAction({
       text: 'Play',
       icon: 'play',
+      label: 'Play',
       eventFn: e => console.log('Clicked:', e.detail.originalEvent)
     })}
   `;
@@ -36,36 +37,79 @@ import '@outbook/webcomponents-button-action';
 ```
 
 ```html
-<outbook-button-action text="Play" icon="play"></outbook-button-action>
+<outbook-button-action
+  text="Play"
+  icon="play"
+  label="Play"
+></outbook-button-action>
+
+<script type="module">
+  const button = document.querySelector('outbook-button-action');
+  button.icons = {
+    play: 'M8 5v14l11-7z'
+  };
+</script>
 ```
 
 ## Component: `outbook-button-action`
 
+This is the underlying web component. It can be used directly in HTML or in any framework.
+
 ### Properties
 
-| Attribute  | Property   | Type      | Default | Description                               |
-| ---------- | ---------- | --------- | ------- | ----------------------------------------- |
-| `text`     | `text`     | `String`  | `''`    | Text displayed in the button.             |
-| `icon`     | `icon`     | `String`  | `null`  | Name of the icon to display.              |
-| `icons`    | `icons`    | `Object`  | `{}`    | Icon definitions overriding the defaults. |
-| `disabled` | `disabled` | `Boolean` | `false` | Disables the button.                      |
-| `label`    | `label`    | `String`  | `null`  | The `aria-label` for the button.          |
-| `test-id`  | `testId`   | `String`  | `null`  | Value for the `data-test-id` attribute.   |
+| Attribute  | Property   | Type      | Default | Description                                              |
+| ---------- | ---------- | --------- | ------- | -------------------------------------------------------- |
+| `text`     | `text`     | `String`  | `''`    | Text displayed inside the button.                        |
+| `icon`     | `icon`     | `String`  | `null`  | Name of the icon displayed before the text.              |
+| `icons`    | `icons`    | `Object`  | `{}`    | Icon definitions used to resolve `icon`.                 |
+| `disabled` | `disabled` | `Boolean` | `false` | Disables the button and prevents interaction.            |
+| `label`    | `label`    | `String`  | `null`  | Accessible name for the button.                          |
+| `test-id`  | `testId`   | `String`  | `null`  | Value assigned to the button's `data-test-id` attribute. |
+
+### Icons
+
+The `icons` property is an object mapping icon names to icon definitions used by `@outbook/webcomponents-type-icon`.
+
+| Property | Type     | Required | Description                             |
+| -------- | -------- | -------- | --------------------------------------- |
+| `*`      | `String` | No       | Icon name mapped to an icon definition. |
 
 ### Wrapper Function Properties
 
 `ButtonAction` accepts `text`, `label`, `icon`, `testId`, `id`, plus:
 
-| Property       | Type       | Default     | Description                                       |
-| -------------- | ---------- | ----------- | ------------------------------------------------- |
-| `isDisabled`   | `Boolean`  | `false`     | If `true`, the button is disabled.                |
-| `extraClasses` | `String`   | `undefined` | Classes to add to the host element.               |
-| `eventFn`      | `Function` | `() => {}`  | Called when the `button-interaction` event fires. |
+| Property       | Type       | Default     | Description                                              |
+| -------------- | ---------- | ----------- | -------------------------------------------------------- |
+| `text`         | `String`   | `undefined` | Text displayed inside the button.                        |
+| `label`        | `String`   | `undefined` | Accessible name for the button.                          |
+| `icon`         | `String`   | `undefined` | Name of the icon displayed before the text.              |
+| `icons`        | `Object`   | `{}`        | Icon definitions used to resolve `icon`.                 |
+| `isDisabled`   | `Boolean`  | `false`     | Disables the button.                                     |
+| `extraClasses` | `String`   | `undefined` | Classes added to the host element.                       |
+| `testId`       | `String`   | `undefined` | Value assigned to the button's `data-test-id` attribute. |
+| `id`           | `String`   | `undefined` | ID assigned to the host element.                         |
+| `eventFn`      | `Function` | `() => {}`  | Called when the `button-interaction` event fires.        |
 
 ### Events
 
-- **`button-interaction`**: Fired on click. `event.detail.originalEvent` contains the original event.
+- **`button-interaction`**: Fired when the button is clicked. The `event.detail` object contains:
+  - `originalEvent`: The original click event.
 
 ### Styling
 
-Styles are encapsulated in the shadow DOM and built from `@outbook/design-decisions` button tokens.
+This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
+
+### Custom Properties
+
+| Custom Property                      | Description                    |
+| ------------------------------------ | ------------------------------ |
+| `--outbook-button-action-accent-50`  | Lightest accent color.         |
+| `--outbook-button-action-accent-100` | Light-theme button background. |
+| `--outbook-button-action-accent-300` | Light-theme hover background.  |
+| `--outbook-button-action-accent-600` | Dark-theme hover background.   |
+| `--outbook-button-action-accent-800` | Dark-theme button background.  |
+| `--outbook-button-action-accent-950` | Dark-theme text color.         |
+
+## License
+
+This component is licensed under the Apache-2.0 License.
