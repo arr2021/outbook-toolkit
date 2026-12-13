@@ -38,3 +38,13 @@ export const Default = {
     ...defaultParams
   }
 };
+
+export const Dark = {
+  args: {
+    ...defaultProps
+  },
+  parameters: {
+    ...defaultParams,
+    isDark: true
+  }
+};
