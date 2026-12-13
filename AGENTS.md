@@ -38,7 +38,7 @@ There is no typecheck step. No CI workflows in-repo.
 - `pkg/hooks` — shared haunted hooks.
 - `pkg/commons/form` — shared form SCSS/lib.
 - `pkg/utils/*` — many small packages (`a11y`, `format-*`, `i18n`, `scss-to-js`, `router`, …), not a single package.
-- `pkg/skills/*` — self-installable agent skills (create-component, create-readme-component, translate-component).
+- `pkg/skills/*` — self-installable agent skills (create-component, create-readme-component, translate-component, add-types-component).
 - `index.js` — root re-exports of public packages.
 - `vite-plugin-scss-to-lit.js` — compiles `pkg/**/*.style.scss` → `*.style.js`.
 - `src/` + `public/` — local demo/dev assets and Storybook support.
@@ -85,6 +85,7 @@ Keep README examples npm-friendly: direct custom-element usage and wrapper funct
 - `outbook-create-component` — scaffold a component (use this instead of inventing structure).
 - `outbook-create-readme-component` — README in house style.
 - `outbook-translate-component` — fill `_i18n` locales.
+- `outbook-add-types-component` — add `.d.ts` TypeScript declarations to a component.
 
 Source of truth for skills is `pkg/skills/*` (actual skill files in `_skill/`, flattened by `pkg/utils/skill-installer`); `.agents/skills/outbook-*` is the installed copy. `.agents/skills/migrate-oxfmt` and `migrate-oxlint` are standalone, not installed by postinstall.
 

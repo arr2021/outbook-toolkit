@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "postinstall": "npx @outbook/skill-create-component --force && npx @outbook/skill-create-readme-component --force && npx @outbook/skill-translate-component --force",
+    "postinstall": "npx @outbook/skill-create-component --force && npx @outbook/skill-create-readme-component --force && npx @outbook/skill-translate-component --force && npx @outbook/skill-add-types-component --force",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -47,6 +47,7 @@
     "pkg/design/images-wallpaper",
     "pkg/hooks",
     "pkg/commons/form",
+    "pkg/skills/add-types-component",
     "pkg/skills/create-component",
     "pkg/skills/create-readme-component",
     "pkg/skills/translate-component",
