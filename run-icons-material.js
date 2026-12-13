@@ -76,6 +76,7 @@ async function generate() {
 
   // Array to hold the lines for index.js
   const indexExports = [];
+  const indexDeclarations = [];
 
   for (const icon of ICON_LIST) {
     const { name, style, export: exportProp, aliases, filled } = icon;
@@ -123,8 +124,31 @@ export const ${defaultNameForExport} = svg\`${innerContent}\`;
       const filePath = path.join(OUTPUT_DIR, `${iconNameForFile}.js`);
       fs.writeFileSync(filePath, fileContent);
 
+      const declarations = [
+        `export const ${defaultNameForExport}: SVGTemplateResult;`
+      ];
+      if (aliases && aliases.length > 0) {
+        aliases.forEach(alias => {
+          const aliasExportName = RESERVED_WORDS.includes(alias)
+            ? `${alias}_`
+            : alias;
+          declarations.push(
+            `export const ${aliasExportName}: SVGTemplateResult;`
+          );
+        });
+      }
+      const declarationContent = `import type { SVGTemplateResult } from 'lit';
+
+${declarations.join('\n')}
+`;
+      fs.writeFileSync(
+        path.join(OUTPUT_DIR, `${iconNameForFile}.d.ts`),
+        declarationContent
+      );
+
       // 5. Prepare export statement for index.js - now uses export *
       indexExports.push(`export * from './${iconNameForFile}.js';`);
+      indexDeclarations.push(`export * from './${iconNameForFile}.d.ts';`);
 
       console.log(
         `✅ Created: ${iconNameForFile}.js (style: ${style || 'outlined'}, exports: ${iconNameForExport}${aliases && aliases.length > 0 ? ', ' + aliases.join(', ') : ''})`
@@ -142,6 +166,15 @@ export const ${defaultNameForExport} = svg\`${innerContent}\`;
     const indexContent = indexExports.join('\n') + '\n';
     fs.writeFileSync(path.join(OUTPUT_DIR, 'index.js'), indexContent);
     console.log(`\n📚 Generated index.js with ${indexExports.length} exports.`);
+
+    const indexDeclarationContent = indexDeclarations.join('\n') + '\n';
+    fs.writeFileSync(
+      path.join(OUTPUT_DIR, 'index.d.ts'),
+      indexDeclarationContent
+    );
+    console.log(
+      `📘 Generated index.d.ts with ${indexDeclarations.length} exports.`
+    );
   }
 
   console.log('\n🎉 All files generated!');

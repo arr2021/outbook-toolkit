@@ -1,16 +1,22 @@
 {
   "name": "@outbook/icons",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "private": false,
   "main": "index.js",
+  "types": "index.d.ts",
   "exports": {
     ".": {
+      "types": "./index.d.ts",
       "import": "./index.js"
     },
     "./material": {
+      "types": "./material/index.d.ts",
       "import": "./material/index.js"
     },
-    "./material/*": "./material/*.js"
+    "./material/*": {
+      "types": "./material/*.d.ts",
+      "import": "./material/*.js"
+    }
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
