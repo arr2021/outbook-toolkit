@@ -13,6 +13,7 @@ This project is a monorepo that contains the following packages:
 - [`@outbook/webcomponents-button-action`](pkg/web-components/button-action/README.md)
 - [`@outbook/webcomponents-button-default`](pkg/web-components/button-default/README.md)
 - [`@outbook/webcomponents-clip-flag`](pkg/web-components/clip-flag/README.md)
+- [`@outbook/webcomponents-button-toggle`](pkg/web-components/button-toggle/README.md)
 - [`@outbook/webcomponents-form-group-radio`](pkg/web-components/form-group-radio/README.md)
 - [`@outbook/webcomponents-form-input-switch`](pkg/web-components/form-input-switch/README.md)
 - [`@outbook/webcomponents-form-input-text`](pkg/web-components/form-input-text/README.md)

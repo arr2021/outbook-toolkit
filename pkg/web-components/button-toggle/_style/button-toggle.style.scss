@@ -1,0 +1,45 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/button";
+
+@mixin -style() {
+  :host {
+    display: block;
+    --_size: #{measures.$baseline * 2};
+  }
+
+  button {
+    @include button.reset();
+  }
+
+  .size-M {
+    --_size: var(--navigation--font-size);
+  }
+
+  .button-toggle {
+    display: flex;
+    align-items: center;
+    font-size: var(--_size);
+    color: var(--link-color);
+    cursor: pointer;
+    &:hover {
+      color: var(--link-color--hover);
+    }
+    &:focus-visible {
+      @include outline.default();
+    }
+  }
+
+  .button-toggle__text {
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .button-toggle__icon {
+    width: var(--_size);
+    height: var(--_size);
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@include -style();

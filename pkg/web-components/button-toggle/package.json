@@ -1,0 +1,26 @@
+{
+  "name": "@outbook/webcomponents-button-toggle",
+  "version": "1.0.0",
+  "main": "button-toggle.js",
+  "types": "button-toggle.d.ts",
+  "exports": {
+    ".": {
+      "types": "./button-toggle.d.ts",
+      "import": "./button-toggle.js"
+    }
+  },
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "@outbook/a11y": "^1.3.0",
+    "@outbook/icons": "^1.0.0",
+    "@outbook/webcomponents-type-icon": "^1.0.0",
+    "lit": "^3.0.0"
+  }
+}
