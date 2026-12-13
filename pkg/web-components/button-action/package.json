@@ -29,10 +29,11 @@
   "license": "Apache-2.0",
   "description": "Web components button-action",
   "dependencies": {
-    "@outbook/design-decisions": ">=1.1.12",
     "@outbook/webcomponents-type-icon": ">=1.1.5"
   },
   "peerDependencies": {
-    "lit": "^3.0.0"
+    "lit": "^3.0.0",
+    "@outbook/design-decisions": ">=1.1.12",
+    "@outbook/colorful": ">=1.1.4"
   }
 }
