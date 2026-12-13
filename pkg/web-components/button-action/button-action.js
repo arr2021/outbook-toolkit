@@ -1,7 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 import styleComponent from './_style/button-action.style.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIconOpen as TypeIcon } from '@outbook/webcomponents-type-icon/open';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
 
 export class ComponentButtonAction extends LitElement {
   static properties = {
