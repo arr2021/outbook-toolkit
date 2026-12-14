@@ -73,6 +73,7 @@
     "pkg/utils/stubs",
     "pkg/web-components/color-switch",
     "pkg/web-components/button-toggle",
+    "pkg/web-components/block-detail",
     "pkg/web-components/form-combobox-select",
     "pkg/web-components/form-group-radio",
     "pkg/web-components/form-input-switch",

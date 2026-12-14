@@ -5,6 +5,7 @@ export * from './pkg/web-components/button-default/button-default.js';
 export * from './pkg/web-components/button-action/button-action.js';
 export * from './pkg/web-components/clip-flag/clip-flag.js';
 export * from './pkg/web-components/button-toggle/button-toggle.js';
+export * from './pkg/web-components/block-detail/block-detail.js';
 export * from './pkg/web-components/form-group-radio/form-group-radio.js';
 export * from './pkg/web-components/form-input-switch/form-input-switch.js';
 export * from './pkg/web-components/form-input-text/form-input-text.js';

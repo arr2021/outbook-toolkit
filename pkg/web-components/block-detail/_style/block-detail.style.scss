@@ -1,0 +1,65 @@
+@use "@outbook/design-decisions/measures";
+
+$-baseline: measures.$baseline;
+
+@mixin -style() {
+  :host {
+    display: block;
+    --_size: var(--outbook-block-detail--size, #{$-baseline * 2});
+    --_size-icon: calc(var(--_size) * 1.25);
+  }
+
+  .block-detail {
+    display: grid;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .block-detail__toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link-color);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--link-color--hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .block-detail__title {
+    font-weight: 500;
+    font-size: var(--_size);
+  }
+
+  .block-detail__icon {
+    flex: none;
+    width: var(--_size-icon);
+    height: var(--_size-icon);
+    aspect-ratio: 1 / 1;
+  }
+
+  .block-detail__detail {
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+@include -style();
