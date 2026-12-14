@@ -6,7 +6,7 @@ import { ICON_LIST } from './_lib/icon-list.js';
 import { SIZE_LIST } from './_lib/constants.js';
 import styleComponent from './_style/notification-alert.style.js';
 
-class ComponentNotificationAlert extends LitElement {
+export class ComponentNotificationAlert extends LitElement {
   static properties = {
     text: { type: String },
     type: { type: String },
