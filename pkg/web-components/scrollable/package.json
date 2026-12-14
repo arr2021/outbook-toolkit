@@ -1,7 +1,14 @@
 {
   "name": "@outbook/webcomponents-scrollable",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "main": "scrollable.js",
+  "types": "scrollable.d.ts",
+  "exports": {
+    ".": {
+      "types": "./scrollable.d.ts",
+      "import": "./scrollable.js"
+    }
+  },
   "type": "module",
   "private": false,
   "scripts": {},
@@ -23,7 +30,7 @@
   "description": "Web components scrollable",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=1.1.12"
   },
   "peerDependencies": {
     "lit": "^3.0.0",

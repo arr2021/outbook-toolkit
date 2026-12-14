@@ -174,17 +174,16 @@ function ScrollableComponent(element) {
   `;
 }
 
+export const ComponentScrollable = component(ScrollableComponent, {
+  observedAttributes: [
+    'event-scroll-to-playing-item',
+    'event-scroll-to-top'
+  ],
+  useShadowDOM: true
+});
+
 if (!customElements.get('outbook-scrollable')) {
-  customElements.define(
-    'outbook-scrollable',
-    component(ScrollableComponent, {
-      observedAttributes: [
-        'event-scroll-to-playing-item',
-        'event-scroll-to-top'
-      ],
-      useShadowDOM: true
-    })
-  );
+  customElements.define('outbook-scrollable', ComponentScrollable);
 }
 
 export function Scrollable(props) {
