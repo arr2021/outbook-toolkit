@@ -6,7 +6,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { expand_more } from '@outbook/icons';
 import styleComponent from './_style/option-menu.style.js';
 
-class ComponentOptionMenu extends LitElement {
+export class ComponentOptionMenu extends LitElement {
   static properties = {
     label: { type: String },
     options: { type: Array },
