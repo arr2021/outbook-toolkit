@@ -55,8 +55,18 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | `text`          | `text`         | `String`  | `''`    | Visible button text.                                    |
 | `is-expanded`   | `isExpanded`   | `Boolean` | `false` | Controls the expanded state and selected icon.          |
 | `aria-controls` | `ariaControls` | `String`  | `null`  | ID of the element controlled by the button.             |
-| `size`          | `size`         | `String`  | `'S'`   | Icon and text size: `S` or `M`.                         |
+| `size`          | `size`         | `String`  | `'S'`   | Icon and text size: `S`, `M`, or `CUSTOM`.              |
 | `aria-label`    | `ariaLabel`    | `String`  | `''`    | Accessible label used when no visible text is provided. |
+
+### Styling
+
+Set `--outbook-button-toggle--size` on `outbook-button-toggle` or an ancestor to override the icon and text size when `size="CUSTOM"`.
+
+```css
+outbook-button-toggle {
+  --outbook-button-toggle--size: 2.5rem;
+}
+```
 
 ### Events
 

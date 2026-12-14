@@ -4,6 +4,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { isEventClick, isKeyEnterOrKeySpace } from '@outbook/a11y';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { expand_less, expand_more } from '@outbook/icons';
+import { SIZES } from './_lib/constants.js';
 import styleComponent from './_style/button-toggle.style.js';
 
 export class ComponentButtonToggle extends LitElement {
@@ -79,9 +80,10 @@ export function ButtonToggle(props) {
     isExpanded = false,
     ariaControls,
     ariaLabel,
-    size = 'S',
+    size: _size = 'S',
     eventFn = () => {}
   } = props;
+  const size = SIZES.includes(_size) ? _size : 'S';
   return html`
     <outbook-button-toggle
       text="${text}"

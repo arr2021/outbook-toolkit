@@ -5,7 +5,7 @@ export interface ButtonToggleProps {
   isExpanded?: boolean;
   ariaControls?: string;
   ariaLabel?: string;
-  size?: 'S' | 'M';
+  size?: 'S' | 'M' | 'CUSTOM';
   extraClasses?: string;
   eventFn?: (event: CustomEvent<{ originalEvent: Event }>) => void;
 }
@@ -15,7 +15,7 @@ export class ComponentButtonToggle extends LitElement {
   isExpanded: boolean;
   ariaControls: string | null;
   ariaLabel: string;
-  size: 'S' | 'M';
+  size: 'S' | 'M' | 'CUSTOM';
   render(): TemplateResult;
 }
 

@@ -3,7 +3,7 @@ import { css } from 'lit';
 
 export default css`:host {
   display: block;
-  --_size: 1rem;
+  --_size: var(--outbook-button-toggle--size, 1rem);
 }
 
 button {
@@ -14,8 +14,16 @@ button {
   background: none;
 }
 
+.size-S {
+  --_size: 1rem;
+}
+
 .size-M {
-  --_size: var(--navigation--font-size);
+  --_size: 1.5rem;
+}
+
+.size-CUSTOM {
+  --_size: var(--outbook-button-toggle--size, 1rem);
 }
 
 .button-toggle {

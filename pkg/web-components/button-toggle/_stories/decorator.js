@@ -1,4 +1,5 @@
 import { html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import { contentShort } from '../../../../src/stories/js/story-content.js';
 
 export const buttonToggleDecorator = (Story, { args, parameters }) => {
@@ -25,7 +26,10 @@ export const buttonToggleDecorator = (Story, { args, parameters }) => {
         isDark ? 'is-dark' : 'is-light'
       } accent-${accent}"
     >
-      <div class="storybook-decorator__inner">
+      <div
+        class="storybook-decorator__inner"
+        style="${ifDefined(args.size === 'CUSTOM' ? `--outbook-button-toggle--size: 3.2rem;` : undefined)}"
+      >
         <div>${Story()}</div>
         <div id="${contentId}" class="mt-4" ?hidden=${!args.isExpanded}>
           ${contentShort}

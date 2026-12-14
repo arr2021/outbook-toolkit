@@ -1,5 +1,6 @@
 import { ButtonToggle } from '../button-toggle.js';
 import { buttonToggleDecorator } from './decorator.js';
+import { SIZES } from '../_lib/constants.js';
 
 export default {
   title: 'Components/ButtonToggle',
@@ -15,9 +16,13 @@ export default {
     },
     size: {
       control: 'select',
-      options: ['S', 'M']
+      options: SIZES
     }
   }
+};
+
+const defaultProps = {
+  text: 'Show details'
 };
 
 const defaultParams = {
@@ -27,7 +32,7 @@ const defaultParams = {
 
 export const Default = {
   args: {
-    text: 'Show details',
+    ...defaultProps,
     isExpanded: false,
     ariaControls: 'details',
     size: 'S'
@@ -35,8 +40,29 @@ export const Default = {
   parameters: defaultParams
 };
 
+export const SizeM = {
+  args: {
+    ...defaultProps,
+    isExpanded: false,
+    ariaControls: 'details',
+    size: 'M'
+  },
+  parameters: defaultParams
+};
+
+export const SizeCustom = {
+  args: {
+    ...defaultProps,
+    isExpanded: false,
+    ariaControls: 'details',
+    size: 'CUSTOM'
+  },
+  parameters: defaultParams
+};
+
 export const Expanded = {
   args: {
+    ...defaultProps,
     text: 'Hide details',
     isExpanded: true,
     ariaControls: 'details',
@@ -47,7 +73,7 @@ export const Expanded = {
 
 export const Dark = {
   args: {
-    text: 'Show details',
+    ...defaultProps,
     isExpanded: false,
     ariaControls: 'details',
     size: 'S'
@@ -60,6 +86,7 @@ export const Dark = {
 
 export const ExpandedDark = {
   args: {
+    ...defaultProps,
     text: 'Hide details',
     isExpanded: true,
     ariaControls: 'details',

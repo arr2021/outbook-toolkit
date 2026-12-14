@@ -5,15 +5,23 @@
 @mixin -style() {
   :host {
     display: block;
-    --_size: #{measures.$baseline * 2};
+    --_size: var(--outbook-button-toggle--size, #{measures.$baseline * 2});
   }
 
   button {
     @include button.reset();
   }
 
+  .size-S {
+    --_size: #{measures.$baseline * 2};
+  }
+
   .size-M {
-    --_size: var(--navigation--font-size);
+    --_size: #{measures.$baseline * 3};
+  }
+
+  .size-CUSTOM {
+    --_size: var(--outbook-button-toggle--size, #{measures.$baseline * 2});
   }
 
   .button-toggle {
