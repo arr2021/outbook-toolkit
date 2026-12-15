@@ -57,14 +57,15 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute  | Property   | Type      | Default | Description                                              |
-| ---------- | ---------- | --------- | ------- | -------------------------------------------------------- |
-| `text`     | `text`     | `String`  | `''`    | Text displayed inside the button.                        |
-| `icon`     | `icon`     | `String`  | `null`  | Name of the icon displayed before the text.              |
-| `icons`    | `icons`    | `Object`  | `{}`    | Icon definitions used to resolve `icon`.                 |
-| `disabled` | `disabled` | `Boolean` | `false` | Disables the button and prevents interaction.            |
-| `label`    | `label`    | `String`  | `null`  | Accessible name for the button.                          |
-| `test-id`  | `testId`   | `String`  | `null`  | Value assigned to the button's `data-test-id` attribute. |
+| Attribute       | Property       | Type      | Default | Description                                              |
+| --------------- | -------------- | --------- | ------- | -------------------------------------------------------- |
+| `text`          | `text`         | `String`  | `''`    | Text displayed inside the button.                        |
+| `icon`          | `icon`         | `String`  | `null`  | Name of the icon displayed before the text.              |
+| `icons`         | `icons`        | `Object`  | `{}`    | Icon definitions used to resolve `icon`.                 |
+| `disabled`      | `disabled`     | `Boolean` | `false` | Disables the button and prevents interaction.            |
+| `label`         | `label`        | `String`  | `null`  | Accessible name for the button.                          |
+| `truncate-text` | `truncateText` | `Boolean` | `false` | Truncates the button text with an ellipsis.              |
+| `test-id`       | `testId`       | `String`  | `null`  | Value assigned to the button's `data-test-id` attribute. |
 
 ### Icons
 
@@ -88,6 +89,7 @@ The `icons` property is an object mapping icon names to icon definitions used by
 | `extraClasses` | `String`   | `undefined` | Classes added to the host element.                       |
 | `testId`       | `String`   | `undefined` | Value assigned to the button's `data-test-id` attribute. |
 | `id`           | `String`   | `undefined` | ID assigned to the host element.                         |
+| `truncateText` | `Boolean`  | `false`     | Truncates the button text with an ellipsis.              |
 | `eventFn`      | `Function` | `() => {}`  | Called when the `button-interaction` event fires.        |
 
 ### Events

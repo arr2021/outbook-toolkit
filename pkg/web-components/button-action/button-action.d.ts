@@ -11,6 +11,7 @@ export interface ButtonActionProps {
   extraClasses?: string;
   testId?: string;
   id?: string;
+  truncateText?: boolean;
   eventFn?: (event: ButtonActionInteractionEvent) => void;
 }
 
@@ -27,6 +28,7 @@ export class ComponentButtonAction extends LitElement {
   icons: ButtonActionIcons;
   disabled: boolean;
   label: string | null;
+  truncateText: boolean;
   testId: string | null;
   focus(): void;
   render(): TemplateResult;

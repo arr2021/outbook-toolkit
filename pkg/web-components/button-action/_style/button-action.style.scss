@@ -8,6 +8,7 @@ $-baseline: measures.$baseline;
 @mixin -style() {
   :host {
     display: inline-flex;
+    max-width: 100%;
     --_accent-50: var(--outbook-button-action-accent-50, #{color.$neutral_50});
     --_accent-100: var(
       --outbook-button-action-accent-100,
@@ -37,6 +38,7 @@ $-baseline: measures.$baseline;
 
   .button-action {
     display: flex;
+    max-width: 100%;
     align-items: center;
     gap: #{$-baseline};
     border-radius: #{measures.$radius-s};
@@ -70,6 +72,19 @@ $-baseline: measures.$baseline;
 
     &:focus-visible {
       @include outline.default();
+    }
+
+    &.truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      .button-action__text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
     }
   }
 

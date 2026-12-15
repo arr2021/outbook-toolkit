@@ -1,4 +1,5 @@
 import { html, LitElement, nothing } from 'lit';
+import { classMap } from 'lit/directives/class-map.js';
 import styleComponent from './_style/button-action.style.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
@@ -10,6 +11,7 @@ export class ComponentButtonAction extends LitElement {
     icons: { type: Object },
     disabled: { type: Boolean },
     label: { type: String },
+    truncateText: { type: Boolean, attribute: 'truncate-text' },
     testId: { type: String, attribute: 'test-id' }
   };
   static styles = styleComponent;
@@ -21,6 +23,7 @@ export class ComponentButtonAction extends LitElement {
     this.icons = {};
     this.disabled = false;
     this.label = null;
+    this.truncateText = false;
     this.testId = null;
   }
 
@@ -42,10 +45,14 @@ export class ComponentButtonAction extends LitElement {
   };
 
   render() {
+    const mainClasses = {
+      'button-action': true,
+      truncate: this.truncateText
+    };
     return html`
       <button
         type="button"
-        class="button-action"
+        class="${classMap(mainClasses)}"
         ?disabled="${this.disabled}"
         aria-label="${ifDefined(this.label || undefined)}"
         data-test-id="${ifDefined(this.testId || undefined)}"
@@ -80,13 +87,15 @@ export function ButtonAction(props) {
     icons = {},
     eventFn = () => {},
     testId,
-    id
+    id,
+    truncateText = false
   } = props;
 
   return html`
     <outbook-button-action
       id="${ifDefined(id || undefined)}"
       text="${ifDefined(text || undefined)}"
+      ?truncate-text="${truncateText}"
       label="${ifDefined(label || undefined)}"
       icon="${ifDefined(icon || undefined)}"
       .icons=${ifDefined(icons)}

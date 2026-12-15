@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-button-action",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "button-action.js",
   "types": "button-action.d.ts",
   "exports": {

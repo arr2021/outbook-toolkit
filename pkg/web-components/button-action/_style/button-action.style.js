@@ -3,6 +3,7 @@ import { css } from 'lit';
 
 export default css`:host {
   display: inline-flex;
+  max-width: 100%;
   --_accent-50: var(--outbook-button-action-accent-50, oklch(98.5% 0 0deg));
   --_accent-100: var(
     --outbook-button-action-accent-100,
@@ -36,6 +37,7 @@ button {
 
 .button-action {
   display: flex;
+  max-width: 100%;
   align-items: center;
   gap: 0.5rem;
   border-radius: 0.375rem;
@@ -65,6 +67,17 @@ button {
 .button-action:focus-visible {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: 2px;
+}
+.button-action.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.button-action.truncate .button-action__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .button-action__text {
