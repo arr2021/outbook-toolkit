@@ -54,6 +54,7 @@ export class ComponentButtonAction extends LitElement {
         type="button"
         class="${classMap(mainClasses)}"
         ?disabled="${this.disabled}"
+        title="${ifDefined(this.truncateText ? this.text || undefined : undefined)}"
         aria-label="${ifDefined(this.label || undefined)}"
         data-test-id="${ifDefined(this.testId || undefined)}"
         @click="${this._handleEvent}"
