@@ -1,0 +1,8 @@
+{
+  "name": "@local/webcomponents-page-block",
+  "version": "1.0.0",
+  "main": "page-block.js",
+  "type": "module",
+  "private": true,
+  "description": "Web components page block"
+}
