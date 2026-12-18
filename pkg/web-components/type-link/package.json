@@ -1,0 +1,44 @@
+{
+  "name": "@outbook/webcomponents-type-link",
+  "version": "1.0.0",
+  "main": "type-link.js",
+  "types": "type-link.d.ts",
+  "exports": {
+    ".": {
+      "types": "./type-link.d.ts",
+      "import": "./type-link.js"
+    }
+  },
+  "type": "module",
+  "private": false,
+  "scripts": {},
+  "bugs": {
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+  },
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/type-link#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "folder": "pkg/web-components/type-link"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.com/",
+    "access": "public"
+  },
+  "author": "Antonio Rodríguez",
+  "license": "Apache-2.0",
+  "description": "Web components type link",
+  "dependencies": {
+    "@outbook/a11y": ">=1.3.0",
+    "@outbook/resolve-locale": ">=1.0.1",
+    "@outbook/stubs": ">=1.0.0",
+    "@outbook/webcomponents-type-icon": ">=1.1.4"
+  },
+  "devDependencies": {
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/design-decisions": ">=1.1.13"
+  },
+  "peerDependencies": {
+    "lit": "^3.0.0"
+  }
+}
