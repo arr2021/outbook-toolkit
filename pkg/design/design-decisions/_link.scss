@@ -1,0 +1,101 @@
+@use "./outline";
+@use "@outbook/design-decisions/measures";
+
+$-icon-new-tab: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h560v-240q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440v240q0 33-23.5 56.5T760-120H200Zm560-584L416-360q-11 11-28 11t-28-11q-11-11-11-28t11-28l344-344H600q-17 0-28.5-11.5T560-800q0-17 11.5-28.5T600-840h200q17 0 28.5 11.5T840-800v200q0 17-11.5 28.5T800-560q-17 0-28.5-11.5T760-600v-104Z'/%3E%3C/svg%3E";
+$-baseline: measures.$baseline;
+
+@mixin -base(
+  $focusSide: outside,
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  color: $color;
+  text-decoration: none;
+  &:hover {
+    color: $colorHover;
+  }
+  &:focus-visible {
+    @if $focusSide == inside {
+      @include outline.inside-alt();
+    } @else {
+      @include outline.outside();
+    }
+  }
+}
+
+@mixin -full(
+  $focusSide: outside,
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  @include -base($focusSide, $color, $colorHover);
+  & {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    &[target="_blank"]::after {
+      content: "";
+      display: inline-block;
+
+      // Size relative to the font (1em = current font-size)
+      width: 1em;
+      height: 1em;
+      margin-left: #{measures.$baseline * 0.5};
+
+      // THE TRICK: Use the SVG as a mask
+      // 1. Set the background to the current text color
+      background-color: currentColor;
+
+      // 2. Mask the background with the SVG shape
+      -webkit-mask: url($-icon-new-tab) no-repeat center / contain;
+      mask: url($-icon-new-tab) no-repeat center / contain;
+
+      // PREVENT SQUISHING
+      flex-shrink: 0;
+    }
+
+    .link__icon {
+      height: 1.25em; /* Magic: Always equals 24px (or whatever parent is) */
+      width: 1.25em; /* Optional: keeps aspect ratio */
+      /* Reset line-height to prevent inner text from expanding it */
+      line-height: 1;
+      margin-right: #{measures.$baseline * 0.5};
+    }
+  }
+}
+
+@mixin base-focus-inside(
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  @include -base(inside, $color, $colorHover);
+}
+
+@mixin base-focus-outside(
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  @include -base(outside, $color, $colorHover);
+}
+
+@mixin base($color: var(--link-color), $colorHover: var(--link-color--hover)) {
+  @include base-focus-outside($color, $colorHover);
+}
+
+@mixin full-focus-inside(
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  @include -full(inside, $color, $colorHover);
+}
+
+@mixin full-focus-outside(
+  $color: var(--link-color),
+  $colorHover: var(--link-color--hover)
+) {
+  @include -full(outside, $color, $colorHover);
+}
+
+@mixin full($color: var(--link-color), $colorHover: var(--link-color--hover)) {
+  @include full-focus-outside($color, $colorHover);
+}
