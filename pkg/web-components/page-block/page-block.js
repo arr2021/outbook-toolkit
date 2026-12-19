@@ -11,7 +11,7 @@ import {
   DEFAULT_TITLE_SIZE
 } from './_lib/constants.js';
 
-class ComponentPageBlock extends LitElement {
+export class ComponentPageBlock extends LitElement {
   static properties = {
     title: { type: String },
     subtitle: { type: String },
