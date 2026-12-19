@@ -3,17 +3,50 @@ import { css } from 'lit';
 
 export default css`:host {
   display: block;
-  --_accent-950: var(--color-accent-950);
-  --_accent-900: var(--color-accent-900);
-  --_accent-800: var(--color-accent-800);
-  --_accent-700: var(--color-accent-700);
-  --_accent-600: var(--color-accent-600);
-  --_accent-500: var(--color-accent-500);
-  --_accent-400: var(--color-accent-400);
-  --_accent-300: var(--color-accent-300);
-  --_accent-200: var(--color-accent-200);
-  --_accent-100: var(--color-accent-100);
-  --_accent-50: var(--color-accent-50);
+  --_accent-950: var(
+    --outbook-page-block--color-accent-950,
+    oklch(14.5% 0 0deg)
+  );
+  --_accent-900: var(
+    --outbook-page-block--color-accent-900,
+    oklch(20.5% 0 0deg)
+  );
+  --_accent-800: var(
+    --outbook-page-block--color-accent-800,
+    oklch(26.9% 0 0deg)
+  );
+  --_accent-700: var(
+    --outbook-page-block--color-accent-700,
+    oklch(37.1% 0 0deg)
+  );
+  --_accent-600: var(
+    --outbook-page-block--color-accent-600,
+    oklch(43.9% 0 0deg)
+  );
+  --_accent-500: var(
+    --outbook-page-block--color-accent-500,
+    oklch(55.6% 0 0deg)
+  );
+  --_accent-400: var(
+    --outbook-page-block--color-accent-400,
+    oklch(70.8% 0 0deg)
+  );
+  --_accent-300: var(
+    --outbook-page-block--color-accent-300,
+    oklch(87% 0 0deg)
+  );
+  --_accent-200: var(
+    --outbook-page-block--color-accent-200,
+    oklch(92.2% 0 0deg)
+  );
+  --_accent-100: var(
+    --outbook-page-block--color-accent-100,
+    oklch(97% 0 0deg)
+  );
+  --_accent-50: var(
+    --outbook-page-block--color-accent-50,
+    oklch(98.5% 0 0deg)
+  );
 }
 
 * {
@@ -25,7 +58,7 @@ export default css`:host {
   box-sizing: border-box;
   height: 100%;
   border-radius: 0.75rem;
-  padding: var(--outbook-page-block--padding, 0.75rem);
+  padding: var(--outbook-page-block--padding, 1.5rem);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px); /* Safari support */
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
@@ -35,7 +68,7 @@ export default css`:host {
   border: 1px solid light-dark(oklch(92.2% 0 0deg), oklch(37.1% 0 0deg));
 }
 .page-block.has-accent {
-  background-image: linear-gradient(to bottom right, light-dark(color-mix(in oklab, var(--_accent-200) 70%, transparent), color-mix(in oklab, var(--_accent-950) 40%, transparent)), light-dark(color-mix(in oklab, var(--_accent-100) 55%, transparent), color-mix(in oklab, var(--_accent-900) 25%, transparent)), light-dark(color-mix(in oklab, var(--_accent-50) 35%, transparent), color-mix(in oklab, var(--_accent-800) 5%, transparent)));
+  background-image: linear-gradient(to bottom right, light-dark(color-mix(in oklab, var(--_accent-200) 70%, transparent), color-mix(in oklab, var(--_accent-900) 40%, transparent)), light-dark(color-mix(in oklab, var(--_accent-100) 55%, transparent), color-mix(in oklab, var(--_accent-800) 25%, transparent)), light-dark(color-mix(in oklab, var(--_accent-50) 35%, transparent), color-mix(in oklab, var(--_accent-700) 5%, transparent)));
   color: light-dark(var(--color-accent-900), var(--color-accent-50));
   border: 1px solid light-dark(var(--_accent-200), var(--_accent-950));
 }

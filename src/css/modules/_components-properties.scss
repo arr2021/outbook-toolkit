@@ -139,6 +139,20 @@
   );
 }
 
+@mixin -page-block-properties() {
+  --outbook-page-block--color-accent-50: var(--color-accent-50);
+  --outbook-page-block--color-accent-100: var(--color-accent-100);
+  --outbook-page-block--color-accent-200: var(--color-accent-200);
+  --outbook-page-block--color-accent-300: var(--color-accent-300);
+  --outbook-page-block--color-accent-400: var(--color-accent-400);
+  --outbook-page-block--color-accent-500: var(--color-accent-500);
+  --outbook-page-block--color-accent-600: var(--color-accent-600);
+  --outbook-page-block--color-accent-700: var(--color-accent-700);
+  --outbook-page-block--color-accent-800: var(--color-accent-800);
+  --outbook-page-block--color-accent-900: var(--color-accent-900);
+  --outbook-page-block--color-accent-950: var(--color-accent-950);
+}
+
 @mixin mixin() {
   --outbook-table--text-color: light-dark(
     var(--color-accent-900),
@@ -181,4 +195,5 @@
   @include -scrollable-properties();
   @include -tabs-properties();
   @include -lyrics-properties();
+  @include -page-block-properties();
 }
