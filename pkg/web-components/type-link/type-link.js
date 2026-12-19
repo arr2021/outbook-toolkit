@@ -2,7 +2,6 @@ import { html, nothing, LitElement } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { empty } from '@outbook/stubs/functions';
-import { navigate } from '@local/navigate';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import styleComponent from './_style/type-link.style.js';
 import { isEventClick, isKeyEnter, isKeySpace } from '@outbook/a11y';
@@ -20,7 +19,8 @@ export class ComponentTypeLink extends LitElement {
     title: { type: String, attribute: 'title-text' },
     generated: { type: Boolean },
     isButton: { type: Boolean, attribute: 'is-button' },
-    isDisabled: { type: Boolean, attribute: 'is-disabled' }
+    isDisabled: { type: Boolean, attribute: 'is-disabled' },
+    navigate: { type: Object, attribute: false }
   };
 
   static styles = styleComponent;
@@ -33,10 +33,11 @@ export class ComponentTypeLink extends LitElement {
     this.icon = null;
     this.icons = null;
     this.target = null;
-    this.title = null;
+    this.title = '';
     this.generated = false;
     this.isButton = false;
     this.isDisabled = false;
+    this.navigate = null;
   }
 
   get resolvedLocale() {
@@ -60,17 +61,23 @@ export class ComponentTypeLink extends LitElement {
       (this.isButton && isKeySpace(ev))
     ) {
       ev.preventDefault();
-      const interactionFn = this.url
-        ? navigate({
-            url: this.url,
-            cb: ({ ev: originalEvent }) => {
-              this._emit(originalEvent);
-            }
-          })
-        : () => {
-            this._emit(ev);
-          };
-      interactionFn(ev);
+      const navigateFn = typeof this.navigate === 'function' && this.navigate;
+      const interactionFn =
+        this.url && navigateFn
+          ? navigateFn({
+              url: this.url,
+              cb: ({ ev: originalEvent }) => {
+                this._emit(originalEvent);
+              }
+            })
+          : () => {
+              this._emit(ev);
+            };
+      if (typeof interactionFn === 'function') {
+        interactionFn(ev);
+      } else {
+        this._emit(ev);
+      }
     }
   };
 
@@ -165,7 +172,8 @@ export function TypeLink(props) {
     id,
     isDisabled = false,
     label = '',
-    eventFn = empty
+    eventFn = empty,
+    navigateFn
   } = props;
 
   return html`
@@ -182,6 +190,7 @@ export function TypeLink(props) {
       ?is-button="${isButton}"
       ?generated="${generated}"
       .icons="${icons}"
+      .navigate="${navigateFn}"
       @type-link-interaction="${eventFn}"
     ></outbook-type-link>
   `;
