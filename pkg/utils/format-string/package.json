@@ -1,7 +1,14 @@
 {
   "name": "@outbook/format-string",
-  "version": "1.0.3",
-  "main": "index.js",
+  "version": "1.0.4",
+  "main": "format-string.js",
+  "types": "format-string.d.ts",
+  "exports": {
+    ".": {
+      "types": "./format-string.d.ts",
+      "import": "./format-string.js"
+    }
+  },
   "private": false,
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"

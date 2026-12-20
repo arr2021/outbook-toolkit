@@ -82,6 +82,7 @@
     "pkg/web-components/modal-dialog",
     "pkg/web-components/notification-alert",
     "pkg/web-components/option-menu",
+    "pkg/web-components/page-block",
     "pkg/web-components/player",
     "pkg/web-components/player-artwork",
     "pkg/web-components/player-audio-decoy",
@@ -92,6 +93,7 @@
     "pkg/web-components/surface-bg-eighties",
     "pkg/web-components/tabs",
     "pkg/web-components/type-hero",
+    "pkg/web-components/type-link",
     "pkg/web-components/type-icon",
     "pkg/web-components/type-title",
     "pkg/web-components/view-page"

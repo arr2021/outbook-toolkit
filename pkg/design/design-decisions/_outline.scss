@@ -63,6 +63,9 @@ $large-offset: 4px;
 @mixin inside() {
   @include inside-s;
 }
+@mixin inside-alt() {
+  @include inside-alt-s;
+}
 @mixin default() {
   @include outside;
 }

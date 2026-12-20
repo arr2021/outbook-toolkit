@@ -1,0 +1,158 @@
+@use "@outbook/design-decisions/measures";
+@use "@outbook/colorful/palettes-oklch" as color;
+
+$-baseline: measures.$baseline;
+
+@mixin -colors-accent() {
+  background-image: linear-gradient(
+    to bottom right,
+    light-dark(
+      color-mix(in oklab, var(--_accent-200) 70%, transparent),
+      color-mix(in oklab, var(--_accent-900) 40%, transparent)
+    ),
+    light-dark(
+      color-mix(in oklab, var(--_accent-100) 55%, transparent),
+      color-mix(in oklab, var(--_accent-800) 25%, transparent)
+    ),
+    light-dark(
+      color-mix(in oklab, var(--_accent-50) 35%, transparent),
+      color-mix(in oklab, var(--_accent-700) 5%, transparent)
+    )
+  );
+  color: light-dark(var(--color-accent-900), var(--color-accent-50));
+  border: 1px solid light-dark(var(--_accent-200), var(--_accent-950));
+}
+
+@mixin -colors-default() {
+  background-color: light-dark(
+    oklch(from #{color.$white} l c h / 45%),
+    oklch(from #{color.$black} l c h / 25%)
+  );
+  border: 1px solid light-dark(#{color.$neutral_200}, #{color.$neutral_700});
+}
+
+@mixin -style() {
+  :host {
+    display: block;
+    --_accent-950: var(
+      --outbook-page-block--color-accent-950,
+      #{color.$neutral_950}
+    );
+    --_accent-900: var(
+      --outbook-page-block--color-accent-900,
+      #{color.$neutral_900}
+    );
+    --_accent-800: var(
+      --outbook-page-block--color-accent-800,
+      #{color.$neutral_800}
+    );
+    --_accent-700: var(
+      --outbook-page-block--color-accent-700,
+      #{color.$neutral_700}
+    );
+    --_accent-600: var(
+      --outbook-page-block--color-accent-600,
+      #{color.$neutral_600}
+    );
+    --_accent-500: var(
+      --outbook-page-block--color-accent-500,
+      #{color.$neutral_500}
+    );
+    --_accent-400: var(
+      --outbook-page-block--color-accent-400,
+      #{color.$neutral_400}
+    );
+    --_accent-300: var(
+      --outbook-page-block--color-accent-300,
+      #{color.$neutral_300}
+    );
+    --_accent-200: var(
+      --outbook-page-block--color-accent-200,
+      #{color.$neutral_200}
+    );
+    --_accent-100: var(
+      --outbook-page-block--color-accent-100,
+      #{color.$neutral_100}
+    );
+    --_accent-50: var(
+      --outbook-page-block--color-accent-50,
+      #{color.$neutral_50}
+    );
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-block {
+    box-sizing: border-box;
+    height: 100%;
+    border-radius: #{measures.$radius-m};
+    padding: var(--outbook-page-block--padding, #{$-baseline * 3});
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* Safari support */
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    &.is-default {
+      @include -colors-default();
+    }
+    &.has-accent {
+      @include -colors-accent();
+    }
+  }
+
+  .page-block__header {
+    display: flex;
+    margin-bottom: #{$-baseline * 2};
+  }
+
+  .page-block__header-slot,
+  .page-block__link {
+    margin-left: auto;
+  }
+
+  .page-block__header-text {
+    display: flex;
+    flex-direction: column;
+    gap: #{$-baseline * 0.5};
+  }
+
+  .page-block__title {
+    font-size: #{$-baseline * 2.5};
+    font-weight: 600;
+    letter-spacing: -0.025em;
+
+    &.page-block__title--size-L {
+      font-size: #{$-baseline * 3};
+    }
+  }
+
+  .page-block__subtitle {
+    font-size: #{$-baseline * 1.75};
+    font-weight: 400;
+  }
+
+  .page-block__title-hero {
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: #{$-baseline * 0.5};
+  }
+  .page-block__hero-level-1 {
+    font-size: #{$-baseline * 2.5};
+  }
+  .page-block__hero-level-2 {
+    font-size: #{$-baseline * 4.5};
+  }
+
+  .page-block__link {
+    padding-top: #{$-baseline * 0.25};
+    --type-link--font-size: #{$-baseline * 1.75};
+    --type-link--font-weight: 600;
+  }
+}
+
+@include -style();
