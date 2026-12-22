@@ -153,6 +153,10 @@ $-baseline: measures.$baseline;
     --type-link--font-size: #{$-baseline * 1.75};
     --type-link--font-weight: 600;
   }
+
+  .page-block__content {
+    height: inherit;
+  }
 }
 
 @include -style();

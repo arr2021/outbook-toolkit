@@ -122,4 +122,8 @@ export default css`:host {
   padding-top: 0.125rem;
   --type-link--font-size: 0.875rem;
   --type-link--font-weight: 600;
+}
+
+.page-block__content {
+  height: inherit;
 }`;
