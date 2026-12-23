@@ -4,6 +4,11 @@ import { css } from 'lit';
 export default css`:host {
   display: inline-block;
   position: relative;
+  --outbook-outline--color: var(--outbook-option-menu--focus-color);
+}
+
+* {
+  box-sizing: border-box;
 }
 
 .sr-only {
@@ -26,19 +31,20 @@ summary {
   cursor: pointer;
   font-size: 1rem;
   line-height: 1.25rem;
-  color: var(--navigation--link-color);
-  background-color: var(--navigation--link-bg);
+  color: var(--outbook-option-menu--link-color);
+  background-color: var(--outbook-option-menu--link-bg);
 }
 summary::-webkit-details-marker {
   display: none;
 }
 summary:hover {
-  color: var(--navigation--link-color--hover);
+  color: var(--outbook-option-menu--link-color--hover);
 }
 summary:focus {
   outline: none;
 }
 summary:focus-visible {
+  color: var(--outbook-option-menu--link-color);
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: 2px;
 }
@@ -65,7 +71,7 @@ summary:focus-visible {
   list-style: none;
   border: 1px solid currentcolor;
   border-radius: 0.125rem;
-  background-color: var(--body-bg-color);
+  background-color: var(--outbook-option-menu--body-bg-color);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -90,20 +96,21 @@ summary:focus-visible {
   text-decoration: none;
   font-size: 1rem;
   line-height: 1.25rem;
-  color: var(--navigation--link-color);
-  background-color: var(--navigation--link-bg);
+  color: var(--outbook-option-menu--link-color);
+  background-color: var(--outbook-option-menu--link-bg);
 }
 .option-menu__link:hover {
-  color: var(--navigation--link-color--hover);
+  color: var(--outbook-option-menu--link-color--hover);
 }
 .option-menu__link:focus {
   outline: none;
 }
-.option-menu__link:focus-visible {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: 2px;
-}
 .option-menu__link[aria-current=true] {
-  color: var(--navigation--link-color--hover);
-  background-color: var(--navigation--link-bg--hover);
+  color: var(--outbook-option-menu--link-color--hover);
+  background-color: var(--outbook-option-menu--link-bg--hover);
+}
+.option-menu__link:focus-visible {
+  color: var(--outbook-option-menu--link-color);
+  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
+  outline-offset: -4px;
 }`;

@@ -7,6 +7,11 @@ $-baseline: measures.$baseline;
   :host {
     display: inline-block;
     position: relative;
+    --outbook-outline--color: var(--outbook-option-menu--focus-color);
+  }
+
+  * {
+    box-sizing: border-box;
   }
 
   .sr-only {
@@ -29,18 +34,19 @@ $-baseline: measures.$baseline;
     cursor: pointer;
     font-size: 1rem;
     line-height: 1.25rem;
-    color: var(--navigation--link-color);
-    background-color: var(--navigation--link-bg);
+    color: var(--outbook-option-menu--link-color);
+    background-color: var(--outbook-option-menu--link-bg);
     &::-webkit-details-marker {
       display: none;
     }
     &:hover {
-      color: var(--navigation--link-color--hover);
+      color: var(--outbook-option-menu--link-color--hover);
     }
     &:focus {
       outline: none;
     }
     &:focus-visible {
+      color: var(--outbook-option-menu--link-color);
       @include outline.default();
     }
   }
@@ -67,7 +73,7 @@ $-baseline: measures.$baseline;
     list-style: none;
     border: 1px solid currentcolor;
     border-radius: 0.125rem;
-    background-color: var(--body-bg-color);
+    background-color: var(--outbook-option-menu--body-bg-color);
     box-shadow: 0 4px 6px rgb(0 0 0 / 0.2);
   }
 
@@ -90,22 +96,23 @@ $-baseline: measures.$baseline;
     text-align: left;
     cursor: pointer;
     text-decoration: none;
-    font-size:  #{$-baseline * 2};
+    font-size: #{$-baseline * 2};
     line-height: #{$-baseline * 2.5};
-    color: var(--navigation--link-color);
-    background-color: var(--navigation--link-bg);
+    color: var(--outbook-option-menu--link-color);
+    background-color: var(--outbook-option-menu--link-bg);
     &:hover {
-      color: var(--navigation--link-color--hover);
+      color: var(--outbook-option-menu--link-color--hover);
     }
     &:focus {
       outline: none;
     }
-    &:focus-visible {
-      @include outline.default();
-    }
     &[aria-current="true"] {
-      color: var(--navigation--link-color--hover);
-      background-color: var(--navigation--link-bg--hover);
+      color: var(--outbook-option-menu--link-color--hover);
+      background-color: var(--outbook-option-menu--link-bg--hover);
+    }
+    &:focus-visible {
+      color: var(--outbook-option-menu--link-color);
+      @include outline.inside();
     }
   }
 }
