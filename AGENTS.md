@@ -27,6 +27,7 @@ Project guidance for AI agents working in `outbook-toolkit`.
 - Single file / package: `npx vitest run pkg/web-components/tabs/tabs.test.js` or `npx vitest run pkg/utils/a11y`.
 - `npm run icons:material` — regenerate material icon modules (`run-icons-material.js`).
 - `npm run flags:optimize` — SVGO over `src/flags`.
+- Run `npm run flags:optimize` after adding or replacing SVG files in `src/flags/`, then rebuild to regenerate `_lib/list-flags.js`.
 - `npm run check-versions` — workspace version consistency (`run-check-versions.js`).
 
 There is no typecheck step. No CI workflows in-repo.

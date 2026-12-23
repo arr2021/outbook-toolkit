@@ -1,29 +1,23 @@
 import { svg } from 'lit';
 
 export const flags = {
-  cn: svg`<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
-<rect fill="#D80027" width="513" height="342"/>
-<g fill="#FFDA44">
-<polygon points="226.8,239.2 217.1,223.6 199.2,228 211.1,213.9 201.4,198.3 218.5,205.2 230.3,191.1 229,209.5 246.1,216.4 228.2,220.8"/>
-<polygon points="290.6,82 280.5,97.4 292.1,111.7 274.4,106.9 264.3,122.4 263.3,104 245.6,99.2 262.8,92.6 261.8,74.2 273.4,88.5"/>
-<polygon points="236.2,25.4 234.2,43.7 251,51.3 233,55.1 231,73.4 221.8,57.4 203.9,61.2 216.2,47.5 207,31.6 223.8,39.1"/>
-<polygon points="292.8,161.8 277.9,172.7 283.7,190.2 268.8,179.4 253.9,190.4 259.5,172.8 244.6,162.1 263,162 268.6,144.4 274.4,161.9"/>
-<polygon points="115,46.3 132.3,99.8 188.5,99.8 143.1,132.7 160.4,186.2 115,153.2 69.5,186.2 86.9,132.7 41.4,99.8 97.7,99.8"/>
-</g>
+  cn: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
+  <path fill="#d80027" d="M0 0h513v342H0z"/>
+  <path fill="#ffda44" d="m226.8 239.2-9.7-15.6-17.9 4.4 11.9-14.1-9.7-15.6 17.1 6.9 11.8-14.1-1.3 18.4 17.1 6.9-17.9 4.4zM290.6 82l-10.1 15.4 11.6 14.3-17.7-4.8-10.1 15.5-1-18.4-17.7-4.8 17.2-6.6-1-18.4 11.6 14.3zm-54.4-56.6-2 18.3 16.8 7.6-18 3.8-2 18.3-9.2-16-17.9 3.8 12.3-13.7-9.2-15.9 16.8 7.5zm56.6 136.4-14.9 10.9 5.8 17.5-14.9-10.8-14.9 11 5.6-17.6-14.9-10.7 18.4-.1 5.6-17.6 5.8 17.5zM115 46.3l17.3 53.5h56.2l-45.4 32.9 17.3 53.5-45.4-33-45.5 33 17.4-53.5-45.5-32.9h56.3z"/>
 </svg>`,
   de: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
-<rect y="0" fill="#D80027" width="513" height="342"/>
-<rect y="0" fill="#000" width="513" height="114"/>
-<rect y="228" fill="#FFDA44" width="513" height="114"/>
+  <path fill="#d80027" d="M0 0h513v342H0z"/>
+  <path d="M0 0h513v114H0z"/>
+  <path fill="#ffda44" d="M0 228h513v114H0z"/>
 </svg>`,
   es: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22.5 15">
   <path fill="#d03433" d="M0 0h22.5v4H0zm0 11h22.5v4H0z"/>
   <path fill="#fbca46" d="M0 4h22.5v7H0z"/>
 </svg>`,
   fr: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
-<rect y="0" fill="#FFFFFF" width="513" height="342"/>
-<rect y="0" fill="#00318A" width="171" height="342"/>
-<rect x="342" y="0" fill="#D80027" width="171" height="342"/>
+  <path fill="#fff" d="M0 0h513v342H0z"/>
+  <path fill="#00318a" d="M0 0h171v342H0z"/>
+  <path fill="#d80027" d="M342 0h171v342H342z"/>
 </svg>`,
   gb: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
   <g fill="#fff">
@@ -36,9 +30,21 @@ export const flags = {
     <path d="M311.7 230 513 341.3v-31.5L369.3 230zm-168 0L0 309.9v31.5L200.3 230zm56.6-118.7L0 0v31.5l143.7 79.8zm168 0L513 31.5V0L311.7 111.3z"/>
   </g>
 </svg>`,
+  it: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
+  <path fill="#f4f5f0" d="M342 0H0v341.3h512V0z"/>
+  <path fill="#008c45" d="M0 0h171v342H0z"/>
+  <path fill="#cd212a" d="M342 0h171v342H342z"/>
+</svg>`,
   jp: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
-<rect y="0" fill="#FFFFFF" width="512" height="342"/>
-<circle fill="#D80027" cx="256.5" cy="171" r="96"/>
+  <path fill="#fff" d="M0 0h512v342H0z"/>
+  <circle cx="256.5" cy="171" r="96" fill="#d80027"/>
+</svg>`,
+  pt: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 342">
+  <path fill="red" d="M0 0h513v342H0z"/>
+  <path fill="#060" d="M197 0v342H0V0z"/>
+  <circle cx="197.1" cy="171" r="64" fill="#ff0"/>
+  <path fill="red" d="M161.1 139v40c0 19.9 16.1 36 36 36s36-16.1 36-36v-40z"/>
+  <path fill="#fff" d="M197.1 191c-6.6 0-12-5.4-12-12v-16h24v16c0 6.6-5.3 12-12 12"/>
 </svg>`,
   vn: svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 85.333 512 341.333">
   <path fill="#d80027" d="M196.641 85.337H0v341.326h512V85.337z"/>
