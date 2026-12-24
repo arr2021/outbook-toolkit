@@ -46,9 +46,13 @@ $-baseline: measures.$baseline;
       outline: none;
     }
     &:focus-visible {
-      color: var(--outbook-option-menu--link-color);
+      color: var(--outbook-option-menu--focus-color);
       @include outline.default();
     }
+  }
+
+  outbook-type-icon {
+    color: inherit;
   }
 
   .option-menu__chevron {
@@ -111,7 +115,7 @@ $-baseline: measures.$baseline;
       background-color: var(--outbook-option-menu--link-bg--hover);
     }
     &:focus-visible {
-      color: var(--outbook-option-menu--link-color);
+      color: var(--outbook-option-menu--focus-color);
       @include outline.inside();
     }
   }

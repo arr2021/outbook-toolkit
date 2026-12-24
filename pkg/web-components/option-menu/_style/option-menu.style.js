@@ -44,9 +44,13 @@ summary:focus {
   outline: none;
 }
 summary:focus-visible {
-  color: var(--outbook-option-menu--link-color);
+  color: var(--outbook-option-menu--focus-color);
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: 2px;
+}
+
+outbook-type-icon {
+  color: inherit;
 }
 
 .option-menu__chevron {
@@ -110,7 +114,7 @@ summary:focus-visible {
   background-color: var(--outbook-option-menu--link-bg--hover);
 }
 .option-menu__link:focus-visible {
-  color: var(--outbook-option-menu--link-color);
+  color: var(--outbook-option-menu--focus-color);
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: -4px;
 }`;

@@ -87,14 +87,14 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 ### Custom Properties
 
-| Custom Property                            | Description                                                             |
-| ------------------------------------------ | ----------------------------------------------------------------------- |
-| `--outbook-option-menu--focus-color`       | The color of the focus outline for the current option and menu options. |
-| `--outbook-option-menu--link-color`        | The normal text color of focusable elements, including while focused.   |
-| `--outbook-option-menu--link-bg`           | The normal background color of the current option and menu options.     |
-| `--outbook-option-menu--link-color--hover` | The text color of hovered options and the current option in the list.   |
-| `--outbook-option-menu--link-bg--hover`    | The background color of the current option in the list.                 |
-| `--outbook-option-menu--body-bg-color`     | The background color of the options list.                               |
+| Custom Property                            | Description                                                           |
+| ------------------------------------------ | --------------------------------------------------------------------- |
+| `--outbook-option-menu--focus-color`       | The text, icon, and outline color of the `:focus-visible` element.    |
+| `--outbook-option-menu--link-color`        | The normal text color of focusable elements.                          |
+| `--outbook-option-menu--link-bg`           | The normal background color of the current option and menu options.   |
+| `--outbook-option-menu--link-color--hover` | The text color of hovered options and the current option in the list. |
+| `--outbook-option-menu--link-bg--hover`    | The background color of the current option in the list.               |
+| `--outbook-option-menu--body-bg-color`     | The background color of the options list.                             |
 
 ## License
 
