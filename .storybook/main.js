@@ -11,7 +11,8 @@ const config = {
   addons: [
     getAbsolutePath('@chromatic-com/storybook'),
     getAbsolutePath('@storybook/addon-a11y'),
-    getAbsolutePath('@storybook/addon-docs')
+    getAbsolutePath('@storybook/addon-docs'),
+    getAbsolutePath('@storybook/addon-vitest')
   ],
   framework: {
     name: getAbsolutePath('@storybook/web-components-vite'),

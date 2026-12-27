@@ -1,9 +1,11 @@
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 export async function getHostElement(canvasElement, tagName) {
-  const host = canvasElement.querySelector(tagName);
-  await expect(host).not.toBeNull();
-  return host;
+  return waitFor(() => {
+    const host = canvasElement.querySelector(tagName);
+    expect(host).not.toBeNull();
+    return host;
+  });
 }
 
 export async function expectDecoratorTheme(canvasElement, parameters = {}) {
@@ -30,15 +32,33 @@ export async function expectDecoratorTheme(canvasElement, parameters = {}) {
 }
 
 export async function getShadowRoot(hostElement) {
-  const shadow = hostElement.shadowRoot;
-  await expect(shadow).not.toBeNull();
-  return shadow;
+  return waitFor(() => {
+    expect(hostElement.shadowRoot).not.toBeNull();
+    return hostElement.shadowRoot;
+  });
 }
 
 export async function getShadowElement(shadowRoot, selector) {
-  const element = shadowRoot.querySelector(selector);
-  await expect(element).not.toBeNull();
-  return element;
+  return waitFor(() => {
+    const element = findInShadowRoots(shadowRoot, selector);
+    expect(element).not.toBeNull();
+    return element;
+  });
+}
+
+function findInShadowRoots(root, selector) {
+  const direct = root.querySelector(selector);
+  if (direct) return direct;
+
+  const pending = [...root.querySelectorAll('*')];
+  while (pending.length) {
+    const element = pending.shift();
+    if (element.shadowRoot) {
+      const nested = findInShadowRoots(element.shadowRoot, selector);
+      if (nested) return nested;
+    }
+  }
+  return null;
 }
 
 export async function expectClass(element, className, context = 'class') {
