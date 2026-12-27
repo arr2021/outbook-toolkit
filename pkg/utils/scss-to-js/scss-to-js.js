@@ -32,15 +32,19 @@ async function compileScssFile(file, style = 'expanded', linter = 'oxlint') {
     updateGraph(absoluteFilePath, result.loadedUrls);
 
     const jsPath = file.replace(/\.scss$/, '.js');
+    // Lit reads the cooked template string, so CSS escapes must survive it
+    const escapedCss = processed.css.replace(/\\|`|\$\{/g, '\\$&');
     const jsContent = `${getDisableComment(linter)}
 import { css } from 'lit';
 
-export default css\`${processed.css}\`;
+export default css\`${escapedCss}\`;
 `;
     writeFileSync(jsPath, jsContent, 'utf-8');
     console.log(`✓ Generated: ${jsPath}`);
+    return true;
   } catch (error) {
     console.error(`✗ Error compiling ${file}:`, error.message);
+    return false;
   }
 }
 
@@ -98,7 +102,10 @@ async function compileAllScss(
 ) {
   const files = glob.sync(entryPattern);
   console.log(`Compiling ${files.length} SCSS style files...`);
-  await Promise.all(files.map(file => compileScssFile(file, style, linter)));
+  const results = await Promise.all(
+    files.map(file => compileScssFile(file, style, linter))
+  );
+  return files.filter((_, index) => !results[index]);
 }
 
 async function handleFileChange(file, style = 'expanded', linter = 'oxlint') {
@@ -145,7 +152,12 @@ export async function scssToJs(options = {}) {
   } = options;
 
   // Initial compilation
-  await compileAllScss(entryPattern, style, linter);
+  const failed = await compileAllScss(entryPattern, style, linter);
+
+  // Watch mode keeps running so the files can be fixed
+  if (!watch && failed.length > 0) {
+    throw new Error(`SCSS compilation failed: ${failed.join(', ')}`);
+  }
 
   if (watch) {
     console.log(`\n👀 Watching ${watchPattern} for changes...\n`);

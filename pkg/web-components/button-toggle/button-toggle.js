@@ -14,7 +14,8 @@ export class ComponentButtonToggle extends LitElement {
     ariaControls: { type: String, attribute: 'aria-controls' },
     icons: { type: Array },
     size: { type: String },
-    focus: { type: String },
+    // Not named `focus`: that would shadow HTMLElement.focus()
+    dataFocus: { type: String, attribute: 'focus' },
     ariaLabel: { type: String, attribute: 'aria-label' }
   };
 
@@ -27,7 +28,23 @@ export class ComponentButtonToggle extends LitElement {
     this.ariaControls = null;
     this.icons = [expand_more, expand_less];
     this.size = 'S';
-    this.focus = null;
+    this.dataFocus = null;
+  }
+
+  updated() {
+    // aria-controls cannot reference IDs outside the shadow root; reflect the
+    // element itself where supported
+    const button = this.renderRoot.querySelector('button');
+    if (!('ariaControlsElements' in button)) return;
+
+    const root = this.getRootNode();
+    const targets = (this.ariaControls ?? '')
+      .split(/\s+/)
+      .map(id => id && root.getElementById?.(id))
+      .filter(Boolean);
+    if (targets.length) {
+      button.ariaControlsElements = targets;
+    }
   }
 
   _handleButton = ev => {
@@ -56,7 +73,7 @@ export class ComponentButtonToggle extends LitElement {
       <button
         type="button"
         class="${mainClasses}"
-        data-focus="${ifDefined(this.focus)}"
+        data-focus="${ifDefined(this.dataFocus)}"
         aria-expanded="${this.isExpanded ? 'true' : 'false'}"
         aria-controls="${ifDefined(this.ariaControls)}"
         aria-label="${ifDefined(this.text ? undefined : this.ariaLabel || undefined)}"

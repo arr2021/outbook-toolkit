@@ -3,7 +3,7 @@
 Check media playing capabilities on the web browser.
 
 ```javascript
-import { mediaFeatures } from 'media-features-conjurer';
+import { mediaFeatures } from '@outbook/media-features';
 
 const result = await mediaFeatures({
   testSamples: {

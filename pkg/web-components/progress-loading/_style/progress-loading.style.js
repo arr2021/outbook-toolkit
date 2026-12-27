@@ -56,6 +56,18 @@ export default css`:host {
   margin-top: 0.5rem;
 }
 
+.progress__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
 @keyframes loading-animation {
   0% {
     transform: rotate(0deg);

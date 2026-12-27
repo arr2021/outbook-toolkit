@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "main": "player.js",
   "type": "module",
   "private": false,
@@ -32,6 +32,7 @@
     "color.js": "1.2.0",
     "custom-event-conjurer": "1.0.0",
     "@outbook/format-time": "1.0.5",
+    "@outbook/hooks": ">=1.0.2",
     "@outbook/webcomponents-scrollable": ">=1.1.0",
     "@outbook/webcomponents-type-icon": ">=1.1.5",
     "@outbook/webcomponents-badge-file-extension": ">=1.3.0",

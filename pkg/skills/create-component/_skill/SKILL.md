@@ -13,9 +13,9 @@ This skill scaffolds a web component by running the automated generator script.
 
 ## Execution Steps
 
-1. If the user provided a `<component-name>`, execute the Node.js script passing the name as an argument:
+1. If the user provided a `<component-name>`, execute the script from the repository root:
    ```bash
-   node create-component.js <component-name>
+   node .agents/skills/outbook-create-component/create-component.js <component-name>
    ```
 2. If NO component name was provided, run the script interactively or ask the user for the component name first, then pass it to the script.
 3. Verify that the files were generated under `pkg/web-components/<component-name>/`:
@@ -28,6 +28,10 @@ This skill scaffolds a web component by running the automated generator script.
    - `_style/<component-name>.style.scss`
    - `package.json`
    - `.npmignore`
+   - `AGENTS.md`
    - `LICENSE`
-4. Report the resulting file tree back to the user upon completion.
-5. Add to workspaces in main `package.json`
+4. Register the package:
+   - add `pkg/web-components/<component-name>` to `workspaces` in the root `package.json`
+   - export it from the root `index.js`
+   - add it to the package list in the root `README.md`
+5. Report the resulting file tree back to the user upon completion.

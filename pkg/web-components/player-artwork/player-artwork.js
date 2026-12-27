@@ -48,6 +48,8 @@ class ComponentPlayerArtwork extends LitElement {
       }
     },
     sources: {
+      // Parents often pass an equal new array, which must not reset imageFailed
+      hasChanged: (value, old) => JSON.stringify(value) !== JSON.stringify(old),
       converter: {
         fromAttribute: value => parseJsonArray(value) ?? [],
         toAttribute: value => (value?.length ? JSON.stringify(value) : null)

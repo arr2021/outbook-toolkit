@@ -2,6 +2,9 @@ import { strPadLeft } from './pad-left.js';
 
 export function base(time) {
   time = Math.floor(time);
+  if (!Number.isFinite(time)) {
+    time = 0;
+  }
   const hours = Math.floor(time / 3600);
   time = time - hours * 3600;
   const minutes = Math.floor(time / 60);

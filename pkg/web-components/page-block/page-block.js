@@ -66,8 +66,10 @@ export class ComponentPageBlock extends LitElement {
       [`page-block__title--${titleSize}`]: true
     });
     return html`
+      <!-- title="" stops the host title attribute showing as a tooltip -->
       <div
         class="${mainClasses}"
+        title=""
         role="${this.isDecorative ? undefined : this.title ? 'region' : undefined}"
         aria-labelledby="${this.isDecorative ? undefined : this.title ? this._titleId : undefined}"
       >

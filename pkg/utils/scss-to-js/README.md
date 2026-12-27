@@ -54,6 +54,7 @@ watcher.close();
 2. **Dependency Tracking**: Maintains a graph of SCSS dependencies using Sass's loaded URLs
 3. **Smart Recompilation**: When a SCSS file changes, automatically recompiles all files that depend on it
 4. **Output Format**: Generates `.js` files with the same base name, containing Lit CSS templates
+5. **Errors**: Without `watch`, the promise rejects if any file fails to compile; in watch mode errors are only logged
 
 ### Output Example
 
@@ -82,7 +83,7 @@ export default css`
 
 ## Requirements
 
-- Node.js >= 18.0.0
+- Node.js >= 20.19.0
 - SCSS files should follow the naming pattern `*.style.scss` for compilation
 
 ## Dependencies

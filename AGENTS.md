@@ -5,11 +5,12 @@ Project guidance for AI agents working in `outbook-toolkit`.
 ## Scope
 
 - npm workspaces monorepo of reusable web components and helper/design packages.
+- Every package under `pkg/` has its own `AGENTS.md`: read it before changing the package and update it with the change. Package-specific notes go there, not here.
 - Prefer targeted edits to the package being changed; avoid broad refactors unless requested.
 
 ## Tech Stack
 
-- ESM JavaScript (TypeScript not used in package source).
+- ESM JavaScript. Public types are hand-written `.d.ts` files next to the source (not all packages have them).
 - UI: `lit` and `haunted` — both styles in use (LitElement class components and haunted `component()` function components).
 - Build: Vite. Docs/dev UI: Storybook.
 - Styling: SCSS compiled to Lit `css` via generated `*.style.js`.
@@ -23,45 +24,60 @@ Project guidance for AI agents working in `outbook-toolkit`.
 - `npm run build-storybook` — static Storybook build.
 - `npm run format` / `npm run format:check` — oxfmt.
 - `npm run lint` — oxlint.
-- `npm test` — Vitest (watch mode in a TTY). One-shot: `npx vitest run`.
+- `npm test` — Vitest, jsdom (watch mode in a TTY). One-shot: `npx vitest run`.
 - Single file / package: `npx vitest run pkg/web-components/tabs/tabs.test.js` or `npx vitest run pkg/utils/a11y`.
 - `npm run icons:material` — regenerate material icon modules (`run-icons-material.js`).
-- `npm run flags:optimize` — SVGO over `src/flags`.
-- Run `npm run flags:optimize` after adding or replacing SVG files in `src/flags/`, then rebuild to regenerate `_lib/list-flags.js`.
-- `npm run check-versions` — workspace version consistency (`run-check-versions.js`).
+- `npm run flags:optimize` — SVGO over `src/flags` (see `pkg/web-components/clip-flag/AGENTS.md`).
+- `npm run check-versions` — compare local versions with the npm registry (needs network).
+- `node .agents/skills/local-check-package/check-packages.js` — package metadata and registration check.
 
 There is no typecheck step. No CI workflows in-repo.
 
 ## Repository Map
 
-- `pkg/web-components/*` — publishable components (`@outbook/webcomponents-*`).
+- `pkg/web-components/*` — publishable components.
 - `pkg/design/*` — `colorful`, `design-decisions`, `icons`, `images-wallpaper`.
 - `pkg/hooks` — shared haunted hooks.
 - `pkg/commons/form` — shared form SCSS/lib.
 - `pkg/utils/*` — many small packages (`a11y`, `format-*`, `i18n`, `scss-to-js`, `router`, …), not a single package.
-- `pkg/skills/*` — self-installable agent skills (create-component, create-readme-component, translate-component, add-types-component).
-- `index.js` — root re-exports of public packages.
-- `vite-plugin-scss-to-lit.js` — compiles `pkg/**/*.style.scss` → `*.style.js`.
+- `pkg/skills/*` — publishable self-installing agent skills (`create-component`, `create-readme-component`).
+- `index.js` — root re-exports of web components and some helpers.
+- `vite-plugin-*.js` — SCSS, flags, icon font and images generators used by `vite.config.js`.
 - `src/` + `public/` — local demo/dev assets and Storybook support.
+
+Scopes are mixed (`@outbook/*`, `@arr2019/*`): take the name from the package's `package.json`.
 
 ## Component Conventions
 
 Typical package layout (`pkg/web-components/<name>/`):
 
 - `<name>.js` — component logic + exports.
+- `<name>.d.ts` — type declarations.
 - `_style/<name>.style.scss` — source styles.
 - `_style/<name>.style.js` — generated (do not hand-edit).
 - `_i18n/` — `en.json` (source), other locales, `i18n.js`.
-- `_stories/<name>.stories.js`, `package.json`, `README.md`, `LICENSE`.
+- `_stories/<name>.stories.js`, `package.json`, `.npmignore`, `AGENTS.md`, `README.md`, `LICENSE`.
 - Optional `_lib/` for internal helpers.
 
 Components always:
 
-- define/register a custom element (`outbook-*`),
+- define/register a custom element (`outbook-*`), guarded against duplicate definition,
 - export a wrapper helper function returning Lit `html` output.
 - Aim for WCAG 2.0 AA; AAA where feasible.
 
 Keep README examples npm-friendly: direct custom-element usage and wrapper function usage.
+
+## Package Metadata
+
+- Every bare import in runtime code must be in that package's `dependencies`; hoisting hides omissions locally.
+- Before changing a package version, compare it with the npm registry. If the
+  local version is not published, keep it unless the change requires a larger
+  semver increment. If it is already published, bump according to semver:
+  incompatible change → major, backward-compatible feature → minor, fix → patch.
+- `.npmignore` must list `AGENTS.md`.
+- Package `AGENTS.md` lists under `Repository consumers` are integration and validation points only. The package remains independently publishable; `src/`, stories and another workspace are not part of its published API.
+- New public package → root `package.json` `workspaces`, root `README.md` list, and (components) root `index.js`.
+- Exception: `pkg/utils/custom-event` (`custom-event-conjurer`) is not a workspace. Consumers pin the published `1.0.0`; the local `2.0.0` is not published.
 
 ## Generated Styles
 
@@ -76,25 +92,26 @@ Keep README examples npm-friendly: direct custom-element usage and wrapper funct
 ## i18n
 
 - Always `_i18n` folder; `en.json` is the translation source.
-- List available locales: `node .agents/skills/outbook-translate-component/list-i18n-locales.js` (run from repo root).
-- Prefer the `outbook-translate-component` skill for adding locales; do not overwrite existing locale files.
+- `i18n.js` exports differ (sync `getI18n`/`getStrings`, async `loadLiterals`): check before calling.
+- List available locales: `node .agents/skills/local-translate-component/list-i18n-locales.js` (run from repo root).
+- Prefer the `local-translate-component` skill for adding locales; do not overwrite existing locale files.
 
 ## Agent Skills
 
-`npm install` postinstall installs skills into `.agents/skills/`:
+Installed into `.agents/skills/` by `npm install` (postinstall); git-ignored and overwritten, so edit the source in `pkg/skills/*/_skill/`:
 
 - `outbook-create-component` — scaffold a component (use this instead of inventing structure).
 - `outbook-create-readme-component` — README in house style.
-- `outbook-translate-component` — fill `_i18n` locales.
-- `outbook-add-types-component` — add `.d.ts` TypeScript declarations to a component.
 
-Source of truth for skills is `pkg/skills/*` (actual skill files in `_skill/`, flattened by `pkg/utils/skill-installer`); `.agents/skills/outbook-*` is the installed copy. `.agents/skills/migrate-oxfmt` and `migrate-oxlint` are standalone, not installed by postinstall.
+Committed in `.agents/skills/`:
+
+- `local-translate-component` — fill `_i18n` locales.
+- `local-add-types-component` — add `.d.ts` TypeScript declarations to a package.
+- `local-check-package` — verify packages before publishing.
 
 ## Editing Rules
 
 - Follow existing style and patterns in nearby files.
-- New public package → add to root `package.json` `workspaces`, root `index.js` exports, and root `README.md` package list.
-- Do not assume `workspaces` / `index.js` / README package lists are complete: `pkg/web-components/progress-loading` and `pkg/utils/custom-event` are missing from `workspaces` and `index.js`; `custom-event` is also missing from README. `pkg/web-components/pkg/` is a stray empty-ish directory, not a package.
 - oxlint enforces `import/extensions: always` — include `.js` in relative imports.
 - oxfmt: single quotes, printWidth 80, no trailing commas, `arrowParens: avoid`, final newline.
 - Keep changes minimal and package-scoped.

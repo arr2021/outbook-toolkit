@@ -16,6 +16,7 @@ export function FormInputRadioComponent(element) {
   const {
     eventFn,
     isChecked,
+    isDisabled = false,
     isColorSelection = false,
     isImageSelection = false
   } = props;
@@ -23,6 +24,7 @@ export function FormInputRadioComponent(element) {
   const mainClasses = classMap({
     'radio-input': true,
     'radio-input--checked': isChecked,
+    'radio-input--disabled': isDisabled,
     'radio-input--color-selection': isColorSelection,
     'radio-input--image-selection': isImageSelection
   });
@@ -37,6 +39,8 @@ export function FormInputRadioComponent(element) {
         id="${radioId}"
         @change="${eventFn}"
         checked="${ifDefined(isChecked || undefined)}"
+        .checked="${Boolean(isChecked)}"
+        ?disabled="${isDisabled}"
       />
       <span class="radio-input__label">
         ${

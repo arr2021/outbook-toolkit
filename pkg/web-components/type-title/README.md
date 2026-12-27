@@ -20,8 +20,7 @@ function render() {
   return html`
     ${TypeTitle({
       primary: 'Main Title',
-      date: '2026-08-27',
-      secondary: 'Subtitle goes here'
+      date: '2026-08-27'
     })}
   `;
 }
@@ -36,11 +35,7 @@ import '@outbook/webcomponents-type-title';
 ```
 
 ```html
-<outbook-type-title
-  primary="Main Title"
-  date="2026-08-27"
-  secondary="Subtitle goes here"
-></outbook-type-title>
+<outbook-type-title primary="Main Title" date="2026-08-27"></outbook-type-title>
 ```
 
 ## Component: `outbook-type-title`
@@ -49,12 +44,12 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                                                          |
-| -------------- | -------------- | -------- | ----------- | -------------------------------------------------------------------- |
-| `primary`      | `primary`      | `String` | `''`        | The main title text.                                                 |
-| `secondary`    | `secondary`    | `String` | `undefined` | The optional subtitle text.                                          |
-| `date`         | `date`         | `String` | `undefined` | A date in ISO format to display as a human-readable secondary label. |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                                  |
+| Attribute      | Property       | Type     | Default     | Description                                                   |
+| -------------- | -------------- | -------- | ----------- | ------------------------------------------------------------- |
+| `primary`      | `primary`      | `String` | `''`        | The main title text.                                          |
+| `secondary`    | `secondary`    | `String` | `undefined` | The optional subtitle text.                                   |
+| `date`         | `date`         | `String` | `undefined` | ISO date shown as the secondary label; overrides `secondary`. |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                           |
 
 ### Styling
 

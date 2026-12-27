@@ -46,7 +46,7 @@ import '@outbook/webcomponents-type-link';
 <outbook-type-link
   text="Documentation"
   url="/docs"
-  icon="book"
+  target="_self"
 ></outbook-type-link>
 
 <outbook-type-link
@@ -78,7 +78,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Icons
 
-The `icons` object maps icon names to icon markup or definitions supported by `TypeIcon`. It is typically only needed to provide locally bundled SVG icons.
+The `icons` object maps icon names to Lit `svg` templates. It is required to display `icon`, as there is no default icon set.
 
 ### Wrapper Function Properties
 

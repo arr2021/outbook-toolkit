@@ -1,6 +1,6 @@
 # @outbook/webcomponents-badge-default
 
-This package provides a web component to display a file extension badge.
+This package provides a web component to display a small status badge.
 
 ## Installation
 
@@ -43,10 +43,13 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                         |
-| -------------- | -------------- | -------- | ----------- | ----------------------------------- |
-| `text`         | `text`         | `String` | `''`        | The text to display in the badge.   |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element. |
+| Attribute | Property | Type      | Default     | Description                                             |
+| --------- | -------- | --------- | ----------- | ------------------------------------------------------- |
+| `text`    | `text`   | `String`  | `''`        | The text to display in the badge.                       |
+| `status`  | `status` | `String`  | `'neutral'` | `neutral`, `primary`, `success`, `warning` or `danger`. |
+| `live`    | `live`   | `Boolean` | `false`     | Shows an animated dot.                                  |
+
+The `BadgeDefault` wrapper function takes `text`, `status`, `isLive` (sets `live`) and `extraClasses` (classes for the host element).
 
 ### Styling
 

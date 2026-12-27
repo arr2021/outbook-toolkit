@@ -1,6 +1,6 @@
 export function parseLyric(lrc) {
   // match [00:00.00]
-  const regex = /^\[(?<time>\d{2}:\d{2}(.\d{2})?)\](?<text>.*)/;
+  const regex = /^\[(?<time>\d{2}:\d{2}(\.\d{2,3})?)\](?<text>.*)/;
 
   // split to lines
   // eslint-disable-next-line prettier/prettier
@@ -32,5 +32,5 @@ export function parseLyric(lrc) {
     return min + sec;
   }
 
-  return output;
+  return output.sort((a, b) => a.time - b.time);
 }

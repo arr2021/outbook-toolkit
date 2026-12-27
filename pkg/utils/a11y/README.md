@@ -2,6 +2,17 @@
 
 Check pressed keys and events. All of them returns `true` or `false`, and prevent default action if necessary.
 
+## Referenced text
+
+Copy the text from ID references in the same DOM root. This is useful when an
+`aria-labelledby` reference cannot cross a shadow boundary:
+
+```javascript
+import { getReferencedText } from '@outbook/a11y';
+
+const label = getReferencedText(element, element.getAttribute('aria-labelledby'));
+```
+
 ## Click event
 
 ```javascript
@@ -79,14 +90,14 @@ function eventExampleFn(ev) {
 import {
   isKeyArrowUp,
   isKeyArrowRight,
-  isKeyArrowBottom,
+  isKeyArrowDown,
   isKeyArrowLeft
 } from '@outbook/a11y';
 
 function eventExampleFn(ev) {
   isKeyArrowUp(ev);
   isKeyArrowRight(ev);
-  isKeyArrowBottom(ev);
+  isKeyArrowDown(ev);
   isKeyArrowLeft(ev);
 }
 ```

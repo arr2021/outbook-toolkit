@@ -31,10 +31,8 @@ function render() {
   return html`
     ${PlayerTimeline({
       duration: duration,
-      props: {
-        currentTime: currentTime,
-        currentItem: currentItem
-      }
+      currentTime: currentTime,
+      currentItem: currentItem
     })}
   `;
 }
@@ -73,12 +71,12 @@ The component is best used via its wrapper function `PlayerTimeline`, which simp
 
 ### Properties
 
-| Attribute      | Property       | Type     | Default     | Description                                                                                                                                                                           |
-| -------------- | -------------- | -------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `duration`     | `duration`     | `Number` | `undefined` | The total duration of the media in seconds. (Required)                                                                                                                                |
-| `lang`         | `lang`         | `String` | `'en'`      | The language to use for internationalization.                                                                                                                                         |
-| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                                                                                                                                                   |
-| `props`        | `props`        | `Object` | `{}`        | An object containing dynamic properties like `currentTime` (current playback time in seconds) and `currentItem` (an object that can contain `metadata.chapters` for chapter markers). |
+| Attribute      | Property       | Type     | Default     | Description                                                                                                                                           |
+| -------------- | -------------- | -------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `duration`     | `duration`     | `Number` | `undefined` | The total duration of the media in seconds. (Required)                                                                                                |
+| `lang`         | `lang`         | `String` | `'en'`      | The language to use for internationalization.                                                                                                         |
+| `extraClasses` | `extraClasses` | `String` | `undefined` | Classes to add to the host element.                                                                                                                   |
+| `props`        | `props`        | `Object` | `{}`        | Element property holding `currentTime` (seconds) and `currentItem` (may contain `metadata.chapters`). The wrapper takes these as top-level arguments. |
 
 ## Styling
 

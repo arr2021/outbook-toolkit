@@ -1,6 +1,6 @@
 # @outbook/webcomponents-type-icon
 
-This package provides two web components for displaying icons: `outbook-type-icon` (using Shadow DOM) and `outbook-type-icon-open` (using Open DOM). Both components allow displaying icons either from a font-based icon set or from a provided list of SVG icons.
+This package provides two web components for displaying icons: `outbook-type-icon` (using Shadow DOM) and `outbook-type-icon-open` (using Open DOM). Both display icons from a provided map of SVG templates; `outbook-type-icon-open` can also fall back to a font-based icon set. Neither ships default icons.
 
 ## Installation
 
@@ -43,18 +43,18 @@ function render() {
 | -------- | --------- | -------- | --------------------------------------------------------------------- |
 | `icon`   | `name`    | `String` | The name of the icon to display.                                      |
 | `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
-| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default.              |
+| `icons`  | -         | `Object` | Icon names mapped to Lit `svg` templates.                             |
 
 #### Custom Icons
 
-You can provide your own set of SVG icons by passing an object to the `icons` property. The object should have icon names as keys and SVG content as values.
+You can provide your own set of SVG icons by passing an object to the `icons` property. The object should have icon names as keys and Lit `svg` templates as values (plain strings are rendered as text).
 
 ```javascript
-import { html } from 'lit';
+import { html, svg } from 'lit';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
 
 const customIcons = {
-  'custom-icon': `<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`
+  'custom-icon': svg`<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`
 };
 
 function render() {
@@ -101,7 +101,7 @@ function render() {
 | -------- | --------- | -------- | --------------------------------------------------------------------- |
 | `icon`   | `name`    | `String` | The name of the icon to display.                                      |
 | `size`   | `size`    | `String` | The size of the icon (e.g., 'XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'). |
-| `icons`  | -         | `Object` | A custom map of SVG icons to use instead of the default.              |
+| `icons`  | -         | `Object` | Icon names mapped to Lit `svg` templates.                             |
 
 #### Styling
 

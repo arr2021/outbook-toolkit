@@ -1,6 +1,6 @@
 import { adoptStyles, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { useEffect, useState, useMemo, useCallback, component } from 'haunted';
+import { useEffect, useState, useMemo, component } from 'haunted';
 import { parseLyric } from './_lib/parse-lyric.js';
 import { syncLyric } from './_lib/sync-lyric.js';
 import { TypeIcon } from '@outbook/webcomponents-type-icon/shadow';
@@ -51,7 +51,7 @@ function ComponentLyrics(element) {
     };
   }, [currentLang]);
 
-  const loadLyrics = useCallback(async () => {
+  async function loadLyrics(signal) {
     // If text is provided, parse it directly
     if (text) {
       try {
@@ -78,18 +78,19 @@ function ComponentLyrics(element) {
       return;
     }
 
-    const controller = new AbortController();
-
     try {
       setLyricsLoaded(false);
       setError(null);
-      const res = await fetch(route, { signal: controller.signal });
+      const res = await fetch(route, { signal });
 
       if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       }
 
       const fetchedText = await res.text();
+      if (signal.aborted) {
+        return;
+      }
       const parsed = parseLyric(fetchedText);
 
       if (parsed.length === 0) {
@@ -99,17 +100,13 @@ function ComponentLyrics(element) {
       setLyricsModel(parsed);
       setLyricsLoaded(true);
     } catch (err) {
-      if (err.name !== 'AbortError') {
+      if (!signal.aborted) {
         console.error('Failed to load lyrics:', err);
         setError(err.message);
         setLyricsLoaded(false);
       }
     }
-
-    return () => {
-      controller.abort();
-    };
-  }, [text, route]);
+  }
 
   // Adopt styles once
   useEffect(() => {
@@ -120,9 +117,10 @@ function ComponentLyrics(element) {
 
   // Load lyrics when text or route changes
   useEffect(() => {
-    const cleanup = loadLyrics();
-    return () => cleanup?.then(fn => fn?.());
-  }, [loadLyrics]);
+    const controller = new AbortController();
+    loadLyrics(controller.signal);
+    return () => controller.abort();
+  }, [text, route]);
 
   // Sync lyrics with current time
   useEffect(() => {

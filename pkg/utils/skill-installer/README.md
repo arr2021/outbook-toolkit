@@ -13,9 +13,10 @@ installSkill({
   sourceRoot: './',
   targetRoot: '.github/skills/my-skill',
   packageName: '@outbook/skill-my-skill',
-  skillName: 'my-skill',
-  force: false
+  skillName: 'my-skill'
 });
 ```
+
+An existing target is overwritten only when the script runs with `--force` or `-f`.
 
 This is intended to be used by published skill packages that install themselves into a project.

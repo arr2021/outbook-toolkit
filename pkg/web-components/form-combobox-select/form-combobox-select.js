@@ -15,6 +15,7 @@ import { getActionFromKey } from './_lib/get-action-from-key.js';
 import { getUpdatedIndex } from './_lib/get-updated-index.js';
 import { normalizeOptions } from './_lib/normalize-options.js';
 import { renderOption } from './_lib/render-option.js';
+import { getReferencedText } from '@outbook/a11y';
 import {
   renderError,
   isAttributeEnabled,
@@ -155,11 +156,11 @@ function ComponentFormComboboxSelect(element) {
   // expose imperative API + run soft validation on selection change
   useEffect(() => {
     element.reset = () => {
-      setSelectedIndex(0);
+      setSelectedIndex(null);
       setActiveIndex(0);
       setIsOpen(false);
       setInputInvalid(false);
-      emitValidated(!isRequired || options.length > 0);
+      emitValidated(!isRequired);
     };
     element.getValue = () => options[selectedIndex]?.value ?? '';
 
@@ -306,7 +307,10 @@ function ComponentFormComboboxSelect(element) {
   const activeDescendant =
     isOpen && options[activeIndex] ? `${_inputId}-${activeIndex}` : '';
   const descriptionIdInfo = `description-${_inputId}`;
-  const descriptionIdError = `description-${_inputId}`;
+  const descriptionIdError = `error-${_inputId}`;
+  const externalLabel = label
+    ? undefined
+    : getReferencedText(element, labelledby);
   const describedBy =
     inputInvalid || description
       ? `${inputInvalid ? descriptionIdError : ''} ${description ? descriptionIdInfo : ''}`.trim()
@@ -349,6 +353,9 @@ function ComponentFormComboboxSelect(element) {
             aria-labelledby="${ifDefined(
               label ? labelId : labelledby || undefined
             )}"
+            aria-label="${ifDefined(externalLabel)}"
+            aria-required="${isRequired ? 'true' : 'false'}"
+            aria-invalid="${inputInvalid ? 'true' : 'false'}"
             aria-activedescendant="${ifDefined(activeDescendant || undefined)}"
             aria-disabled="${isDisabled ? 'true' : 'false'}"
             aria-describedby="${ifDefined(describedBy || undefined)}"
@@ -390,6 +397,7 @@ function ComponentFormComboboxSelect(element) {
                     aria-labelledby="${ifDefined(
                       label ? labelId : labelledby || undefined
                     )}"
+                    aria-label="${ifDefined(externalLabel)}"
                     tabindex="-1"
                   >
                     ${options.map((option, index) =>
@@ -463,7 +471,8 @@ export function FormComboboxSelect(props) {
     placeholder = null,
     testId,
     validateFn = () => true,
-    onKeyup = () => true
+    onKeyup = () => true,
+    onChange = () => true
   } = props;
 
   return html`
@@ -482,6 +491,7 @@ export function FormComboboxSelect(props) {
       .options="${options}"
       @validated="${validateFn}"
       @input-keyup="${onKeyup}"
+      @change="${onChange}"
     ></outbook-form-combobox-select>
   `;
 }

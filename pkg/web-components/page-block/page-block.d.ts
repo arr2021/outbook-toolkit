@@ -1,8 +1,8 @@
-import { LitElement, TemplateResult } from 'lit';
+import { LitElement, SVGTemplateResult, TemplateResult } from 'lit';
 
 export type PageBlockHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type PageBlockTitleSize = 'S' | 'M' | 'L';
-export type PageBlockIcons = Record<string, string>;
+export type PageBlockIcons = Record<string, SVGTemplateResult>;
 
 export interface PageBlockInteractionDetail {
   originalEvent: Event;

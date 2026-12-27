@@ -1,4 +1,4 @@
-import { html, LitElement, nothing } from 'lit';
+import { html, LitElement } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { SIZE_DEFAULT, SIZES } from './_lib/constants.js';
@@ -6,13 +6,18 @@ import styleComponent from './_style/progress-loading.style.js';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
 
+// Boolean attribute that can also be switched off with ="false"
+const booleanDefaultTrue = {
+  fromAttribute: value => value !== null && value !== 'false'
+};
+
 class ComponentProgressLoading extends LitElement {
   static styles = [styleComponent];
 
   static properties = {
     size: { type: String },
-    live: { type: Boolean },
-    busy: { type: Boolean },
+    live: { converter: booleanDefaultTrue },
+    busy: { converter: booleanDefaultTrue },
     text: { type: String },
     lang: { type: String },
     showText: { type: Boolean, attribute: 'show-text' }
@@ -67,7 +72,7 @@ class ComponentProgressLoading extends LitElement {
         ${
           this.showText
             ? html`<div class="progress__text">${displayText}</div>`
-            : nothing
+            : html`<span class="progress__sr-only">${displayText}</span>`
         }
       </div>
     `;
@@ -92,8 +97,8 @@ export function ProgressLoading(props) {
     <outbook-progress-loading
       text="${ifDefined(text)}"
       size="${ifDefined(size)}"
-      ?live="${ifDefined(ariaLive)}"
-      ?busy="${ifDefined(ariaBusy)}"
+      .live="${Boolean(ariaLive)}"
+      .busy="${Boolean(ariaBusy)}"
       ?show-text="${ifDefined(showText)}"
       lang="${lang}"
     ></outbook-progress-loading>

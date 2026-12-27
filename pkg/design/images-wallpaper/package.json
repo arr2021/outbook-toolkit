@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/images-wallpaper",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "exports": {
     "./bg-0.jpg": "./files/bg-0.jpg",
     "./bg-1.jpg": "./files/bg-1.jpg",
@@ -15,12 +15,12 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bugs": {
-    "url": "https://gitlab.com/arr2019/pkg-commons/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/pkg-commons#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/design/images-wallpaper#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/pkg-commons.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "directory": "pkg/design/images-wallpaper"
   },
   "publishConfig": {

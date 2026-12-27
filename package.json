@@ -87,6 +87,7 @@
     "pkg/web-components/player-mix-artwork",
     "pkg/web-components/player-playlist-item",
     "pkg/web-components/player-timeline",
+    "pkg/web-components/progress-loading",
     "pkg/web-components/scrollable",
     "pkg/web-components/surface-bg-eighties",
     "pkg/web-components/tabs",

@@ -14,6 +14,7 @@ import {
 import { Scrollable } from '@outbook/webcomponents-scrollable';
 import styleComponent from './_style/tabs.style.js';
 
+// https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/
 // https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/
 
 function ComponentTabs(element) {
@@ -22,7 +23,8 @@ function ComponentTabs(element) {
     items = [],
     currentTabIndex: _currentTabIndex = 0,
     isInDialog = false,
-    ariaLabel
+    ariaLabel,
+    activationMode = 'manual'
   } = props || {};
 
   const baseIdRef = useRef(`tabs-${uuid()}`);
@@ -32,11 +34,7 @@ function ComponentTabs(element) {
   const [currentTabIndex, setCurrentTabIndex] = useState(
     normalizeIndex(_currentTabIndex)
   );
-  const [focusedTabIndex, setFocusedTabIndex] = useState(
-    normalizeIndex(_currentTabIndex)
-  );
   const selectedTabIndex = normalizeIndex(currentTabIndex);
-  const activeTabIndex = normalizeIndex(focusedTabIndex);
 
   useEffect(() => {
     if (element.shadowRoot) {
@@ -47,7 +45,6 @@ function ComponentTabs(element) {
   const handleTab = index => ev => {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
       ev.preventDefault();
-      setFocusedTabIndex(index);
       setCurrentTabIndex(index);
       ev.currentTarget.focus();
       return;
@@ -59,6 +56,7 @@ function ComponentTabs(element) {
     const isEnd = isKeyEnd(ev);
 
     if (isLeft || isRight || isHome || isEnd) {
+      ev.stopPropagation();
       ev.preventDefault();
       const tabItems = element.shadowRoot.querySelectorAll('[role="tab"]');
       const totalTabs = tabItems.length;
@@ -74,7 +72,9 @@ function ComponentTabs(element) {
         nextIndex = index === totalTabs - 1 ? 0 : index + 1;
       }
 
-      setFocusedTabIndex(nextIndex);
+      if (activationMode === 'automatic') {
+        setCurrentTabIndex(nextIndex);
+      }
       tabItems[nextIndex].focus();
     }
   };
@@ -127,11 +127,12 @@ function ComponentTabs(element) {
 
     return html`
       <div class="${tabClasses}">
-        <div
+        <button
+          type="button"
           class="tabs__tab-inner"
           role="tab"
           aria-selected="${isSelected}"
-          tabindex="${activeTabIndex === index ? '0' : '-1'}"
+          tabindex="${isSelected ? '0' : '-1'}"
           aria-controls="${baseId}-content-${index}"
           id="${baseId}-tab-${index}"
           @click="${handleTab(index)}"
@@ -139,7 +140,7 @@ function ComponentTabs(element) {
           aria-label="${ifDefined(item.ariaLabel || undefined)}"
         >
           ${item.title}
-        </div>
+        </button>
       </div>
     `;
   };

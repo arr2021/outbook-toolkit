@@ -91,8 +91,8 @@ export function DialogBase(props) {
 
   const handlers = {
     close: ev => {
-      if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
-        ev.preventDefault();
+      if (!ev || isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+        ev?.preventDefault();
         closeDialog();
       }
     },

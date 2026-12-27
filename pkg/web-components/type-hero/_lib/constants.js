@@ -14,4 +14,5 @@ export const TEXT_WEIGHT = [
 
 export const TEXT_SIZE_DEFAULT = undefined;
 
-export const TEXT_WEIGHT_DEFAULT = 'regular';
+// No class by default, so --outbook-type-hero--text-weight applies (else 400)
+export const TEXT_WEIGHT_DEFAULT = undefined;

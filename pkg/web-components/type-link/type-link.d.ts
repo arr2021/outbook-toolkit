@@ -1,7 +1,7 @@
-import { LitElement, TemplateResult } from 'lit';
+import { LitElement, SVGTemplateResult, TemplateResult } from 'lit';
 
 export type TypeLinkTarget = '_blank' | '_self' | '_parent' | '_top';
-export type TypeLinkIcons = Record<string, string>;
+export type TypeLinkIcons = Record<string, SVGTemplateResult>;
 
 export interface TypeLinkInteractionDetail {
   originalEvent: Event;

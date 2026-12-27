@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-player-audio-decoy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "player-audio-decoy.js",
   "type": "module",
   "private": false,
@@ -9,11 +9,11 @@
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/webcomponents-player-audio-decoy#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/player-audio-decoy#readme",
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
-    "folder": "pkg/webcomponents-player-audio-decoy"
+    "folder": "pkg/web-components/player-audio-decoy"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/",

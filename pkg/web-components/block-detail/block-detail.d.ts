@@ -20,7 +20,6 @@ export class ComponentBlockDetail extends LitElement {
   size: 'S' | 'M' | 'CUSTOM';
   ariaLabel: string;
   lang: string;
-  readonly resolvedLocale: string;
   render(): TemplateResult;
 }
 

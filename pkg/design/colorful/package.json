@@ -1,7 +1,8 @@
 {
   "name": "@outbook/colorful",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "private": false,
+  "type": "module",
   "main": "index.js",
   "files": [
     "*.scss",
@@ -23,7 +24,8 @@
     },
     "./palettes-*": "./_palettes-*.scss",
     "./palettes/oklch/*": "./palettes/oklch/*.js",
-    "./palettes/hex/*": "./palettes/hex/*.js"
+    "./palettes/hex/*": "./palettes/hex/*.js",
+    "./palettes/tailwind/*": "./palettes/tailwind/*"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

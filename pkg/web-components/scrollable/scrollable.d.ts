@@ -1,4 +1,4 @@
-import { LitElement, TemplateResult } from 'lit';
+import { TemplateResult } from 'lit';
 
 export interface ScrollableProps {
   content: () => unknown;
@@ -8,11 +8,10 @@ export interface ScrollableProps {
   eventScrollToTop?: boolean;
 }
 
-export class ComponentScrollable extends LitElement {
+export class ComponentScrollable extends HTMLElement {
   props: ScrollableProps;
   eventScrollToPlayingItem: boolean;
   eventScrollToTop: boolean;
-  render(): TemplateResult;
 }
 
 export function Scrollable(props: ScrollableProps): TemplateResult;

@@ -10,3 +10,4 @@ export { isKeyArrowUp } from './_lib/is-key-arrow-up.js';
 export { isKeyEnd } from './_lib/is-key-end.js';
 export { isKeyHome } from './_lib/is-key-home.js';
 export * from './_lib/focusable-elements.js';
+export * from './_lib/get-referenced-text.js';

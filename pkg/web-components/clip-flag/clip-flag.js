@@ -49,17 +49,17 @@ export class ComponentClipFlag extends LitElement {
   }
 
   willUpdate(changedProperties) {
-    if (changedProperties.has('code') && this.code) {
+    if (changedProperties.has('code')) {
       this._fetchFlag(this.code);
     }
   }
 
   _fetchFlag(code) {
-    const safeCode = code.toLowerCase().trim();
-    if (LIST_FLAGS[safeCode]) {
+    const safeCode = code?.toLowerCase().trim();
+    if (safeCode && Object.hasOwn(LIST_FLAGS, safeCode)) {
       this._svgContent = LIST_FLAGS[safeCode];
     } else {
-      console.warn(`Flag not found: ${code}`);
+      if (safeCode) console.warn(`Flag not found: ${code}`);
       this._svgContent = '';
     }
   }

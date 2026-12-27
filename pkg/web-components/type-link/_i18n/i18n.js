@@ -88,10 +88,17 @@ const literals = {
 
 /**
  * @param {string} lang - ISO language code (e.g. "fr", "de").
+ * @returns {Object} The language object, English if unknown.
+ */
+export function getLiterals(lang) {
+  const key = String(lang).trim().toLowerCase();
+  return literals[key] || defaultLiterals;
+}
+
+/**
+ * @param {string} lang - ISO language code (e.g. "fr", "de").
  * @returns {Promise<Object>} Resolved with the language object.
  */
 export async function loadLiterals(lang) {
-  const key = String(lang).trim().toLowerCase();
-  const loadedLiterals = literals[key] || defaultLiterals;
-  return Promise.resolve(loadedLiterals);
+  return getLiterals(lang);
 }

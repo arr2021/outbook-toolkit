@@ -19,16 +19,18 @@ import { FormGroupRadio } from '@outbook/webcomponents-form-group-radio';
 function render() {
   const radioItems = [
     { value: '1', label: 'Option 1' },
-    { value: '2', label: 'Option 2', isChecked: true },
-    { value: '3', label: 'Option 3' }
-  ];
+    { value: '2', label: 'Option 2' },
+    { value: '3', label: 'Option 3', isDisabled: true }
+  ].map(item => ({
+    ...item,
+    eventFn: e => console.log('Radio group changed:', e.currentTarget.value)
+  }));
 
   return html`
     ${FormGroupRadio({
       name: 'my-radio-group',
       items: radioItems,
-      currentValue: '2',
-      eventFn: e => console.log('Radio group changed:', e.currentTarget.value)
+      currentValue: '2'
     })}
   `;
 }
@@ -65,16 +67,16 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties for `FormGroupRadio` function
 
-| Property           | Type      | Default | Description                                                                         |
-| ------------------ | --------- | ------- | ----------------------------------------------------------------------------------- |
-| `name`             | `String`  | `''`    | The name for the entire radio group, shared by all radio inputs.                    |
-| `labelledby`       | `String`  | `null`  | The ID of an element that provides a label for the radio group (for accessibility). |
-| `items`            | `Array`   | `[]`    | An array of objects, where each object represents a radio button.                   |
-| `currentValue`     | `String`  | `null`  | The value of the currently selected radio button.                                   |
-| `isVertical`       | `Boolean` | `false` | If `true`, the radio buttons will be displayed in a vertical layout.                |
-| `isColorSelection` | `Boolean` | `false` | If `true`, enables a special layout for color selection.                            |
-| `isImageSelection` | `Boolean` | `false` | If `true`, enables a special layout for image selection.                            |
-| `icons`            | `Object`  | `{}`    | An object mapping icon names to SVG literals, for use within radio items.           |
+| Property           | Type      | Default | Description                                                               |
+| ------------------ | --------- | ------- | ------------------------------------------------------------------------- |
+| `name`             | `String`  | `''`    | The name for the entire radio group, shared by all radio inputs.          |
+| `labelledby`       | `String`  | `null`  | ID of an external label; its text is copied to the group's `aria-label`.  |
+| `items`            | `Array`   | `[]`    | An array of objects, where each object represents a radio button.         |
+| `currentValue`     | `String`  | `null`  | The value of the currently selected radio button.                         |
+| `isVertical`       | `Boolean` | `false` | If `true`, the radio buttons will be displayed in a vertical layout.      |
+| `isColorSelection` | `Boolean` | `false` | If `true`, enables a special layout for color selection.                  |
+| `isImageSelection` | `Boolean` | `false` | If `true`, enables a special layout for image selection.                  |
+| `icons`            | `Object`  | `{}`    | An object mapping icon names to SVG literals, for use within radio items. |
 
 ### `item` Object Properties (in the `items` array)
 
