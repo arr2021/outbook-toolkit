@@ -55,7 +55,9 @@ export default css`:host {
   border-radius: 0.25rem 0.25rem 0 0;
   overflow: hidden;
   padding: 0.5rem 0.75rem;
+  font: inherit;
   font-size: 1rem;
+  text-align: inherit;
   cursor: pointer;
 }
 .tabs__tab-inner[aria-selected=true] {

@@ -67,7 +67,9 @@ $-header-height-total: ($-baseline * 4.625) + ($-baseline * 2) +
     border-radius: #{measures.$radius-xs} #{measures.$radius-xs} 0 0;
     overflow: hidden;
     padding: #{$-baseline} #{$-baseline * 1.5};
+    font: inherit;
     font-size: #{$-baseline * 2};
+    text-align: inherit;
     cursor: pointer;
 
     &[aria-selected="true"] {

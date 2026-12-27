@@ -22,16 +22,6 @@ const tabsDecorator = (Story, { parameters }) => {
   </div>`;
 };
 
-export default {
-  title: 'Components/Tabs',
-  tags: ['autodocs'],
-  decorators: [tabsDecorator],
-  render: args => Tabs(args),
-  args: {
-    items: Array
-  }
-};
-
 const defaultProps = {
   ariaLabel: 'Example sections',
   items: [
@@ -56,9 +46,50 @@ const defaultParams = {
   accent: 'no-accent'
 };
 
+export default {
+  title: 'Components/Tabs',
+  tags: ['autodocs'],
+  decorators: [tabsDecorator],
+  render: args => Tabs(args),
+  argTypes: {
+    currentTabIndex: {
+      control: {
+        type: 'number',
+        min: 0,
+        step: 1
+      }
+    },
+    activationMode: {
+      control: 'select',
+      options: ['manual', 'automatic']
+    },
+    isInDialog: {
+      control: 'boolean'
+    },
+    ariaLabel: {
+      control: 'text'
+    }
+  },
+  args: {
+    ...defaultProps,
+    activationMode: 'manual'
+  }
+};
+
 export const Default = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    activationMode: 'manual'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const AutomaticActivation = {
+  args: {
+    ...defaultProps,
+    activationMode: 'automatic'
   },
   parameters: {
     ...defaultParams
@@ -67,7 +98,8 @@ export const Default = {
 
 export const Dark = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    activationMode: 'manual'
   },
   parameters: {
     ...defaultParams,
@@ -77,7 +109,8 @@ export const Dark = {
 
 export const Accent = {
   args: {
-    ...defaultProps
+    ...defaultProps,
+    activationMode: 'manual'
   },
   parameters: {
     ...defaultParams,

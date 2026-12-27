@@ -74,7 +74,7 @@ describe('outbook-tabs accessibility', () => {
     expect(panels.map(panel => panel.hidden)).toEqual([true, false, true]);
   });
 
-  it('moves focus with arrows, Home and End without automatic activation', async () => {
+  it('moves focus without activation in manual mode by default', async () => {
     const { root } = await createTabs();
     const tabs = [...root.querySelectorAll('[role="tab"]')];
 
@@ -82,16 +82,41 @@ describe('outbook-tabs accessibility', () => {
     expect(keydown(tabs[0], 'ArrowLeft').defaultPrevented).toBe(true);
     await nextRender();
     expect(root.activeElement).toBe(tabs[2]);
-    expect(tabs[2].tabIndex).toBe(0);
+    expect(tabs[0].tabIndex).toBe(0);
+    expect(tabs[2].tabIndex).toBe(-1);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
 
     keydown(tabs[2], 'Home');
     await nextRender();
     expect(root.activeElement).toBe(tabs[0]);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
 
     keydown(tabs[0], 'End');
     await nextRender();
     expect(root.activeElement).toBe(tabs[2]);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('moves focus and activates in automatic mode', async () => {
+    const { root } = await createTabs({ activationMode: 'automatic' });
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+
+    tabs[0].focus();
+    keydown(tabs[0], 'ArrowLeft');
+    await nextRender();
+    expect(root.activeElement).toBe(tabs[2]);
+    expect(tabs[2].tabIndex).toBe(0);
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+
+    keydown(tabs[2], 'Home');
+    await nextRender();
+    expect(root.activeElement).toBe(tabs[0]);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
+
+    keydown(tabs[0], 'End');
+    await nextRender();
+    expect(root.activeElement).toBe(tabs[2]);
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
 
   it('activates a focused tab with Enter or Space and prevents scrolling', async () => {
