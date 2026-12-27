@@ -23,7 +23,7 @@
 - `validated` also fires about 100 ms after mount and on selection changes; visible errors appear only after blur, Escape or outside click.
 - The hidden input lives in Shadow DOM, so it does not take part in an outer `<form>`.
 - `selected` only preselects while nothing is selected, and is re-evaluated only when the option count changes.
-- Without `label`, the `labelledby` text is copied to `aria-label` at render time (ID references cannot cross Shadow DOM).
+- Without `label`, the `labelledby` text is copied to `aria-label` with `getReferencedText` from `@outbook/a11y` (ID references cannot cross Shadow DOM).
 
 ## Test
 

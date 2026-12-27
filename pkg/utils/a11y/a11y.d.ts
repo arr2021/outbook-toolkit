@@ -23,3 +23,8 @@ export function isKeyHome(ev: KeyboardEvent): boolean;
 export const selectorFosusables: string;
 
 export function getFocusableElements(element: ParentNode): Element[];
+
+export function getReferencedText(
+  element: Node,
+  ids: string | null | undefined
+): string | undefined;

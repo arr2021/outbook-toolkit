@@ -22,7 +22,7 @@
 - The internal input is in the shadow root; use `getInternalInput()`.
 - `input-submit` is skipped during IME composition. Consumers block form submission through `originalEvent.preventDefault()`.
 - Validity comes from native constraint validation; visible errors appear on blur.
-- `labelledby` text is copied to `aria-label` at render time (ID references cannot cross Shadow DOM).
+- `labelledby` text is copied to `aria-label` at render time with `getReferencedText` from `@outbook/a11y` (ID references cannot cross Shadow DOM).
 - The input does not take part in an outer `<form>`.
 
 ## Test

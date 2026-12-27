@@ -70,6 +70,10 @@ Keep README examples npm-friendly: direct custom-element usage and wrapper funct
 ## Package Metadata
 
 - Every bare import in runtime code must be in that package's `dependencies`; hoisting hides omissions locally.
+- Before changing a package version, compare it with the npm registry. If the
+  local version is not published, keep it unless the change requires a larger
+  semver increment. If it is already published, bump according to semver:
+  incompatible change → major, backward-compatible feature → minor, fix → patch.
 - `.npmignore` must list `AGENTS.md`.
 - Package `AGENTS.md` lists under `Repository consumers` are integration and validation points only. The package remains independently publishable; `src/`, stories and another workspace are not part of its published API.
 - New public package → root `package.json` `workspaces`, root `README.md` list, and (components) root `index.js`.

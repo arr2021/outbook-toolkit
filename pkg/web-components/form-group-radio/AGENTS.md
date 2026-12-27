@@ -19,7 +19,7 @@
 ## Gotchas
 
 - `currentValue` changes resync the internal selection.
-- `labelledby` text is copied to `aria-label` at render time (ID references cannot cross Shadow DOM).
+- `labelledby` text is copied to `aria-label` with `getReferencedText` from `@outbook/a11y` (ID references cannot cross Shadow DOM).
 - Checked state is derived from `currentValue`; an item's `isChecked` is overridden.
 - Color swatches are themed through `::part(color-<value>)`.
 - Internal radio styles target the `outbook-form-input-radio` tag name; keep them in sync.

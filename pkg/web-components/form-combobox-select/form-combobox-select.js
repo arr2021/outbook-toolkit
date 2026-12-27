@@ -15,22 +15,12 @@ import { getActionFromKey } from './_lib/get-action-from-key.js';
 import { getUpdatedIndex } from './_lib/get-updated-index.js';
 import { normalizeOptions } from './_lib/normalize-options.js';
 import { renderOption } from './_lib/render-option.js';
+import { getReferencedText } from '@outbook/a11y';
 import {
   renderError,
   isAttributeEnabled,
   renderDescription
 } from '@outbook/commons-form';
-
-// ARIA ID references cannot cross the shadow boundary, so copy the text.
-function getReferencedText(element, ids) {
-  const root = element.getRootNode();
-  const text = String(ids || '')
-    .split(/\s+/)
-    .map(id => id && root.getElementById?.(id)?.textContent.trim())
-    .filter(Boolean)
-    .join(' ');
-  return text || undefined;
-}
 
 function ComponentFormComboboxSelect(element) {
   const {

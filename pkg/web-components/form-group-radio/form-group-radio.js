@@ -5,17 +5,7 @@ import { component, useEffect, useState, useMemo } from 'haunted';
 import { adoptStyles } from 'lit';
 import styleComponent from './_style/form-group-radio.style.js';
 import { FormInputRadio } from './_lib/form-input-radio.js';
-
-// ARIA ID references cannot cross the shadow boundary, so copy the text.
-function getReferencedText(element, ids) {
-  const root = element.getRootNode();
-  const text = String(ids || '')
-    .split(/\s+/)
-    .map(id => id && root.getElementById?.(id)?.textContent.trim())
-    .filter(Boolean)
-    .join(' ');
-  return text || undefined;
-}
+import { getReferencedText } from '@outbook/a11y';
 
 function FormGroupRadioComponent(element) {
   const {

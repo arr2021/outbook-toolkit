@@ -6,6 +6,7 @@ Event/key predicates and focus helpers. Entry: `a11y.js`; types: `a11y.d.ts`.
 
 - `isEventClick`, `isKey{Enter,Space,EnterOrKeySpace,Escape,Home,End}`, `isKeyArrow{Up,Down,Left,Right}`.
 - `getFocusableElements(element)`, `selectorFosusables` (misspelled but public; do not rename).
+- `getReferencedText(element, ids)` resolves label text from the same document or shadow root.
 
 ## Repository consumers
 

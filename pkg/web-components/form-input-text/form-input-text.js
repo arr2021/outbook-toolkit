@@ -3,7 +3,12 @@ import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
-import { isEventClick, isKeyEnter, isKeyEnterOrKeySpace } from '@outbook/a11y';
+import {
+  getReferencedText,
+  isEventClick,
+  isKeyEnter,
+  isKeyEnterOrKeySpace
+} from '@outbook/a11y';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
@@ -28,17 +33,6 @@ function getValidateMessage({ literals, type, isRequired }) {
 // is never in the element's light DOM.
 function getInternalInput(element) {
   return element?.shadowRoot?.querySelector('input') ?? null;
-}
-
-// ARIA ID references cannot cross the shadow boundary, so copy the text.
-function getReferencedText(element, ids) {
-  const root = element.getRootNode();
-  const text = String(ids || '')
-    .split(/\s+/)
-    .map(id => id && root.getElementById?.(id)?.textContent.trim())
-    .filter(Boolean)
-    .join(' ');
-  return text || undefined;
 }
 
 function ComponentFormInputText(element) {
