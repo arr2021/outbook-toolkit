@@ -9,7 +9,7 @@ import {
   TEXT_WEIGHT_DEFAULT
 } from './_lib/constants.js';
 
-class TypeHeroComponent extends LitElement {
+export class TypeHeroComponent extends LitElement {
   static properties = {
     primary: { type: String, reflect: true },
     secondary: { type: String, reflect: true },

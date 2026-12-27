@@ -20,6 +20,8 @@ Wrapper `TypeHero(props)`.
   so do not default either one.
 - Warns in the console if connected without `primary` or `secondary`.
 - No heading semantics: wrap in `h1`-`h6` when needed.
-- No `.d.ts`; the element class is not exported.
+- Public TypeScript declarations: `type-hero.d.ts`; `TypeHeroComponent` is
+  exported for custom-element typing and `HTMLElementTagNameMap` registration.
+- README documents wrapper-only `extraClasses`, Shadow Parts, and CSS custom properties.
 
 Test: `npx vitest run pkg/web-components/type-hero`.
