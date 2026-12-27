@@ -49,5 +49,5 @@ button {
 .button-toggle__icon {
   width: var(--_size);
   height: var(--_size);
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }`;

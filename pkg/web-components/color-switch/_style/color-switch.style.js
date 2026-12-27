@@ -44,7 +44,7 @@ li {
 }
 
 .item {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   width: 100%;
   display: block;
 }

@@ -16,7 +16,10 @@
     "registry": "https://registry.npmjs.com/",
     "access": "public"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@outbook/design-decisions": ">=1.1.13",
+    "@outbook/i18n": ">=1.0.1"
+  },
   "dependencies": {
     "@outbook/icons": ">=1.3.9",
     "@outbook/webcomponents-type-icon": ">=1.1.5"

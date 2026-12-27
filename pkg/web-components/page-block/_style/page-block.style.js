@@ -64,7 +64,7 @@ export default css`:host {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 }
 .page-block.is-default {
-  background-color: light-dark(oklch(from oklch(100% 0 0deg) l c h/45%), oklch(from oklch(0% 0 0deg) l c h/25%));
+  background-color: light-dark(oklch(from oklch(100% 0 0deg) l c h / 45%), oklch(from oklch(0% 0 0deg) l c h / 25%));
   border: 1px solid light-dark(oklch(92.2% 0 0deg), oklch(37.1% 0 0deg));
 }
 .page-block.has-accent {

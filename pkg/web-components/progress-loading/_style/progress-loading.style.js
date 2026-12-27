@@ -32,7 +32,7 @@ export default css`:host {
 }
 
 .progress__item {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   width: var(--_size);
   height: var(--_size);
   display: flex;
@@ -49,7 +49,7 @@ export default css`:host {
   border-style: solid;
   border-color: var(--_color-primary) var(--_color-secondary) var(--_color-primary) var(--_color-secondary);
   animation: loading-animation 1.2s linear infinite;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .progress__text {

@@ -177,7 +177,7 @@ outbook-form-input-radio {
 .radio-input__media {
   width: var(--_item--image-width);
   position: relative;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   margin: var(--_item--media-margin);
   border-radius: 0.375rem;
@@ -234,7 +234,7 @@ outbook-form-input-radio {
 }
 
 .radio-input__color-inner {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   width: 72%;
   height: 72%;
   border-radius: 50%;

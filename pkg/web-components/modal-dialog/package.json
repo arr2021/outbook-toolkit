@@ -23,7 +23,8 @@
   "description": "Web components modal-dialog",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=1.1.7",
+    "@outbook/webcomponents-form-input-text": ">=1.2.2"
   },
   "dependencies": {
     "@outbook/icons": ">=1.3.1",

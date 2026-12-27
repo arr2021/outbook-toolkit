@@ -38,5 +38,8 @@
   },
   "peerDependencies": {
     "lit": "^3.0.0"
+  },
+  "devDependencies": {
+    "@outbook/i18n": ">=1.0.1"
   }
 }

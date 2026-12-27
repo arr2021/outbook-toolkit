@@ -28,7 +28,7 @@ export default css`:host([size=XS]) {
 :host {
   color-scheme: inherit;
   display: inline-block;
-  aspect-ratio: var(--_ratio, 4/3);
+  aspect-ratio: var(--_ratio, 4 / 3);
   width: var(--_width, 100%);
 }
 

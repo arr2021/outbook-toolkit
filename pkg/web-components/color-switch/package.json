@@ -19,7 +19,8 @@
   },
   "devDependencies": {
     "@outbook/design-decisions": ">=1.1.10",
-    "@outbook/colorful": ">=1.1.4"
+    "@outbook/colorful": ">=1.1.4",
+    "@outbook/i18n": ">=1.0.1"
   },
   "dependencies": {
     "uuid": "^12.0.0 || ^13.0.0 || ^14.0.0",

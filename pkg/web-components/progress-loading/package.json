@@ -24,7 +24,8 @@
   "description": "Web component progress-loading",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=1.1.7",
+    "@outbook/i18n": ">=1.0.1"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

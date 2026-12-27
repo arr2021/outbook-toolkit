@@ -6,7 +6,7 @@ export default css`:host {
   align-items: center;
   width: var(--_size, auto);
   height: var(--_size, auto);
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 :host([size=XXS]) {

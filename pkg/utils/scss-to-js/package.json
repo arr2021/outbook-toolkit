@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/scss-to-js",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Convert SCSS files to JavaScript Lit CSS templates with dependency tracking and watch mode",
   "type": "module",
   "private": false,
@@ -12,7 +12,7 @@
   "dependencies": {
     "autoprefixer": "^10.6.0",
     "chokidar": "^5.0.0",
-    "sass": "^1.104.1",
+    "sass": "^1.104.1 || ^2.0.0",
     "postcss": "^8.5.28",
     "glob": "^13.0.6"
   },

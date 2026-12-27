@@ -48,7 +48,7 @@ summary::-webkit-details-marker {
   flex: none;
   width: var(--_size-icon);
   height: var(--_size-icon);
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .block-detail__detail[hidden] {

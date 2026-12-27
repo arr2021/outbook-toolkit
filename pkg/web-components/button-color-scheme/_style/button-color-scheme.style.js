@@ -66,7 +66,7 @@ export default css`:host {
 }
 
 .button-color-scheme__icon {
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   height: var(--_height);
 }
 

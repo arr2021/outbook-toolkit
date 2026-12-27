@@ -308,7 +308,7 @@ export default css`.skeleton-loader {
 
 .player-playlist__item-playing-icon-inner {
   width: 100%;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .group-items--indicators {
