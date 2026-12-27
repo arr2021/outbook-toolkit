@@ -6,6 +6,17 @@ import { adoptStyles } from 'lit';
 import styleComponent from './_style/form-group-radio.style.js';
 import { FormInputRadio } from './_lib/form-input-radio.js';
 
+// ARIA ID references cannot cross the shadow boundary, so copy the text.
+function getReferencedText(element, ids) {
+  const root = element.getRootNode();
+  const text = String(ids || '')
+    .split(/\s+/)
+    .map(id => id && root.getElementById?.(id)?.textContent.trim())
+    .filter(Boolean)
+    .join(' ');
+  return text || undefined;
+}
+
 function FormGroupRadioComponent(element) {
   const {
     props,
@@ -19,7 +30,7 @@ function FormGroupRadioComponent(element) {
     currentValue: _currentValue = null,
     isColorSelection = false,
     isImageSelection = false
-  } = props;
+  } = props || {};
   const isVertical = orientation === 'vertical';
   const mainClasses = useMemo(() => {
     return classMap({
@@ -31,6 +42,9 @@ function FormGroupRadioComponent(element) {
   }, [isVertical, isColorSelection, isImageSelection]);
   const [currentValue, setCurrentValue] = useState(_currentValue);
   useEffect(() => {
+    setCurrentValue(_currentValue);
+  }, [_currentValue]);
+  useEffect(() => {
     if (element.shadowRoot) {
       adoptStyles(element.shadowRoot, [styleComponent]);
     }
@@ -40,6 +54,7 @@ function FormGroupRadioComponent(element) {
       class="${mainClasses}"
       role="radiogroup"
       aria-labelledby="${ifDefined(labelledby || undefined)}"
+      aria-label="${ifDefined(getReferencedText(element, labelledby))}"
     >
       ${items.map(itemProps => {
         return html`

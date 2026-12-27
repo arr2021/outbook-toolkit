@@ -159,6 +159,37 @@ describe('Router', () => {
     });
   });
 
+  describe('hashchange after goTo()', () => {
+    // Waiting for a specific event also drains those queued by earlier tests
+    const changeHash = (hash, change) =>
+      new Promise(resolve => {
+        const listener = ev => {
+          if (new URL(ev.newURL).hash !== hash) return;
+          window.removeEventListener('hashchange', listener);
+          resolve();
+        };
+        window.addEventListener('hashchange', listener);
+        change();
+      });
+    const setHash = hash =>
+      changeHash(hash, () => (window.location.hash = hash));
+
+    it('runs the handler once, and still reacts to later changes', async () => {
+      await setHash('#/start');
+      router = new Router({ historyMode: false });
+      const handler = vi.fn();
+      router.get('/once', handler);
+      router.init();
+
+      await changeHash('#/once', () => router.goTo('/once'));
+      expect(handler).toHaveBeenCalledTimes(1);
+
+      await setHash('#/other');
+      await setHash('#/once');
+      expect(handler).toHaveBeenCalledTimes(2);
+    });
+  });
+
   describe('router notFoundHandler()', () => {
     it('should call custom not found handler', () => {
       router = new Router({ historyMode: false });

@@ -1,5 +1,5 @@
 ---
-name: outbook-add-types-component
+name: local-add-types-component
 description: Adds hand-written TypeScript declarations to an existing publishable JavaScript package under pkg/, including web components, utilities, hooks, design packages, and other package entry points.
 ---
 

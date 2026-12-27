@@ -1,5 +1,5 @@
 ---
-name: outbook-translate-component
+name: local-translate-component
 description: Translates a web component _i18n directory structure under pkg/web-components/<component-name>
 ---
 
@@ -19,10 +19,10 @@ This skill generates translation files for a web component's `_i18n` folder: `pk
 4. Check which locale `.json` files already exist in the `_i18n` folder — **do not overwrite existing locale files**.
 5. List all available locales (run from the repo root):
    ```bash
-   node .agents/skills/outbook-translate-component/list-i18n-locales.js
+   node .agents/skills/local-translate-component/list-i18n-locales.js
    ```
 6. For each locale **not already present**, create `<locale>.json` in the `_i18n` folder with all keys from `en.json` translated to that language. Keep the same JSON structure and key names as `en.json`.
-7. Update `_i18n/i18n.js` to import and register all locales (including newly added ones). Use the following pattern:
+7. Update `_i18n/i18n.js` to import and register all locales (including newly added ones). Keep the file's existing exported function and behavior (`loadLiterals`, `getI18n` or `getStrings`). Only if `i18n.js` does not exist, use this pattern:
 
    ```js
    import defaultLiterals from './en.json';

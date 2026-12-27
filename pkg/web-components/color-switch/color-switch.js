@@ -50,7 +50,7 @@ export class ComponentColorSwitch extends LitElement {
     this.items = [];
     this.inputName = 'color-input';
     this.selectedValue = '';
-    this.lang = 'en';
+    this.lang = '';
     this._generatedId = `color-switch-${uuid()}`;
   }
 
@@ -163,7 +163,7 @@ export function ColorSwitch(props) {
     selectedValue = '',
     labelSelected,
     inputName = `input-${uuid()}`,
-    lang = 'en'
+    lang
   } = props;
 
   return html`<outbook-color-switch
@@ -172,7 +172,7 @@ export function ColorSwitch(props) {
     .items=${items}
     class="${extraClasses ?? ''}"
     selected-value="${selectedValue}"
-    lang="${lang}"
+    lang="${lang || nothing}"
     input-name="${inputName}"
     @color-change="${eventFn}"
   ></outbook-color-switch>`;

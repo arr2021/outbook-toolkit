@@ -81,7 +81,7 @@ class ComponentFormInputSwitch extends LitElement {
             id="${_baseId}"
             name="${this.name}"
             value="${this.value}"
-            ?checked="${this.checked}"
+            .checked="${this.checked}"
             ?disabled="${isDisabled}"
             @change="${this.handleChange}"
             role="switch"

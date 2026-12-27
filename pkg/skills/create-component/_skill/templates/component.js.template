@@ -22,15 +22,14 @@ export class Component{{COMPONENT_CLASS}} extends LitElement {
 
   render() {
     const literals = getI18n(this.resolvedLocale);
-    return html`<div class="{{COMPONENT_NAME}}">${this.text}</div>`;
+    return html`<div class="{{COMPONENT_NAME}}" title="${literals.label}">
+      ${this.text}
+    </div>`;
   }
 }
 
 if (!customElements.get('outbook-{{COMPONENT_NAME}}')) {
-  customElements.define(
-    'outbook-{{COMPONENT_NAME}}',
-    Component{{COMPONENT_CLASS}}
-  );
+  customElements.define('outbook-{{COMPONENT_NAME}}', Component{{COMPONENT_CLASS}});
 }
 
 export function {{COMPONENT_CLASS}}(props) {

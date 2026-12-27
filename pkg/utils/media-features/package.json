@@ -1,6 +1,6 @@
 {
   "name": "@outbook/media-features",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Get media capabilities from browsers",
   "type": "module",
   "main": "index.js",
@@ -11,7 +11,8 @@
   "files": [
     "index.js",
     "_lib",
-    "samples"
+    "samples",
+    "!samples/*.kdenlive"
   ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

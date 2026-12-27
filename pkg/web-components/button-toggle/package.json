@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-button-toggle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "button-toggle.js",
   "types": "button-toggle.d.ts",
   "exports": {

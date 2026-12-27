@@ -42,7 +42,7 @@ class TypeHeroComponent extends LitElement {
     const mainClasses = classMap({
       'type-hero': true,
       [`type-hero--size-${size}`]: size,
-      [`type-hero--weight-${weight}`]: true
+      [`type-hero--weight-${weight}`]: weight
     });
     return html`
       <span class="${mainClasses}">

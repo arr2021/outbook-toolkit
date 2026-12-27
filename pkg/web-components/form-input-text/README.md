@@ -13,7 +13,8 @@ npm install @outbook/webcomponents-form-input-text
 ### As a Lit Element
 
 ```javascript
-import { html, useState } from 'lit';
+import { html } from 'lit';
+import { component, useState } from 'haunted';
 import { FormInputText } from '@outbook/webcomponents-form-input-text';
 
 function MyForm() {
@@ -41,7 +42,7 @@ function MyForm() {
         type: 'email',
         inputName: 'email',
         label: 'Email Address',
-        required: true,
+        isRequired: true,
         inputValue: email,
         onInput: handleEmailInput,
         validateFn: handleValidation
@@ -50,7 +51,7 @@ function MyForm() {
         type: 'password',
         inputName: 'password',
         label: 'Password',
-        required: true,
+        isRequired: true,
         inputValue: password,
         onInput: handlePasswordInput,
         validateFn: handleValidation
@@ -58,6 +59,8 @@ function MyForm() {
     </form>
   `;
 }
+
+customElements.define('my-form', component(MyForm));
 ```
 
 ### Direct HTML Usage
@@ -108,7 +111,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | `type`             | `type`            | `String` | `'text'`     | The input type (e.g., `text`, `email`, `password`).                                                            |
 | `input-name`       | `inputName`       | `String` | `''`         | The `name` attribute for the internal `<input>` element.                                                       |
 | `label`            | `label`           | `String` | `''`         | The text for the input's label.                                                                                |
-| `labelledby`       | `labelledby`      | `String` | `undefined`  | `aria-labelledby` attribute for accessibility.                                                                 |
+| `labelledby`       | `labelledby`      | `String` | `undefined`  | ID of an external label. Its text is copied to the input's `aria-label`.                                       |
 | `placeholder`      | `placeholder`     | `String` | `undefined`  | The `placeholder` text for the input.                                                                          |
 | `input-id`         | `inputId`         | `String` | `null`       | The `id` for the internal `<input>`. A unique ID is generated if not provided.                                 |
 | `icon`             | `icon`            | `String` | `null`       | The name of an icon to display inside the input.                                                               |

@@ -21,7 +21,7 @@ export const LOCALES = {
   id: 'Bahasa Indonesia',
   it: 'Italiano',
   ja: '日本語',
-  km: 'ភាសាខ្مែរ',
+  km: 'ភាសាខ្មែរ',
   ko: '한국어',
   lo: 'ລາວ',
   ms: 'Bahasa Melayu',

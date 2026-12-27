@@ -64,12 +64,12 @@ import '@outbook/webcomponents-player-artwork';
 | `[size]`    | number (e.g. `192`) | Base slot size in px (same key for both densities). |
 | `[density]` | `1x` or `2x`        | Density variant of the asset.                       |
 
-For each base size `S` in `sizes`:
+Only the first entry of `sizes` is used:
 
-| Variant | `[size]` | `[density]` | Real file width | `srcset` descriptor |
-| ------- | -------- | ----------- | --------------- | ------------------- |
-| 1x      | `S`      | `1x`        | `S`             | `S w`               |
-| 2x      | `S`      | `2x`        | `S * 2`         | `S * 2 w`           |
+| Variant | `[size]`   | `[density]` | Real file width | `srcset` descriptor |
+| ------- | ---------- | ----------- | --------------- | ------------------- |
+| 1x      | `sizes[0]` | `1x`        | `sizes[0]`      | `1x`                |
+| 2x      | `sizes[0]` | `2x`        | `sizes[0] * 2`  | `2x`                |
 
 CDN layout example for slot `96`:
 
@@ -81,13 +81,9 @@ CDN layout example for slot `96`:
 Generated `srcset` for `src="/artwork/[size]/[density]/cover.jpg"` and `sizes=[96, 128]`:
 
 ```text
-/artwork/96/1x/cover.jpg 96w,
-/artwork/96/2x/cover.jpg 192w,
-/artwork/128/1x/cover.jpg 128w,
-/artwork/128/2x/cover.jpg 256w
+/artwork/96/1x/cover.jpg 1x,
+/artwork/96/2x/cover.jpg 2x
 ```
-
-Width collisions (2x of one slot equals 1x of another) are deduped.
 
 A `src` without placeholders is used as a single fixed image URL.
 
@@ -100,7 +96,7 @@ Used by the `PlayerArtwork` wrapper function:
 | `class`         | `extraClasses` | `String`  | `undefined`           | CSS classes applied to the host element.                                                            |
 | `natural-ratio` | `naturalRatio` | `Boolean` | `false`               | Preserves original image ratio.                                                                     |
 | `src`           | `src`          | `String`  | `undefined`           | Path template with `[size]`/`[density]`, or a plain URL for a fixed image.                          |
-| `sizes`         | `sizes`        | `Array`   | `[48,96,128,192,256]` | Base (1x) slot sizes used to resolve the template. Override to match available CDN assets.          |
+| `sizes`         | `sizes`        | `Array`   | `[48,96,128,192,256]` | Base (1x) slot size used to resolve the template; only the first entry is used.                     |
 | `sources`       | `sources`      | `Array`   | `[]`                  | Optional `<picture>` sources. Each object may have `media`, `sizes`, and `src` (template override). |
 | -               | `icon`         | `Object`  | `music_note`          | SVG icon object shown as fallback. Must be passed as a property.                                    |
 
@@ -165,10 +161,10 @@ PlayerArtwork({
   src: '/artwork/[size]/[density]/cover.jpg',
   sizes: [96]
 });
-// srcset: /artwork/96/1x/cover.jpg 96w, /artwork/96/2x/cover.jpg 192w
+// srcset: /artwork/96/1x/cover.jpg 1x, /artwork/96/2x/cover.jpg 2x
 ```
 
-If the CDN exposes several slots, drop `sizes` (or pass the list) and the component builds the full responsive `srcset`.
+Put the slot you want first in `sizes`; without it the default `48` is used.
 
 ### Picture sources (was `sources` with `src1x`/`src2x`)
 

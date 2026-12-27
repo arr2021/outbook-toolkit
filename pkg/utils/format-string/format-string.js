@@ -1,13 +1,7 @@
 export function formatString(template, values = [], named = {}) {
-  return template
-    .replace(/\[(\d+)]/g, (_, index) => {
-      // Numbered placeholders: [0], [1], ...
-      const val = values[parseInt(index, 10)];
-      return val != null ? String(val) : '';
-    })
-    .replace(/\{(\w+)}/g, (_, key) => {
-      // Named placeholders: {name}, {count}, ...
-      const val = named[key];
-      return val != null ? String(val) : '';
-    });
+  // Single pass: inserted values are never parsed as placeholders
+  return template.replace(/\[(\d+)]|\{(\w+)}/g, (_, index, key) => {
+    const val = index !== undefined ? values[parseInt(index, 10)] : named[key];
+    return val != null ? String(val) : '';
+  });
 }

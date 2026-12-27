@@ -1,6 +1,6 @@
 import { {{COMPONENT_NAME_PASCAL}} } from '../{{COMPONENT_NAME}}.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
-import { LOCALES } from '@outbook/i18n';
+import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 
 export default {
   title: 'Components/{{COMPONENT_NAME_PASCAL}}',
@@ -9,10 +9,10 @@ export default {
   render: args => {{COMPONENT_NAME_PASCAL}}(args),
   argTypes: {
     lang: {
-      control: 'select',
-      options: LOCALES,
+      control: { type: 'select', labels: LOCALES },
+      options: LIST_LOCALES,
       description: 'Language for literals'
-    },
+    }
   }
 };
 

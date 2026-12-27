@@ -19,7 +19,10 @@ $-baseline: measures.$baseline;
       color-mix(in oklab, var(--_accent-700) 5%, transparent)
     )
   );
-  color: light-dark(var(--color-accent-900), var(--color-accent-50));
+  color: light-dark(
+    var(--color-accent-900, var(--_accent-900)),
+    var(--color-accent-50, var(--_accent-50))
+  );
   border: 1px solid light-dark(var(--_accent-200), var(--_accent-950));
 }
 

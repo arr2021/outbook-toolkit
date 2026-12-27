@@ -79,14 +79,14 @@ function eventExampleFn(ev) {
 import {
   isKeyArrowUp,
   isKeyArrowRight,
-  isKeyArrowBottom,
+  isKeyArrowDown,
   isKeyArrowLeft
 } from '@outbook/a11y';
 
 function eventExampleFn(ev) {
   isKeyArrowUp(ev);
   isKeyArrowRight(ev);
-  isKeyArrowBottom(ev);
+  isKeyArrowDown(ev);
   isKeyArrowLeft(ev);
 }
 ```

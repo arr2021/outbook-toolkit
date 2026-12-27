@@ -122,12 +122,11 @@ function ComponentPlayer(element) {
     let isActive = true;
 
     if (coverUrl) {
-      setHasProminentColors(true);
-
       getBackgroundColor(coverUrl)
         .then(colorString => {
           if (isActive) {
             setProminentColors(colorString);
+            setHasProminentColors(Boolean(colorString));
           }
         })
         .catch(err => {
@@ -376,7 +375,8 @@ function ComponentPlayer(element) {
     },
     stop: handleSessionStop,
     play: handleSessionPlay,
-    pause: handleSessionPause
+    pause: handleSessionPause,
+    seek: seekTo
   };
 
   function handleAudioEnd() {
@@ -398,7 +398,10 @@ function ComponentPlayer(element) {
   }
 
   function handleReposition(ev) {
-    const newTime = ev.detail.currentTime;
+    seekTo(ev.detail.currentTime);
+  }
+
+  function seekTo(newTime) {
     const media = getMediaElement();
     if (
       !media ||
@@ -436,7 +439,9 @@ function ComponentPlayer(element) {
                       indexSelected,
                       isPlaying,
                       handleAudio,
-                      listId
+                      listId,
+                      lang: currentLang,
+                      currentTime
                     });
                   }
                 })}

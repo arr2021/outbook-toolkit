@@ -32,7 +32,7 @@ function render() {
 
 ### Direct HTML Usage
 
-You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. When using direct HTML, you will need to manually manage the `slot` attributes for content.
+You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. When using direct HTML, set the `props` JavaScript property (the tabs are built from `props.items`) and manage the `slot` attributes for content.
 
 ```javascript
 import '@outbook/webcomponents-tabs';
@@ -47,6 +47,12 @@ import '@outbook/webcomponents-tabs';
     <p>Content for Tab 2</p>
   </div>
 </outbook-tabs>
+
+<script>
+  document.querySelector('outbook-tabs').props = {
+    items: [{ title: 'Tab 1' }, { title: 'Tab 2' }]
+  };
+</script>
 ```
 
 ## Component: `outbook-tabs`

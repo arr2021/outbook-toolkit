@@ -6,7 +6,7 @@ import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import styleComponent from './_style/type-link.style.js';
 import { isEventClick, isKeyEnter, isKeySpace } from '@outbook/a11y';
 import { resolveLocale } from '@outbook/resolve-locale';
-import { loadLiterals as getI18n } from './_i18n/i18n.js';
+import { getLiterals } from './_i18n/i18n.js';
 
 export class ComponentTypeLink extends LitElement {
   static properties = {
@@ -86,7 +86,7 @@ export class ComponentTypeLink extends LitElement {
   };
 
   focus() {
-    const element = this.shadowRoot?.querySelector('[tabindex="0"]');
+    const element = this.shadowRoot?.querySelector('[tabindex="0"], a[href]');
     if (element) {
       element.focus();
     }
@@ -109,7 +109,7 @@ export class ComponentTypeLink extends LitElement {
   }
 
   render() {
-    const literals = getI18n(this.resolvedLocale);
+    const literals = getLiterals(this.resolvedLocale);
     const mainClasses = classMap({
       'type-link': true,
       'type-link--generated': this.generated,
@@ -117,15 +117,23 @@ export class ComponentTypeLink extends LitElement {
     });
 
     if (this.target) {
+      // aria-label replaces the content, so it must carry the new-tab notice
+      const ariaLabel =
+        this.label && this.target === '_blank'
+          ? `${this.label} (${literals.opensInNewTab})`
+          : this.label;
+
       return html`
         <a
           class="${mainClasses}"
-          href="${this.url}"
+          href="${this.isDisabled ? nothing : this.url}"
+          role="${this.isDisabled ? 'link' : nothing}"
+          aria-disabled="${this.isDisabled ? 'true' : nothing}"
           target="${ifDefined(this.target)}"
           rel="noreferrer noopener"
           title="${ifDefined(this.label || this.title || undefined)}"
-          aria-label="${ifDefined(this.label || undefined)}"
-          @click="${this._handleExternal}"
+          aria-label="${ifDefined(ariaLabel || undefined)}"
+          @click="${this.isDisabled ? nothing : this._handleExternal}"
         >
           ${this._renderContent()}
           ${

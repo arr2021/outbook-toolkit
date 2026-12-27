@@ -1,0 +1,28 @@
+# AGENTS.md
+
+`outbook-form-input-switch`: checkbox with `role="switch"` (LitElement). Wrapper: `FormInputSwitch(props)`.
+
+## Layout
+
+- `_lib/list-icons.js` (thumb icons), `_lib/constants.js` (sizes `S`, `M`, `L`; default `L`).
+- `_stories/decorator.js` shows the live state from `input-change`.
+
+## API
+
+- Attributes: `label`, `name`, `value`, `size`, `input-id`, `test-id`, `status` (`enabled`/`disabled`), `checked`.
+- `checked` is a string, not a boolean attribute: only `checked="true"` turns it on; bare `checked` is false.
+- Event `input-change` (bubbling, composed): `{ checked, originalEvent }`.
+- Wrapper renames: `id`, `isDisabled`, `isChecked`, `eventFn`, `extraClasses`.
+
+## Gotchas
+
+- Invalid `size` falls back to `L`.
+- The generated id is cached per instance; keep it stable across renders.
+- The thumb position follows the native `:checked` state while the icon follows the `checked` property; keep both in sync.
+- The accessible name comes from `label`.
+- Public theming uses `--outbook-form-input-switch--*` custom properties.
+- The input lives in Shadow DOM, so it does not take part in an outer `<form>`.
+
+## Test
+
+`npx vitest run pkg/web-components/form-input-switch`

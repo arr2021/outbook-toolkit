@@ -105,7 +105,7 @@ export default css`.skeleton-loader {
     var(--_accent-800),
     var(--_accent-200)
   );
-  --outbook-player-timeline--chapter--mark-color: light-dark(
+  --outbook-player-timeline--chapter-mark-color: light-dark(
     oklch(14.5% 0 0deg),
     oklch(98.5% 0 0deg)
   );

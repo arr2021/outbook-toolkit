@@ -1,2 +1,2 @@
-export * from './material/index.d.ts';
-export * from './branding/index.d.ts';
+export * from './material/index.js';
+export * from './branding/index.js';

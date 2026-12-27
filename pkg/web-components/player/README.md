@@ -62,26 +62,22 @@ import '@outbook/webcomponents-player';
   show-artwork="true"
   show-track-number="true"
   playlist-align="right"
-  .playlist='[
-    {
-      "file": "path/to/your/audio1.mp3",
-      "title": "Song Title 1",
-      "artist": "Artist Name 1",
-      "album": "Album Name 1",
-      "artwork": "/artwork/[size]/[density]/cover1.jpg"
-    },
-    {
-      "file": "path/to/your/audio2.mp3",
-      "title": "Song Title 2",
-      "artist": "Artist Name 2",
-      "album": "Album Name 2",
-      "artwork": "/artwork/[size]/[density]/cover2.jpg"
-    }
-  ]'
 ></outbook-player>
 ```
 
-**Note:** When using the `playlist` property directly in HTML, you must pass a JSON string. Ensure the JSON is valid and properly escaped if necessary.
+`playlist` has no HTML attribute; set it as a JavaScript property:
+
+```javascript
+document.querySelector('outbook-player').playlist = [
+  {
+    file: 'path/to/your/audio1.mp3',
+    title: 'Song Title 1',
+    artist: 'Artist Name 1',
+    album: 'Album Name 1',
+    artwork: '/artwork/[size]/[density]/cover1.jpg'
+  }
+];
+```
 
 ### Track Object
 
@@ -95,6 +91,8 @@ Each item in `playlist` describes one track:
 | `album`   | `String` | No       | Album name.                                                                                                                                                                            |
 | `artwork` | `String` | No       | Artwork URL template. `[size]` and `[density]` placeholders are replaced with the requested size (e.g. `384`) and density (e.g. `1x`). Example: `/artwork/[size]/[density]/cover.jpg`. |
 | `cover`   | `Object` | No       | Optional. Only `cover.extension` (e.g. `'jpg'`, `'png'`) is read, to set the artwork MIME type for OS media controls.                                                                  |
+
+Tracks may also include `chapters` (see the [playlist item chapters](../player-playlist-item/README.md#chapters)); selecting one in the playlist seeks to it. Timeline marks are read separately from `metadata.chapters`.
 
 Tracks without `artwork` are shown without cover art, and the background falls back to the default color.
 

@@ -1,19 +1,20 @@
 {
   "name": "@arr2019/webcomponents-view-page",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "main": "view-page.js",
+  "type": "module",
   "private": false,
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bugs": {
-    "url": "https://gitlab.com/arr2019/pkg-commons/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/pkg-commons/pkg/webcomponents/view-page#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/view-page#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/pkg-commons.git",
-    "directory": "pkg/webcomponents/view-page"
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "directory": "pkg/web-components/view-page"
   },
   "publishConfig": {
     "registry": "https://npm.digitalpapyrus.es/",

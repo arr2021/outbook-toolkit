@@ -21,9 +21,13 @@ class TypeTitleComponent extends LitElement {
       return this.date;
     }
 
-    return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(
-      value
-    );
+    // Date-only ISO strings parse as UTC midnight; format them in UTC too
+    const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(this.date);
+
+    return new Intl.DateTimeFormat(undefined, {
+      dateStyle: 'medium',
+      timeZone: isDateOnly ? 'UTC' : undefined
+    }).format(value);
   }
 
   render() {

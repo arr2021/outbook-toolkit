@@ -75,7 +75,8 @@ describe('setupMediaSession', () => {
           {
             file: '/audio/valid.mp3',
             title: 'Valid track',
-            cover: { path: '/images', name: 'cover', extension: 'png' }
+            artwork: '/images/cover.png',
+            cover: { extension: 'png' }
           }
         ],
         handleAudio: {

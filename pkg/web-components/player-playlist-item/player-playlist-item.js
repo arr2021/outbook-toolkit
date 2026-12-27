@@ -44,23 +44,36 @@ const INDICATORS = {
   }
 };
 
+// Allows show-*="false" in plain HTML for options that default to true
+const booleanDefaultTrue = {
+  fromAttribute: value => value !== null && value !== 'false',
+  toAttribute: value => (value ? '' : null)
+};
+
 class ComponentPlayerPlaylistItem extends LitElement {
   static styles = [styleComponent];
 
   static properties = {
     playState: { type: String, reflect: true, attribute: 'play-state' },
     isCurrent: { type: Boolean, reflect: true, attribute: 'is-current' },
-    showArtwork: { type: Boolean, reflect: true, attribute: 'show-artwork' },
+    showArtwork: {
+      type: Boolean,
+      reflect: true,
+      attribute: 'show-artwork',
+      converter: booleanDefaultTrue
+    },
     indicators: { type: Array },
     showTrackNumber: {
       type: Boolean,
       reflect: true,
-      attribute: 'show-track-number'
+      attribute: 'show-track-number',
+      converter: booleanDefaultTrue
     },
     showFileExtension: {
       type: Boolean,
       reflect: true,
-      attribute: 'show-file-extension'
+      attribute: 'show-file-extension',
+      converter: booleanDefaultTrue
     },
     size: { type: String, reflect: true },
     artwork: { type: String },

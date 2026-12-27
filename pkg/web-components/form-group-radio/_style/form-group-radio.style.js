@@ -150,6 +150,11 @@ outbook-form-input-radio {
   display: flex;
 }
 
+.radio-input--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 .radio-input__input {
   position: absolute;
   left: -9999px;

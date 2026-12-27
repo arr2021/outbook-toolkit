@@ -44,8 +44,10 @@ export class ComponentBlockDetail extends LitElement {
     };
 
     return html`
+      <!-- title="" stops the host title attribute showing as a tooltip -->
       <details
         class="block-detail"
+        title=""
         ?open=${this.isExpanded}
         @toggle=${this._handleToggle}
       >

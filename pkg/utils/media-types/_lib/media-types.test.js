@@ -11,6 +11,10 @@ const tests = [
     result: 'video/mp4'
   },
   {
+    extension: '.WebM',
+    result: 'video/webm'
+  },
+  {
     extension: 'xyz',
     result: 'application/octet-stream'
   }

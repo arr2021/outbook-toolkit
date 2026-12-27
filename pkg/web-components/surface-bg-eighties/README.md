@@ -1,11 +1,11 @@
-# @outbook/webcomponents-surface-bg-eighties
+# @arr2019/webcomponents-surface-bg-eighties
 
 This package provides an animated background component with eighties retro style, featuring a synthwave landscape with mountains, cityscape, and optional daylight mode.
 
 ## Installation
 
 ```bash
-npm install @outbook/webcomponents-surface-bg-eighties
+npm install @arr2019/webcomponents-surface-bg-eighties
 ```
 
 ## Usage
@@ -14,7 +14,7 @@ npm install @outbook/webcomponents-surface-bg-eighties
 
 ```javascript
 import { html } from 'lit';
-import { SurfaceBgEighties } from '@outbook/webcomponents-surface-bg-eighties';
+import { SurfaceBgEighties } from '@arr2019/webcomponents-surface-bg-eighties';
 
 function render() {
   return html`
@@ -30,7 +30,7 @@ function render() {
 You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined.
 
 ```javascript
-import '@outbook/webcomponents-surface-bg-eighties';
+import '@arr2019/webcomponents-surface-bg-eighties';
 ```
 
 ```html

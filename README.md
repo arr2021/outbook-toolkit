@@ -29,6 +29,18 @@ This project is a monorepo that contains the following packages:
 - [`@outbook/webcomponents-tabs`](pkg/web-components/tabs/README.md)
 - [`@outbook/webcomponents-type-icon`](pkg/web-components/type-icon/README.md)
 - [`@outbook/webcomponents-type-title`](pkg/web-components/type-title/README.md)
+- [`@outbook/webcomponents-badge-default`](pkg/web-components/badge-default/README.md)
+- [`@outbook/webcomponents-color-switch`](pkg/web-components/color-switch/README.md)
+- [`@outbook/webcomponents-form-combobox-select`](pkg/web-components/form-combobox-select/README.md)
+- [`@arr2019/webcomponents-option-menu`](pkg/web-components/option-menu/README.md)
+- [`@outbook/webcomponents-page-block`](pkg/web-components/page-block/README.md)
+- [`@outbook/webcomponents-player-audio-decoy`](pkg/web-components/player-audio-decoy/README.md)
+- [`@outbook/webcomponents-player-mix-artwork`](pkg/web-components/player-mix-artwork/README.md)
+- [`@outbook/webcomponents-player-playlist-item`](pkg/web-components/player-playlist-item/README.md)
+- [`@arr2019/webcomponents-surface-bg-eighties`](pkg/web-components/surface-bg-eighties/README.md)
+- [`@outbook/webcomponents-type-hero`](pkg/web-components/type-hero/README.md)
+- [`@outbook/webcomponents-type-link`](pkg/web-components/type-link/README.md)
+- [`@arr2019/webcomponents-view-page`](pkg/web-components/view-page/README.md)
 
 ### Helpers
 
@@ -36,6 +48,36 @@ This project is a monorepo that contains the following packages:
 - [`@outbook/design-decisions`](pkg/design/design-decisions/README.md)
 - [`@outbook/icons`](pkg/design/icons/README.md)
 - [`@outbook/hooks`](pkg/hooks/README.md)
+- [`@outbook/commons-form`](pkg/commons/form/README.md)
+- [`@arr2019/images-wallpaper`](pkg/design/images-wallpaper/README.md)
+
+### Utilities
+
+- [`@outbook/a11y`](pkg/utils/a11y/README.md)
+- [`@outbook/capabilities`](pkg/utils/capabilities/)
+- [`@arr2019/empty`](pkg/utils/empty/README.md)
+- [`@outbook/format-bitrate`](pkg/utils/format-bitrate/README.md)
+- [`@outbook/format-file-size`](pkg/utils/format-file-size/README.md)
+- [`@outbook/format-string`](pkg/utils/format-string/README.md)
+- [`@outbook/format-time`](pkg/utils/format-time/README.md)
+- [`@outbook/i18n`](pkg/utils/i18n/)
+- [`@outbook/media-features`](pkg/utils/media-features/README.md)
+- [`@arr2019/media-types`](pkg/utils/media-types/README.md)
+- [`@outbook/numbers`](pkg/utils/numbers/README.md)
+- [`@outbook/player-get-artwork`](pkg/utils/player-get-artwork/README.md)
+- [`@outbook/random-integer`](pkg/utils/random-integer/README.md)
+- [`@outbook/resolve-locale`](pkg/utils/resolve-locale/README.md)
+- [`@outbook/router`](pkg/utils/router/README.md)
+- [`@arr2019/router-navigate`](pkg/utils/router-navigate/README.md)
+- [`@arr2019/scss-to-js`](pkg/utils/scss-to-js/README.md)
+- [`@outbook/shuffle`](pkg/utils/shuffle/README.md)
+- [`@outbook/skill-installer`](pkg/utils/skill-installer/README.md)
+- [`@outbook/stubs`](pkg/utils/stubs/README.md)
+
+### Agent skills
+
+- [`@outbook/skill-create-component`](pkg/skills/create-component/README.md)
+- [`@outbook/skill-create-readme-component`](pkg/skills/create-readme-component/README.md)
 
 ## Usage
 

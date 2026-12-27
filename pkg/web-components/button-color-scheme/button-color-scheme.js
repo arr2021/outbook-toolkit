@@ -48,55 +48,63 @@ export class ComponentButtonColorScheme extends LitElement {
     this.isDark = false;
     this.textVisibility = 'label';
     this.themeManager = null;
-    this._onThemeChange = null;
+    this._activeManager = null;
     this.lang = 'en';
     this.size = SIZE_DEFAULT;
   }
 
   connectedCallback() {
     super.connectedCallback();
-    if (!this.themeManager) return;
-
-    this._onThemeChange = mode => {
-      const isDarkResolved =
-        mode === this.themeManager?.AMBIENT_DARK ||
-        (mode === this.themeManager?.AMBIENT_AUTO &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-      this._isBroadcasting = true;
-      this.isDark = isDarkResolved;
-
-      window.dispatchEvent(
-        new CustomEvent('lumin-mystic:change', {
-          detail: { isDark: isDarkResolved }
-        })
-      );
-
-      this._isBroadcasting = false;
-    };
-    this._onExternalChange = ev => {
-      if (this._isBroadcasting) return; // skip own broadcast
-      this.isDark = ev.detail.isDark;
-    };
-
     window.addEventListener('lumin-mystic:change', this._onExternalChange);
-
-    if (this.themeManager) {
-      this.themeManager.setEventFn(this._onThemeChange);
-      this.themeManager.init();
-    }
-
-    this.themeManager.setEventFn(this._onThemeChange);
-    this.themeManager.init();
+    this._syncThemeManager();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
-    // Reset eventFn to a no-op so stale references don't linger
-    if (this.themeManager) {
-      this.themeManager.setEventFn(() => {});
+    window.removeEventListener('lumin-mystic:change', this._onExternalChange);
+    this._syncThemeManager();
+  }
+
+  willUpdate(changedProperties) {
+    if (changedProperties.has('themeManager')) {
+      this._syncThemeManager();
     }
   }
+
+  // The manager can be assigned or replaced at any time
+  _syncThemeManager() {
+    const next = this.isConnected ? this.themeManager : null;
+    if (next === this._activeManager) return;
+
+    this._activeManager?.setEventFn(() => {});
+    this._activeManager?.destroy?.();
+    this._activeManager = next;
+    next?.setEventFn(this._onThemeChange);
+    next?.init();
+  }
+
+  _onThemeChange = mode => {
+    const isDarkResolved =
+      mode === this.themeManager?.AMBIENT_DARK ||
+      (mode === this.themeManager?.AMBIENT_AUTO &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    this._isBroadcasting = true;
+    this.isDark = isDarkResolved;
+
+    window.dispatchEvent(
+      new CustomEvent('lumin-mystic:change', {
+        detail: { isDark: isDarkResolved }
+      })
+    );
+
+    this._isBroadcasting = false;
+  };
+
+  _onExternalChange = ev => {
+    if (this._isBroadcasting) return; // skip own broadcast
+    this.isDark = ev.detail.isDark;
+  };
 
   _handleClick(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {

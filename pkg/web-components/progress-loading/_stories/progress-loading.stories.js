@@ -23,18 +23,18 @@ export default {
     showText: {
       control: { type: 'boolean' }
     },
-    busy: {
+    ariaBusy: {
       control: { type: 'boolean' }
     },
-    live: {
+    ariaLive: {
       control: { type: 'boolean' }
     }
   }
 };
 
 const defaultProps = {
-  live: true,
-  busy: true,
+  ariaLive: true,
+  ariaBusy: true,
   text: null,
   size: 'L',
   showText: false

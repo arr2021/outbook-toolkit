@@ -57,8 +57,10 @@ render() {
 | `size`   | `string`  | `'L'`   | The size of the indicator. Options: `'L'`, `'M'`, `'S'`.                                         |
 | `live`   | `boolean` | `true`  | Controls `aria-live` behavior: `true` uses polite announcements, `false` sets `aria-live="off"`. |
 | `busy`   | `boolean` | `true`  | Controls `aria-busy` on the status container.                                                    |
-| `text`   | `string`  | `null`  | Optional custom text for `aria-label`. Overrides the default localized text.                     |
+| `text`   | `string`  | `null`  | Optional custom loading text. Overrides the default localized text.                              |
 | `lang`   | `string`  | `'en'`  | The language code for the default "Loading" text.                                                |
+
+In HTML, set `live="false"` or `busy="false"` to disable them. The wrapper uses `ariaLive` and `ariaBusy`. With `show-text` (wrapper: `showText`) the text is visible; otherwise it is only available to assistive technology.
 
 ## Accessibility Notes
 

@@ -1,5 +1,3 @@
-import { LitElement } from 'lit';
-
 export const STATUS_LIST = [
   'neutral',
   'primary',

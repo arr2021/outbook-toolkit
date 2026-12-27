@@ -19,8 +19,7 @@
   "devDependencies": {},
   "dependencies": {
     "@outbook/icons": ">=1.3.9",
-    "@outbook/webcomponents-type-icon": ">=1.1.5",
-    "@outbook/resolve-locale": ">=1.0.1"
+    "@outbook/webcomponents-type-icon": ">=1.1.5"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

@@ -140,4 +140,25 @@ describe('outbook-player-artwork', () => {
 
     element.remove();
   });
+
+  it('keeps the error fallback until the sources content changes', async () => {
+    await import('../player-artwork.js');
+    const element = document.createElement('outbook-player-artwork');
+    element.src = template;
+    element.sources = [{ sizes: [96] }];
+    document.body.appendChild(element);
+    await element.updateComplete;
+    element.handleImageError();
+    await element.updateComplete;
+
+    element.sources = [{ sizes: [96] }];
+    await element.updateComplete;
+    expect(element.imageFailed).toBe(true);
+
+    element.sources = [{ sizes: [192] }];
+    await element.updateComplete;
+    expect(element.imageFailed).toBe(false);
+
+    element.remove();
+  });
 });

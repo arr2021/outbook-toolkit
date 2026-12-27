@@ -74,40 +74,42 @@ item.chapters = [
 
 ### Properties
 
-| Attribute             | Property              | Type      | Default   | Description                                                                                                                                                  |
-| --------------------- | --------------------- | --------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`               | `title`               | `String`  | `''`      | Track title.                                                                                                                                                 |
-| `artist`              | `artist`              | `String`  | `''`      | Track artist.                                                                                                                                                |
-| `album`               | `album`               | `String`  | `''`      | Album name.                                                                                                                                                  |
-| `artwork`             | `artwork`             | `String`  | `''`      | Artwork image URL. Shown when `show-artwork` is set.                                                                                                         |
-| `track-number`        | `trackNumber`         | `String`  | `''`      | Track number label, zero-padded (e.g. `07`). When empty, `track-index + 1` is used.                                                                          |
-| `track-index`         | `trackIndex`          | `Number`  | `0`       | Zero-based index of the track in the playlist. Fallback for the track number.                                                                                |
-| `duration`            | `duration`            | `Number`  | `0`       | Track duration in seconds.                                                                                                                                   |
-| `format`              | `format`              | `String`  | `''`      | File format shown as a badge when `show-file-extension` is set.                                                                                              |
-| `current-time`        | `currentTime`         | `Number`  | `0`       | Playback position in seconds. Used to highlight the active chapter.                                                                                          |
-| `chapters`            | `chapters`            | `Array`   | `[]`      | Chapter list for the track. See [Chapters](#chapters).                                                                                                       |
-| `indicators`          | `indicators`          | `Array`   | `[]`      | Indicators to show: `favorite`, `lyrics`, `chapters`. Unknown values are ignored. A `chapters` indicator is added automatically when chapters exist. |
-| `is-current`          | `isCurrent`           | `Boolean` | `false`   | Marks this item as the current track. Enables the playing state and the chapter list.                                                                        |
-| `play-state`          | `playState`           | `String`  | `stopped` | Playback state: `playing`, `paused` or `stopped`. Unknown values fall back to `stopped`.                                                                     |
-| `size`                | `size`                | `String`  | `M`       | Item size: `M`, `L` or `XL`. `L` and `XL` are simplified layouts with less meta information.                                                                 |
-| `show-artwork`        | `showArtwork`         | `Boolean` | `true`    | Shows the artwork.                                                                                                                                           |
-| `show-track-number`   | `showTrackNumber`     | `Boolean` | `true`    | Shows the track number.                                                                                                                                      |
-| `show-file-extension` | `showFileExtension`   | `Boolean` | `true`    | Shows the file format badge.                                                                                                                                 |
-| `expandable`          | `expandable`          | `Boolean` | `false`   | Shows the expand toggle even when no expandable content is slotted.                                                                                          |
-| `expanded`            | `expanded`            | `Boolean` | `false`   | Whether the expandable area is open. Reflected to the attribute.                                                                                             |
-| `toggle-test-id`      | `toggleTestId`        | `String`  | `''`      | Value for `data-test-id` on the expand toggle button.                                                                                                        |
-| `lang`                | `lang`                | `String`  | `en`      | Language used for the component's UI strings.                                                                                                                |
+| Attribute             | Property            | Type      | Default   | Description                                                                                                                                          |
+| --------------------- | ------------------- | --------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`               | `title`             | `String`  | `''`      | Track title.                                                                                                                                         |
+| `artist`              | `artist`            | `String`  | `''`      | Track artist.                                                                                                                                        |
+| `album`               | `album`             | `String`  | `''`      | Album name.                                                                                                                                          |
+| `artwork`             | `artwork`           | `String`  | `''`      | Artwork image URL. Shown when `show-artwork` is set.                                                                                                 |
+| `track-number`        | `trackNumber`       | `String`  | `''`      | Track number label, zero-padded (e.g. `07`). When empty, `track-index + 1` is used.                                                                  |
+| `track-index`         | `trackIndex`        | `Number`  | `0`       | Zero-based index of the track in the playlist. Fallback for the track number.                                                                        |
+| `duration`            | `duration`          | `Number`  | `0`       | Track duration in seconds.                                                                                                                           |
+| `format`              | `format`            | `String`  | `''`      | File format shown as a badge when `show-file-extension` is set.                                                                                      |
+| `current-time`        | `currentTime`       | `Number`  | `0`       | Playback position in seconds. Used to highlight the active chapter.                                                                                  |
+| `chapters`            | `chapters`          | `Array`   | `[]`      | Chapter list for the track. See [Chapters](#chapters).                                                                                               |
+| `indicators`          | `indicators`        | `Array`   | `[]`      | Indicators to show: `favorite`, `lyrics`, `chapters`. Unknown values are ignored. A `chapters` indicator is added automatically when chapters exist. |
+| `is-current`          | `isCurrent`         | `Boolean` | `false`   | Marks this item as the current track. Enables the playing state and the chapter list.                                                                |
+| `play-state`          | `playState`         | `String`  | `stopped` | Playback state: `playing`, `paused` or `stopped`. Unknown values fall back to `stopped`.                                                             |
+| `size`                | `size`              | `String`  | `M`       | Item size: `M`, `L` or `XL`. `L` and `XL` are simplified layouts with less meta information.                                                         |
+| `show-artwork`        | `showArtwork`       | `Boolean` | `true`    | Shows the artwork.                                                                                                                                   |
+| `show-track-number`   | `showTrackNumber`   | `Boolean` | `true`    | Shows the track number.                                                                                                                              |
+| `show-file-extension` | `showFileExtension` | `Boolean` | `true`    | Shows the file format badge.                                                                                                                         |
+| `expandable`          | `expandable`        | `Boolean` | `false`   | Shows the expand toggle even when no expandable content is slotted.                                                                                  |
+| `expanded`            | `expanded`          | `Boolean` | `false`   | Whether the expandable area is open. Reflected to the attribute.                                                                                     |
+| `toggle-test-id`      | `toggleTestId`      | `String`  | `''`      | Value for `data-test-id` on the expand toggle button.                                                                                                |
+| `lang`                | `lang`              | `String`  | `en`      | Language used for the component's UI strings.                                                                                                        |
+
+The `show-*` options default to `true`; disable them in HTML with `="false"`, e.g. `show-artwork="false"`.
 
 ### Chapters
 
 Each entry in `chapters` describes one chapter:
 
-| Property    | Type     | Required | Description                                                                                       |
-| ----------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `start`     | `Number` | Yes      | Chapter start, in units of `time_base`.                                                           |
-| `end`       | `Number` | Yes      | Chapter end, in units of `time_base`.                                                             |
-| `time_base` | `String` | No       | Time base as a fraction, e.g. `1/1000`. Defaults to `1000` when missing or invalid.               |
-| `tags`      | `Object` | No       | Metadata. `tags.title` is shown as the chapter name.                                              |
+| Property    | Type     | Required | Description                                                                         |
+| ----------- | -------- | -------- | ----------------------------------------------------------------------------------- |
+| `start`     | `Number` | Yes      | Chapter start, in units of `time_base`.                                             |
+| `end`       | `Number` | Yes      | Chapter end, in units of `time_base`.                                               |
+| `time_base` | `String` | No       | Time base as a fraction, e.g. `1/1000`. Defaults to `1000` when missing or invalid. |
+| `tags`      | `Object` | No       | Metadata. `tags.title` is shown as the chapter name.                                |
 
 ### Events
 
@@ -134,8 +136,8 @@ This component uses Shadow DOM. Its styles are encapsulated and applied automati
 
 ### Custom Properties
 
-| Custom Property                          | Description                                                                                          |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Custom Property                          | Description                                                                                                 |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `--player-playlist-item--pulse-bg-start` | Start color of the loading pulse background. Defaults to a neutral tone that adapts to light and dark mode. |
 | `--player-playlist-item--pulse-bg-end`   | End color of the loading pulse background. Defaults to a neutral tone that adapts to light and dark mode.   |
 

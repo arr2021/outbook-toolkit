@@ -1,10 +1,10 @@
-import { LitElement, TemplateResult } from 'lit';
+import { LitElement, SVGTemplateResult, TemplateResult } from 'lit';
 
 export type ButtonDefaultRole = 'button' | 'link';
 export type ButtonDefaultSize = 'default' | 'compact';
 export type ButtonDefaultStatus = 'disabled';
 
-export type ButtonDefaultIcons = Record<string, string>;
+export type ButtonDefaultIcons = Record<string, SVGTemplateResult>;
 
 export interface ButtonDefaultProps {
   text?: string;

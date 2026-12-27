@@ -69,7 +69,7 @@ export default css`:host {
 }
 .page-block.has-accent {
   background-image: linear-gradient(to bottom right, light-dark(color-mix(in oklab, var(--_accent-200) 70%, transparent), color-mix(in oklab, var(--_accent-900) 40%, transparent)), light-dark(color-mix(in oklab, var(--_accent-100) 55%, transparent), color-mix(in oklab, var(--_accent-800) 25%, transparent)), light-dark(color-mix(in oklab, var(--_accent-50) 35%, transparent), color-mix(in oklab, var(--_accent-700) 5%, transparent)));
-  color: light-dark(var(--color-accent-900), var(--color-accent-50));
+  color: light-dark(var(--color-accent-900, var(--_accent-900)), var(--color-accent-50, var(--_accent-50)));
   border: 1px solid light-dark(var(--_accent-200), var(--_accent-950));
 }
 

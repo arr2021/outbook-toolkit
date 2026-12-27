@@ -18,6 +18,7 @@ export function formatTest({ format, sample }) {
           buffer: renderedBuffer
         });
         mediaItem.connect(mediaContext.destination);
+        mediaItem.onended = () => mediaContext.close();
         mediaItem.start();
         resolve({
           [`${format}`]: {
@@ -28,6 +29,7 @@ export function formatTest({ format, sample }) {
       })
       .catch(err => {
         console.error(`Error: ${err}`);
+        mediaContext.close();
         resolve({
           [`${format}`]: {
             ok: false,

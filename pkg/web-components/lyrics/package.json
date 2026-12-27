@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-lyrics",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "lyrics.js",
   "type": "module",
   "private": false,
@@ -22,6 +22,7 @@
   "license": "Apache-2.0",
   "description": "Web components lyrics",
   "dependencies": {
+    "@outbook/webcomponents-notification-alert": ">=1.1.4",
     "@outbook/webcomponents-type-icon": ">=1.1.4",
     "@outbook/hooks": ">=1.0.2",
     "@outbook/icons": ">=1.3.1"
