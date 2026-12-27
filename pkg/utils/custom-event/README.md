@@ -2,7 +2,7 @@
 
 > Conjure and dispatch `CustomEvent`s with sane defaults, validation, and a return value you can actually use.
 
-A tiny, dependency-free helper for creating and dispatching `CustomEvent`s. Zero config, works in any DOM environment (browsers, jsdom, happy-dom), tree-shakeable ESM + CJS builds.
+A tiny, dependency-free helper for creating and dispatching `CustomEvent`s. Zero config, works in any DOM environment (browsers, jsdom, happy-dom), tree-shakeable ESM.
 
 ---
 
@@ -172,10 +172,10 @@ expect(handler).toHaveBeenCalledOnce();
 expect(handler.mock.calls[0][0].detail).toEqual({ ok: true });
 ```
 
-The package ships with a full [Vitest](https://vitest.dev/) suite. Run it locally:
+The repository includes a [Vitest](https://vitest.dev/) suite. Run it from the repository root:
 
 ```bash
-npm test
+npx vitest run pkg/utils/custom-event
 ```
 
 ---

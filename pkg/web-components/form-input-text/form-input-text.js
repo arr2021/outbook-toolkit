@@ -3,7 +3,12 @@ import { adoptStyles, html, nothing } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { classMap } from 'lit/directives/class-map.js';
 import { v4 as uuid } from 'uuid';
-import { isEventClick, isKeyEnter, isKeyEnterOrKeySpace } from '@outbook/a11y';
+import {
+  getReferencedText,
+  isEventClick,
+  isKeyEnter,
+  isKeyEnterOrKeySpace
+} from '@outbook/a11y';
 import { TypeIcon } from '@outbook/webcomponents-type-icon';
 import { loadLiterals } from './_i18n/i18n.js';
 import _literals from './_i18n/en.json';
@@ -128,6 +133,8 @@ function ComponentFormInputText(element) {
 
   function handlePasswordVisibility(ev) {
     if (isEventClick(ev) || isKeyEnterOrKeySpace(ev)) {
+      // Keeps Space from scrolling the page
+      if (ev.type === 'keydown') ev.preventDefault();
       setPasswordVisible(prev => !prev);
     }
   }
@@ -209,7 +216,7 @@ function ComponentFormInputText(element) {
   });
 
   const descriptionIdInfo = `description-${_inputId}`;
-  const descriptionIdError = `description-${_inputId}`;
+  const descriptionIdError = `error-${_inputId}`;
   const describedBy =
     inputInvalid || description
       ? `${inputInvalid ? descriptionIdError : ''} ${description ? descriptionIdInfo : ''}`.trim()
@@ -232,9 +239,10 @@ function ComponentFormInputText(element) {
             <input
               class="form-element__input form-input-text__input"
               type="${passwordVisible ? 'text' : type}"
-              name="${inputName}"
+              name="${ifDefined(inputName || undefined)}"
               id="${_inputId}"
               aria-labelledby="${ifDefined(labelledby || undefined)}"
+              aria-label="${ifDefined(getReferencedText(element, labelledby))}"
               ?required="${isRequired}"
               ?disabled="${isDisabled}"
               placeholder="${ifDefined(placeholder || undefined)}"
@@ -351,7 +359,7 @@ export function FormInputText(props) {
   return html`
     <outbook-form-input-text
       type="${type || 'text'}"
-      input-name="${inputName}"
+      input-name="${ifDefined(inputName || undefined)}"
       label="${ifDefined(label || undefined)}"
       description="${ifDefined(description || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"

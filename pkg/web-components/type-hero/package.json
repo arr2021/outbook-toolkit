@@ -1,18 +1,19 @@
 {
   "name": "@outbook/webcomponents-type-hero",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "type-hero.js",
+  "types": "type-hero.d.ts",
   "type": "module",
   "private": false,
   "scripts": {},
   "bugs": {
     "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/web-components/type-hero#readme",
+  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/type-hero#readme",
   "repository": {
     "type": "git",
     "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
-    "folder": "pkg/web-components/web-components/type-hero"
+    "folder": "pkg/web-components/type-hero"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/",

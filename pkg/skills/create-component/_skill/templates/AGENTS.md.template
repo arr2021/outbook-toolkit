@@ -1,0 +1,16 @@
+# @outbook/webcomponents-{{COMPONENT_NAME}}
+
+Lit element `outbook-{{COMPONENT_NAME}}` with a `{{COMPONENT_CLASS}}(props)` wrapper. Apache-2.0.
+
+## Layout
+
+- `{{COMPONENT_NAME}}.js`, `{{COMPONENT_NAME}}.d.ts`: implementation and types; keep them in sync.
+- `_style/{{COMPONENT_NAME}}.style.scss`: source styles; `.style.js` is generated, never edit it.
+- `_i18n/`: `en.json` is the translation source.
+- `_stories/`: Storybook stories.
+
+## Validation
+
+- `npx oxlint pkg/web-components/{{COMPONENT_NAME}}`
+- `npx oxfmt --check pkg/web-components/{{COMPONENT_NAME}}`
+- `npm run build`

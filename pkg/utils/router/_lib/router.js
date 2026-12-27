@@ -3,6 +3,8 @@ export class Router {
   #historyMode;
   #namedRoutes;
   #notFound = () => {};
+  #listening = false;
+  #handledHashes = [];
 
   constructor({ historyMode = true } = {}) {
     this.#routes = [];
@@ -57,7 +59,12 @@ export class Router {
     if (this.#historyMode) {
       history.pushState(null, '', url);
     } else {
+      const previousHash = location.hash;
       location.hash = `#${url}`;
+      // The route is handled below, so its pending hashchange must be ignored
+      if (this.#listening && location.hash !== previousHash) {
+        this.#handledHashes.push(location.hash);
+      }
     }
     this.#handleRoute();
   }
@@ -78,9 +85,20 @@ export class Router {
   }
 
   init() {
-    window.addEventListener(this.#historyMode ? 'popstate' : 'hashchange', () =>
-      this.#handleRoute()
+    window.addEventListener(
+      this.#historyMode ? 'popstate' : 'hashchange',
+      ev => {
+        if (!this.#historyMode && ev.newURL) {
+          const index = this.#handledHashes.indexOf(new URL(ev.newURL).hash);
+          if (index !== -1) {
+            this.#handledHashes.splice(index, 1);
+            return;
+          }
+        }
+        this.#handleRoute();
+      }
     );
+    this.#listening = true;
     this.#handleRoute();
   }
 }

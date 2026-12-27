@@ -9,7 +9,7 @@ import {
   TEXT_WEIGHT_DEFAULT
 } from './_lib/constants.js';
 
-class TypeHeroComponent extends LitElement {
+export class TypeHeroComponent extends LitElement {
   static properties = {
     primary: { type: String, reflect: true },
     secondary: { type: String, reflect: true },
@@ -42,7 +42,7 @@ class TypeHeroComponent extends LitElement {
     const mainClasses = classMap({
       'type-hero': true,
       [`type-hero--size-${size}`]: size,
-      [`type-hero--weight-${weight}`]: true
+      [`type-hero--weight-${weight}`]: weight
     });
     return html`
       <span class="${mainClasses}">

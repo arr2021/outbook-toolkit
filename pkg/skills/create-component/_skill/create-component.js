@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
@@ -46,14 +47,10 @@ async function run() {
     .map(part => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 
+  const rootDir = path.join(__dirname, '../../..');
+
   // Define target directory paths
-  const targetDir = path.join(
-    __dirname,
-    '../../..',
-    'pkg',
-    'web-components',
-    componentName
-  );
+  const targetDir = path.join(rootDir, 'pkg', 'web-components', componentName);
   const i18nDir = path.join(targetDir, '_i18n');
   const storiesDir = path.join(targetDir, '_stories');
   const styleDir = path.join(targetDir, '_style');
@@ -84,6 +81,10 @@ async function run() {
     {
       template: 'npmignore.template',
       dest: path.join(targetDir, '.npmignore')
+    },
+    {
+      template: 'AGENTS.md.template',
+      dest: path.join(targetDir, 'AGENTS.md')
     },
     {
       template: 'LICENSE',
@@ -137,6 +138,16 @@ async function run() {
 
       fs.writeFileSync(dest, processedContent, 'utf-8');
       console.log(`  └─ Created: ${path.relative(__dirname, dest)}`);
+    }
+
+    // Line wrapping depends on the name length, so templates alone can't be formatted
+    try {
+      execFileSync('npx', ['--no-install', 'oxfmt', targetDir], {
+        cwd: rootDir,
+        stdio: 'ignore'
+      });
+    } catch {
+      console.warn('⚠️ Warning: oxfmt failed; run `npm run format`.');
     }
 
     console.log(`\n✅ Component "${componentName}" generated successfully!`);

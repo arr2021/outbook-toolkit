@@ -24,7 +24,7 @@ class ComponentPlayerMixArtwork extends LitElement {
   render() {
     const size = SIZES.includes(this.size) ? this.size : DEFAULT_SIZE;
     const totalTiles = Math.pow(size, 2);
-    const tiles = this.items.slice(0, totalTiles);
+    const tiles = (this.items ?? []).slice(0, totalTiles);
     while (tiles.length < totalTiles) {
       tiles.push({});
     }

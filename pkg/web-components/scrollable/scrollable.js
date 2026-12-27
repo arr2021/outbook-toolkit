@@ -27,9 +27,14 @@ function ScrollableComponent(element) {
   const { props = {} } = element;
   const eventScrollToPlayingItem =
     props.eventScrollToPlayingItem ??
+    element.eventScrollToPlayingItem ??
     element.hasAttribute('event-scroll-to-playing-item');
   const eventScrollToTop =
-    props.eventScrollToTop ?? element.hasAttribute('event-scroll-to-top');
+    props.eventScrollToTop ??
+    element.eventScrollToTop ??
+    element.hasAttribute('event-scroll-to-top');
+  // Haunted tears effects down on disconnect; this reruns them on reconnect.
+  const connection = element._connection;
   const [scrollIndicators, setScrollIndicators] = useState({});
   const scrollRef = useRef(null);
 
@@ -86,7 +91,7 @@ function ScrollableComponent(element) {
       resizeObserver?.disconnect();
       window.removeEventListener('resize', updateIndicators);
     };
-  }, []);
+  }, [connection]);
 
   useEffect(() => {
     if (!eventScrollToPlayingItem) return;
@@ -136,7 +141,7 @@ function ScrollableComponent(element) {
         'scrollToPlayingItem',
         handleScrollToPlayingItem
       );
-  }, [eventScrollToPlayingItem]);
+  }, [eventScrollToPlayingItem, connection]);
 
   useEffect(() => {
     if (!eventScrollToTop) {
@@ -150,7 +155,7 @@ function ScrollableComponent(element) {
 
     document.addEventListener('scrollToTop', handleScrollToTop);
     return () => document.removeEventListener('scrollToTop', handleScrollToTop);
-  }, [eventScrollToTop]);
+  }, [eventScrollToTop, connection]);
 
   const handleScroll = ev => {
     setScrollIndicators(getScrollProperties(ev.currentTarget));
@@ -174,13 +179,17 @@ function ScrollableComponent(element) {
   `;
 }
 
-export const ComponentScrollable = component(ScrollableComponent, {
-  observedAttributes: [
-    'event-scroll-to-playing-item',
-    'event-scroll-to-top'
-  ],
+const HauntedScrollable = component(ScrollableComponent, {
+  observedAttributes: ['event-scroll-to-playing-item', 'event-scroll-to-top'],
   useShadowDOM: true
 });
+
+export class ComponentScrollable extends HauntedScrollable {
+  connectedCallback() {
+    this._connection = (this._connection ?? 0) + 1;
+    super.connectedCallback();
+  }
+}
 
 if (!customElements.get('outbook-scrollable')) {
   customElements.define('outbook-scrollable', ComponentScrollable);

@@ -45,11 +45,11 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute                      | Property                   | Type      | Default     | Description                                                                                                   |
-| ------------------------------ | -------------------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| `event-scroll-to-playing-item` | `eventScrollToPlayingItem` | `Boolean` | `false`     | Listens for a `scrollToPlayingItem` document event and scrolls to the `selectedPosition` in the event detail. |
-| `event-scroll-to-top`          | `eventScrollToTop`         | `Boolean` | `false`     | Listens for a `scrollToTop` document event and scrolls the content to the top.                                |
-| `extraClasses`                 | `extraClasses`             | `String`  | `undefined` | Classes to add to the host element.                                                                           |
+| Attribute                      | Property                   | Type      | Default     | Description                                                                                                 |
+| ------------------------------ | -------------------------- | --------- | ----------- | ----------------------------------------------------------------------------------------------------------- |
+| `event-scroll-to-playing-item` | `eventScrollToPlayingItem` | `Boolean` | `false`     | Listens for a `scrollToPlayingItem` document event and scrolls to the `selectedItem` or `selectedPosition`. |
+| `event-scroll-to-top`          | `eventScrollToTop`         | `Boolean` | `false`     | Listens for a `scrollToTop` document event and scrolls the content to the top.                              |
+| `extraClasses`                 | `extraClasses`             | `String`  | `undefined` | Classes to add to the host element.                                                                         |
 
 ### Slots
 

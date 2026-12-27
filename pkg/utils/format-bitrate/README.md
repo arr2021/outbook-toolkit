@@ -3,10 +3,16 @@
 Import and use it:
 
 ```javascript
-import { formatFileSize } from '@outbook/format-file-size';
+import {
+  formatBitrateDecimal,
+  formatBitrateBinary
+} from '@outbook/format-bitrate';
 
-formatFileSize({ size: 500 }); // "500 B"
-formatFileSize({ size: 2048 }); // "2 KB"
-formatFileSize({ size: 1048576 }); // "1 MB"
-formatFileSize({ size: 1073741824 }); // "1 GB"
+// Output in an English locale
+formatBitrateDecimal({ bitrate: 128000 }); // "128.00 Kbps"
+formatBitrateDecimal({ bitrate: 2500000 }); // "2.50 Mbps"
+formatBitrateBinary({ bitrate: 2048 }); // "2.00 Kibps"
+formatBitrateBinary({ bitrate: 1048576 }); // "1.00 Mibps"
 ```
+
+Invalid or negative values return `null`.

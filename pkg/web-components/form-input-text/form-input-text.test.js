@@ -182,3 +182,34 @@ describe('outbook-form-input-text controlled value', () => {
     expect(input.value).toBe('start typing more');
   });
 });
+
+describe('outbook-form-input-text accessibility', () => {
+  it('names the input from an external labelledby element', async () => {
+    const external = document.createElement('span');
+    external.id = 'external-label';
+    external.textContent = 'Nickname';
+    document.body.append(external);
+
+    const { input } = await createField({ labelledby: 'external-label' });
+
+    expect(input.getAttribute('aria-label')).toBe('Nickname');
+  });
+
+  it('uses distinct error and description ids', async () => {
+    const { element, input } = await createField({
+      required: 'required',
+      description: 'Help'
+    });
+
+    input.dispatchEvent(new FocusEvent('blur'));
+    await settle();
+
+    const ids = input.getAttribute('aria-describedby').split(' ');
+    expect(new Set(ids).size).toBe(2);
+    for (const id of ids) {
+      expect(element.shadowRoot.querySelectorAll(`[id="${id}"]`)).toHaveLength(
+        1
+      );
+    }
+  });
+});

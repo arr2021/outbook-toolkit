@@ -1,4 +1,4 @@
-import { LitElement, TemplateResult } from 'lit';
+import { LitElement, SVGTemplateResult, TemplateResult } from 'lit';
 
 export interface OptionMenuOption {
   value?: string;
@@ -7,7 +7,7 @@ export interface OptionMenuOption {
   href?: string;
   isCurrent?: boolean;
   image?: string;
-  icon?: string;
+  icon?: SVGTemplateResult;
 }
 
 export interface OptionMenuProps {

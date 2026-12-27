@@ -1,2 +1,4 @@
 _style/**/*.scss
 _stories
+AGENTS.md
+*.test.js

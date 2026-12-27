@@ -1,6 +1,6 @@
 {
   "name": "@arr2019/webcomponents-option-menu",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "main": "option-menu.js",
   "types": "option-menu.d.ts",
   "exports": {

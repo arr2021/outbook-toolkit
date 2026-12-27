@@ -1,10 +1,10 @@
 {
   "name": "@outbook/format-bitrate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "index.js",
   "private": false,
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkits/issues"
+    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
   },
   "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/format-bitrate#readme",
   "repository": {

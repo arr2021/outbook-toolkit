@@ -1,6 +1,6 @@
-import { LitElement, TemplateResult } from 'lit';
+import { LitElement, SVGTemplateResult, TemplateResult } from 'lit';
 
-export type ButtonActionIcons = Record<string, string>;
+export type ButtonActionIcons = Record<string, SVGTemplateResult>;
 
 export interface ButtonActionProps {
   text?: string;

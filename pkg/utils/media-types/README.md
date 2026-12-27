@@ -21,8 +21,8 @@ The extension can be provided with or without a leading dot. Matching is
 case-insensitive:
 
 ```javascript
-mediaTypes('.png'); // 'image/png'
-mediaTypes('JpEg'); // 'image/jpeg'
+mediaTypes('.ogg'); // 'audio/ogg'
+mediaTypes('WeBm'); // 'video/webm'
 ```
 
 Unknown extensions return `application/octet-stream`, the standard MIME type

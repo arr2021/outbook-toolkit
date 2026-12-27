@@ -44,9 +44,11 @@ import '@outbook/webcomponents-button-action';
 ></outbook-button-action>
 
 <script type="module">
+  import { svg } from 'lit';
+
   const button = document.querySelector('outbook-button-action');
   button.icons = {
-    play: 'M8 5v14l11-7z'
+    play: svg`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>`
   };
 </script>
 ```
@@ -69,11 +71,11 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Icons
 
-The `icons` property is an object mapping icon names to icon definitions used by `@outbook/webcomponents-type-icon`.
+The `icons` property is an object mapping icon names to Lit `svg` templates, used by `@outbook/webcomponents-type-icon`. Plain strings are rendered as text.
 
-| Property | Type     | Required | Description                             |
-| -------- | -------- | -------- | --------------------------------------- |
-| `*`      | `String` | No       | Icon name mapped to an icon definition. |
+| Property | Type                | Required | Description                       |
+| -------- | ------------------- | -------- | --------------------------------- |
+| `*`      | `SVGTemplateResult` | No       | Icon name mapped to its template. |
 
 ### Wrapper Function Properties
 

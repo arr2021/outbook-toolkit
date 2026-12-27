@@ -11,7 +11,9 @@ export const Playlist = virtual(
     indexSelected,
     isPlaying,
     handleAudio,
-    listId
+    listId,
+    lang,
+    currentTime = 0
   }) => {
     const { showArtwork, showTrackNumber, showFileExtension } = list;
     function handleButton(index) {
@@ -49,7 +51,10 @@ export const Playlist = virtual(
                   showArtwork,
                   showTrackNumber,
                   showFileExtension,
-                  eventFn: handleButton(index)
+                  lang,
+                  currentTime: isPlayingItem ? currentTime : 0,
+                  eventFn: handleButton(index),
+                  chapterFn: ({ timeInit }) => handleAudio.seek(timeInit)
                 })}
               </li>
             `;

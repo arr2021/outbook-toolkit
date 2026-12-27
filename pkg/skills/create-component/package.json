@@ -8,9 +8,10 @@
   "exports": {
     ".": "./index.js",
     "./package.json": "./package.json",
-    "./create-component": "./create-component.js"
+    "./create-component": "./_skill/create-component.js"
   },
   "files": [
+    "index.js",
     "_bin",
     "_skill/SKILL.md",
     "_skill/create-component.js",

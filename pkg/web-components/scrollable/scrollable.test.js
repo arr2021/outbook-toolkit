@@ -161,6 +161,34 @@ describe('outbook-scrollable', () => {
     expect(inner.scrollTo).toHaveBeenCalledWith({ top: 0 });
   });
 
+  it('honours event JavaScript properties set on the element', async () => {
+    const { element, inner } = await createScrollable();
+    inner.scrollTo = vi.fn();
+
+    element.eventScrollToTop = true;
+    await nextRender();
+    document.dispatchEvent(new CustomEvent('scrollToTop'));
+
+    expect(inner.scrollTo).toHaveBeenCalledWith({ top: 0 });
+  });
+
+  it('restores listeners and observers after being moved', async () => {
+    const { element, inner } = await createScrollable({
+      eventScrollToTop: true
+    });
+    inner.scrollTo = vi.fn();
+    const wrapper = document.createElement('div');
+    document.body.append(wrapper);
+
+    wrapper.append(element);
+    await nextRender();
+    document.dispatchEvent(new CustomEvent('scrollToTop'));
+
+    expect(inner.scrollTo).toHaveBeenCalledTimes(1);
+    expect(resizeObservers).toHaveLength(2);
+    expect(resizeObservers[1].observe).toHaveBeenCalled();
+  });
+
   it('disconnects its resize observer when removed', async () => {
     const { element } = await createScrollable();
     const observer = resizeObservers[0];

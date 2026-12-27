@@ -148,7 +148,7 @@ ${declarations.join('\n')}
 
       // 5. Prepare export statement for index.js - now uses export *
       indexExports.push(`export * from './${iconNameForFile}.js';`);
-      indexDeclarations.push(`export * from './${iconNameForFile}.d.ts';`);
+      indexDeclarations.push(`export * from './${iconNameForFile}.js';`);
 
       console.log(
         `✅ Created: ${iconNameForFile}.js (style: ${style || 'outlined'}, exports: ${iconNameForExport}${aliases && aliases.length > 0 ? ', ' + aliases.join(', ') : ''})`

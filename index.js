@@ -19,6 +19,19 @@ export * from './pkg/web-components/scrollable/scrollable.js';
 export * from './pkg/web-components/tabs/tabs.js';
 export * from './pkg/web-components/type-icon/index.js'; // type-icon exports from index.js for its main entry
 export * from './pkg/web-components/type-title/type-title.js';
+export * from './pkg/web-components/badge-default/badge-default.js';
+export * from './pkg/web-components/color-switch/color-switch.js';
+export * from './pkg/web-components/form-combobox-select/form-combobox-select.js';
+export * from './pkg/web-components/option-menu/option-menu.js';
+export * from './pkg/web-components/page-block/page-block.js';
+export * from './pkg/web-components/player-audio-decoy/player-audio-decoy.js';
+export * from './pkg/web-components/player-mix-artwork/player-mix-artwork.js';
+export * from './pkg/web-components/player-playlist-item/player-playlist-item.js';
+export * from './pkg/web-components/progress-loading/progress-loading.js';
+export * from './pkg/web-components/surface-bg-eighties/surface-bg-eighties.js';
+export * from './pkg/web-components/type-hero/type-hero.js';
+export * from './pkg/web-components/type-link/type-link.js';
+export * from './pkg/web-components/view-page/view-page.js';
 
 // Helpers
 export * from './pkg/design/colorful/index.js';

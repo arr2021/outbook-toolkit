@@ -1,6 +1,6 @@
 {
   "name": "@outbook/skill-installer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared installer logic for self-contained skill packages.",
   "type": "module",
   "main": "index.js",

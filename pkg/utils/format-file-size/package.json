@@ -1,6 +1,6 @@
 {
   "name": "@outbook/format-file-size",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "main": "index.js",
   "private": false,
   "bugs": {
@@ -9,7 +9,7 @@
   "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/format-file-size#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/pkg-commons.git",
+    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
     "directory": "pkg/utils/format-file-size"
   },
   "publishConfig": {

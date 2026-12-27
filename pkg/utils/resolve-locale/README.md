@@ -6,15 +6,16 @@ Locale resolution utility for Lit web components.
 
 Resolves locale in this order:
 
-1. Component's `locale` property
-2. Closest ancestor element with a `[lang]` attribute
-3. `document.documentElement.lang` (`<html lang="...">`)
-4. Fallback value (default: `'en'`)
+1. Component's `lang` property
+2. Component's `locale` property
+3. Closest ancestor element with a `[lang]` attribute
+4. `document.documentElement.lang` (`<html lang="...">`)
+5. Fallback value (default: `'en'`)
 
 ## Usage
 
 ```js
-import { resolveLocale } from '@arr2019/resolve-locale';
+import { resolveLocale } from '@outbook/resolve-locale';
 
 class MyComponent extends LitElement {
   static properties = {

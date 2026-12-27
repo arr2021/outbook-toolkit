@@ -53,9 +53,8 @@ Includes base styles for form elements, including:
 ```scss
 @use '@outbook/commons-form/common-form' as common;
 
-:host {
-  @include common.style();
-}
+// The mixin emits its own :host rule
+@include common.style();
 ```
 
 ## Dependencies

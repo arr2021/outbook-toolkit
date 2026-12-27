@@ -32,7 +32,7 @@ function render() {
 
 ### Direct HTML Usage
 
-You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. When using direct HTML, you will need to manually manage the `slot` attributes for content.
+You can also use the custom element directly in your HTML. Remember to import the component's JavaScript for the custom element to be defined. When using direct HTML, set the `props` JavaScript property (the tabs are built from `props.items`) and manage the `slot` attributes for content.
 
 ```javascript
 import '@outbook/webcomponents-tabs';
@@ -47,6 +47,12 @@ import '@outbook/webcomponents-tabs';
     <p>Content for Tab 2</p>
   </div>
 </outbook-tabs>
+
+<script>
+  document.querySelector('outbook-tabs').props = {
+    items: [{ title: 'Tab 1' }, { title: 'Tab 2' }]
+  };
+</script>
 ```
 
 ## Component: `outbook-tabs`
@@ -61,6 +67,7 @@ The `Tabs` function accepts an object with the following properties:
 | ----------------- | --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`           | `Array`   | `[]`        | An array of objects, each representing a tab. Each object should have a `title` (String) and `content` (Function returning HTML). Optional `id` (String) and `ariaLabel` (String) can also be provided. |
 | `currentTabIndex` | `Number`  | `0`         | The 0-based index of the tab that should be initially selected.                                                                                                                                         |
+| `activationMode`  | `String`  | `'manual'`  | Set to `'manual'` to activate with click/Enter/Space, or `'automatic'` to also activate when arrow/Home/End focus moves.                                                                                |
 | `isInDialog`      | `Boolean` | `false`     | If `true`, applies specific styling for when the tabs are within a modal dialog.                                                                                                                        |
 | `extraClasses`    | `String`  | `undefined` | Additional CSS classes to apply to the host element.                                                                                                                                                    |
 | `ariaLabel`       | `String`  | `undefined` | Accessible name for the tab list. Recommended when the page contains more than one tab list.                                                                                                            |
@@ -71,12 +78,15 @@ The content for each tab is rendered into a named slot. The name of the slot fol
 
 ### Accessibility and keyboard support
 
-The component follows the WAI-ARIA manual-activation tabs pattern:
+The component supports both WAI-ARIA tabs patterns:
 
 - `Tab` moves focus into the selected tab and then to its panel.
 - `Arrow Left` and `Arrow Right` move focus between tabs and wrap at the ends.
 - `Home` and `End` move focus to the first and last tab.
-- `Enter` and `Space` activate the focused tab.
+- `Click`, `Enter`, and `Space` also activate the focused tab.
+- With `activationMode: 'automatic'`, arrow, Home, and End also activate the
+  newly focused tab. With the default `activationMode: 'manual'`, they only move
+  focus.
 
 It exposes `tablist`, `tab`, and `tabpanel` roles with linked IDs, selection state, horizontal orientation, and one tab stop within the tab list. Use concise visible titles. Set an item's `ariaLabel` only when its visible title does not provide an adequate accessible name.
 

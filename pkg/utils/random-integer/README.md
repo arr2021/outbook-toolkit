@@ -4,7 +4,7 @@ Import and use it:
 
 ```javascript
 // ES‑module syntax (recommended)
-import { randomInteger } from '@arr2019/random-integer';
+import { randomInteger } from '@outbook/random-integer';
 
 // Basic call – returns an integer in [0, 10) (10 is exclusive)
 const n1 = randomInteger({ min: 0, max: 10 });

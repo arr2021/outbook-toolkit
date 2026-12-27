@@ -5,6 +5,7 @@ import { component, useEffect, useState, useMemo } from 'haunted';
 import { adoptStyles } from 'lit';
 import styleComponent from './_style/form-group-radio.style.js';
 import { FormInputRadio } from './_lib/form-input-radio.js';
+import { getReferencedText } from '@outbook/a11y';
 
 function FormGroupRadioComponent(element) {
   const {
@@ -19,7 +20,7 @@ function FormGroupRadioComponent(element) {
     currentValue: _currentValue = null,
     isColorSelection = false,
     isImageSelection = false
-  } = props;
+  } = props || {};
   const isVertical = orientation === 'vertical';
   const mainClasses = useMemo(() => {
     return classMap({
@@ -31,6 +32,9 @@ function FormGroupRadioComponent(element) {
   }, [isVertical, isColorSelection, isImageSelection]);
   const [currentValue, setCurrentValue] = useState(_currentValue);
   useEffect(() => {
+    setCurrentValue(_currentValue);
+  }, [_currentValue]);
+  useEffect(() => {
     if (element.shadowRoot) {
       adoptStyles(element.shadowRoot, [styleComponent]);
     }
@@ -40,6 +44,7 @@ function FormGroupRadioComponent(element) {
       class="${mainClasses}"
       role="radiogroup"
       aria-labelledby="${ifDefined(labelledby || undefined)}"
+      aria-label="${ifDefined(getReferencedText(element, labelledby))}"
     >
       ${items.map(itemProps => {
         return html`

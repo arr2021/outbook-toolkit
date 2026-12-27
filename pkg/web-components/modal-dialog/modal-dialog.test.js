@@ -139,4 +139,17 @@ describe('modal-dialog accessibility', () => {
     expect(background.inert).toBe(false);
     expect(document.body.style.overflow).toBe('');
   });
+
+  it('closes when closeDialog is called without an event', async () => {
+    let close;
+    const { portal } = await openDialog({
+      view: ({ closeDialog }) => {
+        close = closeDialog;
+        return html``;
+      }
+    });
+
+    close();
+    expect(portal.isConnected).toBe(false);
+  });
 });

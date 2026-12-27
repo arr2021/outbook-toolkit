@@ -65,7 +65,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | ---------------- | --------------- | -------- | --------------- | ------------------------------------------------------------------------ |
 | `label`          | `label`         | `String` | `''`            | The accessible label for the radio group.                                |
 | `label-selected` | `labelSelected` | `String` | `''`            | Optional prefix for the selected color label. Falls back to i18n string. |
-| `lang`           | `lang`          | `String` | `'en'`          | The language to use for internationalization.                            |
+| `lang`           | `lang`          | `String` | inherited       | Language. Falls back to the closest `lang`, `<html lang>`, then `en`.    |
 | `input-name`     | `inputName`     | `String` | `'color-input'` | The name attribute for the radio inputs.                                 |
 | `items`          | `items`         | `Array`  | `[]`            | Array of color items. See [Items](#items) below.                         |
 | `selected-value` | `selectedValue` | `String` | `''`            | The value of the currently selected color.                               |

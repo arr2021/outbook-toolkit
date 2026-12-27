@@ -110,7 +110,9 @@ function ComponentPlayerTimeline(element) {
       visual: formatTime(targetTime),
       chapter:
         chapters.length > 0 ? getChapter({ targetTime, chapters }) : null,
-      left: ev.changedTouches[0].clientX
+      left:
+        ev.changedTouches[0].clientX -
+        ev.currentTarget.getBoundingClientRect().left
     });
   }
 

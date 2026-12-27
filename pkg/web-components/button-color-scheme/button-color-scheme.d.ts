@@ -19,6 +19,7 @@ export interface ButtonColorSchemeThemeManager {
   AMBIENT_AUTO: string;
   setEventFn(eventFn: (mode: string) => void): void;
   init(): void;
+  destroy?(): void;
   toggleAmbient(): void;
 }
 

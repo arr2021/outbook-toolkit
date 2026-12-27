@@ -3,7 +3,7 @@ import { html, adoptStyles } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { model } from './_lib/model.js';
-import styleComponent from './_style/surface-bg-eighties.style';
+import styleComponent from './_style/surface-bg-eighties.style.js';
 
 const DAYLIGHT_ON = 'on';
 const DAYLIGHT_OFF = 'off';

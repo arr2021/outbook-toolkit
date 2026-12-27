@@ -23,6 +23,7 @@ export function normalizeOptions(options = []) {
           value: option.value,
           label,
           content: option.content ?? option.label ?? option.value ?? label,
+          selected: Boolean(option.selected),
           key:
             option.key ??
             (option.value !== undefined

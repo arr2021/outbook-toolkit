@@ -41,10 +41,10 @@ node ./node_modules/@outbook/skill-create-component/_bin/install.js
 
 ## Generated component workflow
 
-The skill expects a kebab-case component name, for example:
+The skill expects a kebab-case component name. From the repository root:
 
 ```bash
-outbook-create-component user-avatar
+node .agents/skills/outbook-create-component/create-component.js user-avatar
 ```
 
 It will scaffold the structure below:
@@ -52,9 +52,11 @@ It will scaffold the structure below:
 ```text
 pkg/web-components/user-avatar/
   user-avatar.js
+  user-avatar.d.ts
   package.json
   LICENSE
   .npmignore
+  AGENTS.md
   _i18n/
     en.json
     es.json

@@ -83,7 +83,7 @@ const template = html`
 | `input-name`       | `inputName`       | `string`                 | -              | Name attribute for the underlying hidden input.                                  |
 | `description`      | `description`     | `string`                 | -              | Helper text displayed below the field.                                           |
 | `label`            | `label`           | `string`                 | -              | Label text for the combobox.                                                     |
-| `labelledby`       | `labelledby`      | `string`                 | -              | ID of an external element to use as a label (ARIA).                              |
+| `labelledby`       | `labelledby`      | `string`                 | -              | ID of an external label (ignored if `label` is set); its text names the field.   |
 | `input-id`         | `inputId`         | `string`                 | auto-generated | ID for the combobox element.                                                     |
 | `required`         | `required`        | `'required'\|'optional'` | `'optional'`   | Whether the field is mandatory.                                                  |
 | `disabled`         | `disabled`        | `boolean`                | `false`        | Disables the component when true.                                                |
@@ -95,11 +95,11 @@ const template = html`
 
 ### Events
 
-| Event         | Detail                            | Description                          |
-| :------------ | :-------------------------------- | :----------------------------------- |
-| `change`      | `{ index, value, label, option }` | Fired when an option is selected.    |
-| `validated`   | `{ isValid }`                     | Fired when validation state changes. |
-| `input-keyup` | `{ originalEvent }`               | Fired on keyup within the combobox.  |
+| Event         | Detail                            | Description                           |
+| :------------ | :-------------------------------- | :------------------------------------ |
+| `change`      | `{ index, value, label, option }` | Fired when an option is selected.     |
+| `validated`   | `{ isValid }`                     | Fired when validation state changes.  |
+| `input-keyup` | `{ originalEvent }`               | Fired on keydown within the combobox. |
 
 ### Imperative Methods
 
