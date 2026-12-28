@@ -95,6 +95,8 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 | `--outbook-option-menu--link-color--hover` | The text color of hovered options and the current option in the list. |
 | `--outbook-option-menu--link-bg--hover`    | The background color of the current option in the list.               |
 | `--outbook-option-menu--body-bg-color`     | The background color of the options list.                             |
+| `--outbook-option-menu--font-size`         | The font size of the toggle and the options. Defaults to `1rem`.      |
+| `--outbook-option-menu--line-height`       | The line height of the toggle and the options. Defaults to `1.25rem`. |
 
 ## License
 

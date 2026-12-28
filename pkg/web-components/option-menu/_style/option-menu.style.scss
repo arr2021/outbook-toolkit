@@ -32,8 +32,8 @@ $-baseline: measures.$baseline;
     padding: #{$-baseline};
     list-style: none;
     cursor: pointer;
-    font-size: 1rem;
-    line-height: 1.25rem;
+    font-size: var(--outbook-option-menu--font-size, #{$-baseline * 2});
+    line-height: var(--outbook-option-menu--line-height, #{$-baseline * 2.5});
     color: var(--outbook-option-menu--link-color);
     background-color: var(--outbook-option-menu--link-bg);
     &::-webkit-details-marker {
@@ -100,8 +100,8 @@ $-baseline: measures.$baseline;
     text-align: left;
     cursor: pointer;
     text-decoration: none;
-    font-size: #{$-baseline * 2};
-    line-height: #{$-baseline * 2.5};
+    font-size: var(--outbook-option-menu--font-size, #{$-baseline * 2});
+    line-height: var(--outbook-option-menu--line-height, #{$-baseline * 2.5});
     color: var(--outbook-option-menu--link-color);
     background-color: var(--outbook-option-menu--link-bg);
     &:hover {

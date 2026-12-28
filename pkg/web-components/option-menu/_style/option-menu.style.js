@@ -29,8 +29,8 @@ summary {
   padding: 0.5rem;
   list-style: none;
   cursor: pointer;
-  font-size: 1rem;
-  line-height: 1.25rem;
+  font-size: var(--outbook-option-menu--font-size, 1rem);
+  line-height: var(--outbook-option-menu--line-height, 1.25rem);
   color: var(--outbook-option-menu--link-color);
   background-color: var(--outbook-option-menu--link-bg);
 }
@@ -98,8 +98,8 @@ outbook-type-icon {
   text-align: left;
   cursor: pointer;
   text-decoration: none;
-  font-size: 1rem;
-  line-height: 1.25rem;
+  font-size: var(--outbook-option-menu--font-size, 1rem);
+  line-height: var(--outbook-option-menu--line-height, 1.25rem);
   color: var(--outbook-option-menu--link-color);
   background-color: var(--outbook-option-menu--link-bg);
 }

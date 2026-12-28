@@ -24,4 +24,6 @@
 - Document listeners are added on connect and removed on disconnect.
 - It is not an ARIA `menu`: no arrow-key navigation.
 
+- Typography: `--outbook-option-menu--font-size` and `--outbook-option-menu--line-height` set `summary` and `.option-menu__link` text. Fallbacks are `$baseline * 2` and `$baseline * 2.5` (`$baseline` = `0.5rem`).
+
 No package tests.
