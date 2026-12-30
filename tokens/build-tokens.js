@@ -1,5 +1,5 @@
-// Genera tokens/variables.json a partir del theme.css de Tailwind.
-// Uso: node tokens/build-tokens.js <ruta a tailwindcss/theme.css>
+// Generates tokens/variables.json from Tailwind's theme.css.
+// Usage: node tokens/build-tokens.js <path to tailwindcss/theme.css>
 const fs = require('fs'), path = require('path');
 const css = fs.readFileSync(process.argv[2], 'utf8');
 const gamma = x => x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
@@ -16,7 +16,7 @@ function oklch(L, C, H) {
 const prim = { white: [1, 1, 1], black: [0, 0, 0] };
 for (const [, name, shade, L, C, H] of css.matchAll(/--color-([a-z]+)-(\d+):\s*oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+|none)/g))
   prim[`${name}/${shade}`] = oklch(L / 100, +C, H === "none" ? 0 : +H);
-// [claro, oscuro]
+// [light, dark]
 const semantic = {
   'bg/surface': ['white', 'slate/900'],
   'bg/field': ['white', 'slate/950'],
@@ -52,15 +52,15 @@ for (const [n, [r, g, b]] of Object.entries(prim)) add('Primitives', ['Value'], 
 for (const [n, p] of Object.entries(semantic)) add('Color', ['Light', 'Dark'], n, 'COLOR', p.map(x => ({ type: 'VARIABLE_ALIAS', id: `Primitives/${x}` })));
 for (const [n, v] of Object.entries(numbers)) add('Scale', ['Value'], n, 'FLOAT', [v]);
 fs.writeFileSync(path.join(__dirname, 'variables.json'), JSON.stringify({ variableCollections: cols, variables: vars }, null, 1));
-// Contraste WCAG
+// WCAG contrast
 const lum = c => c.map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
 const ratio = (a, b) => { const [x, y] = [lum(prim[a]), lum(prim[b])].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 for (const [i, mode] of ['Light', 'Dark'].entries()) {
   const chk = (fg, bg, min) => { const r = ratio(semantic[fg][i], semantic[bg][i]); console.log(mode, r >= min ? 'ok  ' : 'FAIL', r.toFixed(2), min, fg, 'on', bg); };
   for (const bg of ['bg/surface', 'bg/field']) {
     for (const t of ['text/primary', 'text/secondary', 'text/placeholder', 'text/error']) chk(t, bg, 4.5);
-    for (const t of ['icon/default', 'border/field', 'border/field-hover', 'border/focus', 'border/error']) chk(t, bg, 3);
+    for (const t of ['icon/default', 'border/field', 'border/field-hover', 'border/focus', 'border/error', 'border/bottom', 'border/bottom-hover', 'border/bottom-focus', 'border/bottom-error']) chk(t, bg, 3);
   }
   chk('icon/default', 'bg/action-hover', 3);
 }
-console.log(Object.keys(prim).length, 'primitivos');
+console.log(Object.keys(prim).length, 'primitives');
