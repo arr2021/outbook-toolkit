@@ -21,12 +21,12 @@
     "check-versions": "node run-check-versions.js"
   },
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit#readme",
+  "homepage": "https://github.com/arr2021/outbook-toolkit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git"
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/"

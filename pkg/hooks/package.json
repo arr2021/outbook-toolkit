@@ -7,12 +7,12 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/hooks#readme",
+  "homepage": "https://github.com/arr2021/outbook-toolkit/tree/main/pkg/hooks#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git",
     "folder": "pkg/hooks"
   },
   "publishConfig": {

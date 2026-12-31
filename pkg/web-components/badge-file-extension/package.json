@@ -6,12 +6,12 @@
   "private": false,
   "scripts": {},
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/web-components/badge-file-extension#readme",
+  "homepage": "https://github.com/arr2021/outbook-toolkit/tree/main/pkg/web-components/badge-file-extension#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git",
     "folder": "pkg/web-components/badge-file-extension"
   },
   "publishConfig": {

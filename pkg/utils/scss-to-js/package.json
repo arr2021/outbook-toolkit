@@ -19,7 +19,7 @@
   "author": "Antonio Rodríguez",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git",
     "folder": "pkg/utils/scss-to-js"
   },
   "publishConfig": {

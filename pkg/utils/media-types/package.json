@@ -4,12 +4,12 @@
   "main": "index.js",
   "private": false,
   "bugs": {
-    "url": "https://gitlab.com/arr2019/pkg-commons/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/pkg-commons/media-types#readme",
+  "homepage": "https://github.com/arr2021/outbook-toolkit/tree/main/pkg/utils/media-types#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/pkg-commons.git"
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git"
   },
   "publishConfig": {
     "registry": "https://npm.digitalpapyrus.es/"

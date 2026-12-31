@@ -5,17 +5,17 @@
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git",
     "directory": "pkg/utils/router"
   },
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.com/",
     "access": "public"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/router#readme"
+  "homepage": "https://github.com/arr2021/outbook-toolkit/tree/main/pkg/utils/router#readme"
 }

@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arr2019/outbook-toolkit.git",
+    "url": "git+https://github.com/arr2021/outbook-toolkit.git",
     "directory": "pkg/utils/a11y"
   },
   "publishConfig": {
@@ -23,7 +23,7 @@
   "author": "Antonio Rodríguez",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://gitlab.com/arr2019/outbook-toolkit/issues"
+    "url": "https://github.com/arr2021/outbook-toolkit/issues"
   },
-  "homepage": "https://gitlab.com/arr2019/outbook-toolkit/pkg/utils/a11y#readme"
+  "homepage": "https://github.com/arr2021/outbook-toolkit/tree/main/pkg/utils/a11y#readme"
 }
