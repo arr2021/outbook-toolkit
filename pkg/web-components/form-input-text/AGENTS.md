@@ -9,7 +9,7 @@
 
 ## API
 
-- Attributes: `type`, `input-name`, `input-value`, `input-id`, `label`, `labelledby`, `description`, `placeholder`, `icon`, `required="required"`, `disabled`, `validate-message`, `lang`, `test-id`.
+- Attributes: `type`, `input-name`, `input-value`, `input-id`, `label`, `labelledby`, `description`, `placeholder`, `autocomplete`, `icon`, `required="required"`, `disabled`, `validate-message`, `lang`, `test-id`.
 - `icons` is a JS property mapping icon names to SVG templates.
 - Events (bubbling, composed): `validated` `{ isValid }`, `input-change` and `input-submit` `{ value, originalEvent }`, `input-keyup` `{ originalEvent }`.
 - Methods, assigned after first render: `reset()`, `getValue()`, `focus()`.
@@ -24,6 +24,7 @@
 - Validity comes from native constraint validation; visible errors appear on blur.
 - `labelledby` text is copied to `aria-label` at render time with `getReferencedText` from `@outbook/a11y` (ID references cannot cross Shadow DOM).
 - The input does not take part in an outer `<form>`.
+- `autocomplete` is forwarded to the internal input; omitted when empty. Login and password fields should set it (WCAG 1.3.5).
 
 ## Test
 

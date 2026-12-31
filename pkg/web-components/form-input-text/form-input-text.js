@@ -43,6 +43,7 @@ function ComponentFormInputText(element) {
     label,
     labelledby,
     placeholder,
+    autocomplete,
     inputId,
     icon = null,
     required = 'optional',
@@ -240,6 +241,12 @@ function ComponentFormInputText(element) {
               class="form-element__input form-input-text__input"
               type="${passwordVisible ? 'text' : type}"
               name="${ifDefined(inputName || undefined)}"
+              autocomplete="${ifDefined(
+                // haunted turns an empty attribute into true
+                typeof autocomplete === 'string' && autocomplete
+                  ? autocomplete
+                  : undefined
+              )}"
               id="${_inputId}"
               aria-labelledby="${ifDefined(labelledby || undefined)}"
               aria-label="${ifDefined(getReferencedText(element, labelledby))}"
@@ -319,6 +326,7 @@ if (!customElements.get('outbook-form-input-text')) {
         'description',
         'labelledby',
         'placeholder',
+        'autocomplete',
         'input-id',
         'icon',
         'input-value',
@@ -339,6 +347,7 @@ export function FormInputText(props) {
     label,
     labelledby,
     placeholder,
+    autocomplete,
     description,
     inputValue = '',
     id,
@@ -364,6 +373,7 @@ export function FormInputText(props) {
       description="${ifDefined(description || undefined)}"
       labelledby="${ifDefined(labelledby || undefined)}"
       placeholder="${ifDefined(placeholder || undefined)}"
+      autocomplete="${ifDefined(autocomplete || undefined)}"
       input-id="${ifDefined(id || undefined)}"
       icon="${ifDefined(icon || undefined)}"
       .icons="${icons}"

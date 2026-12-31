@@ -18,6 +18,7 @@ export default {
       control: { type: 'radio' }
     },
     labelledby: String,
+    autocomplete: String,
     lang: {
       options: LIST_LOCALES,
       control: { type: 'select', labels: LOCALES }
@@ -137,7 +138,8 @@ export const Email = {
     icons: ICON_LIST,
     name: 'email',
     id: 'input-email',
-    type: 'email'
+    type: 'email',
+    autocomplete: 'username'
   },
   parameters: {
     ...defaultParams
@@ -151,7 +153,8 @@ export const Password = {
     icons: ICON_LIST,
     name: 'password',
     id: 'input-password',
-    type: 'password'
+    type: 'password',
+    autocomplete: 'current-password'
   },
   parameters: {
     ...defaultParams

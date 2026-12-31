@@ -184,6 +184,28 @@ describe('outbook-form-input-text controlled value', () => {
 });
 
 describe('outbook-form-input-text accessibility', () => {
+  it('forwards autocomplete to the internal input', async () => {
+    const { element, input } = await createField({
+      type: 'password',
+      autocomplete: 'current-password'
+    });
+
+    expect(input.getAttribute('autocomplete')).toBe('current-password');
+
+    element.setAttribute('autocomplete', 'new-password');
+    await settle();
+    expect(input.getAttribute('autocomplete')).toBe('new-password');
+  });
+
+  it.each([{}, { autocomplete: '' }])(
+    'omits autocomplete when not set: %o',
+    async attributes => {
+      const { input } = await createField(attributes);
+
+      expect(input.hasAttribute('autocomplete')).toBe(false);
+    }
+  );
+
   it('names the input from an external labelledby element', async () => {
     const external = document.createElement('span');
     external.id = 'external-label';

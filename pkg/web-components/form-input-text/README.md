@@ -42,6 +42,7 @@ function MyForm() {
         type: 'email',
         inputName: 'email',
         label: 'Email Address',
+        autocomplete: 'username',
         isRequired: true,
         inputValue: email,
         onInput: handleEmailInput,
@@ -51,6 +52,7 @@ function MyForm() {
         type: 'password',
         inputName: 'password',
         label: 'Password',
+        autocomplete: 'current-password',
         isRequired: true,
         inputValue: password,
         onInput: handlePasswordInput,
@@ -76,6 +78,7 @@ import '@outbook/webcomponents-form-input-text';
   type="text"
   input-name="username"
   label="Username"
+  autocomplete="username"
   input-value="initial_value"
   required="required"
   lang="en"
@@ -113,6 +116,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | `label`            | `label`           | `String` | `''`         | The text for the input's label.                                                                                |
 | `labelledby`       | `labelledby`      | `String` | `undefined`  | ID of an external label. Its text is copied to the input's `aria-label`.                                       |
 | `placeholder`      | `placeholder`     | `String` | `undefined`  | The `placeholder` text for the input.                                                                          |
+| `autocomplete`     | `autocomplete`    | `String` | `undefined`  | `autocomplete` token of the internal `<input>` (e.g. `current-password`, `new-password`).                      |
 | `input-id`         | `inputId`         | `String` | `null`       | The `id` for the internal `<input>`. A unique ID is generated if not provided.                                 |
 | `icon`             | `icon`            | `String` | `null`       | The name of an icon to display inside the input.                                                               |
 | `.icons`           | `icons`           | `Object` | `{}`         | An object containing icon definitions.                                                                         |
