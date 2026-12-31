@@ -125,6 +125,7 @@ This is the underlying web component. It can be used directly in HTML or in any 
 | `disabled`         | `disabled`        | `String` | `false`      | Set to `'disabled'` to disable the input.                                                                      |
 | `validate-message` | `validateMessage` | `String` | `''`         | A custom error message to display on validation failure.                                                       |
 | `lang`             | `lang`            | `String` | `'en'`       | Sets the language for localization (e.g., "en", "es").                                                         |
+| `size`             | -                 | `String` | `'default'`  | `'compact'` renders a 40px field, the height of `button-action` and compact `button-default`.                  |
 | `test-id`          | `testId`          | `String` | `null`       | A test identifier for testing purposes (`data-test-id`).                                                       |
 
 ### Methods

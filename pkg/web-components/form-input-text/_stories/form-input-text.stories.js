@@ -1,4 +1,7 @@
+import { html } from 'lit';
 import { FormInputText } from '../form-input-text.js';
+import { ButtonAction } from '../../button-action/button-action.js';
+import { ButtonDefault } from '../../button-default/button-default.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
@@ -11,6 +14,10 @@ export default {
   argTypes: {
     type: {
       options: ['text', 'password'],
+      control: { type: 'radio' }
+    },
+    size: {
+      options: ['default', 'compact'],
       control: { type: 'radio' }
     },
     theme: {
@@ -205,6 +212,39 @@ export const LanguageEs = {
     validateMessage: null,
     lang: 'es'
   },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Compact = {
+  args: {
+    ...defaultProps,
+    size: 'compact',
+    icon: 'password',
+    icons: ICON_LIST,
+    id: 'input-compact',
+    type: 'password',
+    description: null
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const CompactWithButtons = {
+  args: {
+    ...Compact.args,
+    id: 'input-compact-buttons',
+    type: 'text',
+    icon: ''
+  },
+  render: args => html`
+    <div style="display: flex; align-items: flex-end; gap: 0.5rem">
+      ${FormInputText(args)} ${ButtonAction({ text: 'Action' })}
+      ${ButtonDefault({ text: 'Compact', size: 'compact' })}
+    </div>
+  `,
   parameters: {
     ...defaultParams
   }

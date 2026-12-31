@@ -11,13 +11,14 @@
 ## API
 
 - `options` is a JS property only: strings or `{ value, label, content, key, selected }`. New fields must be copied in `_lib/normalize-options.js`, or they are dropped.
-- Attributes: `input-name`, `label`, `labelledby`, `description`, `input-id`, `placeholder`, `required="required"`, `disabled`, `validate-message`, `lang`, `test-id`.
+- Attributes: `input-name`, `label`, `labelledby`, `description`, `input-id`, `placeholder`, `required="required"`, `disabled`, `size="compact"`, `validate-message`, `lang`, `test-id`.
 - Events (bubbling, composed): `change` `{ index, value, label, option }`, `validated` `{ isValid }`, `input-keyup` `{ originalEvent }` (dispatched on `keydown`).
 - Methods, assigned after first render: `reset()` (clears the selection), `getValue()`.
 - Wrapper renames: `id`, `isRequired`, `isDisabled`, `validateFn`, `onKeyup`, `onChange`.
 
 ## Gotchas
 
+- `size="compact"` is CSS only: field and options are 40px, like `form-input-text` compact.
 - Type-ahead matches the start of `label`, not `content`. Give a text `label` when `content` is a template.
 - Option mousedown must keep `preventDefault()`, otherwise blur closes the list before the click.
 - `validated` also fires about 100 ms after mount and on selection changes; visible errors appear only after blur, Escape or outside click.

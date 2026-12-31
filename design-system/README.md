@@ -21,12 +21,16 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | Token | Light | Dark |
 | --- | --- | --- |
 | `bg/surface` | white | slate/900 |
-| `bg/field` | white | slate/950 |
+| `bg/field` | gray/100 | gray/600 |
+| `bg/field-error` | red/100 | red/100 |
+| `bg/option-hover` | blue/200 | blue/800 |
 | `bg/field-disabled` | slate/100 | slate/800 |
 | `bg/action-hover` | slate/100 | slate/800 |
 | `text/primary` | slate/900 | slate/50 |
 | `text/secondary` | slate/600 | slate/300 |
-| `text/placeholder` | slate/500 | slate/400 |
+| `text/placeholder` | gray/600 | gray/300 |
+| `text/field` | gray/700 | white |
+| `text/field-error` | red/800 | red/800 |
 | `text/disabled` | slate/400 | slate/500 |
 | `text/error` | red/700 | red/400 |
 | `icon/default` | slate/600 | slate/300 |
@@ -48,35 +52,36 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `border/field` | slate/500 | slate/500 |
 | `border/field-hover` | slate/700 | slate/300 |
 | `border/disabled` | slate/300 | slate/700 |
-| `border/focus` | blue/600 | blue/400 |
+| `border/focus` | blue/700 | blue/200 |
 | `border/error` | red/700 | red/400 |
-| `border/bottom` | slate/800 | slate/300 |
+| `border/bottom` | gray/500 | gray/400 |
 | `border/bottom-hover` | slate/950 | slate/100 |
 | `border/bottom-focus` | blue/900 | blue/200 |
-| `border/bottom-error` | red/900 | red/200 |
+| `border/bottom-error` | red/500 | red/400 |
 | `border/bottom-disabled` | slate/400 | slate/600 |
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/sm` (4), `radius/md` (8), `size/dot` (8), `size/field` (44), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/sm` (4), `radius/md` (8), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
 
 ### Typography
 
-Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. Notification (also the helper and error text of fields): 20/32 (Medium) and 16/24 (Small) Regular. Badge: 12/18 Regular.
+Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. `form-input-text` default size uses 20/30 Regular labels and 20/28 values. Notification (also the helper and error text of fields): 20/32 (Medium) and 16/24 (Small) Regular. Badge: 12/18 Regular.
 
 ### Icons
 
-[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `warning`.
+[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `warning`, `expand_more`.
 
 ## Components
 
 ### `form-input-text`
 
-Text and password input.
+Text and password input. The look follows the web component.
 
 | Property | Values |
 | --- | --- |
 | `Type` | Text, Password |
+| `Size` | Default (59px field), Compact (40px field, to sit next to `button-action` or the compact `button-default`) |
 | `State` | Default, Hover, Focus, Error, Error focus, Disabled |
 | `Content` | Placeholder, Filled |
 | `Label`, `Placeholder`, `Value`, `Password value` | Text |
@@ -86,7 +91,47 @@ Text and password input.
 
 Helper text and error messages are a nested `notification-alert` (`Size=Small`; `Type=Info` for helper text, `Type=Error` in the error states). The instance is exposed: edit its `Text` property to change the message.
 
-Shape: top corners `radius/md`, square bottom corners, 1px border with a stronger bottom edge. Focus adds a 2px outer outline. The bottom edge is drawn in FigCraft as an inner shadow; in code it is `border-bottom-color`.
+Shape: filled field, top corners `radius/sm`, square bottom corners, only a 1px bottom border. Focus adds a 2px outline with a 2px offset. Error tints the field and its content red. Disabled is the whole component at 40% opacity. Hover looks like Default. In FigCraft the bottom border is an inner shadow and the focus ring is two spread shadows (the field clips content).
+
+| Size | Label | Value | Lead icon | Toggle icon | Side padding |
+| --- | --- | --- | --- | --- | --- |
+| Default | 20/30 | 20/28 | 20 | 32 | 16 |
+| Compact | 16/24 | 16/24 | 18 | 24 | 12 before an icon, 8 after the toggle |
+
+In code: `size="compact"`.
+
+The bottom border is the only field boundary, so it keeps at least 3:1 against the page (WCAG 1.4.11).
+
+### `form-combobox-select`
+
+Select-only combobox. The look follows the web component.
+
+| Property | Values |
+| --- | --- |
+| `Size` | Default (59px field, 54px options), Compact (40px field and options) |
+| `State` | Default, Focus, Open, Error, Error focus, Disabled |
+| `Content` | Placeholder, Filled |
+| `Label`, `Placeholder`, `Value` | Text |
+| `Show supporting text` | Boolean |
+
+Same labels, field shape, colors and supporting text as `form-input-text`. The chevron is `icon/expand_more` (24, compact 20), 8px from the right.
+
+The dropdown is a nested `listbox` with absolute position, 4px below the field, so it overlaps the supporting text and does not change the component height. It is visible only in `State=Open`, which keeps the focus ring. Leave room under an open instance.
+
+In code: `size="compact"`; a `combobox` with a `listbox` popup, keyboard operable; options have `role="option"` and `aria-selected`.
+
+### `listbox`
+
+Popup with five `listbox-option` instances. Property: `Size` (Default, Compact). In code it scrolls after 304px.
+
+### `listbox-option`
+
+| Property | Values |
+| --- | --- |
+| `Size` | Default (54px), Compact (40px) |
+| `State` | Default, Hover, Active (keyboard position: 2px inner ring) |
+| `Selected` | False, True (check icon) |
+| `Text` | Text |
 
 ### `PasswordToggle`
 
@@ -136,7 +181,7 @@ In code:
 - Text contrast ≥ 4.5:1 and borders and icons ≥ 3:1 in both modes. Disabled elements are exempt.
 - Labels are always visible; placeholders never carry essential information.
 - Focus is a 2px outline. Errors combine icon, message and color.
-- Field height is 44px and the password button 32×32 (minimum 24×24).
+- Field height is 59px (compact 40px) and the password button 32×32 (minimum 24×24).
 
 In code, for form fields:
 

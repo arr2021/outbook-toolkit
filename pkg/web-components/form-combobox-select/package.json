@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-combobox-select",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "main": "form-combobox-select.js",
   "type": "module",
   "private": false,

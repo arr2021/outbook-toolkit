@@ -9,7 +9,7 @@
 
 ## API
 
-- Attributes: `type`, `input-name`, `input-value`, `input-id`, `label`, `labelledby`, `description`, `placeholder`, `autocomplete`, `icon`, `required="required"`, `disabled`, `validate-message`, `lang`, `test-id`.
+- Attributes: `type`, `input-name`, `input-value`, `input-id`, `label`, `labelledby`, `description`, `placeholder`, `autocomplete`, `icon`, `required="required"`, `disabled`, `size="compact"`, `validate-message`, `lang`, `test-id`.
 - `icons` is a JS property mapping icon names to SVG templates.
 - Events (bubbling, composed): `validated` `{ isValid }`, `input-change` and `input-submit` `{ value, originalEvent }`, `input-keyup` `{ originalEvent }`.
 - Methods, assigned after first render: `reset()`, `getValue()`, `focus()`.
@@ -17,6 +17,7 @@
 
 ## Gotchas
 
+- `size="compact"` is CSS only (`:host([size='compact'])`). Keep the field at 40px, the height of `button-action` and compact `button-default`.
 - `input-value` is read with `getAttribute` (haunted would turn `""` into `true`).
 - The input is written only when `input-value` changes and differs, to keep the caret.
 - The internal input is in the shadow root; use `getInternalInput()`.

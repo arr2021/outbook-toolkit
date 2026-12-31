@@ -52,6 +52,50 @@ $-input-padding: common-form.$input-padding;
     width: #{$-baseline * 4};
     height: #{$-baseline * 4};
   }
+
+  // 40px tall, the height of button-action and compact button-default
+  :host([size="compact"]) {
+    .form-element__label-text {
+      font-size: #{$-baseline * 2};
+      margin-bottom: #{$-baseline * 0.5};
+    }
+
+    .form-input-text__input {
+      display: block;
+      font-size: #{$-baseline * 2};
+      line-height: #{$-baseline * 3};
+      // Bottom padding leaves room for the 1px border
+      padding-top: $-baseline;
+      padding-bottom: calc(#{$-baseline} - 1px);
+    }
+
+    .has-icon {
+      --_input-padding-left: #{$-baseline * 5.5};
+    }
+
+    .has-password {
+      --_input-padding-right: #{$-baseline * 5.5};
+    }
+
+    .form-input-text__icon {
+      left: #{$-baseline * 1.5};
+      font-size: #{$-baseline * 2.25};
+      height: #{$-baseline * 2.25};
+      width: #{$-baseline * 2.25};
+    }
+
+    .form-input-text__toggle-password-visibility {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      right: $-baseline;
+      bottom: #{$-baseline * 2.5};
+    }
+
+    .form-input-text__toggle-password-visibility-icon {
+      font-size: #{$-baseline * 3};
+    }
+  }
 }
 
 @include style();

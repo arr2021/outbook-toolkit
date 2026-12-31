@@ -10,7 +10,7 @@ $-input-padding: common-form.$input-padding;
   @include common-form.style();
   :host {
     --_listbox-border-color: light-dark(
-      #{colors.$gray_400},
+      #{colors.$gray_500},
       #{colors.$gray_400}
     );
     --_listbox-background-color: light-dark(
@@ -70,6 +70,42 @@ $-input-padding: common-form.$input-padding;
   }
 
   .listbox__option[aria-selected="true"] {
+  }
+
+  // 40px field and options, the height of button-action and compact
+  // button-default
+  :host([size="compact"]) {
+    .form-element__label-text {
+      font-size: #{$-baseline * 2};
+      margin-bottom: #{$-baseline * 0.5};
+    }
+
+    .form-combobox-select__input {
+      font-size: #{$-baseline * 2};
+      line-height: #{$-baseline * 3};
+      // Bottom padding leaves room for the 1px border
+      padding-top: $-baseline;
+      padding-bottom: calc(#{$-baseline} - 1px);
+      padding-right: #{$-baseline * 5};
+
+      .form-combobox-select__input-icon {
+        font-size: #{$-baseline * 2.5};
+        height: #{$-baseline * 2.5};
+        width: #{$-baseline * 2.5};
+      }
+    }
+
+    .listbox__option {
+      padding-top: $-baseline;
+      padding-bottom: $-baseline;
+      line-height: #{$-baseline * 3};
+
+      .listbox__icon-current {
+        font-size: #{$-baseline * 2.5};
+        height: #{$-baseline * 2.5};
+        width: #{$-baseline * 2.5};
+      }
+    }
   }
 }
 

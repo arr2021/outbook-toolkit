@@ -9,6 +9,10 @@ export default {
   decorators: [decoratorListbox],
   render: args => FormComboboxSelect(args),
   argTypes: {
+    size: {
+      options: ['default', 'compact'],
+      control: { type: 'radio' }
+    },
     theme: {
       options: ['default', 'glass'],
       control: { type: 'radio' }
@@ -143,6 +147,18 @@ export const ExternalLabel = {
     ...defaultProps,
     label: null,
     labelledby: 'id-label-external'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const Compact = {
+  args: {
+    ...defaultProps,
+    size: 'compact',
+    id: 'input-compact',
+    description: null
   },
   parameters: {
     ...defaultParams

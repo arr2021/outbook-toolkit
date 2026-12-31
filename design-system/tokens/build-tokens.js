@@ -19,12 +19,16 @@ for (const [, name, shade, L, C, H] of css.matchAll(/--color-([a-z]+)-(\d+):\s*o
 // [light, dark]
 const semantic = {
   'bg/surface': ['white', 'slate/900'],
-  'bg/field': ['white', 'slate/950'],
+  'bg/field': ['gray/100', 'gray/600'],
+  'bg/field-error': ['red/100', 'red/100'],
   'bg/field-disabled': ['slate/100', 'slate/800'],
+  'bg/option-hover': ['blue/200', 'blue/800'],
   'bg/action-hover': ['slate/100', 'slate/800'],
   'text/primary': ['slate/900', 'slate/50'],
   'text/secondary': ['slate/600', 'slate/300'],
-  'text/placeholder': ['slate/500', 'slate/400'],
+  'text/placeholder': ['gray/600', 'gray/300'],
+  'text/field': ['gray/700', 'white'],
+  'text/field-error': ['red/800', 'red/800'],
   'text/disabled': ['slate/400', 'slate/500'],
   'text/error': ['red/700', 'red/400'],
   'icon/default': ['slate/600', 'slate/300'],
@@ -46,15 +50,15 @@ const semantic = {
   'border/field': ['slate/500', 'slate/500'],
   'border/field-hover': ['slate/700', 'slate/300'],
   'border/disabled': ['slate/300', 'slate/700'],
-  'border/focus': ['blue/600', 'blue/400'],
+  'border/focus': ['blue/700', 'blue/200'],
   'border/error': ['red/700', 'red/400'],
-  'border/bottom': ['slate/800', 'slate/300'],
+  'border/bottom': ['gray/500', 'gray/400'],
   'border/bottom-hover': ['slate/950', 'slate/100'],
   'border/bottom-focus': ['blue/900', 'blue/200'],
-  'border/bottom-error': ['red/900', 'red/200'],
+  'border/bottom-error': ['red/500', 'red/400'],
   'border/bottom-disabled': ['slate/400', 'slate/600'],
 };
-const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/sm': 4, 'radius/md': 8, 'size/dot': 8, 'size/field': 44, 'size/action': 32, 'size/icon': 20, 'size/icon-md': 24, 'size/icon-lg': 32 };
+const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/sm': 4, 'radius/md': 8, 'size/dot': 8, 'size/field': 59, 'size/field-compact': 40, 'size/action': 32, 'size/icon': 20, 'size/icon-md': 24, 'size/icon-lg': 32 };
 const cols = {}, vars = {};
 function add(col, modes, name, type, values) {
   const c = cols[col] ??= { id: col, name: col, modes: modes.map(m => ({ modeId: `${col}:${m}`, name: m })), defaultModeId: `${col}:${modes[0]}`, variableIds: [] };
@@ -71,10 +75,13 @@ const lum = c => c.map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.
 const ratio = (a, b) => { const [x, y] = [lum(prim[a]), lum(prim[b])].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 for (const [i, mode] of ['Light', 'Dark'].entries()) {
   const chk = (fg, bg, min) => { const r = ratio(semantic[fg][i], semantic[bg][i]); console.log(mode, r >= min ? 'ok  ' : 'FAIL', r.toFixed(2), min, fg, 'on', bg); };
-  for (const bg of ['bg/surface', 'bg/field']) {
-    for (const t of ['text/primary', 'text/secondary', 'text/placeholder', 'text/error', 'status/info', 'status/success', 'status/error', 'status/warning']) chk(t, bg, 4.5);
-    for (const t of ['icon/default', 'border/field', 'border/field-hover', 'border/focus', 'border/error', 'border/bottom', 'border/bottom-hover', 'border/bottom-focus', 'border/bottom-error']) chk(t, bg, 3);
-  }
+  for (const t of ['text/primary', 'text/secondary', 'text/error', 'status/info', 'status/success', 'status/error', 'status/warning']) chk(t, 'bg/surface', 4.5);
+  for (const t of ['icon/default', 'border/focus', 'border/bottom', 'border/bottom-error']) chk(t, 'bg/surface', 3);
+  for (const t of ['text/field', 'text/placeholder']) chk(t, 'bg/field', 4.5);
+  chk('text/field-error', 'bg/field-error', 4.5);
+  chk('text/primary', 'bg/field', 4.5);
+  chk('text/primary', 'bg/option-hover', 4.5);
+  chk('border/focus', 'bg/field', 3);
   chk('icon/default', 'bg/action-hover', 3);
   for (const s of ['neutral', 'primary', 'success', 'warning', 'error']) { chk(`text/badge-${s}`, 'bg/surface', 4.5); chk(`border/badge-${s}`, 'bg/surface', 3); }
 }

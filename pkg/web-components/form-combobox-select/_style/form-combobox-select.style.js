@@ -6,7 +6,7 @@ export default css`:host {
   color-scheme: inherit;
   --_input-padding-left: 1rem;
   --_input-padding-right: 1rem;
-  --_input-border-color: light-dark(oklch(70.7% 0.022 261.325deg), oklch(70.7% 0.022 261.325deg));
+  --_input-border-color: light-dark(oklch(55.1% 0.027 264.364deg), oklch(70.7% 0.022 261.325deg));
   --_input-background-color: light-dark(
     oklch(96.7% 0.003 264.542deg),
     oklch(44.6% 0.03 256.802deg)
@@ -23,7 +23,7 @@ export default css`:host {
   padding-right: 0.125rem;
 }
 .form-element.is-invalid {
-  --_input-border-color: light-dark(oklch(70.4% 0.191 22.216deg), oklch(70.4% 0.191 22.216deg));
+  --_input-border-color: light-dark(oklch(63.7% 0.237 25.331deg), oklch(70.4% 0.191 22.216deg));
   --_input-background-color: light-dark(
     oklch(93.6% 0.032 17.717deg),
     oklch(93.6% 0.032 17.717deg)
@@ -81,7 +81,7 @@ export default css`:host {
 
 :host {
   --_listbox-border-color: light-dark(
-    oklch(70.7% 0.022 261.325deg),
+    oklch(55.1% 0.027 264.364deg),
     oklch(70.7% 0.022 261.325deg)
   );
   --_listbox-background-color: light-dark(
@@ -138,4 +138,31 @@ export default css`:host {
 .listbox__option--current {
   outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
   outline-offset: -4px;
+}
+
+:host([size=compact]) .form-element__label-text {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+:host([size=compact]) .form-combobox-select__input {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: calc(0.5rem - 1px);
+  padding-right: 2.5rem;
+}
+:host([size=compact]) .form-combobox-select__input .form-combobox-select__input-icon {
+  font-size: 1.25rem;
+  height: 1.25rem;
+  width: 1.25rem;
+}
+:host([size=compact]) .listbox__option {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  line-height: 1.5rem;
+}
+:host([size=compact]) .listbox__option .listbox__icon-current {
+  font-size: 1.25rem;
+  height: 1.25rem;
+  width: 1.25rem;
 }`;

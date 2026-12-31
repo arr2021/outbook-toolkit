@@ -470,6 +470,7 @@ export function FormComboboxSelect(props) {
     lang = 'en',
     placeholder = null,
     testId,
+    size,
     validateFn = () => true,
     onKeyup = () => true,
     onChange = () => true
@@ -488,6 +489,7 @@ export function FormComboboxSelect(props) {
       validate-message="${ifDefined(validateMessage || undefined)}"
       lang="${lang}"
       test-id="${ifDefined(testId || undefined)}"
+      size="${ifDefined(size || undefined)}"
       .options="${options}"
       @validated="${validateFn}"
       @input-keyup="${onKeyup}"

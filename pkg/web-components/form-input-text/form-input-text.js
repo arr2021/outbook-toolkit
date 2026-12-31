@@ -358,6 +358,7 @@ export function FormInputText(props) {
     isDisabled = false,
     lang = 'en',
     testId,
+    size,
     theme = 'default',
     validateFn = () => true,
     onKeyup = () => true,
@@ -383,6 +384,7 @@ export function FormInputText(props) {
       test-id="${ifDefined(testId || undefined)}"
       lang="${lang}"
       theme="${theme}"
+      size="${ifDefined(size || undefined)}"
       input-value="${inputValue}"
       @validated="${validateFn}"
       @input-keyup="${onKeyup}"

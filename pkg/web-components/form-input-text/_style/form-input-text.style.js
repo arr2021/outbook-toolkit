@@ -6,7 +6,7 @@ export default css`:host {
   color-scheme: inherit;
   --_input-padding-left: 1rem;
   --_input-padding-right: 1rem;
-  --_input-border-color: light-dark(oklch(70.7% 0.022 261.325deg), oklch(70.7% 0.022 261.325deg));
+  --_input-border-color: light-dark(oklch(55.1% 0.027 264.364deg), oklch(70.7% 0.022 261.325deg));
   --_input-background-color: light-dark(
     oklch(96.7% 0.003 264.542deg),
     oklch(44.6% 0.03 256.802deg)
@@ -23,7 +23,7 @@ export default css`:host {
   padding-right: 0.125rem;
 }
 .form-element.is-invalid {
-  --_input-border-color: light-dark(oklch(70.4% 0.191 22.216deg), oklch(70.4% 0.191 22.216deg));
+  --_input-border-color: light-dark(oklch(63.7% 0.237 25.331deg), oklch(70.4% 0.191 22.216deg));
   --_input-background-color: light-dark(
     oklch(93.6% 0.032 17.717deg),
     oklch(93.6% 0.032 17.717deg)
@@ -118,4 +118,38 @@ export default css`:host {
   transform: translateY(50%);
   width: 2rem;
   height: 2rem;
+}
+
+:host([size=compact]) .form-element__label-text {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+:host([size=compact]) .form-input-text__input {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  padding-top: 0.5rem;
+  padding-bottom: calc(0.5rem - 1px);
+}
+:host([size=compact]) .has-icon {
+  --_input-padding-left: 2.75rem;
+}
+:host([size=compact]) .has-password {
+  --_input-padding-right: 2.75rem;
+}
+:host([size=compact]) .form-input-text__icon {
+  left: 0.75rem;
+  font-size: 1.125rem;
+  height: 1.125rem;
+  width: 1.125rem;
+}
+:host([size=compact]) .form-input-text__toggle-password-visibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 0.5rem;
+  bottom: 1.25rem;
+}
+:host([size=compact]) .form-input-text__toggle-password-visibility-icon {
+  font-size: 1.5rem;
 }`;

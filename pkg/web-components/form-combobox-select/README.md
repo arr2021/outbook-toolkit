@@ -90,6 +90,7 @@ const template = html`
 | `validate-message` | `validateMessage` | `string`                 | -              | Custom error message to show when invalid.                                       |
 | `placeholder`      | `placeholder`     | `string`                 | -              | Text to show when no option is selected.                                         |
 | `lang`             | `lang`            | `string`                 | `'en'`         | Language code for internationalization.                                          |
+| `size`             | -                 | `string`                 | `'default'`    | `'compact'` renders a 40px field with 40px options.                              |
 | `test-id`          | `testId`          | `string`                 | -              | ID for testing purposes (data-test-id).                                          |
 | -                  | `options`         | `Array`                  | `[]`           | Array of options. Each can be a string or `{ value, label, content, selected }`. |
 

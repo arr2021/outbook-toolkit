@@ -318,11 +318,15 @@
    "variableIds": [
     "Color/bg/surface",
     "Color/bg/field",
+    "Color/bg/field-error",
     "Color/bg/field-disabled",
+    "Color/bg/option-hover",
     "Color/bg/action-hover",
     "Color/text/primary",
     "Color/text/secondary",
     "Color/text/placeholder",
+    "Color/text/field",
+    "Color/text/field-error",
     "Color/text/disabled",
     "Color/text/error",
     "Color/icon/default",
@@ -372,6 +376,7 @@
     "Scale/radius/md",
     "Scale/size/dot",
     "Scale/size/field",
+    "Scale/size/field-compact",
     "Scale/size/action",
     "Scale/size/icon",
     "Scale/size/icon-md",
@@ -4436,11 +4441,27 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/white"
+     "id": "Primitives/gray/100"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/950"
+     "id": "Primitives/gray/600"
+    }
+   }
+  },
+  "Color/bg/field-error": {
+   "id": "Color/bg/field-error",
+   "name": "bg/field-error",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/100"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/100"
     }
    }
   },
@@ -4457,6 +4478,22 @@
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
      "id": "Primitives/slate/800"
+    }
+   }
+  },
+  "Color/bg/option-hover": {
+   "id": "Color/bg/option-hover",
+   "name": "bg/option-hover",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/200"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/800"
     }
    }
   },
@@ -4516,11 +4553,43 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/500"
+     "id": "Primitives/gray/600"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/400"
+     "id": "Primitives/gray/300"
+    }
+   }
+  },
+  "Color/text/field": {
+   "id": "Color/text/field",
+   "name": "text/field",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/gray/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/white"
+    }
+   }
+  },
+  "Color/text/field-error": {
+   "id": "Color/text/field-error",
+   "name": "text/field-error",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/800"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/800"
     }
    }
   },
@@ -4868,11 +4937,11 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/blue/600"
+     "id": "Primitives/blue/700"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/blue/400"
+     "id": "Primitives/blue/200"
     }
    }
   },
@@ -4900,11 +4969,11 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/800"
+     "id": "Primitives/gray/500"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/300"
+     "id": "Primitives/gray/400"
     }
    }
   },
@@ -4948,11 +5017,11 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/red/900"
+     "id": "Primitives/red/500"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/red/200"
+     "id": "Primitives/red/400"
     }
    }
   },
@@ -5041,7 +5110,16 @@
    "variableCollectionId": "Scale",
    "resolvedType": "FLOAT",
    "valuesByMode": {
-    "Scale:Value": 44
+    "Scale:Value": 59
+   }
+  },
+  "Scale/size/field-compact": {
+   "id": "Scale/size/field-compact",
+   "name": "size/field-compact",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 40
    }
   },
   "Scale/size/action": {
