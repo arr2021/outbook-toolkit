@@ -7,7 +7,7 @@ Project guidance for AI agents working in `outbook-toolkit`.
 - npm workspaces monorepo of reusable web components and helper/design packages.
 - Every package under `pkg/` has its own `AGENTS.md`: read it before changing the package and update it with the change. Package-specific notes go there, not here.
 - Prefer targeted edits to the package being changed; avoid broad refactors unless requested.
-- `pkg/design/outbook-design-system/` is the Outbook design system (FigCraft file, tokens, icons). It is not an npm workspace and is not published. Its own `AGENTS.md` and `README.md` apply there; keep component specs in sync with the code in `pkg/web-components/`.
+- `outbook-design-system/` (repo root) is the Outbook design system (FigCraft file, tokens, icons). It is not an npm workspace and is not published. Its own `AGENTS.md` and `README.md` apply there; keep component specs in sync with the code in `pkg/web-components/`.
 
 ## Tech Stack
 
