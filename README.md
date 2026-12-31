@@ -35,6 +35,16 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `status/success` | green/900 | green/200 |
 | `status/error` | red/900 | red/200 |
 | `status/warning` | amber/900 | amber/200 |
+| `text/badge-neutral` | slate/700 | slate/200 |
+| `border/badge-neutral` | slate/600 | slate/300 |
+| `text/badge-primary` | blue/700 | blue/200 |
+| `border/badge-primary` | blue/600 | blue/300 |
+| `text/badge-success` | green/700 | green/200 |
+| `border/badge-success` | green/600 | green/300 |
+| `text/badge-warning` | amber/700 | amber/200 |
+| `border/badge-warning` | amber/600 | amber/300 |
+| `text/badge-error` | red/700 | red/200 |
+| `border/badge-error` | red/600 | red/300 |
 | `border/field` | slate/500 | slate/500 |
 | `border/field-hover` | slate/700 | slate/300 |
 | `border/disabled` | slate/300 | slate/700 |
@@ -48,11 +58,11 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/md` (8), `size/field` (44), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/sm` (4), `radius/md` (8), `size/dot` (8), `size/field` (44), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
 
 ### Typography
 
-Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. Notification (also the helper and error text of fields): 20/32 (Medium) and 16/24 (Small) Regular.
+Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. Notification (also the helper and error text of fields): 20/32 (Medium) and 16/24 (Small) Regular. Badge: 12/18 Regular.
 
 ### Icons
 
@@ -100,6 +110,26 @@ In code:
 - Announce without moving focus: `role="status"` for info and success, `role="alert"` only for error and warning.
 - The live region must be in the page before the message is inserted into it.
 - Static text, such as field helper text, has no live role.
+
+### `badge-default`
+
+Small outlined label for a status or category. It is not interactive.
+
+| Property | Values |
+| --- | --- |
+| `Status` | Neutral, Primary, Success, Warning, Error |
+| `Text` | Text |
+| `Live` | Boolean (dot before the text) |
+
+12/18 text, `space/1` side padding, `radius/sm`, 1px border. Height 20, growing with the text.
+
+In code:
+
+- `Status=Error` is `status="danger"` in the current web component, until it is renamed.
+- The text names the status; color is never the only signal.
+- The live dot is decorative (`aria-hidden`); say "Live" in the text.
+- Stop the dot animation under `prefers-reduced-motion`, and do not run it for more than 5 seconds without a way to pause it (WCAG 2.2.2).
+- Use `min-height`, not `height`.
 
 ## Accessibility (WCAG 2.2)
 

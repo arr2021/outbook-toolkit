@@ -331,6 +331,16 @@
     "Color/status/success",
     "Color/status/error",
     "Color/status/warning",
+    "Color/text/badge-neutral",
+    "Color/border/badge-neutral",
+    "Color/text/badge-primary",
+    "Color/border/badge-primary",
+    "Color/text/badge-success",
+    "Color/border/badge-success",
+    "Color/text/badge-warning",
+    "Color/border/badge-warning",
+    "Color/text/badge-error",
+    "Color/border/badge-error",
     "Color/border/field",
     "Color/border/field-hover",
     "Color/border/disabled",
@@ -358,7 +368,9 @@
     "Scale/space/2",
     "Scale/space/3",
     "Scale/space/4",
+    "Scale/radius/sm",
     "Scale/radius/md",
+    "Scale/size/dot",
     "Scale/size/field",
     "Scale/size/action",
     "Scale/size/icon",
@@ -4640,6 +4652,166 @@
     }
    }
   },
+  "Color/text/badge-neutral": {
+   "id": "Color/text/badge-neutral",
+   "name": "text/badge-neutral",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/slate/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/slate/200"
+    }
+   }
+  },
+  "Color/border/badge-neutral": {
+   "id": "Color/border/badge-neutral",
+   "name": "border/badge-neutral",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/slate/600"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/slate/300"
+    }
+   }
+  },
+  "Color/text/badge-primary": {
+   "id": "Color/text/badge-primary",
+   "name": "text/badge-primary",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/200"
+    }
+   }
+  },
+  "Color/border/badge-primary": {
+   "id": "Color/border/badge-primary",
+   "name": "border/badge-primary",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/600"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/300"
+    }
+   }
+  },
+  "Color/text/badge-success": {
+   "id": "Color/text/badge-success",
+   "name": "text/badge-success",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/200"
+    }
+   }
+  },
+  "Color/border/badge-success": {
+   "id": "Color/border/badge-success",
+   "name": "border/badge-success",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/600"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/300"
+    }
+   }
+  },
+  "Color/text/badge-warning": {
+   "id": "Color/text/badge-warning",
+   "name": "text/badge-warning",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/200"
+    }
+   }
+  },
+  "Color/border/badge-warning": {
+   "id": "Color/border/badge-warning",
+   "name": "border/badge-warning",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/600"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/300"
+    }
+   }
+  },
+  "Color/text/badge-error": {
+   "id": "Color/text/badge-error",
+   "name": "text/badge-error",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/200"
+    }
+   }
+  },
+  "Color/border/badge-error": {
+   "id": "Color/border/badge-error",
+   "name": "border/badge-error",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/600"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/300"
+    }
+   }
+  },
   "Color/border/field": {
    "id": "Color/border/field",
    "name": "border/field",
@@ -4836,9 +5008,27 @@
     "Scale:Value": 16
    }
   },
+  "Scale/radius/sm": {
+   "id": "Scale/radius/sm",
+   "name": "radius/sm",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 4
+   }
+  },
   "Scale/radius/md": {
    "id": "Scale/radius/md",
    "name": "radius/md",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 8
+   }
+  },
+  "Scale/size/dot": {
+   "id": "Scale/size/dot",
+   "name": "size/dot",
    "variableCollectionId": "Scale",
    "resolvedType": "FLOAT",
    "valuesByMode": {

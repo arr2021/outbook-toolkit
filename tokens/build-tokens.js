@@ -33,6 +33,16 @@ const semantic = {
   'status/success': ['green/900', 'green/200'],
   'status/error': ['red/900', 'red/200'],
   'status/warning': ['amber/900', 'amber/200'],
+  'text/badge-neutral': ['slate/700', 'slate/200'],
+  'border/badge-neutral': ['slate/600', 'slate/300'],
+  'text/badge-primary': ['blue/700', 'blue/200'],
+  'border/badge-primary': ['blue/600', 'blue/300'],
+  'text/badge-success': ['green/700', 'green/200'],
+  'border/badge-success': ['green/600', 'green/300'],
+  'text/badge-warning': ['amber/700', 'amber/200'],
+  'border/badge-warning': ['amber/600', 'amber/300'],
+  'text/badge-error': ['red/700', 'red/200'],
+  'border/badge-error': ['red/600', 'red/300'],
   'border/field': ['slate/500', 'slate/500'],
   'border/field-hover': ['slate/700', 'slate/300'],
   'border/disabled': ['slate/300', 'slate/700'],
@@ -44,7 +54,7 @@ const semantic = {
   'border/bottom-error': ['red/900', 'red/200'],
   'border/bottom-disabled': ['slate/400', 'slate/600'],
 };
-const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/md': 8, 'size/field': 44, 'size/action': 32, 'size/icon': 20, 'size/icon-md': 24, 'size/icon-lg': 32 };
+const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/sm': 4, 'radius/md': 8, 'size/dot': 8, 'size/field': 44, 'size/action': 32, 'size/icon': 20, 'size/icon-md': 24, 'size/icon-lg': 32 };
 const cols = {}, vars = {};
 function add(col, modes, name, type, values) {
   const c = cols[col] ??= { id: col, name: col, modes: modes.map(m => ({ modeId: `${col}:${m}`, name: m })), defaultModeId: `${col}:${modes[0]}`, variableIds: [] };
@@ -66,5 +76,6 @@ for (const [i, mode] of ['Light', 'Dark'].entries()) {
     for (const t of ['icon/default', 'border/field', 'border/field-hover', 'border/focus', 'border/error', 'border/bottom', 'border/bottom-hover', 'border/bottom-focus', 'border/bottom-error']) chk(t, bg, 3);
   }
   chk('icon/default', 'bg/action-hover', 3);
+  for (const s of ['neutral', 'primary', 'success', 'warning', 'error']) { chk(`text/badge-${s}`, 'bg/surface', 4.5); chk(`border/badge-${s}`, 'bg/surface', 3); }
 }
 console.log(Object.keys(prim).length, 'primitives');
