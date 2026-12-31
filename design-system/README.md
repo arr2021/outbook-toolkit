@@ -11,6 +11,16 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `tokens/variables.json` | Generated variables (do not edit by hand) |
 | `assets/icons/` | Icons as SVG |
 
+## Pages
+
+| Page | Contents |
+| --- | --- |
+| `Icons` | `icon/*` components |
+| `form-input-text` (opening page) | `form-input-text`, `PasswordToggle`, examples |
+| `form-combobox-select` | `form-combobox-select`, `listbox`, `listbox-option`, examples |
+| `notification-alert` | `notification-alert`, examples |
+| `badge-default` | `badge-default`, examples |
+
 ## Foundations
 
 ### Color

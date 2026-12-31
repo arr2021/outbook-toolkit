@@ -24,6 +24,7 @@ Whenever you add, change, rename or remove a token, component, property, icon or
 
 ## Components
 
+- One page per component, named after it; its sub-components and examples go on the same page. Icons live on the `Icons` page.
 - Variants are named `Property=Value`; content that changes per instance is a component property with a short English name.
 - New form controls follow the naming of `form-input-text`.
 - Reuse existing components (for example `PasswordToggle` and the `icon/*` components).
