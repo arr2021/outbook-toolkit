@@ -16,7 +16,7 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 ### Color
 
 - **Primitives:** the Tailwind CSS palettes (generated from v4.3.5), converted to sRGB, named `palette/shade` (for example `blue/600`), plus `white` and `black`. Custom palettes will follow the same `name/50…950` format.
-- **Semantic tokens** (collection `Color`, modes `Light` and `Dark`): components use these, never primitives. Blue is the focus color, slate the neutral, red the error color.
+- **Semantic tokens** (collection `Color`, modes `Light` and `Dark`): components use these, never primitives. Blue is the focus color, slate the neutral, red the error color. `status/*` colors the icon and text of notifications (sky, green, red, amber).
 
 | Token | Light | Dark |
 | --- | --- | --- |
@@ -31,6 +31,10 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `text/error` | red/700 | red/400 |
 | `icon/default` | slate/600 | slate/300 |
 | `icon/disabled` | slate/400 | slate/500 |
+| `status/info` | sky/900 | sky/200 |
+| `status/success` | green/900 | green/200 |
+| `status/error` | red/900 | red/200 |
+| `status/warning` | amber/900 | amber/200 |
 | `border/field` | slate/500 | slate/500 |
 | `border/field-hover` | slate/700 | slate/300 |
 | `border/disabled` | slate/300 | slate/700 |
@@ -44,15 +48,15 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/md` (8), `size/field` (44), `size/action` (32), `size/icon` (20).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/md` (8), `size/field` (44), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
 
 ### Typography
 
-Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. Helper and error text: 14/20 Regular.
+Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. Notification (also the helper and error text of fields): 20/32 (Medium) and 16/24 (Small) Regular.
 
 ### Icons
 
-[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`.
+[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `warning`.
 
 ## Components
 
@@ -66,16 +70,36 @@ Text and password input.
 | `State` | Default, Hover, Focus, Error, Error focus, Disabled |
 | `Content` | Placeholder, Filled |
 | `Label`, `Placeholder`, `Value`, `Password value` | Text |
-| `Helper text`, `Error message` | Text |
 | `Show supporting text` | Boolean (helper text; error messages are always shown) |
 | `Show leading icon` | Boolean |
 | `Icon` | Leading icon swap |
+
+Helper text and error messages are a nested `notification-alert` (`Size=Small`; `Type=Info` for helper text, `Type=Error` in the error states). The instance is exposed: edit its `Text` property to change the message.
 
 Shape: top corners `radius/md`, square bottom corners, 1px border with a stronger bottom edge. Focus adds a 2px outer outline. The bottom edge is drawn in FigCraft as an inner shadow; in code it is `border-bottom-color`.
 
 ### `PasswordToggle`
 
 32×32 show/hide button used inside password fields. Properties: `Password` (Hidden, Shown) and `State` (Default, Hover, Focus, Disabled). To show a revealed password in a mockup, set `Password` to `Shown` and type the text in `Password value`.
+
+### `notification-alert`
+
+Inline message with a type icon and text, without background or border.
+
+| Property | Values |
+| --- | --- |
+| `Type` | Info, Success, Error, Warning |
+| `Size` | Medium (32px icon, 20/32 text), Small (24px icon, 16/24 text) |
+| `Text` | Text |
+
+Icon and text share the `status/*` color of the type, with a `space/2` gap. The default width is 320; text wraps and the block grows, with the icon aligned to the first line.
+
+In code:
+
+- Give the icon an accessible name with the type (for example "Error"), so it reaches screen readers.
+- Announce without moving focus: `role="status"` for info and success, `role="alert"` only for error and warning.
+- The live region must be in the page before the message is inserted into it.
+- Static text, such as field helper text, has no live role.
 
 ## Accessibility (WCAG 2.2)
 
@@ -84,7 +108,7 @@ Shape: top corners `radius/md`, square bottom corners, 1px border with a stronge
 - Focus is a 2px outline. Errors combine icon, message and color.
 - Field height is 44px and the password button 32×32 (minimum 24×24).
 
-In code:
+In code, for form fields:
 
 - Connect helper and error text with `aria-describedby`; set `aria-invalid` on errors.
 - Hide the leading icon from assistive technology.

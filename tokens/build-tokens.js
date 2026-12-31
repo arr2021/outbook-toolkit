@@ -29,6 +29,10 @@ const semantic = {
   'text/error': ['red/700', 'red/400'],
   'icon/default': ['slate/600', 'slate/300'],
   'icon/disabled': ['slate/400', 'slate/500'],
+  'status/info': ['sky/900', 'sky/200'],
+  'status/success': ['green/900', 'green/200'],
+  'status/error': ['red/900', 'red/200'],
+  'status/warning': ['amber/900', 'amber/200'],
   'border/field': ['slate/500', 'slate/500'],
   'border/field-hover': ['slate/700', 'slate/300'],
   'border/disabled': ['slate/300', 'slate/700'],
@@ -40,7 +44,7 @@ const semantic = {
   'border/bottom-error': ['red/900', 'red/200'],
   'border/bottom-disabled': ['slate/400', 'slate/600'],
 };
-const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/md': 8, 'size/field': 44, 'size/action': 32, 'size/icon': 20 };
+const numbers = { 'space/1': 4, 'space/2': 8, 'space/3': 12, 'space/4': 16, 'radius/md': 8, 'size/field': 44, 'size/action': 32, 'size/icon': 20, 'size/icon-md': 24, 'size/icon-lg': 32 };
 const cols = {}, vars = {};
 function add(col, modes, name, type, values) {
   const c = cols[col] ??= { id: col, name: col, modes: modes.map(m => ({ modeId: `${col}:${m}`, name: m })), defaultModeId: `${col}:${modes[0]}`, variableIds: [] };
@@ -58,7 +62,7 @@ const ratio = (a, b) => { const [x, y] = [lum(prim[a]), lum(prim[b])].sort((p, q
 for (const [i, mode] of ['Light', 'Dark'].entries()) {
   const chk = (fg, bg, min) => { const r = ratio(semantic[fg][i], semantic[bg][i]); console.log(mode, r >= min ? 'ok  ' : 'FAIL', r.toFixed(2), min, fg, 'on', bg); };
   for (const bg of ['bg/surface', 'bg/field']) {
-    for (const t of ['text/primary', 'text/secondary', 'text/placeholder', 'text/error']) chk(t, bg, 4.5);
+    for (const t of ['text/primary', 'text/secondary', 'text/placeholder', 'text/error', 'status/info', 'status/success', 'status/error', 'status/warning']) chk(t, bg, 4.5);
     for (const t of ['icon/default', 'border/field', 'border/field-hover', 'border/focus', 'border/error', 'border/bottom', 'border/bottom-hover', 'border/bottom-focus', 'border/bottom-error']) chk(t, bg, 3);
   }
   chk('icon/default', 'bg/action-hover', 3);

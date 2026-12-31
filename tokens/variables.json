@@ -327,6 +327,10 @@
     "Color/text/error",
     "Color/icon/default",
     "Color/icon/disabled",
+    "Color/status/info",
+    "Color/status/success",
+    "Color/status/error",
+    "Color/status/warning",
     "Color/border/field",
     "Color/border/field-hover",
     "Color/border/disabled",
@@ -357,7 +361,9 @@
     "Scale/radius/md",
     "Scale/size/field",
     "Scale/size/action",
-    "Scale/size/icon"
+    "Scale/size/icon",
+    "Scale/size/icon-md",
+    "Scale/size/icon-lg"
    ]
   }
  },
@@ -1518,8 +1524,8 @@
    "valuesByMode": {
     "Primitives:Value": {
      "r": 0.2756205176624552,
-     "g": 0.9274332068214792,
-     "b": 0.8335047032530982,
+     "g": 0.9274332068214793,
+     "b": 0.8335047032530981,
      "a": 1
     }
    }
@@ -3197,7 +3203,7 @@
    "resolvedType": "COLOR",
    "valuesByMode": {
     "Primitives:Value": {
-     "r": 0.8983431379488591,
+     "r": 0.898343137948859,
      "g": 0.9064381729687027,
      "b": 0.9226285307414565,
      "a": 1
@@ -4570,6 +4576,70 @@
     }
    }
   },
+  "Color/status/info": {
+   "id": "Color/status/info",
+   "name": "status/info",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/sky/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/sky/200"
+    }
+   }
+  },
+  "Color/status/success": {
+   "id": "Color/status/success",
+   "name": "status/success",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/green/200"
+    }
+   }
+  },
+  "Color/status/error": {
+   "id": "Color/status/error",
+   "name": "status/error",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/red/200"
+    }
+   }
+  },
+  "Color/status/warning": {
+   "id": "Color/status/warning",
+   "name": "status/warning",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/amber/200"
+    }
+   }
+  },
   "Color/border/field": {
    "id": "Color/border/field",
    "name": "border/field",
@@ -4800,6 +4870,24 @@
    "resolvedType": "FLOAT",
    "valuesByMode": {
     "Scale:Value": 20
+   }
+  },
+  "Scale/size/icon-md": {
+   "id": "Scale/size/icon-md",
+   "name": "size/icon-md",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/size/icon-lg": {
+   "id": "Scale/size/icon-lg",
+   "name": "size/icon-lg",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 32
    }
   }
  }
