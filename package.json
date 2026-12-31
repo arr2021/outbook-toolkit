@@ -141,6 +141,6 @@
     "@parcel/watcher@2.5.6": true
   },
   "overrides": {
-    "sass": "$sass"
+    "sass": "2.3.0"
   }
 }
