@@ -16,7 +16,6 @@ export default css`:host {
     --outbook-form-input-switch--indicator-color,
     light-dark(oklch(37.1% 0 0deg), oklch(37.1% 0 0deg))
   );
-  --outbook-outline--color: var(--outbook-form-input-switch--outline-color);
 }
 
 .form-input-switch__input:checked + .form-input-switch__track {
@@ -64,7 +63,7 @@ export default css`:host {
 }
 
 .form-input-switch.is-disabled {
-  opacity: 0.4;
+  opacity: var(--outbook--disabled-opacity, 0.4);
 }
 
 .form-input-switch__inner {
@@ -74,6 +73,7 @@ export default css`:host {
 }
 
 .form-input-switch__label-text {
+  color: var(--outbook--text-color, currentColor);
   font-size: var(--_font-size);
 }
 
@@ -87,8 +87,8 @@ export default css`:host {
   width: 1px;
 }
 .form-input-switch__input:not([disabled]):focus-visible + .form-input-switch__track {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: 2px;
+  outline: var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: var(--outbook--focus-offset, 2px);
 }
 .form-input-switch__input:disabled + .form-input-switch__track {
   cursor: not-allowed;

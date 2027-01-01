@@ -180,10 +180,6 @@
     var(--color-accent-700),
     var(--color-accent-200)
   );
-  --outbook-form-input-switch--outline-color: light-dark(
-    var(--color-accent-700),
-    var(--color-accent-200)
-  );
 
   @include -player-properties();
   @include -button-default-properties();

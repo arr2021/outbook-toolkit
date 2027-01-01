@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-form-input-switch",
-  "version": "1.2.4",
+  "version": "2.0.0",
   "main": "form-input-switch.js",
   "type": "module",
   "private": false,
@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=2.0.0"
   },
   "peerDependencies": {
     "lit": "^3.0.0",

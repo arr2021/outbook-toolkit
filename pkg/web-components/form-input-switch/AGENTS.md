@@ -20,7 +20,7 @@
 - The generated id is cached per instance; keep it stable across renders.
 - The thumb position follows the native `:checked` state while the icon follows the `checked` property; keep both in sync.
 - The accessible name comes from `label`.
-- Public theming uses `--outbook-form-input-switch--*` custom properties.
+- Theming: `--outbook-form-input-switch--*` for track and thumb; the rest is common (`design-decisions/CUSTOM-PROPERTIES.md`).
 - The input lives in Shadow DOM, so it does not take part in an outer `<form>`.
 
 ## Design system

@@ -1,5 +1,6 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/colorful/palettes-oklch" as color;
 
 // size L
@@ -42,7 +43,6 @@ $-speed: 0.25s;
       --outbook-form-input-switch--indicator-color,
       light-dark(#{color.$neutral_700}, #{color.$neutral_700})
     );
-    --outbook-outline--color: var(--outbook-form-input-switch--outline-color);
   }
 
   .form-input-switch__input:checked + .form-input-switch__track {
@@ -88,7 +88,7 @@ $-speed: 0.25s;
   }
 
   .form-input-switch.is-disabled {
-    opacity: 0.4;
+    opacity: props.get(disabled-opacity, 0.4);
   }
 
   .form-input-switch__inner {
@@ -98,6 +98,7 @@ $-speed: 0.25s;
   }
 
   .form-input-switch__label-text {
+    color: props.get(text-color, currentColor);
     font-size: var(--_font-size);
   }
 
