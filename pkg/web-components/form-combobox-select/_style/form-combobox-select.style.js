@@ -6,12 +6,9 @@ export default css`:host {
   color-scheme: inherit;
   --_input-padding-left: 1rem;
   --_input-padding-right: 1rem;
-  --_input-border-color: light-dark(oklch(55.1% 0.027 264.364deg), oklch(70.7% 0.022 261.325deg));
-  --_input-background-color: light-dark(
-    oklch(96.7% 0.003 264.542deg),
-    oklch(44.6% 0.03 256.802deg)
-  );
-  --_input-text-color: light-dark(oklch(37.3% 0.034 259.733deg), oklch(100% 0 0deg));
+  --_input-border-color: var(--outbook--field-border-color, light-dark(oklch(55.1% 0.027 264.364deg), oklch(70.7% 0.022 261.325deg)));
+  --_input-background-color: var(--outbook--field-background-color, light-dark(oklch(96.7% 0.003 264.542deg), oklch(44.6% 0.03 256.802deg)));
+  --_input-text-color: var(--outbook--field-text-color, light-dark(oklch(37.3% 0.034 259.733deg), oklch(100% 0 0deg)));
 }
 
 * {
@@ -23,15 +20,15 @@ export default css`:host {
   padding-right: 0.125rem;
 }
 .form-element.is-invalid {
-  --_input-border-color: light-dark(oklch(63.7% 0.237 25.331deg), oklch(70.4% 0.191 22.216deg));
+  --_input-border-color: var(--outbook--error-color, light-dark(oklch(63.7% 0.237 25.331deg), oklch(70.4% 0.191 22.216deg)));
   --_input-background-color: light-dark(
     oklch(93.6% 0.032 17.717deg),
     oklch(93.6% 0.032 17.717deg)
   );
-  --_input-text-color: light-dark(oklch(44.4% 0.177 26.899deg), oklch(44.4% 0.177 26.899deg));
+  --_input-text-color: var(--outbook--error-color, light-dark(oklch(44.4% 0.177 26.899deg), oklch(44.4% 0.177 26.899deg)));
 }
 .form-element.is-disabled {
-  opacity: 0.4;
+  opacity: var(--outbook--disabled-opacity, 0.4);
 }
 
 .form-combobox-select__main {
@@ -44,6 +41,7 @@ export default css`:host {
 }
 
 .form-element__label-text {
+  color: var(--outbook--text-color, currentColor);
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
@@ -70,28 +68,13 @@ export default css`:host {
   line-height: 1.75rem;
 }
 .form-element__input:focus {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: 2px;
+  outline: var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: var(--outbook--focus-offset, 2px);
 }
 
 .form-element__description {
   padding-left: 0.875rem;
   margin-top: 0.5rem;
-}
-
-:host {
-  --_listbox-border-color: light-dark(
-    oklch(55.1% 0.027 264.364deg),
-    oklch(70.7% 0.022 261.325deg)
-  );
-  --_listbox-background-color: light-dark(
-    oklch(96.7% 0.003 264.542deg),
-    oklch(44.6% 0.03 256.802deg)
-  );
-  --_listbox-background-color-hover: light-dark(
-    oklch(88.2% 0.059 254.128deg),
-    oklch(42.4% 0.199 265.638deg)
-  );
 }
 
 .form-combobox-select__input {
@@ -108,8 +91,8 @@ export default css`:host {
 
 .listbox {
   border-radius: 0 0 0.25rem 0.25rem;
-  border: 1px solid var(--_listbox-border-color);
-  background-color: var(--_listbox-background-color);
+  border: 1px solid var(--outbook--field-border-color, light-dark(oklch(55.1% 0.027 264.364deg), oklch(70.7% 0.022 261.325deg)));
+  background-color: var(--outbook--field-background-color, light-dark(oklch(96.7% 0.003 264.542deg), oklch(44.6% 0.03 256.802deg)));
   max-height: 19rem;
   overflow-y: scroll;
   left: 0;
@@ -132,12 +115,12 @@ export default css`:host {
 }
 
 .listbox__option:hover {
-  background-color: var(--_listbox-background-color-hover);
+  background-color: var(--outbook--hover-background-color, light-dark(oklch(88.2% 0.059 254.128deg), oklch(42.4% 0.199 265.638deg)));
 }
 
 .listbox__option--current {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: -4px;
+  outline: var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: calc(-1 * (var(--outbook--focus-offset, 2px) + var(--outbook--focus-width, 2px)));
 }
 
 :host([size=compact]) .form-element__label-text {

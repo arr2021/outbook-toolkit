@@ -19,6 +19,7 @@
 ## Gotchas
 
 - `size="compact"` is CSS only: field and options are 40px, like `form-input-text` compact.
+- Theming: common properties only (`design-decisions/CUSTOM-PROPERTIES.md`).
 - Type-ahead matches the start of `label`, not `content`. Give a text `label` when `content` is a template.
 - Option mousedown must keep `preventDefault()`, otherwise blur closes the list before the click.
 - `validated` also fires about 100 ms after mount and on selection changes; visible errors appear only after blur, Escape or outside click.
