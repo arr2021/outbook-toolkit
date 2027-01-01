@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-button-toggle",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "button-toggle.js",
   "types": "button-toggle.d.ts",
   "exports": {
@@ -17,7 +17,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@outbook/design-decisions": ">=1.1.13"
+    "@outbook/design-decisions": ">=2.0.0"
   },
   "dependencies": {
     "@outbook/a11y": ">=1.3.1",
