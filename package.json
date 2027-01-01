@@ -136,6 +136,7 @@
     "svg-font-conjurer": "1.4.1",
     "svgo": "4.1.0",
     "tailwindcss": "4.3.4",
+    "typescript": "6.0.3",
     "vite": "8.3.7",
     "vitest": "5.1.0"
   },

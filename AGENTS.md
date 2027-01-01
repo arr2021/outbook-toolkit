@@ -21,6 +21,7 @@ Project guidance for AI agents working in `outbook-toolkit`.
 
 - `npm run dev` — Vite dev server (also regenerates styles on SCSS change).
 - `npm run build` — library build from root `index.js`.
+- `npm run cem` — regenerate `custom-elements.json` (git-ignored) from `pkg/web-components/*`. Storybook reads it for snippets; `npm run storybook` and `build-storybook` run it first. Haunted `component()` elements are detected by `cem-haunted-plugin.js`: it reads `observedAttributes` and props destructured from `props` in the component body. Update it if a component uses another pattern.
 - `npm run storybook` — Storybook on port `9001`. Assume it is already running at http://localhost:9001: check there before starting one, and verify visual changes on it.
 - `npm run build-storybook` — static Storybook build.
 - `npm run format` / `npm run format:check` — oxfmt.
