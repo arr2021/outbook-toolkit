@@ -1,0 +1,15 @@
+@use "sass:list";
+
+// Public theming contract. Documented in CUSTOM-PROPERTIES.md.
+$-names:
+  focus-color, focus-width, focus-offset, disabled-opacity, text-color,
+  field-text-color, field-background-color, field-border-color,
+  hover-background-color, action-hover-background-color, neutral-color,
+  primary-color, info-color, success-color, warning-color, error-color;
+
+@function get($name, $default) {
+  @if not list.index($-names, $name) {
+    @error "Unknown outbook custom property: #{$name}";
+  }
+  @return var(--outbook--#{"" + $name}, #{$default});
+}

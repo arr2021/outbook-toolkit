@@ -12,6 +12,7 @@
     "./color": "./_color.scss",
     "./container": "./_container.scss",
     "./crystal": "./_crystal.scss",
+    "./custom-properties": "./_custom-properties.scss",
     "./dialog": "./_dialog.scss",
     "./measures": "./_measures.scss",
     "./outline": "./_outline.scss",
