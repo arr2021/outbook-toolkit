@@ -69,7 +69,15 @@ const semantic = {
   'border/bottom-focus': ['blue/900', 'blue/200'],
   'border/bottom-error': ['red/500', 'red/400'],
   'border/bottom-disabled': ['slate/400', 'slate/600'],
-  'icon/switch': ['white', 'white']
+  'icon/switch': ['white', 'white'],
+  'bg/radio': ['neutral/200', 'neutral/600'],
+  'bg/radio-checked': ['neutral/700', 'neutral/300'],
+  'bg/swatch': ['blue/500', 'blue/500'],
+  'bg/swatch-alt': ['purple/500', 'purple/500'],
+  'text/radio': ['neutral/900', 'white'],
+  'text/radio-checked': ['white', 'black'],
+  'border/focus-inverse': ['blue/200', 'blue/700'],
+  'icon/swatch': ['white', 'white']
 };
 const numbers = {
   'space/1': 4,
@@ -97,7 +105,36 @@ const numbers = {
   'size/switch-track-l-width': 60,
   'size/switch-track-l-height': 30,
   'size/switch-icon-s': 14,
-  'size/switch-icon-m': 16
+  'size/switch-icon-m': 16,
+  'radius/radio': 6,
+  'size/radio-padding-x-xs': 16,
+  'size/radio-padding-x-s': 16,
+  'size/radio-padding-x-m': 18,
+  'size/radio-padding-x-l': 24,
+  'size/radio-padding-y-xs': 8,
+  'size/radio-padding-y-s': 12,
+  'size/radio-padding-y-m': 14,
+  'size/radio-padding-y-l': 16,
+  'size/radio-text-xs': 12,
+  'size/radio-text-s': 16,
+  'size/radio-text-m': 18,
+  'size/radio-text-l': 20,
+  'size/radio-line-xs': 16,
+  'size/radio-line-s': 20,
+  'size/radio-line-m': 22,
+  'size/radio-line-l': 24,
+  'size/radio-icon-xs': 16,
+  'size/radio-icon-s': 20,
+  'size/radio-icon-m': 22,
+  'size/radio-icon-l': 24,
+  'size/radio-swatch-xs': 24,
+  'size/radio-swatch-s': 32,
+  'size/radio-swatch-m': 36,
+  'size/radio-swatch-l': 40,
+  'size/radio-swatch-box-xs': 32,
+  'size/radio-swatch-box-s': 44,
+  'size/radio-swatch-box-m': 50,
+  'size/radio-swatch-box-l': 56
 };
 const cols = {},
   vars = {};
@@ -186,6 +223,13 @@ for (const [i, mode] of ['Light', 'Dark'].entries()) {
     chk(`text/badge-${s}`, 'bg/surface', 4.5);
     chk(`border/badge-${s}`, 'bg/surface', 3);
   }
+  chk('text/radio', 'bg/radio', 4.5);
+  chk('text/radio-checked', 'bg/radio-checked', 4.5);
+  chk('bg/radio-checked', 'bg/surface', 3);
+  chk('border/focus', 'bg/radio', 3);
+  chk('border/focus-inverse', 'bg/radio-checked', 3);
+  chk('icon/swatch', 'bg/swatch', 3);
+  chk('icon/swatch', 'bg/swatch-alt', 3);
   chk('icon/switch', 'bg/switch-thumb-off', 3);
   chk('icon/switch', 'bg/switch-thumb-on', 3);
   chk('border/switch-off', 'bg/surface', 3);
