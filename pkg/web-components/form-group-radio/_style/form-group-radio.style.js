@@ -160,12 +160,12 @@ outbook-form-input-radio {
   left: -9999px;
 }
 .radio-input__input:focus-visible + .radio-input__label .radio-input__label-body {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: -4px;
+  outline: var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: calc(-1 * (var(--outbook--focus-offset, 2px) + var(--outbook--focus-width, 2px)));
 }
 .radio-input__input:checked:focus-visible + .radio-input__label .radio-input__label-body {
-  outline: var(--outbook-outline--color, light-dark(oklch(88.2% 0.059 254.128deg), oklch(48.8% 0.243 264.376deg))) solid 2px;
-  outline-offset: -4px;
+  outline: var(--outbook--focus-color, light-dark(oklch(88.2% 0.059 254.128deg), oklch(48.8% 0.243 264.376deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: calc(-1 * (var(--outbook--focus-offset, 2px) + var(--outbook--focus-width, 2px)));
 }
 
 .radio-input__label {
