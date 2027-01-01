@@ -110,7 +110,7 @@ $-speed: 0.25s;
     white-space: nowrap;
     width: 1px;
     &:not([disabled]):focus-visible + .form-input-switch__track {
-      @include outline.outside-m();
+      @include outline.outside();
     }
     &:disabled + .form-input-switch__track {
       cursor: not-allowed;
