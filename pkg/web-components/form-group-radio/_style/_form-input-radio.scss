@@ -99,10 +99,7 @@ $-baseline: measures.$baseline;
     position: absolute;
     left: -9999px;
     &:focus-visible + .radio-input__label .radio-input__label-body {
-      @include outline.inside-s();
-    }
-    &:checked:focus-visible + .radio-input__label .radio-input__label-body {
-      @include outline.inside-alt-s();
+      @include outline.outside();
     }
   }
 
