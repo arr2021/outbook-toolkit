@@ -25,6 +25,7 @@
 - Color swatches are themed through `::part(color-<value>)`.
 - Internal radio styles target the `outbook-form-input-radio` tag name; keep them in sync.
 - The native inputs live in Shadow DOM, so they do not take part in an outer `<form>`.
+- The focus ring goes outside the item (page background), so a single `--outbook--focus-color` works checked or not. Do not use `outline.*-alt`: the override cancels the inversion.
 
 ## Test
 
