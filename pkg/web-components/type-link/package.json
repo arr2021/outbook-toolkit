@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-type-link",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "type-link.js",
   "types": "type-link.d.ts",
   "exports": {
@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.13"
+    "@outbook/design-decisions": ">=2.0.0"
   },
   "peerDependencies": {
     "lit": "^3.0.0"
