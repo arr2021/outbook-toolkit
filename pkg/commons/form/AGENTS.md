@@ -18,6 +18,7 @@
 ## Repository consumers
 
 - Compiled into each consumer's `*.style.js`: after SCSS changes, rebuild them and check the diff.
+- `--_input-*` colors default from `--outbook--field-*` / `--outbook--error-color`.
 - Keep `--_input-border-color` at 3:1 against the page (WCAG 1.4.11).
 - `form-input-text` and `form-combobox-select`; check both after any change.
 - Class names (`.form-element*`, `.is-invalid`, `.is-disabled`) and `--_input-*` properties are a contract with their templates and styles.

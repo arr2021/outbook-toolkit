@@ -1,6 +1,7 @@
 @use "@outbook/design-decisions/measures";
 @use "@outbook/colorful/palettes-oklch" as colors;
 @use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/custom-properties" as props;
 
 $-baseline: measures.$baseline;
 
@@ -14,12 +15,18 @@ $input-padding: $-baseline * 2;
     --_input-padding-left: #{$input-padding};
     --_input-padding-right: #{$input-padding};
     // The bottom border is the only field boundary: keep 3:1 (WCAG 1.4.11)
-    --_input-border-color: light-dark(#{colors.$gray_500}, #{colors.$gray_400});
-    --_input-background-color: light-dark(
-      #{colors.$gray_100},
-      #{colors.$gray_600}
-    );
-    --_input-text-color: light-dark(#{colors.$gray_700}, #{colors.$white});
+    --_input-border-color: #{props.get(
+        field-border-color,
+        light-dark(#{colors.$gray_500}, #{colors.$gray_400})
+      )};
+    --_input-background-color: #{props.get(
+        field-background-color,
+        light-dark(#{colors.$gray_100}, #{colors.$gray_600})
+      )};
+    --_input-text-color: #{props.get(
+        field-text-color,
+        light-dark(#{colors.$gray_700}, #{colors.$white})
+      )};
   }
 
   * {
@@ -30,15 +37,21 @@ $input-padding: $-baseline * 2;
     padding-left: #{$-baseline * 0.25};
     padding-right: #{$-baseline * 0.25};
     &.is-invalid {
-      --_input-border-color: light-dark(#{colors.$red_500}, #{colors.$red_400});
+      --_input-border-color: #{props.get(
+          error-color,
+          light-dark(#{colors.$red_500}, #{colors.$red_400})
+        )};
       --_input-background-color: light-dark(
         #{colors.$red_100},
         #{colors.$red_100}
       );
-      --_input-text-color: light-dark(#{colors.$red_800}, #{colors.$red_800});
+      --_input-text-color: #{props.get(
+          error-color,
+          light-dark(#{colors.$red_800}, #{colors.$red_800})
+        )};
     }
     &.is-disabled {
-      opacity: 0.4;
+      opacity: props.get(disabled-opacity, 0.4);
     }
   }
 
@@ -52,6 +65,7 @@ $input-padding: $-baseline * 2;
   }
 
   .form-element__label-text {
+    color: props.get(text-color, currentColor);
     font-size: #{$-baseline * 2.5};
     margin-bottom: #{$-baseline};
   }
