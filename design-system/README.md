@@ -9,18 +9,20 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `outbook-ds.figcraft`    | Design file: variables, components and examples                           |
 | `tokens/build-tokens.js` | Generates the variables from Tailwind CSS `theme.css` and checks contrast |
 | `tokens/variables.json`  | Generated variables (do not edit by hand)                                 |
+| `assets/flags/`          | Square flag crops of `src/flags`, as SVG                                  |
 | `assets/icons/`          | Icons as SVG                                                              |
 
 ## Pages
 
 | Page                             | Contents                                                      |
 | -------------------------------- | ------------------------------------------------------------- |
-| `Icons`                          | `icon/*` components                                           |
+| `Icons`                          | `icon/*`, `flag/*`                                            |
 | `form-input-text` (opening page) | `form-input-text`, `PasswordToggle`, examples                 |
 | `form-combobox-select`           | `form-combobox-select`, `listbox`, `listbox-option`, examples |
 | `notification-alert`             | `notification-alert`, examples                                |
 | `badge-default`                  | `badge-default`, examples                                     |
 | `form-input-switch`              | `form-input-switch`, examples                                 |
+| `form-group-radio`               | `form-group-radio`, `form-input-radio`, examples              |
 
 ## Foundations
 
@@ -79,10 +81,18 @@ The CSS properties that theme the components in code are listed in [CUSTOM-PROPE
 | `border/bottom-error`    | red/500     | red/400     |
 | `border/bottom-disabled` | slate/400   | slate/600   |
 | `icon/switch`            | white       | white       |
+| `bg/radio`               | neutral/200 | neutral/600 |
+| `bg/radio-checked`       | neutral/700 | neutral/300 |
+| `bg/swatch`              | blue/500    | blue/500    |
+| `bg/swatch-alt`          | purple/500  | purple/500  |
+| `text/radio`             | neutral/900 | white       |
+| `text/radio-checked`     | white       | black       |
+| `border/focus-inverse`   | blue/200    | blue/700    |
+| `icon/swatch`            | white       | white       |
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`.
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`. Radio dimensions are named by part and size, `size/radio-{padding-x,padding-y,text,line,icon,swatch,swatch-box}-{xs,s,m,l}`, plus `radius/radio` (6).
 
 ### Typography
 
@@ -90,7 +100,7 @@ Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. `form-input-text` def
 
 ### Icons
 
-[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `close`, `warning`, `expand_more`.
+[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `close`, `warning`, `expand_more`, `brightness_auto`, `light_mode`, `dark_mode`.
 
 ## Components
 
@@ -223,6 +233,50 @@ In code:
 - Disabled maps to `status="disabled"` and the native `disabled` attribute.
 - The component fires `input-change` with `{ checked, originalEvent }`.
 - It is not associated with an outer form because the input lives in Shadow DOM.
+
+### `form-group-radio`
+
+Group of mutually exclusive options drawn as filled buttons. The look follows the web component.
+
+| Property      | Values                     |
+| ------------- | -------------------------- |
+| `Size`        | XS, S, M, L                |
+| `Orientation` | Horizontal, Vertical       |
+| `Items`       | Slot of `form-input-radio` |
+
+`Size` stands for the container queries in code: XS below 540px of group width, S from 540, M from 720, L from 840. XS always stacks. Items are 8px apart. Give every item the same `Size` as the group. In a row, color and image items take half the width (a third in L).
+
+### `form-input-radio`
+
+One option. It is a sub-component of `form-group-radio`, like `listbox-option`: never use it on its own.
+
+| Property    | Values                          |
+| ----------- | ------------------------------- |
+| `Type`      | Text, Color, Image              |
+| `Size`      | XS, S, M, L                     |
+| `State`     | Default, Focus, Disabled        |
+| `Checked`   | False, True                     |
+| `Label`     | Text                            |
+| `Show icon` | Boolean (`Type=Text`)           |
+| `Icon`      | Icon or flag swap (`Type=Text`) |
+
+| Size | Height | Padding | Text  | Icon | Swatch |
+| ---- | ------ | ------- | ----- | ---- | ------ |
+| XS   | 32     | 8 / 16  | 12/16 | 16   | 24     |
+| S    | 44     | 12 / 16 | 16/20 | 20   | 32     |
+| M    | 50     | 14 / 18 | 18/22 | 22   | 36     |
+| L    | 56     | 16 / 24 | 20/24 | 24   | 40     |
+
+The check in a checked swatch is 24px, 16px in XS (the web component draws 24px in every size). Image items put a 16:9 picture beside the label (XS, S) or above it (M, L). Swap a swatch color by rebinding its fill (`bg/swatch`, `bg/swatch-alt`). After swapping `Icon`, set the instance back to the size of the item. Disabled is the whole item at 40% opacity, as in the other form controls (the web component still uses 50%). There is no hover style.
+
+The colors are the component defaults. Storybook overrides the checked background with the theme accent (`--outbook-form-group-radio--item-background-color--checked`).
+
+In code:
+
+- `orientation="vertical"`; `isColorSelection` and `isImageSelection` are the `Color` and `Image` types.
+- Native radios sharing a `name`, inside `role="radiogroup"` named through `labelledby`. Show that label in the design.
+- One tab stop; arrow keys move the selection.
+- Icons, flags, swatches and images are decorative; the label is the accessible name.
 
 ## Accessibility (WCAG 2.2)
 

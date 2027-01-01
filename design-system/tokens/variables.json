@@ -361,7 +361,15 @@
     "Color/border/bottom-focus",
     "Color/border/bottom-error",
     "Color/border/bottom-disabled",
-    "Color/icon/switch"
+    "Color/icon/switch",
+    "Color/bg/radio",
+    "Color/bg/radio-checked",
+    "Color/bg/swatch",
+    "Color/bg/swatch-alt",
+    "Color/text/radio",
+    "Color/text/radio-checked",
+    "Color/border/focus-inverse",
+    "Color/icon/swatch"
    ]
   },
   "Scale": {
@@ -400,7 +408,36 @@
     "Scale/size/switch-track-l-width",
     "Scale/size/switch-track-l-height",
     "Scale/size/switch-icon-s",
-    "Scale/size/switch-icon-m"
+    "Scale/size/switch-icon-m",
+    "Scale/radius/radio",
+    "Scale/size/radio-padding-x-xs",
+    "Scale/size/radio-padding-x-s",
+    "Scale/size/radio-padding-x-m",
+    "Scale/size/radio-padding-x-l",
+    "Scale/size/radio-padding-y-xs",
+    "Scale/size/radio-padding-y-s",
+    "Scale/size/radio-padding-y-m",
+    "Scale/size/radio-padding-y-l",
+    "Scale/size/radio-text-xs",
+    "Scale/size/radio-text-s",
+    "Scale/size/radio-text-m",
+    "Scale/size/radio-text-l",
+    "Scale/size/radio-line-xs",
+    "Scale/size/radio-line-s",
+    "Scale/size/radio-line-m",
+    "Scale/size/radio-line-l",
+    "Scale/size/radio-icon-xs",
+    "Scale/size/radio-icon-s",
+    "Scale/size/radio-icon-m",
+    "Scale/size/radio-icon-l",
+    "Scale/size/radio-swatch-xs",
+    "Scale/size/radio-swatch-s",
+    "Scale/size/radio-swatch-m",
+    "Scale/size/radio-swatch-l",
+    "Scale/size/radio-swatch-box-xs",
+    "Scale/size/radio-swatch-box-s",
+    "Scale/size/radio-swatch-box-m",
+    "Scale/size/radio-swatch-box-l"
    ]
   }
  },
@@ -5173,6 +5210,134 @@
     }
    }
   },
+  "Color/bg/radio": {
+   "id": "Color/bg/radio",
+   "name": "bg/radio",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/200"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/600"
+    }
+   }
+  },
+  "Color/bg/radio-checked": {
+   "id": "Color/bg/radio-checked",
+   "name": "bg/radio-checked",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/700"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/300"
+    }
+   }
+  },
+  "Color/bg/swatch": {
+   "id": "Color/bg/swatch",
+   "name": "bg/swatch",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/500"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/500"
+    }
+   }
+  },
+  "Color/bg/swatch-alt": {
+   "id": "Color/bg/swatch-alt",
+   "name": "bg/swatch-alt",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/purple/500"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/purple/500"
+    }
+   }
+  },
+  "Color/text/radio": {
+   "id": "Color/text/radio",
+   "name": "text/radio",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/white"
+    }
+   }
+  },
+  "Color/text/radio-checked": {
+   "id": "Color/text/radio-checked",
+   "name": "text/radio-checked",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/white"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/black"
+    }
+   }
+  },
+  "Color/border/focus-inverse": {
+   "id": "Color/border/focus-inverse",
+   "name": "border/focus-inverse",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/200"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/blue/700"
+    }
+   }
+  },
+  "Color/icon/swatch": {
+   "id": "Color/icon/swatch",
+   "name": "icon/swatch",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/white"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/white"
+    }
+   }
+  },
   "Scale/space/1": {
    "id": "Scale/space/1",
    "name": "space/1",
@@ -5405,6 +5570,267 @@
    "resolvedType": "FLOAT",
    "valuesByMode": {
     "Scale:Value": 16
+   }
+  },
+  "Scale/radius/radio": {
+   "id": "Scale/radius/radio",
+   "name": "radius/radio",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 6
+   }
+  },
+  "Scale/size/radio-padding-x-xs": {
+   "id": "Scale/size/radio-padding-x-xs",
+   "name": "size/radio-padding-x-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-padding-x-s": {
+   "id": "Scale/size/radio-padding-x-s",
+   "name": "size/radio-padding-x-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-padding-x-m": {
+   "id": "Scale/size/radio-padding-x-m",
+   "name": "size/radio-padding-x-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 18
+   }
+  },
+  "Scale/size/radio-padding-x-l": {
+   "id": "Scale/size/radio-padding-x-l",
+   "name": "size/radio-padding-x-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/size/radio-padding-y-xs": {
+   "id": "Scale/size/radio-padding-y-xs",
+   "name": "size/radio-padding-y-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 8
+   }
+  },
+  "Scale/size/radio-padding-y-s": {
+   "id": "Scale/size/radio-padding-y-s",
+   "name": "size/radio-padding-y-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 12
+   }
+  },
+  "Scale/size/radio-padding-y-m": {
+   "id": "Scale/size/radio-padding-y-m",
+   "name": "size/radio-padding-y-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 14
+   }
+  },
+  "Scale/size/radio-padding-y-l": {
+   "id": "Scale/size/radio-padding-y-l",
+   "name": "size/radio-padding-y-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-text-xs": {
+   "id": "Scale/size/radio-text-xs",
+   "name": "size/radio-text-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 12
+   }
+  },
+  "Scale/size/radio-text-s": {
+   "id": "Scale/size/radio-text-s",
+   "name": "size/radio-text-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-text-m": {
+   "id": "Scale/size/radio-text-m",
+   "name": "size/radio-text-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 18
+   }
+  },
+  "Scale/size/radio-text-l": {
+   "id": "Scale/size/radio-text-l",
+   "name": "size/radio-text-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 20
+   }
+  },
+  "Scale/size/radio-line-xs": {
+   "id": "Scale/size/radio-line-xs",
+   "name": "size/radio-line-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-line-s": {
+   "id": "Scale/size/radio-line-s",
+   "name": "size/radio-line-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 20
+   }
+  },
+  "Scale/size/radio-line-m": {
+   "id": "Scale/size/radio-line-m",
+   "name": "size/radio-line-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 22
+   }
+  },
+  "Scale/size/radio-line-l": {
+   "id": "Scale/size/radio-line-l",
+   "name": "size/radio-line-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/size/radio-icon-xs": {
+   "id": "Scale/size/radio-icon-xs",
+   "name": "size/radio-icon-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 16
+   }
+  },
+  "Scale/size/radio-icon-s": {
+   "id": "Scale/size/radio-icon-s",
+   "name": "size/radio-icon-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 20
+   }
+  },
+  "Scale/size/radio-icon-m": {
+   "id": "Scale/size/radio-icon-m",
+   "name": "size/radio-icon-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 22
+   }
+  },
+  "Scale/size/radio-icon-l": {
+   "id": "Scale/size/radio-icon-l",
+   "name": "size/radio-icon-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/size/radio-swatch-xs": {
+   "id": "Scale/size/radio-swatch-xs",
+   "name": "size/radio-swatch-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/size/radio-swatch-s": {
+   "id": "Scale/size/radio-swatch-s",
+   "name": "size/radio-swatch-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 32
+   }
+  },
+  "Scale/size/radio-swatch-m": {
+   "id": "Scale/size/radio-swatch-m",
+   "name": "size/radio-swatch-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 36
+   }
+  },
+  "Scale/size/radio-swatch-l": {
+   "id": "Scale/size/radio-swatch-l",
+   "name": "size/radio-swatch-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 40
+   }
+  },
+  "Scale/size/radio-swatch-box-xs": {
+   "id": "Scale/size/radio-swatch-box-xs",
+   "name": "size/radio-swatch-box-xs",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 32
+   }
+  },
+  "Scale/size/radio-swatch-box-s": {
+   "id": "Scale/size/radio-swatch-box-s",
+   "name": "size/radio-swatch-box-s",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 44
+   }
+  },
+  "Scale/size/radio-swatch-box-m": {
+   "id": "Scale/size/radio-swatch-box-m",
+   "name": "size/radio-swatch-box-m",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 50
+   }
+  },
+  "Scale/size/radio-swatch-box-l": {
+   "id": "Scale/size/radio-swatch-box-l",
+   "name": "size/radio-swatch-box-l",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 56
    }
   }
  }
