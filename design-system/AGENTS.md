@@ -29,6 +29,7 @@ Whenever you add, change, rename or remove a token, component, property, icon or
 - New form controls follow the naming of `form-input-text`.
 - Reuse existing components (for example `PasswordToggle` and the `icon/*` components).
 - Record accessibility requirements for developers in the component description and in the README.
+- When transferring a web component from code to the design system, inspect its Storybook stories first at `http://localhost:9001` and use the rendered implementation as the visual source of truth. Measure states, sizes, spacing and icon geometry against the live preview instead of inferring them only from source.
 
 ## Icons
 
