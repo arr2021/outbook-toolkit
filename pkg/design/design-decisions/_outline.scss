@@ -1,71 +1,89 @@
-@use "./color";
+@use "./color" as palette;
+@use "./custom-properties";
 
 // Config
 $width: 2px;
 $base-offset: 2px;
-$large-offset: 4px;
 
-// Centralized logic
-@mixin -apply-outline($offset, $invert-colors: false) {
-  // Swap colors
-  $light: color.$outline--light;
-  $dark: color.$outline--dark;
-  @if $invert-colors {
-    $light: color.$outline--dark;
-    $dark: color.$outline--light;
+// Public value of the focus color, falling back to $default
+@function color(
+  $default: light-dark(#{palette.$outline--light}, #{palette.$outline--dark})
+) {
+  @return custom-properties.get(focus-color, $default);
+}
+
+$-width: custom-properties.get(focus-width, $width);
+$-offset: custom-properties.get(focus-offset, $base-offset);
+
+// Centralized logic. $color replaces the whole color expression
+@mixin -apply-outline($offset, $invert-colors: false, $color: null) {
+  @if not $color {
+    // Swap colors
+    $light: palette.$outline--light;
+    $dark: palette.$outline--dark;
+    @if $invert-colors {
+      $light: palette.$outline--dark;
+      $dark: palette.$outline--light;
+    }
+    $color: color(light-dark(#{$light}, #{$dark}));
   }
 
-  outline: var(--outbook-outline--color, light-dark(#{$light}, #{$dark})) solid
-    $width;
+  outline: $color solid $-width;
   outline-offset: $offset;
 }
 
 // --- Public Mixins ---
 
-// Outside: Positive offset
-@mixin outside-s() {
-  @include -apply-outline($base-offset);
+@mixin outside-s($color: null) {
+  @include -apply-outline($-offset, false, $color);
 }
 
-@mixin outside-m() {
-  @include -apply-outline($large-offset);
+@mixin outside-m($color: null) {
+  @include -apply-outline(calc(#{$-offset} * 2), false, $color);
 }
 
-@mixin outside-alt-s() {
-  @include -apply-outline($base-offset, $invert-colors: true);
+@mixin outside-alt-s($color: null) {
+  @include -apply-outline($-offset, true, $color);
 }
 
-@mixin outside-alt-m() {
-  @include -apply-outline($large-offset, $invert-colors: true);
+@mixin outside-alt-m($color: null) {
+  @include -apply-outline(calc(#{$-offset} * 2), true, $color);
 }
 
-// Inside: Negative offset (Width + Gap)
-@mixin inside-s() {
-  @include -apply-outline(-1 * ($base-offset + $width));
+@mixin inside-s($color: null) {
+  @include -apply-outline(calc(-1 * (#{$-offset} + #{$-width})), false, $color);
 }
 
-@mixin inside-m() {
-  @include -apply-outline(-1 * ($large-offset + $width));
+@mixin inside-m($color: null) {
+  @include -apply-outline(
+    calc(-1 * (#{$-offset} * 2 + #{$-width})),
+    false,
+    $color
+  );
 }
 
-@mixin inside-alt-s() {
-  @include -apply-outline(-1 * ($base-offset + $width), $invert-colors: true);
+@mixin inside-alt-s($color: null) {
+  @include -apply-outline(calc(-1 * (#{$-offset} + #{$-width})), true, $color);
 }
 
-@mixin inside-alt-m() {
-  @include -apply-outline(-1 * ($large-offset + $width), $invert-colors: true);
+@mixin inside-alt-m($color: null) {
+  @include -apply-outline(
+    calc(-1 * (#{$-offset} * 2 + #{$-width})),
+    true,
+    $color
+  );
 }
 
 // Aliases
-@mixin outside() {
-  @include outside-s;
+@mixin outside($color: null) {
+  @include outside-s($color);
 }
-@mixin inside() {
-  @include inside-s;
+@mixin inside($color: null) {
+  @include inside-s($color);
 }
-@mixin inside-alt() {
-  @include inside-alt-s;
+@mixin inside-alt($color: null) {
+  @include inside-alt-s($color);
 }
-@mixin default() {
-  @include outside;
+@mixin default($color: null) {
+  @include outside-s($color);
 }
