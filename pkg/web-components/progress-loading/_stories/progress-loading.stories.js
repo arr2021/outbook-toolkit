@@ -8,7 +8,7 @@ export default {
   title: 'Components/ProgressLoading',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
-  render: ProgressLoading,
+  render: args => ProgressLoading(args),
   argTypes: {
     lang: {
       options: LIST_LOCALES,
