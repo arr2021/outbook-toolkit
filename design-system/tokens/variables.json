@@ -369,7 +369,10 @@
     "Color/text/radio",
     "Color/text/radio-checked",
     "Color/border/focus-inverse",
-    "Color/icon/swatch"
+    "Color/icon/swatch",
+    "Color/bg/button",
+    "Color/bg/button-hover",
+    "Color/text/button"
    ]
   },
   "Scale": {
@@ -437,7 +440,9 @@
     "Scale/size/radio-swatch-box-xs",
     "Scale/size/radio-swatch-box-s",
     "Scale/size/radio-swatch-box-m",
-    "Scale/size/radio-swatch-box-l"
+    "Scale/size/radio-swatch-box-l",
+    "Scale/space/6",
+    "Scale/radius/button"
    ]
   }
  },
@@ -5338,6 +5343,54 @@
     }
    }
   },
+  "Color/bg/button": {
+   "id": "Color/bg/button",
+   "name": "bg/button",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/100"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/800"
+    }
+   }
+  },
+  "Color/bg/button-hover": {
+   "id": "Color/bg/button-hover",
+   "name": "bg/button-hover",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/300"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/600"
+    }
+   }
+  },
+  "Color/text/button": {
+   "id": "Color/text/button",
+   "name": "text/button",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/950"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/50"
+    }
+   }
+  },
   "Scale/space/1": {
    "id": "Scale/space/1",
    "name": "space/1",
@@ -5831,6 +5884,24 @@
    "resolvedType": "FLOAT",
    "valuesByMode": {
     "Scale:Value": 56
+   }
+  },
+  "Scale/space/6": {
+   "id": "Scale/space/6",
+   "name": "space/6",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 24
+   }
+  },
+  "Scale/radius/button": {
+   "id": "Scale/radius/button",
+   "name": "radius/button",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 6
    }
   }
  }
