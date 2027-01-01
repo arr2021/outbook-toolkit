@@ -77,7 +77,10 @@ const semantic = {
   'text/radio': ['neutral/900', 'white'],
   'text/radio-checked': ['white', 'black'],
   'border/focus-inverse': ['blue/200', 'blue/700'],
-  'icon/swatch': ['white', 'white']
+  'icon/swatch': ['white', 'white'],
+  'bg/button': ['neutral/100', 'neutral/800'],
+  'bg/button-hover': ['neutral/300', 'neutral/600'],
+  'text/button': ['neutral/950', 'neutral/50']
 };
 const numbers = {
   'space/1': 4,
@@ -134,7 +137,9 @@ const numbers = {
   'size/radio-swatch-box-xs': 32,
   'size/radio-swatch-box-s': 44,
   'size/radio-swatch-box-m': 50,
-  'size/radio-swatch-box-l': 56
+  'size/radio-swatch-box-l': 56,
+  'space/6': 24,
+  'radius/button': 6
 };
 const cols = {},
   vars = {};
@@ -228,6 +233,8 @@ for (const [i, mode] of ['Light', 'Dark'].entries()) {
   chk('bg/radio-checked', 'bg/surface', 3);
   chk('border/focus', 'bg/radio', 3);
   chk('border/focus-inverse', 'bg/radio-checked', 3);
+  chk('text/button', 'bg/button', 4.5);
+  chk('text/button', 'bg/button-hover', 4.5);
   chk('icon/swatch', 'bg/swatch', 3);
   chk('icon/swatch', 'bg/swatch-alt', 3);
   chk('icon/switch', 'bg/switch-thumb-off', 3);

@@ -23,6 +23,7 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `badge-default`                  | `badge-default`, examples                                     |
 | `form-input-switch`              | `form-input-switch`, examples                                 |
 | `form-group-radio`               | `form-group-radio`, `form-input-radio`, examples              |
+| `button-default`                 | `button-default`, examples                                    |
 
 ## Foundations
 
@@ -89,10 +90,13 @@ The CSS properties that theme the components in code are listed in [CUSTOM-PROPE
 | `text/radio-checked`     | white       | black       |
 | `border/focus-inverse`   | blue/200    | blue/700    |
 | `icon/swatch`            | white       | white       |
+| `bg/button`              | neutral/100 | neutral/800 |
+| `bg/button-hover`        | neutral/300 | neutral/600 |
+| `text/button`            | neutral/950 | neutral/50  |
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`. Radio dimensions are named by part and size, `size/radio-{padding-x,padding-y,text,line,icon,swatch,swatch-box}-{xs,s,m,l}`, plus `radius/radio` (6).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/6` (24), `radius/button` (6), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`. Radio dimensions are named by part and size, `size/radio-{padding-x,padding-y,text,line,icon,swatch,swatch-box}-{xs,s,m,l}`, plus `radius/radio` (6).
 
 ### Typography
 
@@ -279,6 +283,35 @@ In code:
 - Native radios sharing a `name`, inside `role="radiogroup"` named through `labelledby`. Show that label in the design.
 - One tab stop; arrow keys move the selection.
 - Icons, flags, swatches and images are decorative; the label is the accessible name.
+
+### `button-default`
+
+Text button with an optional leading icon. The look follows the web component.
+
+| Property    | Values                          |
+| ----------- | ------------------------------- |
+| `Size`      | Default, Compact                |
+| `Content`   | Text, Icon only                 |
+| `State`     | Default, Hover, Focus, Disabled |
+| `Label`     | Text (`Content=Text`)           |
+| `Show icon` | Boolean (`Content=Text`)        |
+| `Icon`      | Icon swap                       |
+
+| Size    | Height                | Padding (text / icon only) | Label | Icon |
+| ------- | --------------------- | -------------------------- | ----- | ---- |
+| Default | 60 (icon only: 56×56) | 16 / 24, icon only 16      | 20/28 | 24   |
+| Compact | 40 (icon only: 56×40) | 8 / 16                     | 14/24 | 24   |
+
+The web component uses weight 500; the design uses Inter SemiBold, as Medium is not available in FigCraft. Gap 8px, `radius/button`, a soft two-layer shadow. Focus is a 2px outer ring with a 2px offset. Disabled is the whole button at 40% opacity, without shadow. The pressed state (no shadow) has no variant.
+
+The colors are the component defaults (`--outbook--button-{background,text,hover-background}-color`). Storybook overrides them with the theme accent.
+
+In code:
+
+- Native `<button type="button">`; `size="compact"`, `status="disabled"`.
+- `Content=Icon only` needs `label`, which sets the accessible name.
+- The icon is decorative; the text names the button.
+- `button-role="link"` activates with Enter only.
 
 ## Accessibility (WCAG 2.2)
 
