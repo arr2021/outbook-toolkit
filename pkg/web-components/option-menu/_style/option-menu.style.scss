@@ -7,7 +7,6 @@ $-baseline: measures.$baseline;
   :host {
     display: inline-block;
     position: relative;
-    --outbook-outline--color: var(--outbook-option-menu--focus-color);
   }
 
   * {
@@ -47,7 +46,9 @@ $-baseline: measures.$baseline;
     }
     &:focus-visible {
       color: var(--outbook-option-menu--focus-color);
-      @include outline.default();
+      @include outline.default(
+        var(--outbook-option-menu--focus-color, outline.color())
+      );
     }
   }
 
@@ -116,7 +117,9 @@ $-baseline: measures.$baseline;
     }
     &:focus-visible {
       color: var(--outbook-option-menu--focus-color);
-      @include outline.inside();
+      @include outline.inside(
+        var(--outbook-option-menu--focus-color, outline.color())
+      );
     }
   }
 }
