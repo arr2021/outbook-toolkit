@@ -1,3 +1,4 @@
+import { html } from 'lit';
 import { ButtonDefault } from '../button-default.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
@@ -17,6 +18,7 @@ export default {
     },
     isDisabled: Boolean,
     icon: String,
+    truncateText: Boolean,
     eventFn: Function
   }
 };
@@ -107,6 +109,18 @@ export const CompactOnlyIcon = {
     icon: 'search',
     label: 'Button label',
     size: 'compact'
+  },
+  parameters: {
+    ...defaultParams
+  }
+};
+
+export const TruncateText = {
+  render: args => html`<div style="width: 180px">${ButtonDefault(args)}</div>`,
+  args: {
+    ...defaultProps,
+    text: 'This button text is intentionally too long to fit',
+    truncateText: true
   },
   parameters: {
     ...defaultParams

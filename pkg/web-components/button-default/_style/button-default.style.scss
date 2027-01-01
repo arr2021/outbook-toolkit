@@ -1,5 +1,6 @@
 @use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
 @use "@outbook/design-decisions/button";
 @use "@outbook/colorful/palettes-oklch" as color;
 
@@ -7,76 +8,98 @@ $-baseline: measures.$baseline;
 
 @mixin style() {
   :host {
-    --_text-color: var(
-      --outbook-button-default--text-color,
-      light-dark(#{color.$neutral_50}, #{color.$neutral_950})
-    );
-    --_background: var(
-      --outbook-button-default--background-color,
-      light-dark(#{color.$neutral_700}, #{color.$neutral_100})
-    );
-    --_background-hover: var(
-      --outbook-button-default--background-color-hover,
-      light-dark(#{color.$neutral_900}, #{color.$neutral_300})
-    );
+    display: inline-flex;
+    max-width: 100%;
+    --_background: #{props.get(
+        button-background-color,
+        light-dark(#{color.$neutral_100}, #{color.$neutral_800})
+      )};
+    --_text-color: #{props.get(
+        button-text-color,
+        light-dark(#{color.$neutral_950}, #{color.$neutral_50})
+      )};
+    --_hover-background: #{props.get(
+        button-hover-background-color,
+        light-dark(#{color.$neutral_300}, #{color.$neutral_600})
+      )};
     --_padding: #{$-baseline * 2} #{$-baseline * 3};
     --_text-size: #{$-baseline * 2.5};
     --_text-height: #{$-baseline * 3.5};
-    --_icon-size: #{$-baseline * 3};
-    display: inline-block;
   }
 
-  .button-default--size-compact {
-    --_padding: #{$-baseline * 1} #{$-baseline * 1.5};
-    --_text-size: #{$-baseline * 2};
-    --_text-height: #{$-baseline * 3};
-    --_icon-size: #{$-baseline * 2.25};
+  button {
+    @include button.reset();
   }
 
   .button-default {
-    @include button.reset();
-    & {
-      font-size: var(--_text-size);
-      padding: var(--_padding);
-      color: var(--_text-color);
-      background-color: var(--_background);
-      display: flex;
-      align-items: center;
-      line-height: var(--_text-height);
-      border-radius: #{measures.$radius-s};
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    gap: #{$-baseline};
+    border-radius: #{measures.$radius-s};
+    padding: var(--_padding);
+    background-color: var(--_background);
+    color: var(--_text-color);
+    font-size: var(--_text-size);
+    line-height: var(--_text-height);
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 
-      &.button-default--square {
-        padding: #{$-baseline * 2};
-      }
+    &.button-default--square {
+      padding: #{$-baseline * 2};
+    }
 
-      &:hover {
-        background-color: var(--_background-hover);
-      }
+    // Same metrics as button-action
+    &.button-default--size-compact {
+      padding: #{$-baseline} #{$-baseline * 2};
+      font-size: 0.875rem;
+      line-height: 1.25rem;
 
-      &.is-disabled {
-        opacity: props.disabled-opacity();
-        cursor: not-allowed;
-
-        &,
-        &:hover {
-          background-color: var(
-            --_background,
-            light-dark(#{color.$neutral_700}, #{color.$neutral_100})
-          );
-        }
+      .button-default__text {
+        line-height: #{$-baseline * 3};
       }
     }
 
-    .button-default__icon {
-      margin-right: $-baseline;
-      height: var(--_icon-size);
-      width: var(--_icon-size);
-      font-size: var(--_icon-size);
+    &:hover:not(:disabled) {
+      background-color: var(--_hover-background);
+    }
 
-      &:last-child {
-        margin-right: 0;
+    &:active:not(:disabled) {
+      box-shadow: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: props.disabled-opacity();
+      box-shadow: none;
+    }
+
+    &:focus-visible {
+      @include outline.default();
+    }
+
+    &.truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      .button-default__text {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
     }
+  }
+
+  .button-default__text {
+    line-height: var(--_text-height);
   }
 }
 

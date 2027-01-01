@@ -102,18 +102,16 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Colors can be used with the CSS `light-dark` function. When you override a background, set the matching text color to keep contrast.
 
-| Custom Property                                              | Description                                                                             |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `--outbook-form-group-radio--item-background-color`          | Background color of a radio item. Wins over `--outbook--control-background-color`.      |
-| `--outbook-form-group-radio--item-background-color--checked` | Background color of the selected item. Wins over `--outbook--checked-background-color`. |
-| `--outbook--control-background-color`                        | Background color of an unchecked control.                                               |
-| `--outbook--control-text-color`                              | Text and icon color of an unchecked control.                                            |
-| `--outbook--checked-background-color`                        | Background color of a checked control.                                                  |
-| `--outbook--checked-text-color`                              | Text and icon color of a checked control.                                               |
-| `--outbook--disabled-opacity`                                | Opacity of a disabled item. `0.4` by default.                                           |
-| `--outbook--focus-color`                                     | Color of the focus outline.                                                             |
-| `--outbook--focus-width`                                     | Width of the focus outline. `2px` by default.                                           |
-| `--outbook--focus-offset`                                    | Offset of the focus outline, applied inwards. `2px` by default.                         |
+| Custom Property                       | Description                                                     |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `--outbook--control-background-color` | Background color of an unchecked control.                       |
+| `--outbook--control-text-color`       | Text and icon color of an unchecked control.                    |
+| `--outbook--checked-background-color` | Background color of a checked control.                          |
+| `--outbook--checked-text-color`       | Text and icon color of a checked control.                       |
+| `--outbook--disabled-opacity`         | Opacity of a disabled item. `0.4` by default.                   |
+| `--outbook--focus-color`              | Color of the focus outline.                                     |
+| `--outbook--focus-width`              | Width of the focus outline. `2px` by default.                   |
+| `--outbook--focus-offset`             | Offset of the focus outline, applied inwards. `2px` by default. |
 
 ## License
 

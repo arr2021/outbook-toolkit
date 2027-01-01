@@ -49,14 +49,15 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 ### Properties
 
-| Attribute | Property | Type     | Default     | Description                                                |
-| --------- | -------- | -------- | ----------- | ---------------------------------------------------------- |
-| `text`    | `text`   | `String` | `''`        | The text to display in the button.                         |
-| `label`   | `label`  | `String` | `''`        | The `aria-label` for the button.                           |
-| `icon`    | `icon`   | `String` | `''`        | The name of the icon to display in the button.             |
-| `icons`   | `icons`  | `Object` | `{}`        | An object containing the icon definitions.                 |
-| `status`  | `status` | `String` | `''`        | The status of the button. Set to `disabled` to disable it. |
-| `size`    | `size`   | `String` | `'default'` | Button size. Supported values are `default` and `compact`. |
+| Attribute       | Property       | Type      | Default     | Description                                                |
+| --------------- | -------------- | --------- | ----------- | ---------------------------------------------------------- |
+| `text`          | `text`         | `String`  | `''`        | The text to display in the button.                         |
+| `label`         | `label`        | `String`  | `''`        | The `aria-label` for the button.                           |
+| `icon`          | `icon`         | `String`  | `''`        | The name of the icon to display in the button.             |
+| `icons`         | `icons`        | `Object`  | `{}`        | An object containing the icon definitions.                 |
+| `status`        | `status`       | `String`  | `''`        | The status of the button. Set to `disabled` to disable it. |
+| `size`          | `size`         | `String`  | `'default'` | Button size. Supported values are `default` and `compact`. |
+| `truncate-text` | `truncateText` | `Boolean` | `false`     | Truncate long text with an ellipsis and a tooltip.         |
 
 ### Wrapper Function Properties
 
@@ -67,12 +68,14 @@ The `ButtonDefault` wrapper function has these additional properties:
 | `isDisabled`   | `Boolean`  | `false`     | If `true`, the button is disabled.                               |
 | `size`         | `String`   | `'default'` | Button size. Supported values are `default` and `compact`.       |
 | `extraClasses` | `String`   | `undefined` | Classes to add to the host element.                              |
+| `id`           | `String`   | `undefined` | `id` of the host element.                                        |
+| `truncateText` | `Boolean`  | `false`     | Truncate long text with an ellipsis and a tooltip.               |
 | `eventFn`      | `Function` | `undefined` | A function to call when the `button-interaction` event is fired. |
 
 ### Sizes
 
-- `default`: standard button spacing and typography
-- `compact`: reduced padding, text size, line height, and icon size
+- `default`: large button, as tall as the default `form-input-text`
+- `compact`: 40px tall, the metrics of `button-action`
 
 ### Events
 
@@ -84,19 +87,17 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 ### Custom Properties
 
-Can be used with css `light-dark` function.
+Common to the Outbook components. Can be used with the CSS `light-dark` function. When you override a background, set the matching text color to keep contrast.
 
-| Custom Property                                    | Description                    |
-| -------------------------------------------------- | ------------------------------ |
-| `--outbook-button-default--text-color`             | The text color.                |
-| `--outbook-button-default--background-color`       | The background color.          |
-| `--outbook-button-default--background-color-hover` | The background color on hover. |
-
-Common to the Outbook components:
-
-| Custom Property               | Description                              |
-| ----------------------------- | ---------------------------------------- |
-| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+| Custom Property                            | Description                              |
+| ------------------------------------------ | ---------------------------------------- |
+| `--outbook--button-background-color`       | Background color.                        |
+| `--outbook--button-text-color`             | Text and icon color.                     |
+| `--outbook--button-hover-background-color` | Background color on hover.               |
+| `--outbook--disabled-opacity`              | Opacity when disabled. `0.4` by default. |
+| `--outbook--focus-color`                   | Color of the focus outline.              |
+| `--outbook--focus-width`                   | Width of the focus outline.              |
+| `--outbook--focus-offset`                  | Offset of the focus outline.             |
 
 ## License
 

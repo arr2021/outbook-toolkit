@@ -19,7 +19,7 @@
   --outbook-player--color-accent-0: var(--color-accent-0);
   --outbook-player--color-accent-1000: var(--color-accent-1000);
 
-  --outbook-form-group-radio--item-background-color: light-dark(
+  --outbook--control-background-color: light-dark(
     #{color.$zinc_200},
     #{color.$zinc_600}
   );

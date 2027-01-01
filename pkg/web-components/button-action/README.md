@@ -105,20 +105,17 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 ### Custom Properties
 
-| Custom Property                      | Description                    |
-| ------------------------------------ | ------------------------------ |
-| `--outbook-button-action-accent-50`  | Lightest accent color.         |
-| `--outbook-button-action-accent-100` | Light-theme button background. |
-| `--outbook-button-action-accent-300` | Light-theme hover background.  |
-| `--outbook-button-action-accent-600` | Dark-theme hover background.   |
-| `--outbook-button-action-accent-800` | Dark-theme button background.  |
-| `--outbook-button-action-accent-950` | Dark-theme text color.         |
+Common to the Outbook components. Can be used with the CSS `light-dark` function. When you override a background, set the matching text color to keep contrast.
 
-Common to the Outbook components:
-
-| Custom Property               | Description                              |
-| ----------------------------- | ---------------------------------------- |
-| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+| Custom Property                            | Description                              |
+| ------------------------------------------ | ---------------------------------------- |
+| `--outbook--button-background-color`       | Background color.                        |
+| `--outbook--button-text-color`             | Text and icon color.                     |
+| `--outbook--button-hover-background-color` | Background color on hover.               |
+| `--outbook--disabled-opacity`              | Opacity when disabled. `0.4` by default. |
+| `--outbook--focus-color`                   | Color of the focus outline.              |
+| `--outbook--focus-width`                   | Width of the focus outline.              |
+| `--outbook--focus-offset`                  | Offset of the focus outline.             |
 
 ## License
 

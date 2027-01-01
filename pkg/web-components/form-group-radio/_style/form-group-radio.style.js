@@ -83,15 +83,9 @@ ul {
 outbook-form-input-radio {
   color-scheme: inherit;
   display: inline-block;
-  --_item--background-color: var(
-    --outbook-form-group-radio--item-background-color,
-    var(--outbook--control-background-color, light-dark(oklch(92.2% 0 0deg), oklch(43.9% 0 0deg)))
-  );
+  --_item--background-color: var(--outbook--control-background-color, light-dark(oklch(92.2% 0 0deg), oklch(43.9% 0 0deg)));
   --_item--text-color: var(--outbook--control-text-color, light-dark(oklch(20.5% 0 0deg), oklch(100% 0 0deg)));
-  --_item--checked-background-color: var(
-    --outbook-form-group-radio--item-background-color--checked,
-    var(--outbook--checked-background-color, light-dark(oklch(37.1% 0 0deg), oklch(87% 0 0deg)))
-  );
+  --_item--checked-background-color: var(--outbook--checked-background-color, light-dark(oklch(37.1% 0 0deg), oklch(87% 0 0deg)));
   --_item--checked-text-color: var(--outbook--checked-text-color, light-dark(oklch(100% 0 0deg), oklch(0% 0 0deg)));
   --_item--border-color: light-dark(
     oklch(70.8% 0 0deg),

@@ -16,6 +16,8 @@ export interface ButtonDefaultProps {
   size?: ButtonDefaultSize;
   extraClasses?: string;
   testId?: string;
+  id?: string;
+  truncateText?: boolean;
   eventFn?: (event: ButtonDefaultInteractionEvent) => void;
 }
 
@@ -35,6 +37,8 @@ export class ComponentButtonDefault extends LitElement {
   size: ButtonDefaultSize;
   buttonRole: ButtonDefaultRole;
   testId: string;
+  truncateText: boolean;
+  focus(): void;
   render(): TemplateResult;
 }
 

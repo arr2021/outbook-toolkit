@@ -10,27 +10,18 @@ $-baseline: measures.$baseline;
   :host {
     display: inline-flex;
     max-width: 100%;
-    --_accent-50: var(--outbook-button-action-accent-50, #{color.$neutral_50});
-    --_accent-100: var(
-      --outbook-button-action-accent-100,
-      #{color.$neutral_100}
-    );
-    --_accent-300: var(
-      --outbook-button-action-accent-300,
-      #{color.$neutral_300}
-    );
-    --_accent-600: var(
-      --outbook-button-action-accent-600,
-      #{color.$neutral_600}
-    );
-    --_accent-800: var(
-      --outbook-button-action-accent-800,
-      #{color.$neutral_800}
-    );
-    --_accent-950: var(
-      --outbook-button-action-accent-950,
-      #{color.$neutral_950}
-    );
+    --_background: #{props.get(
+        button-background-color,
+        light-dark(#{color.$neutral_100}, #{color.$neutral_800})
+      )};
+    --_text-color: #{props.get(
+        button-text-color,
+        light-dark(#{color.$neutral_950}, #{color.$neutral_50})
+      )};
+    --_hover-background: #{props.get(
+        button-hover-background-color,
+        light-dark(#{color.$neutral_300}, #{color.$neutral_600})
+      )};
   }
 
   button {
@@ -44,8 +35,8 @@ $-baseline: measures.$baseline;
     gap: #{$-baseline};
     border-radius: #{measures.$radius-s};
     padding: #{$-baseline} #{$-baseline * 2};
-    background-color: light-dark(var(--_accent-100), var(--_accent-800));
-    color: light-dark(var(--_accent-950), var(--_accent-50));
+    background-color: var(--_background);
+    color: var(--_text-color);
     font-size: 0.875rem;
     line-height: 1.25rem;
     font-weight: 500;
@@ -58,7 +49,7 @@ $-baseline: measures.$baseline;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 
     &:hover:not(:disabled) {
-      background-color: light-dark(var(--_accent-300), var(--_accent-600));
+      background-color: var(--_hover-background);
     }
 
     &:active:not(:disabled) {

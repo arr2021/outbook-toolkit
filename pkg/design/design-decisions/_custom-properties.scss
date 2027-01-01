@@ -8,7 +8,8 @@ $-names:
   hover-background-color, action-hover-background-color, neutral-color,
   primary-color, info-color, success-color, warning-color, error-color,
   control-background-color, control-text-color, checked-background-color,
-  checked-text-color;
+  checked-text-color, button-background-color, button-text-color,
+  button-hover-background-color;
 
 @function get($name, $default) {
   @if not list.index($-names, $name) {

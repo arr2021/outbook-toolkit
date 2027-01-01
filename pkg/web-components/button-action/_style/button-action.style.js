@@ -4,27 +4,9 @@ import { css } from 'lit';
 export default css`:host {
   display: inline-flex;
   max-width: 100%;
-  --_accent-50: var(--outbook-button-action-accent-50, oklch(98.5% 0 0deg));
-  --_accent-100: var(
-    --outbook-button-action-accent-100,
-    oklch(97% 0 0deg)
-  );
-  --_accent-300: var(
-    --outbook-button-action-accent-300,
-    oklch(87% 0 0deg)
-  );
-  --_accent-600: var(
-    --outbook-button-action-accent-600,
-    oklch(43.9% 0 0deg)
-  );
-  --_accent-800: var(
-    --outbook-button-action-accent-800,
-    oklch(26.9% 0 0deg)
-  );
-  --_accent-950: var(
-    --outbook-button-action-accent-950,
-    oklch(14.5% 0 0deg)
-  );
+  --_background: var(--outbook--button-background-color, light-dark(oklch(97% 0 0deg), oklch(26.9% 0 0deg)));
+  --_text-color: var(--outbook--button-text-color, light-dark(oklch(14.5% 0 0deg), oklch(98.5% 0 0deg)));
+  --_hover-background: var(--outbook--button-hover-background-color, light-dark(oklch(87% 0 0deg), oklch(43.9% 0 0deg)));
 }
 
 button {
@@ -42,8 +24,8 @@ button {
   gap: 0.5rem;
   border-radius: 0.375rem;
   padding: 0.5rem 1rem;
-  background-color: light-dark(var(--_accent-100), var(--_accent-800));
-  color: light-dark(var(--_accent-950), var(--_accent-50));
+  background-color: var(--_background);
+  color: var(--_text-color);
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
@@ -54,7 +36,7 @@ button {
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 .button-action:hover:not(:disabled) {
-  background-color: light-dark(var(--_accent-300), var(--_accent-600));
+  background-color: var(--_hover-background);
 }
 .button-action:active:not(:disabled) {
   box-shadow: none;

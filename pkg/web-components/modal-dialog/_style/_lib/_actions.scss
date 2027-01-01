@@ -15,35 +15,47 @@ $-baseline: measures.$baseline;
   .dialog__action {
     padding: 0;
     margin-left: #{$-baseline * 2};
-    --outbook-button-default--background-color: var(
+    --outbook--button-background-color: var(
       --outbook-modal-dialog--neutral-background,
       light-dark(#{colors.$neutral_700}, #{colors.$neutral_200})
     );
-    --outbook-button-default--background-color-hover: var(
+    --outbook--button-hover-background-color: var(
       --outbook-modal-dialog--neutral-background-hover,
       light-dark(#{colors.$neutral_900}, #{colors.$neutral_400})
+    );
+    --outbook--button-text-color: light-dark(
+      #{colors.$neutral_50},
+      #{colors.$neutral_950}
     );
     &:first-child {
       margin-left: 0;
     }
     &.positive {
-      --outbook-button-default--background-color: var(
+      --outbook--button-background-color: var(
         --outbook-modal-dialog--positive-background,
         light-dark(#{colors.$green_700}, #{colors.$green_200})
       );
-      --outbook-button-default--background-color-hover: var(
+      --outbook--button-hover-background-color: var(
         --outbook-modal-dialog--positive-background-hover,
         light-dark(#{colors.$green_900}, #{colors.$green_400})
       );
+      --outbook--button-text-color: light-dark(
+        #{colors.$green_50},
+        #{colors.$green_950}
+      );
     }
     &.negative {
-      --outbook-button-default--background-color: var(
+      --outbook--button-background-color: var(
         --outbook-modal-dialog--negative-background,
         light-dark(#{colors.$red_700}, #{colors.$red_200})
       );
-      --outbook-button-default--background-color-hover: var(
+      --outbook--button-hover-background-color: var(
         --outbook-modal-dialog--negative-background-hover,
         light-dark(#{colors.$red_900}, #{colors.$red_400})
+      );
+      --outbook--button-text-color: light-dark(
+        #{colors.$red_50},
+        #{colors.$red_950}
       );
     }
   }
