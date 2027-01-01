@@ -105,6 +105,8 @@ export default css`:host {
 
 .form-input-text__toggle-password-visibility-icon {
   font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
   color: var(--_input-text-color);
 }
 
@@ -159,4 +161,6 @@ export default css`:host {
 }
 :host([size=compact]) .form-input-text__toggle-password-visibility-icon {
   font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }`;

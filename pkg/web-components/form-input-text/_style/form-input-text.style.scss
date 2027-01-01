@@ -42,6 +42,8 @@ $-input-padding: common-form.$input-padding;
 
   .form-input-text__toggle-password-visibility-icon {
     font-size: #{$-baseline * 4};
+    width: #{$-baseline * 4};
+    height: #{$-baseline * 4};
     color: var(--_input-text-color);
   }
 
@@ -107,6 +109,8 @@ $-input-padding: common-form.$input-padding;
 
     .form-input-text__toggle-password-visibility-icon {
       font-size: #{$-baseline * 3};
+      width: #{$-baseline * 3};
+      height: #{$-baseline * 3};
     }
   }
 }
