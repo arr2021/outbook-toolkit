@@ -271,8 +271,8 @@ button[disabled],
   color: var(--_controls-color);
 }
 .player-controls__button:focus-visible {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: -4px;
+  outline: var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid var(--outbook--focus-width, 2px);
+  outline-offset: calc(-1 * (var(--outbook--focus-offset, 2px) + var(--outbook--focus-width, 2px)));
 }
 .player-controls__button.is-disabled {
   opacity: 0.4;
