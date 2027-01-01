@@ -41,6 +41,7 @@ function handleModal({
 }
 
 export default {
+  component: 'outbook-modal-dialog',
   title: 'Components/ModalDialog',
   tags: ['autodocs'],
   decorators: [

@@ -4,6 +4,7 @@ import { SIZES } from '../_lib/constants.js';
 import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 
 export default {
+  component: 'outbook-progress-loading',
   title: 'Components/ProgressLoading',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

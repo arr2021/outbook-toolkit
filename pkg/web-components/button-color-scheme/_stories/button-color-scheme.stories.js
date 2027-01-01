@@ -4,6 +4,7 @@ import { SIZE_DEFAULT, SIZE_LIST } from '../_lib/constants.js';
 import { decoratorThemeToggle } from './_lib/decorator-theme-toggle.js';
 
 export default {
+  component: 'outbook-button-color-scheme',
   title: 'Components/ButtonColorScheme',
   tags: ['autodocs'],
   decorators: [decoratorThemeToggle],

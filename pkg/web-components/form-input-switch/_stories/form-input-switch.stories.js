@@ -3,6 +3,7 @@ import { formInputSwitchDecorator } from './decorator.js';
 import { DEFAULT_SIZE, LIST_SIZES } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-form-input-switch',
   title: 'Components/FormInputSwitch',
   tags: ['autodocs'],
   decorators: [formInputSwitchDecorator],

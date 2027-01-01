@@ -6,6 +6,7 @@ import {
 } from '../../../../src/stories/js/story-content.js';
 
 export default {
+  component: 'outbook-scrollable',
   title: 'Components/Scrollable',
   tags: ['autodocs'],
   decorators: [

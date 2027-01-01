@@ -4,6 +4,7 @@ import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 import { defaultPlaylist, longPlaylist } from './_lib/playlists.js';
 
 export default {
+  component: 'outbook-player',
   title: 'Components/Player',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

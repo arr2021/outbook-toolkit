@@ -3,6 +3,7 @@ import { buttonToggleDecorator } from './decorator.js';
 import { SIZES } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-button-toggle',
   title: 'Components/ButtonToggle',
   tags: ['autodocs'],
   decorators: [buttonToggleDecorator],

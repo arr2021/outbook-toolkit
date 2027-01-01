@@ -8,6 +8,7 @@ import {
 } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-type-hero',
   title: 'Components/TypeHero',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
