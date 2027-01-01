@@ -14,7 +14,6 @@ export default css`:host {
     --outbook-button-color-scheme--color-hover,
     light-dark(oklch(55.5% 0.163 48.998deg), oklch(92.4% 0.12 95.746deg))
   );
-  --outbook-outline--color: var(--_color);
 }
 
 .size-XS {
@@ -46,8 +45,8 @@ export default css`:host {
   cursor: pointer;
 }
 .button-color-scheme:focus-visible {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: 2px;
+  outline: var(--outbook--focus-color, var(--_color)) solid var(--outbook--focus-width, 2px);
+  outline-offset: var(--outbook--focus-offset, 2px);
 }
 .button-color-scheme.has-text {
   display: flex;
@@ -58,7 +57,7 @@ export default css`:host {
   color: var(--_color);
 }
 .button-color-scheme:hover {
-  --outbook-outline--color: var(--_color-hover);
+  outline-color: var(--outbook--focus-color, var(--_color-hover));
 }
 .button-color-scheme:hover .button-color-scheme__text,
 .button-color-scheme:hover .button-color-scheme__icon {

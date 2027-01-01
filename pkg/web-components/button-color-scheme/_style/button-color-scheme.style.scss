@@ -19,7 +19,6 @@ $-baseline: measures.$baseline;
       --outbook-button-color-scheme--color-hover,
       light-dark(#{colors.$amber_700}, #{colors.$amber_200})
     );
-    --outbook-outline--color: var(--_color);
   }
 
   .size-XS {
@@ -47,7 +46,7 @@ $-baseline: measures.$baseline;
     height: var(--_height);
     cursor: pointer;
     &:focus-visible {
-      @include outline.outside();
+      @include outline.outside(outline.color(var(--_color)));
     }
     &.has-text {
       display: flex;
@@ -58,7 +57,7 @@ $-baseline: measures.$baseline;
       color: var(--_color);
     }
     &:hover {
-      --outbook-outline--color: var(--_color-hover);
+      outline-color: outline.color(var(--_color-hover));
       .button-color-scheme__text,
       .button-color-scheme__icon {
         color: var(--_color-hover);
