@@ -23,6 +23,12 @@
 - Public theming uses `--outbook-form-input-switch--*` custom properties.
 - The input lives in Shadow DOM, so it does not take part in an outer `<form>`.
 
+## Design system
+
+- Visual source of truth: `design-system/outbook-ds.figcraft`, page `form-input-switch`.
+- Keep `Size=S/M/L`, `Checked`, `State=Default/Focus/Disabled`, and the visible label aligned with this package.
+- Switch colors and dimensions are semantic `Color` and `Scale` tokens in `design-system/tokens/build-tokens.js`.
+
 ## Test
 
 `npx vitest run pkg/web-components/form-input-switch`

@@ -20,6 +20,7 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `form-combobox-select` | `form-combobox-select`, `listbox`, `listbox-option`, examples |
 | `notification-alert` | `notification-alert`, examples |
 | `badge-default` | `badge-default`, examples |
+| `form-input-switch` | `form-input-switch`, examples |
 
 ## Foundations
 
@@ -36,6 +37,10 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `bg/option-hover` | blue/200 | blue/800 |
 | `bg/field-disabled` | slate/100 | slate/800 |
 | `bg/action-hover` | slate/100 | slate/800 |
+| `bg/switch-off` | neutral/300 | neutral/300 |
+| `bg/switch-on` | neutral/100 | neutral/300 |
+| `bg/switch-thumb-off` | neutral/700 | neutral/700 |
+| `bg/switch-thumb-on` | neutral/900 | neutral/900 |
 | `text/primary` | slate/900 | slate/50 |
 | `text/secondary` | slate/600 | slate/300 |
 | `text/placeholder` | gray/600 | gray/300 |
@@ -59,6 +64,8 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `border/badge-warning` | amber/600 | amber/300 |
 | `text/badge-error` | red/700 | red/200 |
 | `border/badge-error` | red/600 | red/300 |
+| `border/switch-off` | neutral/600 | neutral/200 |
+| `border/switch-on` | neutral/600 | neutral/200 |
 | `border/field` | slate/500 | slate/500 |
 | `border/field-hover` | slate/700 | slate/300 |
 | `border/disabled` | slate/300 | slate/700 |
@@ -69,10 +76,11 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `border/bottom-focus` | blue/900 | blue/200 |
 | `border/bottom-error` | red/500 | red/400 |
 | `border/bottom-disabled` | slate/400 | slate/600 |
+| `icon/switch` | white | white |
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `radius/sm` (4), `radius/md` (8), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`.
 
 ### Typography
 
@@ -80,7 +88,7 @@ Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. `form-input-text` def
 
 ### Icons
 
-[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `warning`, `expand_more`.
+[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `close`, `warning`, `expand_more`.
 
 ## Components
 
@@ -186,12 +194,41 @@ In code:
 - Stop the dot animation under `prefers-reduced-motion`, and do not run it for more than 5 seconds without a way to pause it (WCAG 2.2.2).
 - Use `min-height`, not `height`.
 
+### `form-input-switch`
+
+Checkbox presented as a switch, with a visible label. The look follows the web component.
+
+| Property | Values |
+| --- | --- |
+| `Size` | S, M, L |
+| `State` | Default, Focus, Disabled |
+| `Checked` | False, True |
+| `Label` | Text |
+
+| Size | Track | Thumb | Icon | Label |
+| --- | --- | --- | --- | --- |
+| S | 44×24 | 18×18 | 14×14 | 14/20 |
+| M | 50×26 | 20×20 | 16×16 | 16/24 |
+| L | 60×30 | 24×24 | 20×20 | 20/30 |
+
+The track and label have a 12px gap, with 4px component padding. The thumb is 2px from the active edge. Checked and unchecked states use position plus `check`/`close`, not colour alone. Focus is a 2px outer ring with a 2px offset. Disabled uses the whole component at 40% opacity.
+
+In code:
+
+- Use a native checkbox with `role="switch"`; the checked state must stay synchronized with the visual state.
+- The visible label is the accessible name, and clicking anywhere on it toggles the control.
+- `checked` is a string attribute: only `checked="true"` enables the switch.
+- Disabled maps to `status="disabled"` and the native `disabled` attribute.
+- The component fires `input-change` with `{ checked, originalEvent }`.
+- It is not associated with an outer form because the input lives in Shadow DOM.
+
 ## Accessibility (WCAG 2.2)
 
 - Text contrast ≥ 4.5:1 and borders and icons ≥ 3:1 in both modes. Disabled elements are exempt.
 - Labels are always visible; placeholders never carry essential information.
 - Focus is a 2px outline. Errors combine icon, message and color.
 - Field height is 59px (compact 40px) and the password button 32×32 (minimum 24×24).
+- Switch tracks are at least 24px high and remain at least 24px wide with the whole label as the target.
 
 In code, for form fields:
 
