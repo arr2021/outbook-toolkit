@@ -118,6 +118,15 @@ export default css`:host {
   transform: translateY(50%);
   width: 2rem;
   height: 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.form-input-text__toggle-password-visibility:hover {
+  background-color: light-dark(oklch(96.8% 0.007 247.896deg), oklch(27.9% 0.041 260.031deg));
+}
+.form-input-text__toggle-password-visibility:focus-visible {
+  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
+  outline-offset: 2px;
 }
 
 :host([size=compact]) .form-element__label-text {

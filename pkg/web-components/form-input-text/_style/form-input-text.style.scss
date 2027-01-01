@@ -1,5 +1,6 @@
 @use "@outbook/colorful/palettes-oklch" as colors;
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/outline";
 @use "@outbook/commons-form/common-form";
 
 $-baseline: measures.$baseline;
@@ -51,6 +52,17 @@ $-input-padding: common-form.$input-padding;
     transform: translateY(50%);
     width: #{$-baseline * 4};
     height: #{$-baseline * 4};
+    border-radius: $-baseline;
+    cursor: pointer;
+    &:hover {
+      background-color: light-dark(
+        #{colors.$slate_100},
+        #{colors.$slate_800}
+      );
+    }
+    &:focus-visible {
+      @include outline.outside();
+    }
   }
 
   // 40px tall, the height of button-action and compact button-default
