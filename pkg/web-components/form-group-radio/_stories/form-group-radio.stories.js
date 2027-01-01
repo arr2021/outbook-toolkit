@@ -34,6 +34,7 @@ const wallpapers = [
 ];
 
 export default {
+  component: 'outbook-form-group-radio',
   title: 'Components/FormGroupRadio',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

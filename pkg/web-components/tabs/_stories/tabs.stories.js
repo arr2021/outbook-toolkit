@@ -47,6 +47,7 @@ const defaultParams = {
 };
 
 export default {
+  component: 'outbook-tabs',
   title: 'Components/Tabs',
   tags: ['autodocs'],
   decorators: [tabsDecorator],

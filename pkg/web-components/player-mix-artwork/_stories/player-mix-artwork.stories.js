@@ -3,6 +3,7 @@ import { decoratorArtwork } from './_lib/decorator-artwork.js';
 import { SIZES, DEFAULT_SIZE } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-player-mix-artwork',
   title: 'Components/PlayerMixArtwork',
   tags: ['autodocs'],
   decorators: [decoratorArtwork],

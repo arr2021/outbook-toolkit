@@ -6,6 +6,7 @@ import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories
 export default {
+  component: 'outbook-type-icon',
   title: 'Components/TypeIcon',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

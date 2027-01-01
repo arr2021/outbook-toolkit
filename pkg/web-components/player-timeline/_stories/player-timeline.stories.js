@@ -49,6 +49,7 @@ const timelineDecorator = (Story, context) => {
 };
 
 export default {
+  component: 'outbook-player-timeline',
   title: 'Components/PlayerTimeline',
   tags: ['autodocs'],
   decorators: [timelineDecorator],

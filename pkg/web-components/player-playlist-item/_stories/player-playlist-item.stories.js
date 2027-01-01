@@ -4,6 +4,7 @@ import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { SIZES } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-player-playlist-item',
   title: 'Components/PlayerPlaylistItem',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

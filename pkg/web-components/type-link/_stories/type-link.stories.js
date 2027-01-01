@@ -3,6 +3,7 @@ import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 
 export default {
+  component: 'outbook-type-link',
   title: 'Components/TypeLink',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

@@ -7,6 +7,7 @@ import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 
 export default {
+  component: 'outbook-form-input-text',
   title: 'Components/FormInputText',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

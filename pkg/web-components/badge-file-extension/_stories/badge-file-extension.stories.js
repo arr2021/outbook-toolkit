@@ -9,6 +9,7 @@ import {
 } from '../../../../src/stories/js/story-test-helpers.js';
 
 export default {
+  component: 'outbook-badge-file-extension',
   title: 'Components/BadgeFileExtension',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

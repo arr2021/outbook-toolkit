@@ -6,6 +6,7 @@ import { RATIOS, SIZES } from '../_lib/constants.js';
 const flagCodes = Object.keys(flags).concat(['error']);
 
 export default {
+  component: 'outbook-clip-flag',
   title: 'Components/ClipFlag',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

@@ -2,6 +2,7 @@ import { PlayerArtwork } from '../player-artwork.js';
 import { decoratorArtwork } from './_lib/decorator-artwork.js';
 
 export default {
+  component: 'outbook-player-artwork',
   title: 'Components/PlayerArtwork',
   tags: ['autodocs'],
   decorators: [decoratorArtwork],

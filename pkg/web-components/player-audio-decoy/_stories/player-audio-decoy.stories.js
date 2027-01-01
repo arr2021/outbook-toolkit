@@ -4,6 +4,7 @@ import { PlayerAudioDecoy } from '../player-audio-decoy.js';
 const MODES = ['audio', 'web-audio', 'auto'];
 
 export default {
+  component: 'outbook-player-audio-decoy',
   title: 'Components/PlayerAudioDecoy',
   tags: ['autodocs'],
   render: args => html`

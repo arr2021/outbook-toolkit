@@ -4,6 +4,7 @@ import { ICON_LIST } from '../../../../src/stories/js/icon-list.js';
 import { LIST_ROLES, DEFAULT_ROLE } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-button-default',
   title: 'Components/ButtonDefault',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

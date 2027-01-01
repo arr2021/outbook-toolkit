@@ -4,6 +4,7 @@ import { LIST_LOCALES } from '@outbook/i18n';
 import { v4 as uuid } from 'uuid';
 
 export default {
+  component: 'outbook-color-switch',
   title: 'Components/ColorSwitch',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

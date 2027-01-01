@@ -10,6 +10,7 @@ import {
 } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-page-block',
   title: 'Components/PageBlock',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
