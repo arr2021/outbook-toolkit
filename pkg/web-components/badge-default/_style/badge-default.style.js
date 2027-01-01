@@ -36,11 +36,11 @@ export default css`:host {
 :host .badge-default--status-warning {
   --_border-color: var(
     --outbook-badge-default--status-warning--border-color,
-    light-dark(oklch(68.1% 0.162 75.834deg), oklch(90.5% 0.182 98.111deg))
+    light-dark(oklch(66.6% 0.179 58.318deg), oklch(87.9% 0.169 91.605deg))
   );
   --_text-color: var(
     --outbook-badge-default--status-warning--text-color,
-    light-dark(oklch(55.4% 0.135 66.442deg), oklch(94.5% 0.129 101.54deg))
+    light-dark(oklch(55.5% 0.163 48.998deg), oklch(92.4% 0.12 95.746deg))
   );
 }
 :host .badge-default--status-danger {
