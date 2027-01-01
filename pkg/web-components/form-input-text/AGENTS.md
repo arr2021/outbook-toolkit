@@ -18,6 +18,7 @@
 ## Gotchas
 
 - `size="compact"` is CSS only (`:host([size='compact'])`). Keep the field at 40px, the height of `button-action` and compact `button-default`.
+- Theming: common properties only (`design-decisions/CUSTOM-PROPERTIES.md`).
 - `input-value` is read with `getAttribute` (haunted would turn `""` into `true`).
 - The input is written only when `input-value` changes and differs, to keep the caret.
 - The internal input is in the shadow root; use `getInternalInput()`.

@@ -1,6 +1,7 @@
 @use "@outbook/colorful/palettes-oklch" as colors;
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/outline";
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/commons-form/common-form";
 
 $-baseline: measures.$baseline;
@@ -55,9 +56,9 @@ $-input-padding: common-form.$input-padding;
     border-radius: $-baseline;
     cursor: pointer;
     &:hover {
-      background-color: light-dark(
-        #{colors.$slate_100},
-        #{colors.$slate_800}
+      background-color: props.get(
+        action-hover-background-color,
+        light-dark(#{colors.$slate_100}, #{colors.$slate_800})
       );
     }
     &:focus-visible {

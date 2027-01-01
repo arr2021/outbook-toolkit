@@ -145,6 +145,24 @@ This is the underlying web component. It can be used directly in HTML or in any 
 
 This component renders in Shadow DOM and applies its styles internally from the bundled `*.style.js` theme. No global stylesheet include is required.
 
+### Custom Properties
+
+Can be used with the CSS `light-dark` function. See [common custom properties](https://github.com/arr2021/outbook-toolkit/blob/main/pkg/design/design-decisions/CUSTOM-PROPERTIES.md).
+
+| Custom Property                            | Description                       |
+| ------------------------------------------ | --------------------------------- |
+| `--outbook--focus-color`                   | Color of the focus outline.       |
+| `--outbook--focus-width`                   | Width of the focus outline.       |
+| `--outbook--focus-offset`                  | Gap of the focus outline.         |
+| `--outbook--disabled-opacity`              | Opacity when disabled.            |
+| `--outbook--text-color`                    | Label color.                      |
+| `--outbook--field-text-color`              | Field value and icon color.       |
+| `--outbook--field-background-color`        | Field background.                 |
+| `--outbook--field-border-color`            | Field bottom border.              |
+| `--outbook--action-hover-background-color` | Password button hover background. |
+| `--outbook--error-color`                   | Invalid field and error message.  |
+| `--outbook--info-color`                    | Description message.              |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.
