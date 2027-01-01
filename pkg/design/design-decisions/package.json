@@ -19,7 +19,8 @@
     "./table": "./_table.scss",
     "./text-size": "./_text-size.scss",
     "./text-weight": "./_text-weight.scss",
-    "./transition": "./_transition.scss"
+    "./transition": "./_transition.scss",
+    "./visibility": "./_visibility.scss"
   },
   "type": "module",
   "private": false,

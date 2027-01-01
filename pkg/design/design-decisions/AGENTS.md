@@ -10,7 +10,7 @@ Shared SCSS tokens and mixins. SCSS only, no build step. Apache-2.0. Depends on 
 
 ## Invariants and gotchas
 
-- Defaults shared by several components (e.g. `disabled-opacity()`) live in `_custom-properties.scss`; components must not repeat the literal.
+- Defaults shared by several components (e.g. `disabled-opacity()`) live in their topic module (`_visibility.scss`) and are exposed by `_custom-properties.scss`; components must not repeat the literal.
 - `_index.scss` does not forward `button`, `link`, `text-size` or `text-weight`.
 - The `animation-pulse` forward prefix is `animation-`.
 - `package.json` `exports` lists modules one by one and lacks `./link` and `./shadow`, although both are used by path.

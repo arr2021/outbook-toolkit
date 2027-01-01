@@ -1,9 +1,7 @@
 @use "sass:list";
+@use "./visibility";
 
 // Public theming contract. Documented in CUSTOM-PROPERTIES.md.
-// Defaults shared by several components
-$disabled-opacity: 0.4;
-
 $-names:
   focus-color, focus-width, focus-offset, disabled-opacity, text-color,
   field-text-color, field-background-color, field-border-color,
@@ -20,5 +18,5 @@ $-names:
 }
 
 @function disabled-opacity() {
-  @return get(disabled-opacity, $disabled-opacity);
+  @return get(disabled-opacity, visibility.$disabled-opacity);
 }

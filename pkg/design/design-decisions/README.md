@@ -190,6 +190,20 @@ Animation and transition timing helpers.
 }
 ```
 
+#### Visibility
+
+Visibility defaults.
+
+```scss
+@use '@outbook/design-decisions/visibility' as visibility;
+
+.hint {
+  opacity: visibility.$disabled-opacity;
+}
+```
+
+For disabled controls use `props.disabled-opacity()` (see Custom Properties), which keeps the value overridable.
+
 ## License
 
 This package is licensed under the Apache-2.0 License.
