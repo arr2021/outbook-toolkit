@@ -26,6 +26,7 @@ const demoLrc = `[ti: Demo Song Title]
 [01:10.43]`;
 
 export default {
+  component: 'outbook-lyrics',
   title: 'Components/Lyrics',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

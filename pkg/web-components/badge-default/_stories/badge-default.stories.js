@@ -10,6 +10,7 @@ import {
 import { STATUS_LIST, STATUS_DEFAULT } from '../_lib/constants.js';
 
 export default {
+  component: 'outbook-badge-default',
   title: 'Components/BadgeDefault',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

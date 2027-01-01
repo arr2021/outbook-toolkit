@@ -26,6 +26,7 @@ package-lock.json
 
 *storybook.log
 storybook-static
+custom-elements.json
 public/webicon.woff2
 .codex
 .agents/skills/outbook-create-component

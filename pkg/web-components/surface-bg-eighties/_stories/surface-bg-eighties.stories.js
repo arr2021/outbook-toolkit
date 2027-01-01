@@ -2,6 +2,7 @@ import { SurfaceBgEighties } from '../surface-bg-eighties.js';
 import { decoratorSurface } from './_lib/decorator-surface.js';
 
 export default {
+  component: 'outbook-surface-bg-eighties',
   title: 'Components/SurfaceBgEighties',
   tags: ['autodocs'],
   decorators: [decoratorSurface],

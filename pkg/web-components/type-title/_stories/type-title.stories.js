@@ -2,6 +2,7 @@ import { TypeTitle } from '../type-title.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 
 export default {
+  component: 'outbook-type-title',
   title: 'Components/TypeTitle',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

@@ -4,6 +4,7 @@ import { LOCALES, LIST_LOCALES } from '@outbook/i18n';
 import { optionsDefault, optionsShort } from './_lib/options.js';
 
 export default {
+  component: 'outbook-form-combobox-select',
   title: 'Components/FormComboboxSelect',
   tags: ['autodocs'],
   decorators: [decoratorListbox],

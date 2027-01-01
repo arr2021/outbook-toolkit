@@ -4,6 +4,7 @@ import { language } from '@outbook/icons';
 import { expect } from 'storybook/test';
 
 export default {
+  component: 'outbook-option-menu',
   title: 'Components/OptionMenu',
   tags: ['autodocs'],
   decorators: [tallDecorator],

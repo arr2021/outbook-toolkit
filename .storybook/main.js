@@ -16,7 +16,9 @@ const config = {
   ],
   framework: {
     name: getAbsolutePath('@storybook/web-components-vite'),
-    options: {}
+    options: {
+      customElementsManifest: '../custom-elements.json'
+    }
   },
   staticDirs: [{ from: '../public/images', to: '/assets/images' }],
   async viteFinal(config) {

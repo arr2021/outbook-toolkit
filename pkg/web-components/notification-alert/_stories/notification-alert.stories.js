@@ -11,6 +11,7 @@ import {
 } from '../../../../src/stories/js/story-test-helpers.js';
 
 export default {
+  component: 'outbook-notification-alert',
   title: 'Components/NotificationAlert',
   tags: ['autodocs'],
   decorators: [defaultDecorator],

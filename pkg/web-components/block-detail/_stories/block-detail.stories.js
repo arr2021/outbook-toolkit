@@ -3,6 +3,7 @@ import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
 import { LOCALES } from '@outbook/i18n';
 
 export default {
+  component: 'outbook-block-detail',
   title: 'Components/BlockDetail',
   tags: ['autodocs'],
   decorators: [defaultDecorator],
