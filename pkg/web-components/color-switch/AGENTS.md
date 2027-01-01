@@ -25,3 +25,4 @@
 - The wrapper generates a new default `inputName` on each call.
 
 Test: `npx vitest run pkg/web-components/color-switch`.
+- Disabled swatches use a fixed `opacity: 0.1` on purpose, not the shared `disabled-opacity`.

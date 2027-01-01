@@ -85,14 +85,14 @@ outbook-form-input-radio {
   display: inline-block;
   --_item--background-color: var(
     --outbook-form-group-radio--item-background-color,
-    light-dark(oklch(92.2% 0 0deg), oklch(43.9% 0 0deg))
+    var(--outbook--control-background-color, light-dark(oklch(92.2% 0 0deg), oklch(43.9% 0 0deg)))
   );
-  --_item--text-color: light-dark(oklch(20.5% 0 0deg), oklch(100% 0 0deg));
+  --_item--text-color: var(--outbook--control-text-color, light-dark(oklch(20.5% 0 0deg), oklch(100% 0 0deg)));
   --_item--checked-background-color: var(
     --outbook-form-group-radio--item-background-color--checked,
-    light-dark(oklch(37.1% 0 0deg), oklch(87% 0 0deg))
+    var(--outbook--checked-background-color, light-dark(oklch(37.1% 0 0deg), oklch(87% 0 0deg)))
   );
-  --_item--checked-text-color: light-dark(oklch(100% 0 0deg), oklch(0% 0 0deg));
+  --_item--checked-text-color: var(--outbook--checked-text-color, light-dark(oklch(100% 0 0deg), oklch(0% 0 0deg)));
   --_item--border-color: light-dark(
     oklch(70.8% 0 0deg),
     oklch(70.8% 0 0deg)
@@ -151,7 +151,7 @@ outbook-form-input-radio {
 }
 
 .radio-input--disabled {
-  opacity: 0.5;
+  opacity: var(--outbook--disabled-opacity, 0.4);
   pointer-events: none;
 }
 

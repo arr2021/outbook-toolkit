@@ -26,3 +26,4 @@
 - With `_blank`, `aria-label` also carries the new-tab text.
 
 Test: `npx vitest run pkg/web-components/type-link`.
+- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).

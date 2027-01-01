@@ -52,7 +52,7 @@ export default css`:host {
   background-color: var(--_background-hover);
 }
 .button-default.is-disabled {
-  opacity: 0.4;
+  opacity: var(--outbook--disabled-opacity, 0.4);
   cursor: not-allowed;
 }
 .button-default.is-disabled, .button-default.is-disabled:hover {

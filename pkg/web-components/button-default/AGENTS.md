@@ -23,3 +23,4 @@ Wrapper `ButtonDefault(props)`.
   so icon sizing comes from this package's SCSS; global icon-font styles do not reach it.
 
 No tests.
+- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).

@@ -267,9 +267,11 @@ One option. It is a sub-component of `form-group-radio`, like `listbox-option`: 
 | M    | 50     | 14 / 18 | 18/22 | 22   | 36     |
 | L    | 56     | 16 / 24 | 20/24 | 24   | 40     |
 
-The check in a checked swatch is 24px, 16px in XS (the web component draws 24px in every size). Image items put a 16:9 picture beside the label (XS, S) or above it (M, L). Swap a swatch color by rebinding its fill (`bg/swatch`, `bg/swatch-alt`). After swapping `Icon`, set the instance back to the size of the item. Disabled is the whole item at 40% opacity, as in the other form controls (the web component still uses 50%). There is no hover style.
+The check in a checked swatch is 24px, 16px in XS (the web component draws 24px in every size). Image items put a 16:9 picture beside the label (XS, S) or above it (M, L). Swap a swatch color by rebinding its fill (`bg/swatch`, `bg/swatch-alt`). After swapping `Icon`, set the instance back to the size of the item. Disabled is the whole item at 40% opacity, as in the other form controls. There is no hover style.
 
 The colors are the component defaults. Storybook overrides the checked background with the theme accent (`--outbook-form-group-radio--item-background-color--checked`).
+
+In code, `bg/radio` and `text/radio` are `--outbook-form-group-radio--item-background-color` and `--outbook--control-text-color`; the `-checked` tokens are `--outbook-form-group-radio--item-background-color--checked` (or `--outbook--checked-background-color`) and `--outbook--checked-text-color`.
 
 In code:
 

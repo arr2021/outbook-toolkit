@@ -22,6 +22,10 @@ Theming contract of the components certified by the design system
 | `--outbook--focus-offset`                  | `2px`                        | Focus outline; negated (plus width) for inner outlines |
 | `--outbook--disabled-opacity`              | `0.4`                        | Disabled controls                                      |
 | `--outbook--text-color`                    | `currentColor`               | Labels                                                 |
+| `--outbook--control-background-color`      | neutral shades per component | Unchecked option or checkbox                           |
+| `--outbook--control-text-color`            | neutral-900 / white          | Text and icon on that background                       |
+| `--outbook--checked-background-color`      | neutral shades per component | Checked option or checkbox                             |
+| `--outbook--checked-text-color`            | white / black                | Text and icon on that background                       |
 | `--outbook--field-text-color`              | gray-700 / white             | Field value and icons                                  |
 | `--outbook--field-background-color`        | gray-100 / gray-600          | Field and listbox                                      |
 | `--outbook--field-border-color`            | gray-500 / gray-400          | Field bottom border and listbox border                 |
@@ -47,6 +51,11 @@ Use these rows in each README (`## Custom Properties`).
 | `form-combobox-select` | `focus-*`, `disabled-opacity`, `text-color`, `field-*`, `hover-background-color`, `error-color`, `info-color`        | none                                                                                                                 |
 | `form-input-switch`    | `focus-*`, `disabled-opacity`, `text-color`                                                                          | `--outbook-form-input-switch--` + `background-color`, `track-border-color`, `indicator-color`, each also with `--on` |
 | `badge-default`        | `neutral-color`, `primary-color`, `success-color`, `warning-color`, `error-color`                                    | none                                                                                                                 |
+| `form-group-radio`     | `focus-*`, `disabled-opacity`, `control-*`, `checked-*`                                                              | `--outbook-form-group-radio--item-background-color`, also with `--checked`                                           |
+| `button-default`       | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
+| `button-action`        | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
+| `type-link`            | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
+| `player`               | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
 | `notification-alert`   | `neutral-color`, `info-color`, `success-color`, `warning-color`, `error-color`                                       | none                                                                                                                 |
 
 The form fields get `info-color` and `error-color` through the nested

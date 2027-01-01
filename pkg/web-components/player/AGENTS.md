@@ -33,6 +33,7 @@
 - Autoplay of a selected track is guarded by `playbackRequestRef`; cancel it on stop/pause/error so stale `canplay` listeners cannot start audio.
 - `isPlaying` follows native `play`/`pause` events.
 - The playlist item list is a haunted `virtual()`.
+- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).
 
 ## Testing
 

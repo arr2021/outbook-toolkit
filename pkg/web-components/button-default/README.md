@@ -92,6 +92,12 @@ Can be used with css `light-dark` function.
 | `--outbook-button-default--background-color`       | The background color.          |
 | `--outbook-button-default--background-color-hover` | The background color on hover. |
 
+Common to the Outbook components:
+
+| Custom Property               | Description                              |
+| ----------------------------- | ---------------------------------------- |
+| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

@@ -1,15 +1,22 @@
 @use "sass:list";
+@use "./visibility";
 
 // Public theming contract. Documented in CUSTOM-PROPERTIES.md.
 $-names:
   focus-color, focus-width, focus-offset, disabled-opacity, text-color,
   field-text-color, field-background-color, field-border-color,
   hover-background-color, action-hover-background-color, neutral-color,
-  primary-color, info-color, success-color, warning-color, error-color;
+  primary-color, info-color, success-color, warning-color, error-color,
+  control-background-color, control-text-color, checked-background-color,
+  checked-text-color;
 
 @function get($name, $default) {
   @if not list.index($-names, $name) {
     @error "Unknown outbook custom property: #{$name}";
   }
   @return var(--outbook--#{"" + $name}, #{$default});
+}
+
+@function disabled-opacity() {
+  @return get(disabled-opacity, visibility.$disabled-opacity);
 }

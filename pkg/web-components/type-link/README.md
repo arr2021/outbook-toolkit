@@ -106,6 +106,12 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 | `--type-link--font-size`   | Sets the link text font size.   |
 | `--type-link--font-weight` | Sets the link text font weight. |
 
+Common to the Outbook components:
+
+| Custom Property               | Description                              |
+| ----------------------------- | ---------------------------------------- |
+| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

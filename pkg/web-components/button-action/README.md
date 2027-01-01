@@ -114,6 +114,12 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 | `--outbook-button-action-accent-800` | Dark-theme button background.  |
 | `--outbook-button-action-accent-950` | Dark-theme text color.         |
 
+Common to the Outbook components:
+
+| Custom Property               | Description                              |
+| ----------------------------- | ---------------------------------------- |
+| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

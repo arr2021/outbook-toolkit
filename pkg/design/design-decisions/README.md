@@ -73,6 +73,14 @@ Responsive design breakpoints.
 
 Common `--outbook--*` theming properties. See [CUSTOM-PROPERTIES.md](./CUSTOM-PROPERTIES.md).
 
+```scss
+@use '@outbook/design-decisions/custom-properties' as props;
+
+.is-disabled {
+  opacity: props.disabled-opacity(); // default set once, here
+}
+```
+
 #### Color
 
 Design tokens for colors and themes.
@@ -181,6 +189,20 @@ Animation and transition timing helpers.
   @include transition.main();
 }
 ```
+
+#### Visibility
+
+Visibility defaults.
+
+```scss
+@use '@outbook/design-decisions/visibility' as visibility;
+
+.hint {
+  opacity: visibility.$disabled-opacity;
+}
+```
+
+For disabled controls use `props.disabled-opacity()` (see Custom Properties), which keeps the value overridable.
 
 ## License
 

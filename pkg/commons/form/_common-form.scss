@@ -51,7 +51,7 @@ $input-padding: $-baseline * 2;
         )};
     }
     &.is-disabled {
-      opacity: props.get(disabled-opacity, 0.4);
+      opacity: props.disabled-opacity();
     }
   }
 
