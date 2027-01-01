@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/colorful/palettes-oklch" as color;
 
 $-type-list: (
@@ -29,15 +30,18 @@ $-baseline: measures.$baseline;
     --_font-size: #{$-baseline * 2.5};
     --_line-height: #{$-baseline * 4};
     --_icon-size: #{$-baseline * 4};
-    --_color: light-dark(#{color.$neutral_900}, #{color.$neutral_200});
+    --_color: #{props.get(
+        neutral-color,
+        light-dark(#{color.$neutral_900}, #{color.$neutral_200})
+      )};
   }
 
   @each $type, $scheme in $-type-list {
     :host([type="#{$type}"]) {
-      --_color: light-dark(
-        #{map.get($scheme, "light")},
-        #{map.get($scheme, "dark")}
-      );
+      --_color: #{props.get(
+          "#{$type}-color",
+          light-dark(#{map.get($scheme, "light")}, #{map.get($scheme, "dark")})
+        )};
     }
   }
 

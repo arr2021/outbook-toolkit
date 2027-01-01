@@ -19,6 +19,7 @@
   so setting them from JS does not restyle the host.
 - Unknown `type` shows the `info` icon with the neutral default color.
 - A new type needs both `ICON_LIST` and the SCSS `$-type-list`, plus `.d.ts` and README.
+- Colors: `--outbook--<type>-color`, `--outbook--neutral-color` (`design-decisions/CUSTOM-PROPERTIES.md`).
 - `role="alert"` is announced assertively for every type.
 
 No tests.

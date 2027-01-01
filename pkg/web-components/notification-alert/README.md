@@ -93,6 +93,18 @@ The `NotificationAlert` wrapper function has these additional properties:
 
 This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
+### Custom Properties
+
+Can be used with the CSS `light-dark` function. See [common custom properties](https://github.com/arr2021/outbook-toolkit/blob/main/pkg/design/design-decisions/CUSTOM-PROPERTIES.md).
+
+| Custom Property            | Description                       |
+| -------------------------- | --------------------------------- |
+| `--outbook--info-color`    | Icon and text of `info`.          |
+| `--outbook--success-color` | Icon and text of `success`.       |
+| `--outbook--warning-color` | Icon and text of `warning`.       |
+| `--outbook--error-color`   | Icon and text of `error`.         |
+| `--outbook--neutral-color` | Icon and text of an unknown type. |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.
