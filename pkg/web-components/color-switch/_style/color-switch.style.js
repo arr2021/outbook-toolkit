@@ -4,7 +4,6 @@ import { css } from 'lit';
 export default css`:host {
   display: block;
   width: 100%;
-  --outbook-outline--color: var(--outbook-color-switch--outline-color);
   --_label-display: var(--outbook-color-switch--label-display, block);
 }
 
@@ -78,8 +77,8 @@ li {
   cursor: pointer;
 }
 [type=radio]:focus-visible + .item-color {
-  outline: var(--outbook-outline--color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))) solid 2px;
-  outline-offset: 2px;
+  outline: var(--outbook-color-switch--outline-color, var(--outbook--focus-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg)))) solid var(--outbook--focus-width, 2px);
+  outline-offset: var(--outbook--focus-offset, 2px);
 }
 [type=radio]:checked + .item-color {
   border: 2px solid light-dark(oklch(26.9% 0 0deg), oklch(92.2% 0 0deg));

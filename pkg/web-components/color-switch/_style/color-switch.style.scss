@@ -10,7 +10,6 @@ $-baseline: measures.$baseline;
   :host {
     display: block;
     width: 100%;
-    --outbook-outline--color: var(--outbook-color-switch--outline-color);
     --_label-display: var(--outbook-color-switch--label-display, block);
   }
 
@@ -67,7 +66,9 @@ $-baseline: measures.$baseline;
     border-radius: #{measures.$radius-xs};
     cursor: pointer;
     [type="radio"]:focus-visible + & {
-      @include outline.outside();
+      @include outline.outside(
+        var(--outbook-color-switch--outline-color, outline.color())
+      );
     }
     [type="radio"]:checked + & {
       border: 2px solid

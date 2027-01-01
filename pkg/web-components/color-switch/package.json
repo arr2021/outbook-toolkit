@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-color-switch",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "color-switch.js",
   "types": "color-switch.d.ts",
   "exports": {
@@ -18,7 +18,7 @@
     "access": "public"
   },
   "devDependencies": {
-    "@outbook/design-decisions": ">=1.1.10",
+    "@outbook/design-decisions": ">=2.0.0",
     "@outbook/colorful": ">=1.1.4",
     "@outbook/i18n": ">=1.0.1"
   },
