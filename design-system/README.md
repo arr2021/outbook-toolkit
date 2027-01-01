@@ -54,8 +54,8 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `status/success` | green/900 | green/200 |
 | `status/error` | red/900 | red/200 |
 | `status/warning` | amber/900 | amber/200 |
-| `text/badge-neutral` | slate/700 | slate/200 |
-| `border/badge-neutral` | slate/600 | slate/300 |
+| `text/badge-neutral` | neutral/700 | neutral/200 |
+| `border/badge-neutral` | neutral/600 | neutral/300 |
 | `text/badge-primary` | blue/700 | blue/200 |
 | `border/badge-primary` | blue/600 | blue/300 |
 | `text/badge-success` | green/700 | green/200 |

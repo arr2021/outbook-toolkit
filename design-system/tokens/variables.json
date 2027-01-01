@@ -4813,11 +4813,11 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/700"
+     "id": "Primitives/neutral/700"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/200"
+     "id": "Primitives/neutral/200"
     }
    }
   },
@@ -4829,11 +4829,11 @@
    "valuesByMode": {
     "Color:Light": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/600"
+     "id": "Primitives/neutral/600"
     },
     "Color:Dark": {
      "type": "VARIABLE_ALIAS",
-     "id": "Primitives/slate/300"
+     "id": "Primitives/neutral/300"
     }
    }
   },
