@@ -4,79 +4,81 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 
 ## Contents
 
-| Path | What it is |
-| --- | --- |
-| `outbook-ds.figcraft` | Design file: variables, components and examples |
+| Path                     | What it is                                                                |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `outbook-ds.figcraft`    | Design file: variables, components and examples                           |
 | `tokens/build-tokens.js` | Generates the variables from Tailwind CSS `theme.css` and checks contrast |
-| `tokens/variables.json` | Generated variables (do not edit by hand) |
-| `assets/icons/` | Icons as SVG |
+| `tokens/variables.json`  | Generated variables (do not edit by hand)                                 |
+| `assets/icons/`          | Icons as SVG                                                              |
 
 ## Pages
 
-| Page | Contents |
-| --- | --- |
-| `Icons` | `icon/*` components |
-| `form-input-text` (opening page) | `form-input-text`, `PasswordToggle`, examples |
-| `form-combobox-select` | `form-combobox-select`, `listbox`, `listbox-option`, examples |
-| `notification-alert` | `notification-alert`, examples |
-| `badge-default` | `badge-default`, examples |
-| `form-input-switch` | `form-input-switch`, examples |
+| Page                             | Contents                                                      |
+| -------------------------------- | ------------------------------------------------------------- |
+| `Icons`                          | `icon/*` components                                           |
+| `form-input-text` (opening page) | `form-input-text`, `PasswordToggle`, examples                 |
+| `form-combobox-select`           | `form-combobox-select`, `listbox`, `listbox-option`, examples |
+| `notification-alert`             | `notification-alert`, examples                                |
+| `badge-default`                  | `badge-default`, examples                                     |
+| `form-input-switch`              | `form-input-switch`, examples                                 |
 
 ## Foundations
+
+The CSS properties that theme the components in code are listed in [CUSTOM-PROPERTIES.md](../pkg/design/design-decisions/CUSTOM-PROPERTIES.md).
 
 ### Color
 
 - **Primitives:** the Tailwind CSS palettes (generated from v4.3.5), converted to sRGB, named `palette/shade` (for example `blue/600`), plus `white` and `black`. Custom palettes will follow the same `name/50…950` format.
 - **Semantic tokens** (collection `Color`, modes `Light` and `Dark`): components use these, never primitives. Blue is the focus color, slate the neutral, red the error color. `status/*` colors the icon and text of notifications (sky, green, red, amber).
 
-| Token | Light | Dark |
-| --- | --- | --- |
-| `bg/surface` | white | slate/900 |
-| `bg/field` | gray/100 | gray/600 |
-| `bg/field-error` | red/100 | red/100 |
-| `bg/option-hover` | blue/200 | blue/800 |
-| `bg/field-disabled` | slate/100 | slate/800 |
-| `bg/action-hover` | slate/100 | slate/800 |
-| `bg/switch-off` | neutral/300 | neutral/300 |
-| `bg/switch-on` | neutral/100 | neutral/300 |
-| `bg/switch-thumb-off` | neutral/700 | neutral/700 |
-| `bg/switch-thumb-on` | neutral/900 | neutral/900 |
-| `text/primary` | slate/900 | slate/50 |
-| `text/secondary` | slate/600 | slate/300 |
-| `text/placeholder` | gray/600 | gray/300 |
-| `text/field` | gray/700 | white |
-| `text/field-error` | red/800 | red/800 |
-| `text/disabled` | slate/400 | slate/500 |
-| `text/error` | red/700 | red/400 |
-| `icon/default` | slate/600 | slate/300 |
-| `icon/disabled` | slate/400 | slate/500 |
-| `status/info` | sky/900 | sky/200 |
-| `status/success` | green/900 | green/200 |
-| `status/error` | red/900 | red/200 |
-| `status/warning` | amber/900 | amber/200 |
-| `text/badge-neutral` | neutral/700 | neutral/200 |
-| `border/badge-neutral` | neutral/600 | neutral/300 |
-| `text/badge-primary` | blue/700 | blue/200 |
-| `border/badge-primary` | blue/600 | blue/300 |
-| `text/badge-success` | green/700 | green/200 |
-| `border/badge-success` | green/600 | green/300 |
-| `text/badge-warning` | amber/700 | amber/200 |
-| `border/badge-warning` | amber/600 | amber/300 |
-| `text/badge-error` | red/700 | red/200 |
-| `border/badge-error` | red/600 | red/300 |
-| `border/switch-off` | neutral/600 | neutral/200 |
-| `border/switch-on` | neutral/600 | neutral/200 |
-| `border/field` | slate/500 | slate/500 |
-| `border/field-hover` | slate/700 | slate/300 |
-| `border/disabled` | slate/300 | slate/700 |
-| `border/focus` | blue/700 | blue/200 |
-| `border/error` | red/700 | red/400 |
-| `border/bottom` | gray/500 | gray/400 |
-| `border/bottom-hover` | slate/950 | slate/100 |
-| `border/bottom-focus` | blue/900 | blue/200 |
-| `border/bottom-error` | red/500 | red/400 |
-| `border/bottom-disabled` | slate/400 | slate/600 |
-| `icon/switch` | white | white |
+| Token                    | Light       | Dark        |
+| ------------------------ | ----------- | ----------- |
+| `bg/surface`             | white       | slate/900   |
+| `bg/field`               | gray/100    | gray/600    |
+| `bg/field-error`         | red/100     | red/100     |
+| `bg/option-hover`        | blue/200    | blue/800    |
+| `bg/field-disabled`      | slate/100   | slate/800   |
+| `bg/action-hover`        | slate/100   | slate/800   |
+| `bg/switch-off`          | neutral/300 | neutral/300 |
+| `bg/switch-on`           | neutral/100 | neutral/300 |
+| `bg/switch-thumb-off`    | neutral/700 | neutral/700 |
+| `bg/switch-thumb-on`     | neutral/900 | neutral/900 |
+| `text/primary`           | slate/900   | slate/50    |
+| `text/secondary`         | slate/600   | slate/300   |
+| `text/placeholder`       | gray/600    | gray/300    |
+| `text/field`             | gray/700    | white       |
+| `text/field-error`       | red/800     | red/800     |
+| `text/disabled`          | slate/400   | slate/500   |
+| `text/error`             | red/700     | red/400     |
+| `icon/default`           | slate/600   | slate/300   |
+| `icon/disabled`          | slate/400   | slate/500   |
+| `status/info`            | sky/900     | sky/200     |
+| `status/success`         | green/900   | green/200   |
+| `status/error`           | red/900     | red/200     |
+| `status/warning`         | amber/900   | amber/200   |
+| `text/badge-neutral`     | neutral/700 | neutral/200 |
+| `border/badge-neutral`   | neutral/600 | neutral/300 |
+| `text/badge-primary`     | blue/700    | blue/200    |
+| `border/badge-primary`   | blue/600    | blue/300    |
+| `text/badge-success`     | green/700   | green/200   |
+| `border/badge-success`   | green/600   | green/300   |
+| `text/badge-warning`     | amber/700   | amber/200   |
+| `border/badge-warning`   | amber/600   | amber/300   |
+| `text/badge-error`       | red/700     | red/200     |
+| `border/badge-error`     | red/600     | red/300     |
+| `border/switch-off`      | neutral/600 | neutral/200 |
+| `border/switch-on`       | neutral/600 | neutral/200 |
+| `border/field`           | slate/500   | slate/500   |
+| `border/field-hover`     | slate/700   | slate/300   |
+| `border/disabled`        | slate/300   | slate/700   |
+| `border/focus`           | blue/700    | blue/200    |
+| `border/error`           | red/700     | red/400     |
+| `border/bottom`          | gray/500    | gray/400    |
+| `border/bottom-hover`    | slate/950   | slate/100   |
+| `border/bottom-focus`    | blue/900    | blue/200    |
+| `border/bottom-error`    | red/500     | red/400     |
+| `border/bottom-disabled` | slate/400   | slate/600   |
+| `icon/switch`            | white       | white       |
 
 ### Scale
 
@@ -96,25 +98,25 @@ Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. `form-input-text` def
 
 Text and password input. The look follows the web component.
 
-| Property | Values |
-| --- | --- |
-| `Type` | Text, Password |
-| `Size` | Default (59px field), Compact (40px field, to sit next to `button-action` or the compact `button-default`) |
-| `State` | Default, Hover, Focus, Error, Error focus, Disabled |
-| `Content` | Placeholder, Filled |
-| `Label`, `Placeholder`, `Value`, `Password value` | Text |
-| `Show supporting text` | Boolean (helper text; error messages are always shown) |
-| `Show leading icon` | Boolean |
-| `Icon` | Leading icon swap |
+| Property                                          | Values                                                                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Type`                                            | Text, Password                                                                                             |
+| `Size`                                            | Default (59px field), Compact (40px field, to sit next to `button-action` or the compact `button-default`) |
+| `State`                                           | Default, Hover, Focus, Error, Error focus, Disabled                                                        |
+| `Content`                                         | Placeholder, Filled                                                                                        |
+| `Label`, `Placeholder`, `Value`, `Password value` | Text                                                                                                       |
+| `Show supporting text`                            | Boolean (helper text; error messages are always shown)                                                     |
+| `Show leading icon`                               | Boolean                                                                                                    |
+| `Icon`                                            | Leading icon swap                                                                                          |
 
 Helper text and error messages are a nested `notification-alert` (`Size=Small`; `Type=Info` for helper text, `Type=Error` in the error states). The instance is exposed: edit its `Text` property to change the message.
 
 Shape: filled field, top corners `radius/sm`, square bottom corners, only a 1px bottom border. Focus adds a 2px outline with a 2px offset. Error tints the field and its content red. Disabled is the whole component at 40% opacity. Hover looks like Default. In FigCraft the bottom border is an inner shadow and the focus ring is two spread shadows (the field clips content).
 
-| Size | Label | Value | Lead icon | Toggle icon | Side padding |
-| --- | --- | --- | --- | --- | --- |
-| Default | 20/30 | 20/28 | 20 | 32 | 16 |
-| Compact | 16/24 | 16/24 | 18 | 24 | 12 before an icon, 8 after the toggle |
+| Size    | Label | Value | Lead icon | Toggle icon | Side padding                          |
+| ------- | ----- | ----- | --------- | ----------- | ------------------------------------- |
+| Default | 20/30 | 20/28 | 20        | 32          | 16                                    |
+| Compact | 16/24 | 16/24 | 18        | 24          | 12 before an icon, 8 after the toggle |
 
 In code: `size="compact"`.
 
@@ -124,13 +126,13 @@ The bottom border is the only field boundary, so it keeps at least 3:1 against t
 
 Select-only combobox. The look follows the web component.
 
-| Property | Values |
-| --- | --- |
-| `Size` | Default (59px field, 54px options), Compact (40px field and options) |
-| `State` | Default, Focus, Open, Error, Error focus, Disabled |
-| `Content` | Placeholder, Filled |
-| `Label`, `Placeholder`, `Value` | Text |
-| `Show supporting text` | Boolean |
+| Property                        | Values                                                               |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `Size`                          | Default (59px field, 54px options), Compact (40px field and options) |
+| `State`                         | Default, Focus, Open, Error, Error focus, Disabled                   |
+| `Content`                       | Placeholder, Filled                                                  |
+| `Label`, `Placeholder`, `Value` | Text                                                                 |
+| `Show supporting text`          | Boolean                                                              |
 
 Same labels, field shape, colors and supporting text as `form-input-text`. The chevron is `icon/expand_more` (24, compact 20), 8px from the right.
 
@@ -144,12 +146,12 @@ Popup with five `listbox-option` instances. Property: `Size` (Default, Compact).
 
 ### `listbox-option`
 
-| Property | Values |
-| --- | --- |
-| `Size` | Default (54px), Compact (40px) |
-| `State` | Default, Hover, Active (keyboard position: 2px inner ring) |
-| `Selected` | False, True (check icon) |
-| `Text` | Text |
+| Property   | Values                                                     |
+| ---------- | ---------------------------------------------------------- |
+| `Size`     | Default (54px), Compact (40px)                             |
+| `State`    | Default, Hover, Active (keyboard position: 2px inner ring) |
+| `Selected` | False, True (check icon)                                   |
+| `Text`     | Text                                                       |
 
 ### `PasswordToggle`
 
@@ -159,11 +161,11 @@ Popup with five `listbox-option` instances. Property: `Size` (Default, Compact).
 
 Inline message with a type icon and text, without background or border.
 
-| Property | Values |
-| --- | --- |
-| `Type` | Info, Success, Error, Warning |
-| `Size` | Medium (32px icon, 20/32 text), Small (24px icon, 16/24 text) |
-| `Text` | Text |
+| Property | Values                                                        |
+| -------- | ------------------------------------------------------------- |
+| `Type`   | Info, Success, Error, Warning                                 |
+| `Size`   | Medium (32px icon, 20/32 text), Small (24px icon, 16/24 text) |
+| `Text`   | Text                                                          |
 
 Icon and text share the `status/*` color of the type, with a `space/2` gap. The default width is 320; text wraps and the block grows, with the icon aligned to the first line.
 
@@ -178,11 +180,11 @@ In code:
 
 Small outlined label for a status or category. It is not interactive.
 
-| Property | Values |
-| --- | --- |
+| Property | Values                                    |
+| -------- | ----------------------------------------- |
 | `Status` | Neutral, Primary, Success, Warning, Error |
-| `Text` | Text |
-| `Live` | Boolean (dot before the text) |
+| `Text`   | Text                                      |
+| `Live`   | Boolean (dot before the text)             |
 
 12/18 text, `space/1` side padding, `radius/sm`, 1px border. Height 20, growing with the text.
 
@@ -198,18 +200,18 @@ In code:
 
 Checkbox presented as a switch, with a visible label. The look follows the web component.
 
-| Property | Values |
-| --- | --- |
-| `Size` | S, M, L |
-| `State` | Default, Focus, Disabled |
-| `Checked` | False, True |
-| `Label` | Text |
+| Property  | Values                   |
+| --------- | ------------------------ |
+| `Size`    | S, M, L                  |
+| `State`   | Default, Focus, Disabled |
+| `Checked` | False, True              |
+| `Label`   | Text                     |
 
-| Size | Track | Thumb | Icon | Label |
-| --- | --- | --- | --- | --- |
-| S | 44×24 | 18×18 | 14×14 | 14/20 |
-| M | 50×26 | 20×20 | 16×16 | 16/24 |
-| L | 60×30 | 24×24 | 20×20 | 20/30 |
+| Size | Track | Thumb | Icon  | Label |
+| ---- | ----- | ----- | ----- | ----- |
+| S    | 44×24 | 18×18 | 14×14 | 14/20 |
+| M    | 50×26 | 20×20 | 16×16 | 16/24 |
+| L    | 60×30 | 24×24 | 20×20 | 20/30 |
 
 The track and label have a 12px gap, with 4px component padding. The thumb is 2px from the active edge. Checked and unchecked states use position plus `check`/`close`, not colour alone. Focus is a 2px outer ring with a 2px offset. Disabled uses the whole component at 40% opacity.
 

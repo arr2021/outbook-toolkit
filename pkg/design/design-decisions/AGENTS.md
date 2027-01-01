@@ -5,6 +5,7 @@ Shared SCSS tokens and mixins. SCSS only, no build step. Apache-2.0. Depends on 
 ## Layout
 
 - `_<module>.scss`: one module each; `_index.scss` forwards them with a `<prefix>-*` prefix.
+- `CUSTOM-PROPERTIES.md`: public `--outbook--*` contract; update it with `_custom-properties.scss` or `_outline.scss`.
 - `_stories/table.stories.js`: Storybook example (not published).
 
 ## Invariants and gotchas

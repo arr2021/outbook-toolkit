@@ -69,6 +69,10 @@ Responsive design breakpoints.
 }
 ```
 
+#### Custom Properties
+
+Common `--outbook--*` theming properties. See [CUSTOM-PROPERTIES.md](./CUSTOM-PROPERTIES.md).
+
 #### Color
 
 Design tokens for colors and themes.

@@ -48,6 +48,12 @@ There is no typecheck step. No CI workflows in-repo.
 
 Scopes are mixed (`@outbook/*`, `@arr2019/*`): take the name from the package's `package.json`.
 
+## Theming
+
+- Custom properties contract: `pkg/design/design-decisions/CUSTOM-PROPERTIES.md`.
+  Read it before adding or renaming any custom property or documenting one in a
+  README. Common ones are `--outbook--*`.
+
 ## Component Conventions
 
 Typical package layout (`pkg/web-components/<name>/`):
