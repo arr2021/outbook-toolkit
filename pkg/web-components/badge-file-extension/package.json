@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-badge-file-extension",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "main": "badge-file-extension.js",
   "type": "module",
   "private": false,
@@ -22,11 +22,11 @@
   "license": "Apache-2.0",
   "description": "Web components badge-file-extension",
   "dependencies": {
-    "@outbook/webcomponents-badge-default": ">=1.0.0"
+    "@outbook/webcomponents-badge-default": ">=2.0.0"
   },
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=2.0.0"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

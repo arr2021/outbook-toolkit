@@ -14,7 +14,8 @@
 - Element property: `text`.
 - Wrapper: `text`, `extraClasses` (host `class`).
 - CSS: `--outbook-badge-file-extension--border-color`, `--outbook-badge-file-extension--text-color`;
-  the host maps them onto the `--outbook-badge-default--*` properties.
+  they win over `--outbook--neutral-color`. The host maps them onto the private
+  `--_badge-*` hooks of `badge-default`.
 - No events, slots or `.d.ts`. The element class is not exported.
 
 No tests.

@@ -4,13 +4,13 @@ import { css } from 'lit';
 export default css`:host {
   color-scheme: inherit;
   display: inline-block;
-  --outbook-badge-default--border-color: var(
+  --_badge-border-color: var(
     --outbook-badge-file-extension--border-color,
-    light-dark(oklch(70.8% 0 0deg), oklch(87% 0 0deg))
+    var(--outbook--neutral-color, light-dark(oklch(70.8% 0 0deg), oklch(87% 0 0deg)))
   );
-  --outbook-badge-default--text-color: var(
+  --_badge-text-color: var(
     --outbook-badge-file-extension--text-color,
-    light-dark(oklch(37.1% 0 0deg), oklch(100% 0 0deg))
+    var(--outbook--neutral-color, light-dark(oklch(37.1% 0 0deg), oklch(100% 0 0deg)))
   );
 }
 

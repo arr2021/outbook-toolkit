@@ -1,4 +1,5 @@
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
@@ -7,13 +8,19 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: inline-block;
-    --outbook-badge-default--border-color: var(
+    --_badge-border-color: var(
       --outbook-badge-file-extension--border-color,
-      light-dark(#{color.$neutral_400}, #{color.$neutral_300})
+      #{props.get(
+          neutral-color,
+          light-dark(#{color.$neutral_400}, #{color.$neutral_300})
+        )}
     );
-    --outbook-badge-default--text-color: var(
+    --_badge-text-color: var(
       --outbook-badge-file-extension--text-color,
-      light-dark(#{color.$neutral_700}, #{color.$white})
+      #{props.get(
+          neutral-color,
+          light-dark(#{color.$neutral_700}, #{color.$white})
+        )}
     );
   }
   .badge-file-extension {
