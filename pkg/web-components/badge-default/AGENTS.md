@@ -17,9 +17,8 @@
 
 ## Gotchas
 
-- `@outbook/webcomponents-badge-file-extension` renders this badge and themes it through
-  `--outbook-badge-default--border-color` and `--outbook-badge-default--text-color`.
-- Per-status overrides: `--outbook-badge-default--status-<status>--border-color` / `--text-color`
-  (not for `neutral`).
+- Colors: common status properties (`design-decisions/CUSTOM-PROPERTIES.md`); one color for text and border.
+- `--_badge-border-color` / `--_badge-text-color` are private hooks for `neutral`, used by
+  `@outbook/webcomponents-badge-file-extension`.
 
 No tests.

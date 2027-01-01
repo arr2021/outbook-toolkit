@@ -59,10 +59,13 @@ This component uses Shadow DOM, and its styles are self-contained. The component
 
 Can be used with css `light-dark` function.
 
-| Custom Property                         | Description       |
-| --------------------------------------- | ----------------- |
-| `--outbook-badge-default--border-color` | The border color. |
-| `--outbook-badge-default--text-color`   | The text color.   |
+| Custom Property            | Description                   |
+| -------------------------- | ----------------------------- |
+| `--outbook--neutral-color` | Text and border of `neutral`. |
+| `--outbook--primary-color` | Text and border of `primary`. |
+| `--outbook--success-color` | Text and border of `success`. |
+| `--outbook--warning-color` | Text and border of `warning`. |
+| `--outbook--error-color`   | Text and border of `danger`.  |
 
 ## License
 

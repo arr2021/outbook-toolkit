@@ -100,11 +100,7 @@
     var(--color-accent-0)
   );
 
-  --outbook-badge-default--border-color: light-dark(
-    var(--color-accent-400),
-    var(--color-accent-300)
-  );
-  --outbook-badge-default--text-color: light-dark(
+  --outbook--neutral-color: light-dark(
     var(--color-accent-700),
     var(--color-accent-0)
   );

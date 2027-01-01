@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-badge-default",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "main": "badge-default.js",
   "types": "badge-default.d.ts",
   "exports": {
@@ -30,7 +30,7 @@
   "description": "Web components badge-default",
   "devDependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=1.1.7"
+    "@outbook/design-decisions": ">=2.0.0"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

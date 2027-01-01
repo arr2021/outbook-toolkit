@@ -1,4 +1,5 @@
 @use "@outbook/design-decisions/measures";
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
@@ -7,53 +8,60 @@ $-baseline: measures.$baseline;
   :host {
     color-scheme: inherit;
     display: inline-block;
+    // --_badge-* let a composing component change the neutral defaults
     --_border-color: var(
-      --outbook-badge-default--border-color,
-      light-dark(#{color.$neutral_600}, #{color.$neutral_300})
+      --_badge-border-color,
+      #{props.get(
+          neutral-color,
+          light-dark(#{color.$neutral_600}, #{color.$neutral_300})
+        )}
     );
     --_text-color: var(
-      --outbook-badge-default--text-color,
-      light-dark(#{color.$neutral_700}, #{color.$neutral_200})
+      --_badge-text-color,
+      #{props.get(
+          neutral-color,
+          light-dark(#{color.$neutral_700}, #{color.$neutral_200})
+        )}
     );
     .badge-default--status-primary {
-      --_border-color: var(
-        --outbook-badge-default--status-primary--border-color,
-        light-dark(#{color.$blue_600}, #{color.$blue_300})
-      );
-      --_text-color: var(
-        --outbook-badge-default--status-primary--text-color,
-        light-dark(#{color.$blue_700}, #{color.$blue_200})
-      );
+      --_border-color: #{props.get(
+          primary-color,
+          light-dark(#{color.$blue_600}, #{color.$blue_300})
+        )};
+      --_text-color: #{props.get(
+          primary-color,
+          light-dark(#{color.$blue_700}, #{color.$blue_200})
+        )};
     }
     .badge-default--status-success {
-      --_border-color: var(
-        --outbook-badge-default--status-success--border-color,
-        light-dark(#{color.$green_600}, #{color.$green_300})
-      );
-      --_text-color: var(
-        --outbook-badge-default--status-success--text-color,
-        light-dark(#{color.$green_700}, #{color.$green_200})
-      );
+      --_border-color: #{props.get(
+          success-color,
+          light-dark(#{color.$green_600}, #{color.$green_300})
+        )};
+      --_text-color: #{props.get(
+          success-color,
+          light-dark(#{color.$green_700}, #{color.$green_200})
+        )};
     }
     .badge-default--status-warning {
-      --_border-color: var(
-        --outbook-badge-default--status-warning--border-color,
-        light-dark(#{color.$amber_600}, #{color.$amber_300})
-      );
-      --_text-color: var(
-        --outbook-badge-default--status-warning--text-color,
-        light-dark(#{color.$amber_700}, #{color.$amber_200})
-      );
+      --_border-color: #{props.get(
+          warning-color,
+          light-dark(#{color.$amber_600}, #{color.$amber_300})
+        )};
+      --_text-color: #{props.get(
+          warning-color,
+          light-dark(#{color.$amber_700}, #{color.$amber_200})
+        )};
     }
     .badge-default--status-danger {
-      --_border-color: var(
-        --outbook-badge-default--status-danger--border-color,
-        light-dark(#{color.$red_600}, #{color.$red_300})
-      );
-      --_text-color: var(
-        --outbook-badge-default--status-danger--text-color,
-        light-dark(#{color.$red_700}, #{color.$red_200})
-      );
+      --_border-color: #{props.get(
+          error-color,
+          light-dark(#{color.$red_600}, #{color.$red_300})
+        )};
+      --_text-color: #{props.get(
+          error-color,
+          light-dark(#{color.$red_700}, #{color.$red_200})
+        )};
     }
   }
   .badge-default {

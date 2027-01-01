@@ -5,53 +5,29 @@ export default css`:host {
   color-scheme: inherit;
   display: inline-block;
   --_border-color: var(
-    --outbook-badge-default--border-color,
-    light-dark(oklch(43.9% 0 0deg), oklch(87% 0 0deg))
+    --_badge-border-color,
+    var(--outbook--neutral-color, light-dark(oklch(43.9% 0 0deg), oklch(87% 0 0deg)))
   );
   --_text-color: var(
-    --outbook-badge-default--text-color,
-    light-dark(oklch(37.1% 0 0deg), oklch(92.2% 0 0deg))
+    --_badge-text-color,
+    var(--outbook--neutral-color, light-dark(oklch(37.1% 0 0deg), oklch(92.2% 0 0deg)))
   );
 }
 :host .badge-default--status-primary {
-  --_border-color: var(
-    --outbook-badge-default--status-primary--border-color,
-    light-dark(oklch(54.6% 0.245 262.881deg), oklch(80.9% 0.105 251.813deg))
-  );
-  --_text-color: var(
-    --outbook-badge-default--status-primary--text-color,
-    light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg))
-  );
+  --_border-color: var(--outbook--primary-color, light-dark(oklch(54.6% 0.245 262.881deg), oklch(80.9% 0.105 251.813deg)));
+  --_text-color: var(--outbook--primary-color, light-dark(oklch(48.8% 0.243 264.376deg), oklch(88.2% 0.059 254.128deg)));
 }
 :host .badge-default--status-success {
-  --_border-color: var(
-    --outbook-badge-default--status-success--border-color,
-    light-dark(oklch(62.7% 0.194 149.214deg), oklch(87.1% 0.15 154.449deg))
-  );
-  --_text-color: var(
-    --outbook-badge-default--status-success--text-color,
-    light-dark(oklch(52.7% 0.154 150.069deg), oklch(92.5% 0.084 155.995deg))
-  );
+  --_border-color: var(--outbook--success-color, light-dark(oklch(62.7% 0.194 149.214deg), oklch(87.1% 0.15 154.449deg)));
+  --_text-color: var(--outbook--success-color, light-dark(oklch(52.7% 0.154 150.069deg), oklch(92.5% 0.084 155.995deg)));
 }
 :host .badge-default--status-warning {
-  --_border-color: var(
-    --outbook-badge-default--status-warning--border-color,
-    light-dark(oklch(66.6% 0.179 58.318deg), oklch(87.9% 0.169 91.605deg))
-  );
-  --_text-color: var(
-    --outbook-badge-default--status-warning--text-color,
-    light-dark(oklch(55.5% 0.163 48.998deg), oklch(92.4% 0.12 95.746deg))
-  );
+  --_border-color: var(--outbook--warning-color, light-dark(oklch(66.6% 0.179 58.318deg), oklch(87.9% 0.169 91.605deg)));
+  --_text-color: var(--outbook--warning-color, light-dark(oklch(55.5% 0.163 48.998deg), oklch(92.4% 0.12 95.746deg)));
 }
 :host .badge-default--status-danger {
-  --_border-color: var(
-    --outbook-badge-default--status-danger--border-color,
-    light-dark(oklch(57.7% 0.245 27.325deg), oklch(80.8% 0.114 19.571deg))
-  );
-  --_text-color: var(
-    --outbook-badge-default--status-danger--text-color,
-    light-dark(oklch(50.5% 0.213 27.518deg), oklch(88.5% 0.062 18.334deg))
-  );
+  --_border-color: var(--outbook--error-color, light-dark(oklch(57.7% 0.245 27.325deg), oklch(80.8% 0.114 19.571deg)));
+  --_text-color: var(--outbook--error-color, light-dark(oklch(50.5% 0.213 27.518deg), oklch(88.5% 0.062 18.334deg)));
 }
 
 .badge-default {
