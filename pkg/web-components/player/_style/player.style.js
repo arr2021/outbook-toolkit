@@ -275,7 +275,7 @@ button[disabled],
   outline-offset: calc(-1 * (var(--outbook--focus-offset, 2px) + var(--outbook--focus-width, 2px)));
 }
 .player-controls__button.is-disabled {
-  opacity: 0.4;
+  opacity: var(--outbook--disabled-opacity, 0.4);
 }
 
 .player-controls__icon {

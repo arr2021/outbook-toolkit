@@ -1,3 +1,4 @@
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/outline";
 @use "@outbook/colorful/palettes-oklch" as colors;
@@ -11,14 +12,26 @@ $-baseline: measures.$baseline;
     display: inline-block;
     --_item--background-color: var(
       --outbook-form-group-radio--item-background-color,
-      light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
+      #{props.get(
+          control-background-color,
+          light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
+        )}
     );
-    --_item--text-color: light-dark(#{colors.$neutral_900}, #{colors.$white});
+    --_item--text-color: #{props.get(
+        control-text-color,
+        light-dark(#{colors.$neutral_900}, #{colors.$white})
+      )};
     --_item--checked-background-color: var(
       --outbook-form-group-radio--item-background-color--checked,
-      light-dark(#{colors.$neutral_700}, #{colors.$neutral_300})
+      #{props.get(
+          checked-background-color,
+          light-dark(#{colors.$neutral_700}, #{colors.$neutral_300})
+        )}
     );
-    --_item--checked-text-color: light-dark(#{colors.$white}, #{colors.$black});
+    --_item--checked-text-color: #{props.get(
+        checked-text-color,
+        light-dark(#{colors.$white}, #{colors.$black})
+      )};
     --_item--border-color: light-dark(
       #{colors.$neutral_400},
       #{colors.$neutral_400}
@@ -79,7 +92,7 @@ $-baseline: measures.$baseline;
     display: flex;
   }
   .radio-input--disabled {
-    opacity: 0.5;
+    opacity: props.disabled-opacity();
     pointer-events: none;
   }
   .radio-input__input {

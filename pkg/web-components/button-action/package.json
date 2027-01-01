@@ -1,6 +1,6 @@
 {
   "name": "@outbook/webcomponents-button-action",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "main": "button-action.js",
   "types": "button-action.d.ts",
   "exports": {
@@ -33,7 +33,7 @@
   },
   "peerDependencies": {
     "lit": "^3.0.0",
-    "@outbook/design-decisions": ">=2.0.0",
+    "@outbook/design-decisions": ">=2.1.0",
     "@outbook/colorful": ">=1.1.4"
   }
 }

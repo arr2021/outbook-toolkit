@@ -1,3 +1,4 @@
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/a11y";
 @use "@outbook/design-decisions/link";
@@ -47,7 +48,7 @@ $-icon-new-tab: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     &.is-disabled {
       cursor: default;
       pointer-events: none;
-      opacity: 0.4;
+      opacity: props.disabled-opacity();
     }
   }
 

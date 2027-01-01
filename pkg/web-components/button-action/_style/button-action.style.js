@@ -61,7 +61,7 @@ button {
 }
 .button-action:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--outbook--disabled-opacity, 0.4);
   box-shadow: none;
 }
 .button-action:focus-visible {

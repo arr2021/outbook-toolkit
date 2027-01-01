@@ -136,6 +136,12 @@ Should not be used with css `light-dark` function.
 | `--outbook-player--color-accent-950`  | Accent color 950.  |
 | `--outbook-player--color-accent-1000` | Accent color 1000. |
 
+Common to the Outbook components:
+
+| Custom Property               | Description                              |
+| ----------------------------- | ---------------------------------------- |
+| `--outbook--disabled-opacity` | Opacity when disabled. `0.4` by default. |
+
 ## License
 
 This component is licensed under the Apache-2.0 License.

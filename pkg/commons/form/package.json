@@ -1,6 +1,6 @@
 {
   "name": "@outbook/commons-form",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "main": "index.js",
   "type": "module",
   "private": false,
@@ -23,7 +23,7 @@
   "description": "Templates for form web components",
   "dependencies": {
     "@outbook/colorful": ">=1.1.4",
-    "@outbook/design-decisions": ">=2.0.0",
+    "@outbook/design-decisions": ">=2.1.0",
     "@outbook/webcomponents-notification-alert": ">=1.1.2"
   },
   "peerDependencies": {

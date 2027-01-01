@@ -20,3 +20,4 @@ Wrapper `ButtonAction(props)`.
 - Keep `button-action.d.ts` in sync.
 
 No tests.
+- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).

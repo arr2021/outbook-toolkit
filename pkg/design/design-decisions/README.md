@@ -73,6 +73,14 @@ Responsive design breakpoints.
 
 Common `--outbook--*` theming properties. See [CUSTOM-PROPERTIES.md](./CUSTOM-PROPERTIES.md).
 
+```scss
+@use '@outbook/design-decisions/custom-properties' as props;
+
+.is-disabled {
+  opacity: props.disabled-opacity(); // default set once, here
+}
+```
+
 #### Color
 
 Design tokens for colors and themes.

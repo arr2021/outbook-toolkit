@@ -1,3 +1,4 @@
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/design-decisions/measures";
 @use "@outbook/design-decisions/button";
 @use "@outbook/colorful/palettes-oklch" as color;
@@ -53,7 +54,7 @@ $-baseline: measures.$baseline;
       }
 
       &.is-disabled {
-        opacity: 0.4;
+        opacity: props.disabled-opacity();
         cursor: not-allowed;
 
         &,

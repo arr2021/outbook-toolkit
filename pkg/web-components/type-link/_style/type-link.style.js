@@ -51,7 +51,7 @@ export default css`:host {
 .type-link.is-disabled {
   cursor: default;
   pointer-events: none;
-  opacity: 0.4;
+  opacity: var(--outbook--disabled-opacity, 0.4);
 }
 
 .type-link--generated {
