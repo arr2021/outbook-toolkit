@@ -1,8 +1,8 @@
 import { html, LitElement, nothing } from 'lit';
 import { classMap } from 'lit/directives/class-map.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { TypeIconOpen as TypeIcon } from '@outbook/webcomponents-type-icon/open';
-import { isEventClick, isKeyEnterOrKeySpace, isKeyEnter } from '@outbook/a11y';
+import { TypeIcon } from '@outbook/webcomponents-type-icon';
+import { isKeySpace } from '@outbook/a11y';
 import styleComponent from './_style/button-default.style.js';
 import { LIST_ROLES, DEFAULT_ROLE } from './_lib/constants.js';
 
@@ -14,6 +14,7 @@ export class ComponentButtonDefault extends LitElement {
     icons: { type: Object },
     status: { type: String },
     size: { type: String },
+    truncateText: { type: Boolean, attribute: 'truncate-text' },
     buttonRole: { type: String, attribute: 'button-role' },
     testId: { type: String, attribute: 'test-id' }
   };
@@ -22,14 +23,15 @@ export class ComponentButtonDefault extends LitElement {
 
   constructor() {
     super();
-    this.buttonRole = 'button';
+    this.truncateText = false;
+    this.buttonRole = DEFAULT_ROLE;
   }
 
-  _getValidatedRole(role) {
-    return LIST_ROLES.includes(role) ? role : DEFAULT_ROLE;
+  focus() {
+    this.shadowRoot?.querySelector('button')?.focus();
   }
 
-  _handleButtonInteraction(ev) {
+  _handleClick(ev) {
     this.dispatchEvent(
       new CustomEvent('button-interaction', {
         bubbles: true,
@@ -39,59 +41,39 @@ export class ComponentButtonDefault extends LitElement {
     );
   }
 
-  _handleClick(ev) {
-    if (this.status !== 'disabled' && isEventClick(ev)) {
-      this._handleButtonInteraction(ev);
-    }
-  }
-
-  _handleButtonKeyDown(ev) {
-    if (this.status !== 'disabled' && isKeyEnterOrKeySpace(ev)) {
+  // Links activate with Enter only; a native button also clicks on Space
+  _handleSpace(ev) {
+    if (this.buttonRole === 'link' && isKeySpace(ev)) {
       ev.preventDefault();
-      this._handleButtonInteraction(ev);
-    }
-  }
-
-  _handleLinkKeyDown(ev) {
-    if (this.status !== 'disabled' && isKeyEnter(ev)) {
-      ev.preventDefault();
-      this._handleButtonInteraction(ev);
     }
   }
 
   render() {
-    const isDisabled = this.status === 'disabled';
-    const resolvedRole = this._getValidatedRole(this.buttonRole);
-
     const mainClasses = classMap({
       'button-default': true,
       [`button-default--size-${this.size}`]: true,
       'button-default--square': !this.text && this.label && this.icon,
-      'is-disabled': isDisabled
+      truncate: this.truncateText
     });
     return html`
-      <span
-        tabindex="${isDisabled ? '-1' : '0'}"
-        aria-label="${ifDefined(this.label)}"
-        data-test-id="${ifDefined(this.testId)}"
-        role="${resolvedRole}"
+      <button
+        type="button"
         class="${mainClasses}"
-        aria-disabled="${ifDefined(isDisabled ? 'true' : undefined)}"
-        @click="${ifDefined(isDisabled ? undefined : this._handleClick)}"
-        @keydown="${ifDefined(
-          isDisabled
-            ? undefined
-            : resolvedRole === 'button'
-              ? this._handleButtonKeyDown
-              : this._handleLinkKeyDown
-        )}"
+        role="${ifDefined(this.buttonRole === 'link' ? 'link' : undefined)}"
+        ?disabled="${this.status === 'disabled'}"
+        title="${ifDefined(this.truncateText ? this.text || undefined : undefined)}"
+        aria-label="${ifDefined(this.label || undefined)}"
+        data-test-id="${ifDefined(this.testId || undefined)}"
+        @click="${this._handleClick}"
+        @keydown="${this._handleSpace}"
+        @keyup="${this._handleSpace}"
       >
         ${
           this.icon
             ? TypeIcon({
                 icon: this.icon,
                 icons: this.icons || {},
-                extraClasses: 'button-default__icon'
+                size: 'S'
               })
             : nothing
         }
@@ -100,7 +82,7 @@ export class ComponentButtonDefault extends LitElement {
             ? html`<span class="button-default__text">${this.text}</span>`
             : nothing
         }
-      </span>
+      </button>
     `;
   }
 }
@@ -119,6 +101,8 @@ if (!customElements.get('outbook-button-default')) {
  * @param {string} [props.testId]
  * @param {string} [props.size]
  * @param {string} [props.extraClasses]
+ * @param {string} [props.id]
+ * @param {boolean} [props.truncateText]
  * @param {function} [props.eventFn] - event listener for button-interaction
  */
 export function ButtonDefault(props) {
@@ -132,11 +116,15 @@ export function ButtonDefault(props) {
     role = DEFAULT_ROLE,
     extraClasses,
     testId = null,
+    id,
+    truncateText = false,
     eventFn
   } = props;
   const sanitizedRole = LIST_ROLES.includes(role) ? role : DEFAULT_ROLE;
 
   return html`<outbook-button-default
+    id="${ifDefined(id || undefined)}"
+    ?truncate-text="${truncateText}"
     text="${ifDefined(text)}"
     label="${ifDefined(label)}"
     icon="${ifDefined(icon)}"

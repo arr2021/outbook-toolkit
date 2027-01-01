@@ -10,24 +10,18 @@ $-baseline: measures.$baseline;
   outbook-form-input-radio {
     color-scheme: inherit;
     display: inline-block;
-    --_item--background-color: var(
-      --outbook-form-group-radio--item-background-color,
-      #{props.get(
-          control-background-color,
-          light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
-        )}
-    );
+    --_item--background-color: #{props.get(
+        control-background-color,
+        light-dark(#{colors.$neutral_200}, #{colors.$neutral_600})
+      )};
     --_item--text-color: #{props.get(
         control-text-color,
         light-dark(#{colors.$neutral_900}, #{colors.$white})
       )};
-    --_item--checked-background-color: var(
-      --outbook-form-group-radio--item-background-color--checked,
-      #{props.get(
-          checked-background-color,
-          light-dark(#{colors.$neutral_700}, #{colors.$neutral_300})
-        )}
-    );
+    --_item--checked-background-color: #{props.get(
+        checked-background-color,
+        light-dark(#{colors.$neutral_700}, #{colors.$neutral_300})
+      )};
     --_item--checked-text-color: #{props.get(
         checked-text-color,
         light-dark(#{colors.$white}, #{colors.$black})

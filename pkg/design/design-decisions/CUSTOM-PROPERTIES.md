@@ -31,6 +31,9 @@ Theming contract of the components certified by the design system
 | `--outbook--field-border-color`            | gray-500 / gray-400          | Field bottom border and listbox border                 |
 | `--outbook--hover-background-color`        | blue-200 / blue-800          | Listbox option hover                                   |
 | `--outbook--action-hover-background-color` | slate-100 / slate-800        | Icon button hover                                      |
+| `--outbook--button-background-color`       | neutral-100 / neutral-800    | Button                                                 |
+| `--outbook--button-text-color`             | neutral-950 / neutral-50     | Text and icon on that background                       |
+| `--outbook--button-hover-background-color` | neutral-300 / neutral-600    | Button hover                                           |
 | `--outbook--neutral-color`                 | neutral shades per component | Neutral badge, untyped notification                    |
 | `--outbook--primary-color`                 | blue                         | Primary badge                                          |
 | `--outbook--info-color`                    | sky-900 / sky-200            | Info notification                                      |
@@ -51,9 +54,9 @@ Use these rows in each README (`## Custom Properties`).
 | `form-combobox-select` | `focus-*`, `disabled-opacity`, `text-color`, `field-*`, `hover-background-color`, `error-color`, `info-color`        | none                                                                                                                 |
 | `form-input-switch`    | `focus-*`, `disabled-opacity`, `text-color`                                                                          | `--outbook-form-input-switch--` + `background-color`, `track-border-color`, `indicator-color`, each also with `--on` |
 | `badge-default`        | `neutral-color`, `primary-color`, `success-color`, `warning-color`, `error-color`                                    | none                                                                                                                 |
-| `form-group-radio`     | `focus-*`, `disabled-opacity`, `control-*`, `checked-*`                                                              | `--outbook-form-group-radio--item-background-color`, also with `--checked`                                           |
-| `button-default`       | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
-| `button-action`        | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
+| `form-group-radio`     | `focus-*`, `disabled-opacity`, `control-*`, `checked-*`                                                              | none                                                                                                                 |
+| `button-default`       | `focus-*`, `disabled-opacity`, `button-*`                                                                            | none                                                                                                                 |
+| `button-action`        | `focus-*`, `disabled-opacity`, `button-*`                                                                            | none                                                                                                                 |
 | `type-link`            | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
 | `player`               | `focus-*`, `disabled-opacity`                                                                                        | see its README                                                                                                       |
 | `notification-alert`   | `neutral-color`, `info-color`, `success-color`, `warning-color`, `error-color`                                       | none                                                                                                                 |
@@ -98,9 +101,13 @@ Common to the Outbook components. Can be used with the CSS `light-dark` function
 
 ## Removed (breaking)
 
-| Removed                                                 | Use                                              |
-| ------------------------------------------------------- | ------------------------------------------------ |
-| `--outbook-outline--color`                              | `--outbook--focus-color`                         |
-| `--outbook-form-input-switch--outline-color`            | `--outbook--focus-color`                         |
-| `--outbook-badge-default--text-color`, `--border-color` | `--outbook--neutral-color`                       |
-| `--outbook-badge-default--status-<status>--*`           | `--outbook--<status>-color` (`danger` → `error`) |
+| Removed                                                                                  | Use                                                                                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `--outbook-form-group-radio--item-background-color`                                      | `--outbook--control-background-color`                                                          |
+| `--outbook-form-group-radio--item-background-color--checked`                             | `--outbook--checked-background-color`                                                          |
+| `--outbook-button-default--text-color`, `--background-color`, `--background-color-hover` | `--outbook--button-text-color`, `--button-background-color`, `--button-hover-background-color` |
+| `--outbook-button-action-accent-<shade>`                                                 | `--outbook--button-text-color`, `--button-background-color`, `--button-hover-background-color` |
+| `--outbook-outline--color`                                                               | `--outbook--focus-color`                                                                       |
+| `--outbook-form-input-switch--outline-color`                                             | `--outbook--focus-color`                                                                       |
+| `--outbook-badge-default--text-color`, `--border-color`                                  | `--outbook--neutral-color`                                                                     |
+| `--outbook-badge-default--status-<status>--*`                                            | `--outbook--<status>-color` (`danger` → `error`)                                               |

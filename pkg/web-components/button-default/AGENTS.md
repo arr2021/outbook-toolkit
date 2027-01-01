@@ -1,26 +1,28 @@
 # AGENTS.md
 
-`outbook-button-default`: primary button rendered as a focusable `<span role="button|link">`.
+`outbook-button-default`: native `<button type="button">`, same look and code shape as `button-action`,
+with a large default size.
 Wrapper `ButtonDefault(props)`.
 
 ## API
 
 - Properties: `text`, `label` (`aria-label`), `icon`, `icons`, `status` (`disabled`), `size`
-  (`default`, `compact`), `buttonRole` (`button-role`), `testId` (`test-id`).
-- Wrapper maps `isDisabled` to `status`, `role` to `button-role`; also `extraClasses`, `testId`, `eventFn`.
-- Event `button-interaction` (bubbles, composed), detail `{ originalEvent }`.
+  (`default`, `compact`), `truncateText` (`truncate-text`), `buttonRole` (`button-role`), `testId` (`test-id`).
+- Wrapper maps `isDisabled` to `status`, `role` to `button-role`; also `extraClasses`, `id`, `testId`, `eventFn`.
+- Event `button-interaction` (bubbles, composed) on click, detail `{ originalEvent }`
+  (a click event, also for keyboard activation).
+- `focus()` focuses the inner button.
 - `_lib/constants.js`: roles `button` (default), `link`.
-- CSS: `--outbook-button-default--text-color`, `--background-color`, `--background-color-hover`
-  (same prefix).
+- CSS: common `--outbook--button-{background,text,hover-background}-color`; no own properties.
 
 ## Invariants
 
-- Not a native button: keyboard handling is manual. Role `button` reacts to Enter and Space,
-  role `link` to Enter only.
-- Disabled: `tabindex="-1"`, `aria-disabled="true"`, no listeners.
-- Square icon-only style needs `label` and `icon` with no `text`.
-- Uses `TypeIconOpen` (`@outbook/webcomponents-type-icon/open`, light DOM inside this shadow root),
-  so icon sizing comes from this package's SCSS; global icon-font styles do not reach it.
+- Default size matches the height of the default `form-input-text`; `compact` has the metrics of
+  `button-action`.
+- Role `link` swallows Space so only Enter activates it.
+- Icon-only needs `label`; the default size then uses a square padding.
+- Icon is `TypeIcon` (shadow variant) at size `S`; there is no built-in icon set.
+- `modal-dialog` themes it through the `button-*` properties.
+- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).
 
 No tests.
-- Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).

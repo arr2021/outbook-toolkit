@@ -22,6 +22,8 @@
 - Body scroll is not locked when `portalWrapperId` is set.
 - Initial focus goes to the dialog; guard elements redirect start to the close button and end to the dialog.
 
+- Action buttons set `--outbook--button-*` on each `.dialog__action`, on purpose: exception to the common-property rule, themed through `--outbook-modal-dialog--*-background`.
+
 ## Test
 
 `npx vitest run pkg/web-components/modal-dialog`

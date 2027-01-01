@@ -10,7 +10,7 @@ Wrapper `ButtonAction(props)`.
 - Wrapper renames `isDisabled` to `disabled`; also takes `extraClasses`, `id`, `eventFn`.
 - Event `button-interaction` (bubbles, composed) on click, detail `{ originalEvent }`.
 - `focus()` focuses the inner button.
-- CSS: `--outbook-button-action-accent-{50,100,300,600,800,950}` (single hyphen before `accent`).
+- CSS: common `--outbook--button-{background,text,hover-background}-color`; no own properties.
 
 ## Gotchas
 
@@ -20,4 +20,5 @@ Wrapper `ButtonAction(props)`.
 - Keep `button-action.d.ts` in sync.
 
 No tests.
+
 - Disabled opacity comes from `props.disabled-opacity()` (`@outbook/design-decisions/custom-properties`).
