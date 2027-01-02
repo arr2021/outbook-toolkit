@@ -28,6 +28,7 @@ package-lock.json
 storybook-static
 custom-elements.json
 public/webicon.woff2
+build/
 .codex
 .agents/skills/outbook-create-component
 .agents/skills/outbook-create-readme-component

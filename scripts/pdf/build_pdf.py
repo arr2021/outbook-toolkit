@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Build a PDF with the package READMEs of this repository, typeset with florilegium.
+
+Pipeline:
+  1. Concatenate the root README, the design-system README and every
+     pkg/**/README.md (agent skill templates excluded) into one Markdown file.
+  2. Convert it to LaTeX with pandoc (report class, table of contents).
+  3. Load the florilegium package (https://github.com/kevinraymond/florilegium)
+     for the floral margins, and patch the pandoc preamble so it compiles with
+     LuaLaTeX on a minimal TeX Live install (no fontspec, babel or selnolig).
+  4. Compile with LuaLaTeX, two passes.
+
+Requirements:
+  - python3 3.8+
+  - pandoc
+  - lualatex (TeX Live)
+  - git, only when --florilegium is not given (the package is then cloned)
+
+Usage:
+  python3 scripts/pdf/build_pdf.py
+  python3 scripts/pdf/build_pdf.py --florilegium /path/to/florilegium
+  python3 scripts/pdf/build_pdf.py --out /tmp/outbook-toolkit-docs.pdf
+
+The default output is build/pdf/outbook-toolkit-docs.pdf (git-ignored).
+"""
+
+import argparse
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+FLORILEGIUM_URL = "https://github.com/kevinraymond/florilegium"
+DEFAULT_OUT = os.path.join(REPO, "build", "pdf", "outbook-toolkit-docs.pdf")
+
+# Character replacements: the default Latin Modern fonts have no glyph for these.
+GLYPH_REPLACEMENTS = {
+    "\u2190": r"$\leftarrow$",
+    "\u2192": r"$\rightarrow$",
+    "\u2265": r"$\geq$",
+    "\u2264": r"$\leq$",
+    "\u2011": "-",
+    "\u2013": "--",
+    "\u2014": "---",
+    "\u2026": r"\ldots{}",
+}
+
+
+def log(msg):
+    print(f"[build_pdf] {msg}", flush=True)
+
+
+def die(msg):
+    print(f"[build_pdf] error: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def require(tool):
+    if shutil.which(tool) is None:
+        die(f"'{tool}' not found in PATH")
+
+
+def source_files():
+    """Root README, design-system README, then every package README."""
+    files = [
+        os.path.join(REPO, "README.md"),
+        os.path.join(REPO, "design-system", "README.md"),
+    ]
+    found = sorted(glob.glob(os.path.join(REPO, "pkg", "**", "README.md"), recursive=True))
+    files += [p for p in found if "_skill" not in p.split(os.sep)]
+    return files
+
+
+def shift_headings(text, levels=1):
+    """Push Markdown headings down by `levels`, ignoring fenced code blocks."""
+    out, in_fence = [], False
+    for line in text.splitlines():
+        if re.match(r"^\s*(```|~~~)", line):
+            in_fence = not in_fence
+        elif not in_fence and re.match(r"^#{1,5}\s", line):
+            line = "#" * levels + line
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def build_markdown(path):
+    parts = [
+        '---\ntitle: "outbook-toolkit"\n'
+        'subtitle: "Documentación de paquetes y componentes"\nlang: es\n---\n'
+    ]
+    files = source_files()
+    for abs_path in files:
+        rel = os.path.relpath(abs_path, REPO)
+        with open(abs_path, encoding="utf-8") as fh:
+            body = fh.read()
+        body = re.sub(r"^---\n.*?\n---\n", "", body, flags=re.S)  # drop front matter
+        parts.append(f"\n\n# `{rel}`\n\n" + shift_headings(body, 1))
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(parts))
+    log(f"markdown: {len(files)} files")
+
+
+def run_pandoc(md_path, tex_path):
+    cmd = [
+        "pandoc", md_path,
+        "-f", "gfm", "-t", "latex", "--standalone", "--toc",
+        "--top-level-division=chapter",
+        "-V", "documentclass=report",
+        "-V", "fontsize=10pt",
+        "-V", "geometry:margin=2.5cm",
+        "-V", "linkcolor=blue",
+        "-o", tex_path,
+    ]
+    subprocess.run(cmd, check=True)
+
+
+def patch_tex(tex_path):
+    with open(tex_path, encoding="utf-8") as fh:
+        tex = fh.read()
+
+    # 1. Load florilegium right after the document class.
+    tex, n = re.subn(
+        r"(\\documentclass\[[^\]]*\]\{report\})",
+        r"\1\n\\usepackage[grown,sections]{florilegium}",
+        tex, count=1,
+    )
+    if n != 1:
+        die("could not find \\documentclass line in pandoc output")
+
+    # 2. No fontspec / unicode-math (fails on a minimal TeX Live).
+    tex = tex.replace(
+        "  \\usepackage{unicode-math} % this also loads fontspec\n"
+        "  \\defaultfontfeatures{Scale=MatchLowercase}\n"
+        "  \\defaultfontfeatures[\\rmfamily]{Ligatures=TeX,Scale=1}\n",
+        "",
+    )
+
+    # 3. No babel: its luatex support needs luatexbase.sty, missing here.
+    tex = tex.replace(
+        "\\ifLuaTeX\n\\usepackage[bidi=basic]{babel}\n\\else\n"
+        "\\usepackage[bidi=default]{babel}\n\\fi\n"
+        "\\babelprovide[main,import]{spanish}\n",
+        "",
+    )
+    tex = tex.replace(
+        "\\let\\LanguageShortHands\\languageshorthands\n"
+        "\\def\\languageshorthands#1{}\n",
+        "",
+    )
+
+    # 4. No selnolig (not installed on a minimal TeX Live).
+    tex = tex.replace("\\ifLuaTeX\n  \\usepackage{selnolig}  % disable illegal ligatures\n\\fi\n", "")
+
+    # 5. Replace glyphs missing from the default fonts.
+    for char, repl in GLYPH_REPLACEMENTS.items():
+        tex = tex.replace(char, repl)
+
+    with open(tex_path, "w", encoding="utf-8") as fh:
+        fh.write(tex)
+    log("tex patched for florilegium + LuaLaTeX")
+
+
+def compile_pdf(workdir, tex_name, pdf_name):
+    for i in (1, 2):  # two passes for the table of contents and references
+        result = subprocess.run(
+            ["lualatex", "-interaction=nonstopmode", tex_name],
+            cwd=workdir, capture_output=True, text=True,
+        )
+        log(f"lualatex pass {i}: exit {result.returncode}")
+    pdf_path = os.path.join(workdir, pdf_name)
+    if not os.path.exists(pdf_path):
+        log_path = os.path.join(workdir, os.path.splitext(tex_name)[0] + ".log")
+        tail = ""
+        if os.path.exists(log_path):
+            with open(log_path, encoding="utf-8", errors="replace") as fh:
+                tail = "".join(fh.readlines()[-30:])
+        die(f"no PDF produced. Last lines of the TeX log:\n{tail}")
+    return pdf_path
+
+
+def copy_florilegium(src_dir, workdir):
+    patterns = ["florilegium*.lua", "config-tagging.lua", "florilegium.sty"]
+    copied = 0
+    for pattern in patterns:
+        for f in glob.glob(os.path.join(src_dir, pattern)):
+            shutil.copy(f, workdir)
+            copied += 1
+    if not os.path.exists(os.path.join(workdir, "florilegium.sty")):
+        die(f"florilegium.sty not found in {src_dir}")
+    log(f"florilegium: {copied} files from {src_dir}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--florilegium", help="directory with the florilegium sources (cloned if omitted)")
+    parser.add_argument("--out", default=DEFAULT_OUT, help=f"output PDF (default: {DEFAULT_OUT})")
+    args = parser.parse_args()
+
+    for tool in ("pandoc", "lualatex"):
+        require(tool)
+
+    with tempfile.TemporaryDirectory(prefix="outbook-pdf-") as workdir:
+        flor_dir = args.florilegium
+        if flor_dir is None:
+            require("git")
+            flor_dir = os.path.join(workdir, "florilegium-src")
+            log(f"cloning {FLORILEGIUM_URL}")
+            subprocess.run(["git", "clone", "--depth", "1", FLORILEGIUM_URL, flor_dir], check=True)
+        copy_florilegium(flor_dir, workdir)
+
+        md_path = os.path.join(workdir, "outbook.md")
+        tex_name = "outbook.tex"
+        tex_path = os.path.join(workdir, tex_name)
+        build_markdown(md_path)
+        run_pandoc(md_path, tex_path)
+        patch_tex(tex_path)
+        pdf_path = compile_pdf(workdir, tex_name, "outbook.pdf")
+
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        shutil.copy(pdf_path, args.out)
+    log(f"done: {args.out}")
+
+
+if __name__ == "__main__":
+    main()
