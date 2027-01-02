@@ -3,7 +3,7 @@
 
 Pipeline:
   1. Concatenate the root README, the design-system README and every
-     pkg/**/README.md (agent skill templates excluded) into one Markdown file.
+     pkg/**/README.md (agent skill templates and node_modules excluded) into one Markdown file.
   2. Convert it to LaTeX with pandoc (report class, table of contents).
   3. Load the florilegium package (https://github.com/kevinraymond/florilegium)
      for the floral margins, and patch the pandoc preamble so it compiles with
@@ -17,9 +17,9 @@ Requirements:
   - git, only when --florilegium is not given (the package is then cloned)
 
 Usage:
-  python3 scripts/pdf/build_pdf.py
-  python3 scripts/pdf/build_pdf.py --florilegium /path/to/florilegium
-  python3 scripts/pdf/build_pdf.py --out /tmp/outbook-toolkit-docs.pdf
+  python3 scripts/docs/build-pdf.py
+  python3 scripts/docs/build-pdf.py --florilegium /path/to/florilegium
+  python3 scripts/docs/build-pdf.py --out /tmp/outbook-toolkit-docs.pdf
 
 The default output is build/pdf/outbook-toolkit-docs.pdf (git-ignored).
 """
@@ -71,7 +71,8 @@ def source_files():
         os.path.join(REPO, "design-system", "README.md"),
     ]
     found = sorted(glob.glob(os.path.join(REPO, "pkg", "**", "README.md"), recursive=True))
-    files += [p for p in found if "_skill" not in p.split(os.sep)]
+    excluded = {"_skill", "node_modules"}
+    files += [p for p in found if excluded.isdisjoint(os.path.relpath(p, REPO).split(os.sep))]
     return files
 
 

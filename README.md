@@ -90,7 +90,7 @@ To run the project:
 
 ## Documentation PDF
 
-Builds a single PDF from the root README, the design-system README and every package README under `pkg/` (agent skill templates excluded).
+Builds a single PDF from the root README, the design-system README and every package README under `pkg/` (agent skill templates and `node_modules` excluded).
 
 ```bash
 npm run docs:pdf
@@ -108,7 +108,7 @@ Requirements:
 On Ubuntu 24.04:
 
 ```bash
-sudo apt install pandoc texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-lang-spanish lmodern
+sudo apt install pandoc texlive-luatex texlive-latex-recommended texlive-pictures texlive-lang-spanish lmodern
 ```
 
 Options:
@@ -117,3 +117,27 @@ Options:
 npm run docs:pdf -- --florilegium /path/to/florilegium  # local sources, no clone
 npm run docs:pdf -- --out /path/to/docs.pdf
 ```
+
+### With Docker
+
+Builds the PDF without installing any of the dependencies above on your system. Only Docker is needed (with BuildKit, the default since Docker 23).
+
+```bash
+npm run docs:pdf:docker
+```
+
+Without Node.js, from the repository root:
+
+```bash
+docker build -t outbook-toolkit-pdf scripts/docs
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo outbook-toolkit-pdf
+```
+
+The output is the same file, `build/pdf/outbook-toolkit-docs.pdf`. The image takes about 1 GB of disk (230 MB compressed). It is reused on later runs; remove it to free the space:
+
+```bash
+docker image rm outbook-toolkit-pdf
+docker builder prune
+```
+
+`docker builder prune` also removes the build cache of other projects.
