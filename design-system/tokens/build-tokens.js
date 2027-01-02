@@ -1,4 +1,5 @@
-// Generates tokens/variables.json from Tailwind's theme.css.
+// Generates tokens/variables.json from Tailwind's theme.css and the brand
+// palettes of pkg/design/colorful.
 // Usage: node tokens/build-tokens.js <path to tailwindcss/theme.css>
 const fs = require('fs'),
   path = require('path');
@@ -22,6 +23,15 @@ for (const [, name, shade, L, C, H] of css.matchAll(
   /--color-([a-z]+)-(\d+):\s*oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+|none)/g
 ))
   prim[`${name}/${shade}`] = oklch(L / 100, +C, H === 'none' ? 0 : +H);
+// Brand palettes, from the hex values of @outbook/colorful
+const hexDir = path.join(__dirname, '../../pkg/design/colorful/palettes/hex');
+for (const name of ['caribe', 'conifer', 'indico', 'malva']) {
+  const js = fs.readFileSync(path.join(hexDir, `${name}.js`), 'utf8');
+  for (const [, shade, hex] of js.matchAll(/(\d+):\s*'#([0-9a-fA-F]{6})'/g))
+    prim[`${name}/${shade}`] = [0, 2, 4].map(
+      i => parseInt(hex.slice(i, i + 2), 16) / 255
+    );
+}
 // [light, dark]
 const semantic = {
   'bg/surface': ['white', 'slate/900'],

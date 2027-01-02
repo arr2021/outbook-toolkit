@@ -4,19 +4,20 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 
 ## Contents
 
-| Path                     | What it is                                                                |
-| ------------------------ | ------------------------------------------------------------------------- |
-| `outbook-ds.figcraft`    | Design file: variables, components and examples                           |
-| `tokens/build-tokens.js` | Generates the variables from Tailwind CSS `theme.css` and checks contrast |
-| `tokens/variables.json`  | Generated variables (do not edit by hand)                                 |
-| `assets/flags/`          | Square flag crops of `src/flags`, as SVG                                  |
-| `assets/icons/`          | Icons as SVG                                                              |
+| Path                     | What it is                                                                 |
+| ------------------------ | -------------------------------------------------------------------------- |
+| `outbook-ds.figcraft`    | Design file: variables, components and examples                            |
+| `tokens/build-tokens.js` | Generates the variables (Tailwind CSS and brand palettes), checks contrast |
+| `tokens/variables.json`  | Generated variables (do not edit by hand)                                  |
+| `assets/flags/`          | Square flag crops of `src/flags`, as SVG                                   |
+| `assets/icons/`          | Icons as SVG                                                               |
 
 ## Pages
 
 | Page                             | Contents                                                      |
 | -------------------------------- | ------------------------------------------------------------- |
 | `Icons`                          | `icon/*`, `flag/*`                                            |
+| `Colors`                         | Swatches of the primitives: name, hex and OKLCH               |
 | `form-input-text` (opening page) | `form-input-text`, `PasswordToggle`, examples                 |
 | `form-combobox-select`           | `form-combobox-select`, `listbox`, `listbox-option`, examples |
 | `notification-alert`             | `notification-alert`, examples                                |
@@ -31,7 +32,7 @@ The CSS properties that theme the components in code are listed in [CUSTOM-PROPE
 
 ### Color
 
-- **Primitives:** the Tailwind CSS palettes (generated from v4.3.5), converted to sRGB, named `palette/shade` (for example `blue/600`), plus `white` and `black`. Custom palettes will follow the same `name/50…950` format.
+- **Primitives:** the Tailwind CSS palettes (generated from v4.3.5), converted to sRGB, named `palette/shade` (for example `blue/600`), plus `white` and `black`. The brand palettes `caribe`, `conifer`, `indico` and `malva` come from the hex values of [`@outbook/colorful`](../pkg/design/colorful/) and use the same `name/50…950` format. The `Colors` page shows every primitive; it is not generated, so update it when a palette changes.
 - **Semantic tokens** (collection `Color`, modes `Light` and `Dark`): components use these, never primitives. Blue is the focus color, slate the neutral, red the error color. `status/*` colors the icon and text of notifications (sky, green, red, amber).
 
 | Token                    | Light       | Dark        |

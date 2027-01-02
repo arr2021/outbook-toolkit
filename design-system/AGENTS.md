@@ -22,6 +22,10 @@ Whenever you add, change, rename or remove a token, component, property, icon or
 - `tokens/variables.json` is generated; do not edit it.
 - Custom palettes use the Tailwind format `name/50…950`.
 
+## Colors page
+
+- `Colors` is the only place where layers bind to primitives, to show them. Update its swatches (fill, hex, OKLCH) when a palette changes.
+
 ## Components
 
 - One page per component, named after it; its sub-components and examples go on the same page. Icons live on the `Icons` page.

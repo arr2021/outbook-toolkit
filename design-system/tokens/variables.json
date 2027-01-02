@@ -298,7 +298,51 @@
     "Primitives/taupe/700",
     "Primitives/taupe/800",
     "Primitives/taupe/900",
-    "Primitives/taupe/950"
+    "Primitives/taupe/950",
+    "Primitives/caribe/50",
+    "Primitives/caribe/100",
+    "Primitives/caribe/200",
+    "Primitives/caribe/300",
+    "Primitives/caribe/400",
+    "Primitives/caribe/500",
+    "Primitives/caribe/600",
+    "Primitives/caribe/700",
+    "Primitives/caribe/800",
+    "Primitives/caribe/900",
+    "Primitives/caribe/950",
+    "Primitives/conifer/50",
+    "Primitives/conifer/100",
+    "Primitives/conifer/200",
+    "Primitives/conifer/300",
+    "Primitives/conifer/400",
+    "Primitives/conifer/500",
+    "Primitives/conifer/600",
+    "Primitives/conifer/700",
+    "Primitives/conifer/800",
+    "Primitives/conifer/900",
+    "Primitives/conifer/950",
+    "Primitives/indico/50",
+    "Primitives/indico/100",
+    "Primitives/indico/200",
+    "Primitives/indico/300",
+    "Primitives/indico/400",
+    "Primitives/indico/500",
+    "Primitives/indico/600",
+    "Primitives/indico/700",
+    "Primitives/indico/800",
+    "Primitives/indico/900",
+    "Primitives/indico/950",
+    "Primitives/malva/50",
+    "Primitives/malva/100",
+    "Primitives/malva/200",
+    "Primitives/malva/300",
+    "Primitives/malva/400",
+    "Primitives/malva/500",
+    "Primitives/malva/600",
+    "Primitives/malva/700",
+    "Primitives/malva/800",
+    "Primitives/malva/900",
+    "Primitives/malva/950"
    ]
   },
   "Color": {
@@ -4475,6 +4519,622 @@
      "r": 0.046956694760818866,
      "g": 0.03935773794315316,
      "b": 0.0355407547748824,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/50": {
+   "id": "Primitives/caribe/50",
+   "name": "caribe/50",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.8980392156862745,
+     "g": 0.9803921568627451,
+     "b": 0.996078431372549,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/100": {
+   "id": "Primitives/caribe/100",
+   "name": "caribe/100",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.7803921568627451,
+     "g": 0.9647058823529412,
+     "b": 0.996078431372549,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/200": {
+   "id": "Primitives/caribe/200",
+   "name": "caribe/200",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.5411764705882353,
+     "g": 0.9372549019607843,
+     "b": 0.9921568627450981,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/300": {
+   "id": "Primitives/caribe/300",
+   "name": "caribe/300",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.2196078431372549,
+     "g": 0.8901960784313725,
+     "b": 0.9607843137254902,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/400": {
+   "id": "Primitives/caribe/400",
+   "name": "caribe/400",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.17647058823529413,
+     "g": 0.7490196078431373,
+     "b": 0.807843137254902,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/500": {
+   "id": "Primitives/caribe/500",
+   "name": "caribe/500",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.13725490196078433,
+     "g": 0.611764705882353,
+     "b": 0.6627450980392157,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/600": {
+   "id": "Primitives/caribe/600",
+   "name": "caribe/600",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.10196078431372549,
+     "g": 0.4823529411764706,
+     "b": 0.5215686274509804,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/700": {
+   "id": "Primitives/caribe/700",
+   "name": "caribe/700",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.06666666666666667,
+     "g": 0.3686274509803922,
+     "b": 0.4,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/800": {
+   "id": "Primitives/caribe/800",
+   "name": "caribe/800",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.03529411764705882,
+     "g": 0.25098039215686274,
+     "b": 0.27058823529411763,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/900": {
+   "id": "Primitives/caribe/900",
+   "name": "caribe/900",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.011764705882352941,
+     "g": 0.1411764705882353,
+     "b": 0.15294117647058825,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/caribe/950": {
+   "id": "Primitives/caribe/950",
+   "name": "caribe/950",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.00392156862745098,
+     "g": 0.08627450980392157,
+     "b": 0.09803921568627451,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/50": {
+   "id": "Primitives/conifer/50",
+   "name": "conifer/50",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.9137254901960784,
+     "g": 0.996078431372549,
+     "b": 0.796078431372549,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/100": {
+   "id": "Primitives/conifer/100",
+   "name": "conifer/100",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.8196078431372549,
+     "g": 0.9921568627450981,
+     "b": 0.49411764705882355,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/200": {
+   "id": "Primitives/conifer/200",
+   "name": "conifer/200",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.7372549019607844,
+     "g": 0.9294117647058824,
+     "b": 0.3176470588235294,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/300": {
+   "id": "Primitives/conifer/300",
+   "name": "conifer/300",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.6823529411764706,
+     "g": 0.8588235294117647,
+     "b": 0.29411764705882354,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/400": {
+   "id": "Primitives/conifer/400",
+   "name": "conifer/400",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.6274509803921569,
+     "g": 0.792156862745098,
+     "b": 0.26666666666666666,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/500": {
+   "id": "Primitives/conifer/500",
+   "name": "conifer/500",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.5098039215686274,
+     "g": 0.6431372549019608,
+     "b": 0.21176470588235294,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/600": {
+   "id": "Primitives/conifer/600",
+   "name": "conifer/600",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.403921568627451,
+     "g": 0.5137254901960784,
+     "b": 0.1607843137254902,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/700": {
+   "id": "Primitives/conifer/700",
+   "name": "conifer/700",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.29411764705882354,
+     "g": 0.3803921568627451,
+     "b": 0.10980392156862745,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/800": {
+   "id": "Primitives/conifer/800",
+   "name": "conifer/800",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.19215686274509805,
+     "g": 0.25098039215686274,
+     "b": 0.06274509803921569,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/900": {
+   "id": "Primitives/conifer/900",
+   "name": "conifer/900",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.10588235294117647,
+     "g": 0.1450980392156863,
+     "b": 0.023529411764705882,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/conifer/950": {
+   "id": "Primitives/conifer/950",
+   "name": "conifer/950",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.058823529411764705,
+     "g": 0.08627450980392157,
+     "b": 0.011764705882352941,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/50": {
+   "id": "Primitives/indico/50",
+   "name": "indico/50",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.8862745098039215,
+     "g": 0.9058823529411765,
+     "b": 0.996078431372549,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/100": {
+   "id": "Primitives/indico/100",
+   "name": "indico/100",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.7725490196078432,
+     "g": 0.8156862745098039,
+     "b": 0.9921568627450981,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/200": {
+   "id": "Primitives/indico/200",
+   "name": "indico/200",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.5058823529411764,
+     "g": 0.6274509803921569,
+     "b": 0.9803921568627451,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/300": {
+   "id": "Primitives/indico/300",
+   "name": "indico/300",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.13725490196078433,
+     "g": 0.4549019607843137,
+     "b": 0.9568627450980393,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/400": {
+   "id": "Primitives/indico/400",
+   "name": "indico/400",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.11372549019607843,
+     "g": 0.38823529411764707,
+     "b": 0.8235294117647058,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/500": {
+   "id": "Primitives/indico/500",
+   "name": "indico/500",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.08627450980392157,
+     "g": 0.3254901960784314,
+     "b": 0.6980392156862745,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/600": {
+   "id": "Primitives/indico/600",
+   "name": "indico/600",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.06274509803921569,
+     "g": 0.2549019607843137,
+     "b": 0.5568627450980392,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/700": {
+   "id": "Primitives/indico/700",
+   "name": "indico/700",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.0392156862745098,
+     "g": 0.19607843137254902,
+     "b": 0.44313725490196076,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/800": {
+   "id": "Primitives/indico/800",
+   "name": "indico/800",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.0196078431372549,
+     "g": 0.13725490196078433,
+     "b": 0.32941176470588235,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/900": {
+   "id": "Primitives/indico/900",
+   "name": "indico/900",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.00784313725490196,
+     "g": 0.0784313725490196,
+     "b": 0.20784313725490197,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/indico/950": {
+   "id": "Primitives/indico/950",
+   "name": "indico/950",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.00392156862745098,
+     "g": 0.050980392156862744,
+     "b": 0.15294117647058825,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/50": {
+   "id": "Primitives/malva/50",
+   "name": "malva/50",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.9450980392156862,
+     "g": 0.9215686274509803,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/100": {
+   "id": "Primitives/malva/100",
+   "name": "malva/100",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.8862745098039215,
+     "g": 0.8274509803921568,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/200": {
+   "id": "Primitives/malva/200",
+   "name": "malva/200",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.788235294117647,
+     "g": 0.6666666666666666,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/300": {
+   "id": "Primitives/malva/300",
+   "name": "malva/300",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.6941176470588235,
+     "g": 0.4745098039215686,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/400": {
+   "id": "Primitives/malva/400",
+   "name": "malva/400",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.6392156862745098,
+     "g": 0.3215686274509804,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/500": {
+   "id": "Primitives/malva/500",
+   "name": "malva/500",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.592156862745098,
+     "g": 0.011764705882352941,
+     "b": 1,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/600": {
+   "id": "Primitives/malva/600",
+   "name": "malva/600",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.4745098039215686,
+     "g": 0,
+     "b": 0.807843137254902,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/700": {
+   "id": "Primitives/malva/700",
+   "name": "malva/700",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.37254901960784315,
+     "g": 0,
+     "b": 0.6431372549019608,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/800": {
+   "id": "Primitives/malva/800",
+   "name": "malva/800",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.2627450980392157,
+     "g": 0,
+     "b": 0.4666666666666667,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/900": {
+   "id": "Primitives/malva/900",
+   "name": "malva/900",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.1607843137254902,
+     "g": 0,
+     "b": 0.2980392156862745,
+     "a": 1
+    }
+   }
+  },
+  "Primitives/malva/950": {
+   "id": "Primitives/malva/950",
+   "name": "malva/950",
+   "variableCollectionId": "Primitives",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Primitives:Value": {
+     "r": 0.09803921568627451,
+     "g": 0,
+     "b": 0.19607843137254902,
      "a": 1
     }
    }
