@@ -17,6 +17,7 @@
     "build-storybook": "npm run cem && storybook build",
     "test-storybook": "vitest --project storybook",
     "docs:pdf": "python3 scripts/docs/build-pdf.py",
+    "docs:pdf:docker": "docker build -t outbook-toolkit-pdf scripts/docs && docker run --rm --user \"$(id -u):$(id -g)\" -v \"$PWD\":/repo outbook-toolkit-pdf",
     "playwright:install": "playwright install chromium",
     "flags:optimize": "svgo -f src/flags -r",
     "icons:material": "node run-icons-material.js",
