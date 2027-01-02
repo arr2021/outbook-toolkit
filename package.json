@@ -16,6 +16,7 @@
     "storybook": "npm run cem && storybook dev -p 9001 --disable-telemetry",
     "build-storybook": "npm run cem && storybook build",
     "test-storybook": "vitest --project storybook",
+    "docs:pdf": "python3 scripts/pdf/build_pdf.py",
     "playwright:install": "playwright install chromium",
     "flags:optimize": "svgo -f src/flags -r",
     "icons:material": "node run-icons-material.js",
