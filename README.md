@@ -87,3 +87,33 @@ To run the project:
 
 - Vite server: `npm run dev`
 - Storybook: `npm run storybook`
+
+## Documentation PDF
+
+Builds a single PDF from the root README, the design-system README and every package README under `pkg/` (agent skill templates excluded).
+
+```bash
+npm run docs:pdf
+```
+
+Output: `build/pdf/outbook-toolkit-docs.pdf` (git-ignored).
+
+Requirements:
+
+- Python 3.8+
+- pandoc
+- LuaLaTeX (TeX Live)
+- git and network access, to clone [florilegium](https://github.com/kevinraymond/florilegium) on each run
+
+On Ubuntu 24.04:
+
+```bash
+sudo apt install pandoc texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-pictures texlive-lang-spanish lmodern
+```
+
+Options:
+
+```bash
+npm run docs:pdf -- --florilegium /path/to/florilegium  # local sources, no clone
+npm run docs:pdf -- --out /path/to/docs.pdf
+```
