@@ -10,11 +10,15 @@ Pipeline:
      LuaLaTeX on a minimal TeX Live install (no fontspec, babel or selnolig).
   4. Compile with LuaLaTeX, two passes.
 
+The title page records the generation date and the last commit. Components with
+a page of the same name in the FigCraft design file get it in their chapter.
+
 Requirements:
   - python3 3.8+
   - pandoc
   - lualatex (TeX Live)
-  - git, only when --florilegium is not given (the package is then cloned)
+  - git, for the commit reference and to clone florilegium without --florilegium
+  - figcraft-cli, optional: without it the component designs are left out
 
 Usage:
   python3 scripts/docs/build-pdf.py
@@ -25,7 +29,9 @@ The default output is build/pdf/outbook-toolkit-docs.pdf (git-ignored).
 """
 
 import argparse
+import datetime
 import glob
+import json
 import os
 import re
 import shutil
@@ -36,6 +42,7 @@ import tempfile
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FLORILEGIUM_URL = "https://github.com/kevinraymond/florilegium"
 DEFAULT_OUT = os.path.join(REPO, "build", "pdf", "outbook-toolkit-docs.pdf")
+DESIGN_FILE = os.path.join(REPO, "design-system", "outbook-ds.figcraft")
 
 # Character replacements: the default Latin Modern fonts have no glyph for these.
 GLYPH_REPLACEMENTS = {
@@ -88,11 +95,74 @@ def shift_headings(text, levels=1):
     return "\n".join(out) + "\n"
 
 
-def build_markdown(path):
-    parts = [
-        '---\ntitle: "outbook-toolkit"\n'
-        'subtitle: "Documentación de paquetes y componentes"\nlang: es\n---\n'
-    ]
+def git(*args):
+    """Output of a git command on the repository, or None if it can't be read."""
+    if shutil.which("git") is None:
+        return None
+    # The mounted repository may belong to another user inside a container.
+    result = subprocess.run(
+        ["git", "-c", f"safe.directory={REPO}", "-C", REPO, *args],
+        capture_output=True, text=True,
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def reference():
+    """Generation date and last commit, to tell which state the PDF documents."""
+    lines = [f"Generado el {datetime.date.today().isoformat()}"]
+    commit = git("log", "-1", "--format=%h del %cs")
+    if commit is None:
+        log("warning: last commit not available")
+        lines.append("Último commit: no disponible")
+    else:
+        dirty = ", con cambios sin commit" if git("status", "--porcelain") else ""
+        lines.append(f"Último commit: {commit}{dirty}")
+    return lines
+
+
+def export_designs(workdir):
+    """Export to PDF the FigCraft pages named after a web component.
+
+    Returns {component: [(layer name, file relative to workdir)]}.
+    """
+    if shutil.which("figcraft-cli") is None:
+        log("figcraft-cli not found: component designs left out")
+        return {}
+    info = subprocess.run(
+        ["figcraft-cli", "info", DESIGN_FILE], check=True, capture_output=True, text=True,
+    ).stdout
+    designs = {}
+    for name in re.findall(r'^page \d+ "([\w-]+)":', info, flags=re.M):
+        if not os.path.exists(os.path.join(REPO, "pkg", "web-components", name, "README.md")):
+            continue
+        out = os.path.join(workdir, "design", name)
+        os.makedirs(out)
+        exported = subprocess.run(
+            ["figcraft-cli", "--no-system-fonts", "export", DESIGN_FILE,
+             "--page", name, "--format", "pdf", "--out", out],
+            check=True, capture_output=True, text=True,
+        ).stdout.splitlines()
+        layers = []
+        for i, f in enumerate(p for p in exported if p.endswith(".pdf")):
+            # LaTeX is picky about file names, so drop the layer name from them.
+            rel = f"design/{name}/{i}.pdf"
+            os.rename(f, os.path.join(workdir, rel))
+            layers.append((os.path.splitext(os.path.basename(f))[0], rel))
+        designs[name] = layers
+    log(f"designs: {len(designs)} components")
+    return designs
+
+
+def build_markdown(path, designs):
+    metadata = {
+        "title": "outbook-toolkit",
+        "subtitle": "Documentación de paquetes y componentes",
+        "date": " · ".join(reference()),
+        "lang": "es",
+    }
+    # JSON strings are valid YAML scalars.
+    front = "".join(f"{k}: {json.dumps(v, ensure_ascii=False)}\n" for k, v in metadata.items())
+    parts = [f"---\n{front}---\n"]
     files = source_files()
     for abs_path in files:
         rel = os.path.relpath(abs_path, REPO)
@@ -100,6 +170,12 @@ def build_markdown(path):
             body = fh.read()
         body = re.sub(r"^---\n.*?\n---\n", "", body, flags=re.S)  # drop front matter
         parts.append(f"\n\n# `{rel}`\n\n" + shift_headings(body, 1))
+        folder = os.path.dirname(rel).split(os.sep)
+        if folder[:2] == ["pkg", "web-components"] and folder[-1] in designs:
+            parts.append("\n## Diseño\n")
+            for layer, image in designs[folder[-1]]:
+                # A heading (unlike bold text) stays on the same page as its image.
+                parts.append(f"\n#### {layer}\n\n![]({image})\n")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(parts))
     log(f"markdown: {len(files)} files")
@@ -112,11 +188,12 @@ def run_pandoc(md_path, tex_path):
         "--top-level-division=chapter",
         "-V", "documentclass=report",
         "-V", "fontsize=10pt",
-        "-V", "geometry:margin=2.5cm",
+        # Wider left and bottom margins: florilegium draws its borders there.
+        "-V", "geometry:top=2.5cm,right=2.5cm,left=3.5cm,bottom=3.5cm",
         "-V", "linkcolor=blue",
         "-o", tex_path,
     ]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=True, cwd=os.path.dirname(md_path))
 
 
 def patch_tex(tex_path):
@@ -216,7 +293,7 @@ def main():
         md_path = os.path.join(workdir, "outbook.md")
         tex_name = "outbook.tex"
         tex_path = os.path.join(workdir, tex_name)
-        build_markdown(md_path)
+        build_markdown(md_path, export_designs(workdir))
         run_pandoc(md_path, tex_path)
         patch_tex(tex_path)
         pdf_path = compile_pdf(workdir, tex_name, "outbook.pdf")

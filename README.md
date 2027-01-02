@@ -92,6 +92,8 @@ To run the project:
 
 Builds a single PDF from the root README, the design-system README and every package README under `pkg/` (agent skill templates and `node_modules` excluded).
 
+The title page shows the generation date and the last commit with its date. Components that have a page of the same name in `design-system/outbook-ds.figcraft` include their design in their chapter.
+
 ```bash
 npm run docs:pdf
 ```
@@ -103,7 +105,8 @@ Requirements:
 - Python 3.8+
 - pandoc
 - LuaLaTeX (TeX Live)
-- git and network access, to clone [florilegium](https://github.com/kevinraymond/florilegium) on each run
+- git, and network access to clone [florilegium](https://github.com/kevinraymond/florilegium) on each run
+- `figcraft-cli` from [FigCraft](https://getartcraft.com), optional: without it the PDF has no component designs
 
 On Ubuntu 24.04:
 
@@ -133,7 +136,9 @@ docker build -t outbook-toolkit-pdf scripts/docs
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo outbook-toolkit-pdf
 ```
 
-The output is the same file, `build/pdf/outbook-toolkit-docs.pdf`. The image takes about 1 GB of disk (230 MB compressed). It is reused on later runs; remove it to free the space:
+The output is the same file, `build/pdf/outbook-toolkit-docs.pdf`. The image takes about 1.2 GB of disk (300 MB compressed) and includes `figcraft-cli`. ArtCraft publishes it for amd64 only: on other architectures the PDF has no component designs.
+
+The image is reused on later runs. To update its tools (for example after saving the design file with a newer FigCraft), rebuild it with `docker build --pull --no-cache -t outbook-toolkit-pdf scripts/docs`. To free the space:
 
 ```bash
 docker image rm outbook-toolkit-pdf
