@@ -416,7 +416,14 @@
     "Color/icon/swatch",
     "Color/bg/button",
     "Color/bg/button-hover",
-    "Color/text/button"
+    "Color/text/button",
+    "Color/bg/card",
+    "Color/bg/card-tint-start",
+    "Color/bg/card-tint-middle",
+    "Color/bg/card-tint-end",
+    "Color/border/card",
+    "Color/border/card-accent",
+    "Color/text/card"
    ]
   },
   "Scale": {
@@ -486,7 +493,8 @@
     "Scale/size/radio-swatch-box-m",
     "Scale/size/radio-swatch-box-l",
     "Scale/space/6",
-    "Scale/radius/button"
+    "Scale/radius/button",
+    "Scale/radius/card"
    ]
   }
  },
@@ -6051,6 +6059,134 @@
     }
    }
   },
+  "Color/bg/card": {
+   "id": "Color/bg/card",
+   "name": "bg/card",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "r": 1,
+     "g": 1,
+     "b": 1,
+     "a": 0.6
+    },
+    "Color:Dark": {
+     "r": 0,
+     "g": 0,
+     "b": 0,
+     "a": 0.6
+    }
+   }
+  },
+  "Color/bg/card-tint-start": {
+   "id": "Color/bg/card-tint-start",
+   "name": "bg/card-tint-start",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "r": 0.8981606635856446,
+     "g": 0.8981606635856446,
+     "b": 0.8981606635856448,
+     "a": 0.7
+    },
+    "Color:Dark": {
+     "r": 0.09052740524946687,
+     "g": 0.09052740524946684,
+     "b": 0.09052740524946684,
+     "a": 0.7
+    }
+   }
+  },
+  "Color/bg/card-tint-middle": {
+   "id": "Color/bg/card-tint-middle",
+   "name": "bg/card-tint-middle",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "r": 0.8981606635856446,
+     "g": 0.8981606635856446,
+     "b": 0.8981606635856448,
+     "a": 0.45
+    },
+    "Color:Dark": {
+     "r": 0.09052740524946687,
+     "g": 0.09052740524946684,
+     "b": 0.09052740524946684,
+     "a": 0.45
+    }
+   }
+  },
+  "Color/bg/card-tint-end": {
+   "id": "Color/bg/card-tint-end",
+   "name": "bg/card-tint-end",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "r": 0.8981606635856446,
+     "g": 0.8981606635856446,
+     "b": 0.8981606635856448,
+     "a": 0.2
+    },
+    "Color:Dark": {
+     "r": 0.09052740524946687,
+     "g": 0.09052740524946684,
+     "b": 0.09052740524946684,
+     "a": 0.2
+    }
+   }
+  },
+  "Color/border/card": {
+   "id": "Color/border/card",
+   "name": "border/card",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/200"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/700"
+    }
+   }
+  },
+  "Color/border/card-accent": {
+   "id": "Color/border/card-accent",
+   "name": "border/card-accent",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/300"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/700"
+    }
+   }
+  },
+  "Color/text/card": {
+   "id": "Color/text/card",
+   "name": "text/card",
+   "variableCollectionId": "Color",
+   "resolvedType": "COLOR",
+   "valuesByMode": {
+    "Color:Light": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/900"
+    },
+    "Color:Dark": {
+     "type": "VARIABLE_ALIAS",
+     "id": "Primitives/neutral/50"
+    }
+   }
+  },
   "Scale/space/1": {
    "id": "Scale/space/1",
    "name": "space/1",
@@ -6562,6 +6698,15 @@
    "resolvedType": "FLOAT",
    "valuesByMode": {
     "Scale:Value": 6
+   }
+  },
+  "Scale/radius/card": {
+   "id": "Scale/radius/card",
+   "name": "radius/card",
+   "variableCollectionId": "Scale",
+   "resolvedType": "FLOAT",
+   "valuesByMode": {
+    "Scale:Value": 12
    }
   }
  }

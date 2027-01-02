@@ -25,6 +25,7 @@ A design system built with [FigCraft](outbook-ds.figcraft), with light and dark 
 | `form-input-switch`              | `form-input-switch`, examples                                 |
 | `form-group-radio`               | `form-group-radio`, `form-input-radio`, examples              |
 | `button-default`                 | `button-default`, examples                                    |
+| `page-block`                     | `page-block`, examples (also over images)                     |
 
 ## Foundations
 
@@ -35,69 +36,76 @@ The CSS properties that theme the components in code are listed in [CUSTOM-PROPE
 - **Primitives:** the Tailwind CSS palettes (generated from v4.3.5), converted to sRGB, named `palette/shade` (for example `blue/600`), plus `white` and `black`. The brand palettes `caribe`, `conifer`, `indico` and `malva` come from the hex values of [`@outbook/colorful`](../pkg/design/colorful/) and use the same `name/50…950` format. The `Colors` page shows every primitive; it is not generated, so update it when a palette changes.
 - **Semantic tokens** (collection `Color`, modes `Light` and `Dark`): components use these, never primitives. Blue is the focus color, slate the neutral, red the error color. `status/*` colors the icon and text of notifications (sky, green, red, amber).
 
-| Token                    | Light       | Dark        |
-| ------------------------ | ----------- | ----------- |
-| `bg/surface`             | white       | slate/900   |
-| `bg/field`               | gray/100    | gray/600    |
-| `bg/field-error`         | red/100     | red/100     |
-| `bg/option-hover`        | blue/200    | blue/800    |
-| `bg/field-disabled`      | slate/100   | slate/800   |
-| `bg/action-hover`        | slate/100   | slate/800   |
-| `bg/switch-off`          | neutral/300 | neutral/300 |
-| `bg/switch-on`           | neutral/100 | neutral/300 |
-| `bg/switch-thumb-off`    | neutral/700 | neutral/700 |
-| `bg/switch-thumb-on`     | neutral/900 | neutral/900 |
-| `text/primary`           | slate/900   | slate/50    |
-| `text/secondary`         | slate/600   | slate/300   |
-| `text/placeholder`       | gray/600    | gray/300    |
-| `text/field`             | gray/700    | white       |
-| `text/field-error`       | red/800     | red/800     |
-| `text/disabled`          | slate/400   | slate/500   |
-| `text/error`             | red/700     | red/400     |
-| `icon/default`           | slate/600   | slate/300   |
-| `icon/disabled`          | slate/400   | slate/500   |
-| `status/info`            | sky/900     | sky/200     |
-| `status/success`         | green/900   | green/200   |
-| `status/error`           | red/900     | red/200     |
-| `status/warning`         | amber/900   | amber/200   |
-| `text/badge-neutral`     | neutral/700 | neutral/200 |
-| `border/badge-neutral`   | neutral/600 | neutral/300 |
-| `text/badge-primary`     | blue/700    | blue/200    |
-| `border/badge-primary`   | blue/600    | blue/300    |
-| `text/badge-success`     | green/700   | green/200   |
-| `border/badge-success`   | green/600   | green/300   |
-| `text/badge-warning`     | amber/700   | amber/200   |
-| `border/badge-warning`   | amber/600   | amber/300   |
-| `text/badge-error`       | red/700     | red/200     |
-| `border/badge-error`     | red/600     | red/300     |
-| `border/switch-off`      | neutral/600 | neutral/200 |
-| `border/switch-on`       | neutral/600 | neutral/200 |
-| `border/field`           | slate/500   | slate/500   |
-| `border/field-hover`     | slate/700   | slate/300   |
-| `border/disabled`        | slate/300   | slate/700   |
-| `border/focus`           | blue/700    | blue/200    |
-| `border/error`           | red/700     | red/400     |
-| `border/bottom`          | gray/500    | gray/400    |
-| `border/bottom-hover`    | slate/950   | slate/100   |
-| `border/bottom-focus`    | blue/900    | blue/200    |
-| `border/bottom-error`    | red/500     | red/400     |
-| `border/bottom-disabled` | slate/400   | slate/600   |
-| `icon/switch`            | white       | white       |
-| `bg/radio`               | neutral/200 | neutral/600 |
-| `bg/radio-checked`       | neutral/700 | neutral/300 |
-| `bg/swatch`              | blue/500    | blue/500    |
-| `bg/swatch-alt`          | purple/500  | purple/500  |
-| `text/radio`             | neutral/900 | white       |
-| `text/radio-checked`     | white       | black       |
-| `border/focus-inverse`   | blue/200    | blue/700    |
-| `icon/swatch`            | white       | white       |
-| `bg/button`              | neutral/100 | neutral/800 |
-| `bg/button-hover`        | neutral/300 | neutral/600 |
-| `text/button`            | neutral/950 | neutral/50  |
+| Token                    | Light           | Dark            |
+| ------------------------ | --------------- | --------------- |
+| `bg/surface`             | white           | slate/900       |
+| `bg/field`               | gray/100        | gray/600        |
+| `bg/field-error`         | red/100         | red/100         |
+| `bg/option-hover`        | blue/200        | blue/800        |
+| `bg/field-disabled`      | slate/100       | slate/800       |
+| `bg/action-hover`        | slate/100       | slate/800       |
+| `bg/switch-off`          | neutral/300     | neutral/300     |
+| `bg/switch-on`           | neutral/100     | neutral/300     |
+| `bg/switch-thumb-off`    | neutral/700     | neutral/700     |
+| `bg/switch-thumb-on`     | neutral/900     | neutral/900     |
+| `text/primary`           | slate/900       | slate/50        |
+| `text/secondary`         | slate/600       | slate/300       |
+| `text/placeholder`       | gray/600        | gray/300        |
+| `text/field`             | gray/700        | white           |
+| `text/field-error`       | red/800         | red/800         |
+| `text/disabled`          | slate/400       | slate/500       |
+| `text/error`             | red/700         | red/400         |
+| `icon/default`           | slate/600       | slate/300       |
+| `icon/disabled`          | slate/400       | slate/500       |
+| `status/info`            | sky/900         | sky/200         |
+| `status/success`         | green/900       | green/200       |
+| `status/error`           | red/900         | red/200         |
+| `status/warning`         | amber/900       | amber/200       |
+| `text/badge-neutral`     | neutral/700     | neutral/200     |
+| `border/badge-neutral`   | neutral/600     | neutral/300     |
+| `text/badge-primary`     | blue/700        | blue/200        |
+| `border/badge-primary`   | blue/600        | blue/300        |
+| `text/badge-success`     | green/700       | green/200       |
+| `border/badge-success`   | green/600       | green/300       |
+| `text/badge-warning`     | amber/700       | amber/200       |
+| `border/badge-warning`   | amber/600       | amber/300       |
+| `text/badge-error`       | red/700         | red/200         |
+| `border/badge-error`     | red/600         | red/300         |
+| `border/switch-off`      | neutral/600     | neutral/200     |
+| `border/switch-on`       | neutral/600     | neutral/200     |
+| `border/field`           | slate/500       | slate/500       |
+| `border/field-hover`     | slate/700       | slate/300       |
+| `border/disabled`        | slate/300       | slate/700       |
+| `border/focus`           | blue/700        | blue/200        |
+| `border/error`           | red/700         | red/400         |
+| `border/bottom`          | gray/500        | gray/400        |
+| `border/bottom-hover`    | slate/950       | slate/100       |
+| `border/bottom-focus`    | blue/900        | blue/200        |
+| `border/bottom-error`    | red/500         | red/400         |
+| `border/bottom-disabled` | slate/400       | slate/600       |
+| `icon/switch`            | white           | white           |
+| `bg/radio`               | neutral/200     | neutral/600     |
+| `bg/radio-checked`       | neutral/700     | neutral/300     |
+| `bg/swatch`              | blue/500        | blue/500        |
+| `bg/swatch-alt`          | purple/500      | purple/500      |
+| `text/radio`             | neutral/900     | white           |
+| `text/radio-checked`     | white           | black           |
+| `border/focus-inverse`   | blue/200        | blue/700        |
+| `icon/swatch`            | white           | white           |
+| `bg/button`              | neutral/100     | neutral/800     |
+| `bg/button-hover`        | neutral/300     | neutral/600     |
+| `text/button`            | neutral/950     | neutral/50      |
+| `bg/card`                | white 60%       | black 60%       |
+| `bg/card-tint-start`     | neutral/200 70% | neutral/900 70% |
+| `bg/card-tint-middle`    | neutral/200 45% | neutral/900 45% |
+| `bg/card-tint-end`       | neutral/200 20% | neutral/900 20% |
+| `border/card`            | neutral/200     | neutral/700     |
+| `border/card-accent`     | neutral/300     | neutral/700     |
+| `text/card`              | neutral/900     | neutral/50      |
 
 ### Scale
 
-Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/6` (24), `radius/button` (6), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`. Radio dimensions are named by part and size, `size/radio-{padding-x,padding-y,text,line,icon,swatch,swatch-box}-{xs,s,m,l}`, plus `radius/radio` (6).
+Collection `Scale`: `space/1`–`space/4` (4, 8, 12, 16), `space/6` (24), `radius/button` (6), `space/switch-inset` (2), `radius/sm` (4), `radius/md` (8), `radius/full` (999), `radius/card` (12), `size/dot` (8), `size/field` (59), `size/field-compact` (40), `size/action` (32), `size/icon` (20), `size/icon-md` (24), `size/icon-lg` (32). Switch dimensions are named by part and size: `size/switch-track-{s,m,l}-{width,height}`, `size/switch-thumb-{s,m,l}`, and `size/switch-icon-{s,m}`; the L icon uses `size/icon`. Radio dimensions are named by part and size, `size/radio-{padding-x,padding-y,text,line,icon,swatch,swatch-box}-{xs,s,m,l}`, plus `radius/radio` (6).
 
 ### Typography
 
@@ -105,7 +113,7 @@ Inter. Labels: 14/20 SemiBold. Field value: 16/24 Regular. `form-input-text` def
 
 ### Icons
 
-[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `close`, `warning`, `expand_more`, `brightness_auto`, `light_mode`, `dark_mode`.
+[Google Material Symbols](https://fonts.google.com/icons), Outlined style (Apache License 2.0): `visibility`, `visibility_off`, `person`, `mail`, `lock`, `error`, `info`, `check`, `close`, `warning`, `expand_more`, `brightness_auto`, `light_mode`, `dark_mode`, `news`.
 
 ## Components
 
@@ -313,6 +321,37 @@ In code:
 - `Content=Icon only` needs `label`, which sets the accessible name.
 - The icon is decorative; the text names the button.
 - `button-role="link"` activates with Enter only.
+
+### `page-block`
+
+Content card with a translucent glass background. The look follows the web component.
+
+| Property                                                          | Values                      |
+| ----------------------------------------------------------------- | --------------------------- |
+| `Accent`                                                          | False, True (tint gradient) |
+| `Heading`                                                         | Small, Medium, Large, Hero  |
+| `Title`, `Subtitle`, `Link text`                                  | Text                        |
+| `Show header`, `Show subtitle`, `Show header action`, `Show link` | Boolean                     |
+| `Link icon`                                                       | Icon swap                   |
+| `Content`                                                         | Slot                        |
+
+| Heading | Title | Subtitle |
+| ------- | ----- | -------- |
+| Small   | 16/24 | 14/20    |
+| Medium  | 20/28 | 14/20    |
+| Large   | 24/32 | 14/20    |
+| Hero    | 20/28 | 36/44    |
+
+Padding 24, `radius/card`, 1px border, background blur and soft shadow. The header action is a compact `button-default`.
+
+The colors are the component defaults (`--outbook-page-block--{background,border,accent-background,accent-text,accent-border}-color`). Storybook overrides the accent ones with the theme accent.
+
+In code:
+
+- `Heading` is `title-size="S|M|L"` or `is-hero`; `Show header=false` is `is-decorative`.
+- The title is a real heading (`heading-level`, 1-6) that names the region.
+- The background stays at 60% opacity or more, which keeps text at 4.5:1 over any image.
+- It is opaque when the user asks for reduced transparency.
 
 ## Accessibility (WCAG 2.2)
 

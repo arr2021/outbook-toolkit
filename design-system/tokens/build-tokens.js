@@ -90,7 +90,15 @@ const semantic = {
   'icon/swatch': ['white', 'white'],
   'bg/button': ['neutral/100', 'neutral/800'],
   'bg/button-hover': ['neutral/300', 'neutral/600'],
-  'text/button': ['neutral/950', 'neutral/50']
+  'text/button': ['neutral/950', 'neutral/50'],
+  // `name@alpha` is a translucent primitive, stored as a value
+  'bg/card': ['white@0.6', 'black@0.6'],
+  'bg/card-tint-start': ['neutral/200@0.7', 'neutral/900@0.7'],
+  'bg/card-tint-middle': ['neutral/200@0.45', 'neutral/900@0.45'],
+  'bg/card-tint-end': ['neutral/200@0.2', 'neutral/900@0.2'],
+  'border/card': ['neutral/200', 'neutral/700'],
+  'border/card-accent': ['neutral/300', 'neutral/700'],
+  'text/card': ['neutral/900', 'neutral/50']
 };
 const numbers = {
   'space/1': 4,
@@ -149,7 +157,8 @@ const numbers = {
   'size/radio-swatch-box-m': 50,
   'size/radio-swatch-box-l': 56,
   'space/6': 24,
-  'radius/button': 6
+  'radius/button': 6,
+  'radius/card': 12
 };
 const cols = {},
   vars = {};
@@ -181,7 +190,12 @@ for (const [n, p] of Object.entries(semantic))
     ['Light', 'Dark'],
     n,
     'COLOR',
-    p.map(x => ({ type: 'VARIABLE_ALIAS', id: `Primitives/${x}` }))
+    p.map(x => {
+      const [name, alpha] = x.split('@');
+      if (!alpha) return { type: 'VARIABLE_ALIAS', id: `Primitives/${x}` };
+      const [r, g, b] = prim[name];
+      return { r, g, b, a: +alpha };
+    })
   );
 for (const [n, v] of Object.entries(numbers))
   add('Scale', ['Value'], n, 'FLOAT', [v]);
@@ -253,5 +267,19 @@ for (const [i, mode] of ['Light', 'Dark'].entries()) {
   chk('border/switch-on', 'bg/surface', 3);
   chk('bg/switch-thumb-off', 'bg/switch-off', 3);
   chk('bg/switch-thumb-on', 'bg/switch-on', 3);
+  // The card is translucent: check over the worst backdrop of each mode
+  const [name, alpha] = semantic['bg/card'][i].split('@');
+  const card = prim[name].map(v => alpha * v + (1 - alpha) * i);
+  const [x, y] = [lum(prim[semantic['text/card'][i]]), lum(card)].sort(
+    (p, q) => q - p
+  );
+  const r = (x + 0.05) / (y + 0.05);
+  console.log(
+    mode,
+    r >= 4.5 ? 'ok  ' : 'FAIL',
+    r.toFixed(2),
+    4.5,
+    'text/card on bg/card over any image'
+  );
 }
 console.log(Object.keys(prim).length, 'primitives');

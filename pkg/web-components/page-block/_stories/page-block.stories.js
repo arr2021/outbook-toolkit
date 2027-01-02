@@ -1,6 +1,13 @@
 import { html } from 'lit';
+import { expect } from 'storybook/test';
 import { PageBlock } from '../page-block.js';
 import { defaultDecorator } from '../../../../src/stories/js/decorators.js';
+import {
+  expectDecoratorTheme,
+  getHostElement,
+  getShadowElement,
+  getShadowRoot
+} from '../../../../src/stories/js/story-test-helpers.js';
 import { news } from '@outbook/icons';
 import {
   ALLOWED_HEADING_LEVELS,
@@ -25,10 +32,11 @@ export default {
       }
     },
     hasAccent: Boolean,
+    isHero: Boolean,
+    isDecorative: Boolean,
     link: Object,
     content: Function,
     headerSlot: Function,
-    eventLinkFn: Function,
     titleSize: {
       options: TITLE_SIZE_LIST,
       control: {
@@ -54,7 +62,8 @@ const defaultProps = {
     }
   },
   hasAccent: false,
-  isHero: false
+  isHero: false,
+  isDecorative: false
 };
 
 const defaultParams = {
@@ -62,61 +71,77 @@ const defaultParams = {
   accent: 'indigo'
 };
 
-export const Default = {
-  args: {
-    ...defaultProps
-  },
-  parameters: {
-    ...defaultParams
-  }
+const imageDecorator = (Story, { parameters }) =>
+  html`<div
+    style="padding: 4rem 2rem; background: url('assets/images/${parameters.image}') center / cover;"
+  >
+    ${Story()}
+  </div>`;
+
+const play = async ({ canvasElement, args, parameters }) => {
+  const host = await getHostElement(canvasElement, 'outbook-page-block');
+  const shadow = await getShadowRoot(host);
+  const main = await getShadowElement(shadow, '.page-block');
+  await expect(main.classList.contains('has-accent')).toBe(
+    Boolean(args.hasAccent)
+  );
+  await expect(Boolean(shadow.querySelector('.page-block__header'))).toBe(
+    !args.isDecorative
+  );
+  await expectDecoratorTheme(canvasElement, parameters);
 };
 
-export const WithheaderSlot = {
-  args: {
-    ...defaultProps,
-    link: { ...defaultProps.link, text: '' },
-    headerSlot: () =>
-      html`<button
-        type="button"
-        data-test-id="page-block-header-action"
-        @click=${() => alert('Header action clicked')}
-      >
-        Header action
-      </button>`
-  },
-  parameters: {
-    ...defaultParams
-  }
-};
+function story(args = {}, parameters = {}, extra = {}) {
+  return {
+    args: { ...defaultProps, ...args },
+    parameters: { ...defaultParams, ...parameters },
+    play,
+    ...extra
+  };
+}
 
-export const Dark = {
-  args: {
-    ...defaultProps
-  },
-  parameters: {
-    ...defaultParams,
-    isDark: true
-  }
-};
+const onImage = (args, parameters) =>
+  story(args, parameters, { decorators: [imageDecorator] });
 
-export const Accent = {
-  args: {
-    ...defaultProps,
-    hasAccent: true,
-    isHero: true
-  },
-  parameters: {
-    ...defaultParams
-  }
-};
-export const AccentDark = {
-  args: {
-    ...defaultProps,
-    hasAccent: true,
-    isHero: true
-  },
-  parameters: {
-    ...defaultParams,
-    isDark: true
-  }
-};
+export const Default = story();
+
+export const Dark = story({}, { isDark: true });
+
+export const WithHeaderSlot = story({
+  link: { ...defaultProps.link, text: '' },
+  headerSlot: () =>
+    html`<button
+      type="button"
+      data-test-id="page-block-header-action"
+      @click=${() => alert('Header action clicked')}
+    >
+      Header action
+    </button>`
+});
+
+export const Accent = story({ hasAccent: true, isHero: true });
+
+export const AccentDark = story(
+  { hasAccent: true, isHero: true },
+  { isDark: true }
+);
+
+export const TitleSizeSmall = story({ titleSize: 'S' });
+
+export const TitleSizeLarge = story({ titleSize: 'L' });
+
+export const Decorative = story({ isDecorative: true });
+
+export const OnImage = onImage({}, { image: 'bg-0.jpg' });
+
+export const OnImageDark = onImage({}, { image: 'bg-1.jpg', isDark: true });
+
+export const AccentOnImage = onImage(
+  { hasAccent: true, isHero: true },
+  { image: 'bg-2.jpg' }
+);
+
+export const AccentOnImageDark = onImage(
+  { hasAccent: true, isHero: true },
+  { image: 'bg-3.jpg', isDark: true }
+);

@@ -86,10 +86,10 @@ The `link` object is passed to `TypeLink` from `@outbook/webcomponents-type-link
 
 ### Slots
 
-| Slot      | Description                                                             |
-| --------- | ----------------------------------------------------------------------- |
-| (default) | Block content.                                                          |
-| `header`  | Extra header content. It must be a direct child present at render time. |
+| Slot      | Description                                      |
+| --------- | ------------------------------------------------ |
+| (default) | Block content.                                   |
+| `header`  | Extra header content. It must be a direct child. |
 
 ### Wrapper Function Properties
 
@@ -111,20 +111,29 @@ The `link` object is passed to `TypeLink` from `@outbook/webcomponents-type-link
 
 This component uses Shadow DOM, and its styles are self-contained. The component's styles are automatically applied and encapsulated, so there is no need to import any additional stylesheets.
 
-### Custom Properties
+## Custom Properties
 
-The accent properties apply only with `has-accent`.
+Can be used with the CSS `light-dark` function.
 
-| Custom Property                          | Description                           |
-| ---------------------------------------- | ------------------------------------- |
-| `--outbook-page-block--padding`          | Inner padding of the card.            |
-| `--outbook-page-block--color-accent-50`  | Light gradient stop and dark text.    |
-| `--outbook-page-block--color-accent-100` | Light gradient stop.                  |
-| `--outbook-page-block--color-accent-200` | Light gradient stop and light border. |
-| `--outbook-page-block--color-accent-700` | Dark gradient stop.                   |
-| `--outbook-page-block--color-accent-800` | Dark gradient stop.                   |
-| `--outbook-page-block--color-accent-900` | Dark gradient stop and light text.    |
-| `--outbook-page-block--color-accent-950` | Dark border.                          |
+| Custom Property                                 | Description                                      |
+| ----------------------------------------------- | ------------------------------------------------ |
+| `--outbook--text-color`                         | Text color without `has-accent`.                 |
+| `--outbook--focus-color`                        | Color of the link focus outline.                 |
+| `--outbook-page-block--padding`                 | Inner padding of the card.                       |
+| `--outbook-page-block--background-color`        | Glass color of the card, with or without accent. |
+| `--outbook-page-block--border-color`            | Border without `has-accent`.                     |
+| `--outbook-page-block--accent-background-color` | Tint of the `has-accent` gradient.               |
+| `--outbook-page-block--accent-text-color`       | Text color with `has-accent`.                    |
+| `--outbook-page-block--accent-border-color`     | Border with `has-accent`.                        |
+
+The default background is 60% opaque, which keeps text at WCAG AA over any
+image. With a more transparent override, check the contrast yourself. The card is
+opaque when the user asks for reduced transparency.
+
+### Migrating from 1.x
+
+`--outbook-page-block--color-accent-{50..950}` are removed. Set the three
+`accent-*` properties instead.
 
 ## License
 
