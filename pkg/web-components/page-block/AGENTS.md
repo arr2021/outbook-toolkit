@@ -10,16 +10,20 @@ Wrapper `PageBlock(props)`.
   `isHero` (`is-hero`), `isDecorative` (`is-decorative`).
 - Slots: default and `header`.
 - Wrapper: `content` and `headerSlot` are functions returning templates; also `extraClasses`, `testId`.
-- CSS: `--outbook-page-block--padding`, `--outbook-page-block--color-accent-{50..950}`.
+- CSS: `--outbook--text-color` and `--outbook-page-block--` + `padding`, `background-color`,
+  `border-color`, `accent-background-color`, `accent-text-color`, `accent-border-color`.
 - `_lib/constants.js`: heading levels and title sizes.
 
 ## Gotchas
 
 - The link shows only when `link.text` is set; its `type-link-interaction` events bubble from here.
 - `isDecorative` removes the whole header (title, header slot, link).
-- The header slot is detected with `querySelector` during render; adding it later does not re-render.
+- The header slot is always rendered and hidden while empty; `slotchange` re-renders.
 - `isHero` ignores `titleSize`; `subtitle` becomes the large line.
-- A non-empty `title` makes the block a `region` labelled by the heading.
+- A non-empty `title` renders the heading and makes the block a `region` labelled by it.
 - Keep `title=""` on the root `div`: it suppresses the native tooltip from the host `title`.
+- The background stays at 60% opacity or more: AA contrast over any backdrop image.
 
-No tests.
+## Tests
+
+`page-block.test.js`, plus the `play` functions of the stories.

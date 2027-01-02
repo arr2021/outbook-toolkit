@@ -1,86 +1,45 @@
+@use "@outbook/design-decisions/custom-properties" as props;
 @use "@outbook/design-decisions/measures";
 @use "@outbook/colorful/palettes-oklch" as color;
 
 $-baseline: measures.$baseline;
 
+// At least 60% keeps text contrast at AA over any backdrop
+$-glass-light: oklch(from #{color.$white} l c h / 60%);
+$-glass-dark: oklch(from #{color.$black} l c h / 60%);
+
 @mixin -colors-accent() {
+  --_tint: var(
+    --outbook-page-block--accent-background-color,
+    light-dark(#{color.$neutral_200}, #{color.$neutral_900})
+  );
   background-image: linear-gradient(
     to bottom right,
-    light-dark(
-      color-mix(in oklab, var(--_accent-200) 70%, transparent),
-      color-mix(in oklab, var(--_accent-900) 40%, transparent)
-    ),
-    light-dark(
-      color-mix(in oklab, var(--_accent-100) 55%, transparent),
-      color-mix(in oklab, var(--_accent-800) 25%, transparent)
-    ),
-    light-dark(
-      color-mix(in oklab, var(--_accent-50) 35%, transparent),
-      color-mix(in oklab, var(--_accent-700) 5%, transparent)
-    )
+    color-mix(in oklab, var(--_tint) 70%, transparent),
+    color-mix(in oklab, var(--_tint) 45%, transparent),
+    color-mix(in oklab, var(--_tint) 20%, transparent)
   );
-  color: light-dark(
-    var(--color-accent-900, var(--_accent-900)),
-    var(--color-accent-50, var(--_accent-50))
+  color: var(
+    --outbook-page-block--accent-text-color,
+    light-dark(#{color.$neutral_900}, #{color.$neutral_50})
   );
-  border: 1px solid light-dark(var(--_accent-200), var(--_accent-950));
+  border-color: var(
+    --outbook-page-block--accent-border-color,
+    light-dark(#{color.$neutral_300}, #{color.$neutral_700})
+  );
 }
 
 @mixin -colors-default() {
-  background-color: light-dark(
-    oklch(from #{color.$white} l c h / 45%),
-    oklch(from #{color.$black} l c h / 25%)
+  color: props.get(text-color, currentColor);
+  border-color: var(
+    --outbook-page-block--border-color,
+    light-dark(#{color.$neutral_200}, #{color.$neutral_700})
   );
-  border: 1px solid light-dark(#{color.$neutral_200}, #{color.$neutral_700});
 }
 
 @mixin -style() {
   :host {
     display: block;
-    --_accent-950: var(
-      --outbook-page-block--color-accent-950,
-      #{color.$neutral_950}
-    );
-    --_accent-900: var(
-      --outbook-page-block--color-accent-900,
-      #{color.$neutral_900}
-    );
-    --_accent-800: var(
-      --outbook-page-block--color-accent-800,
-      #{color.$neutral_800}
-    );
-    --_accent-700: var(
-      --outbook-page-block--color-accent-700,
-      #{color.$neutral_700}
-    );
-    --_accent-600: var(
-      --outbook-page-block--color-accent-600,
-      #{color.$neutral_600}
-    );
-    --_accent-500: var(
-      --outbook-page-block--color-accent-500,
-      #{color.$neutral_500}
-    );
-    --_accent-400: var(
-      --outbook-page-block--color-accent-400,
-      #{color.$neutral_400}
-    );
-    --_accent-300: var(
-      --outbook-page-block--color-accent-300,
-      #{color.$neutral_300}
-    );
-    --_accent-200: var(
-      --outbook-page-block--color-accent-200,
-      #{color.$neutral_200}
-    );
-    --_accent-100: var(
-      --outbook-page-block--color-accent-100,
-      #{color.$neutral_100}
-    );
-    --_accent-50: var(
-      --outbook-page-block--color-accent-50,
-      #{color.$neutral_50}
-    );
   }
 
   * {
@@ -91,11 +50,17 @@ $-baseline: measures.$baseline;
   .page-block {
     box-sizing: border-box;
     height: 100%;
+    border: 1px solid transparent;
     border-radius: #{measures.$radius-m};
     padding: var(--outbook-page-block--padding, #{$-baseline * 3});
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); /* Safari support */
+    background-color: var(
+      --outbook-page-block--background-color,
+      light-dark(#{$-glass-light}, #{$-glass-dark})
+    );
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%); /* Safari support */
     box-shadow:
+      inset 0 1px 0 light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.12)),
       0 10px 15px -3px rgb(0 0 0 / 0.1),
       0 4px 6px -4px rgb(0 0 0 / 0.1);
 
@@ -107,17 +72,26 @@ $-baseline: measures.$baseline;
     }
   }
 
+  @media (prefers-reduced-transparency: reduce) {
+    .page-block {
+      background-color: Canvas;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
   .page-block__header {
     display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: #{$-baseline * 2};
     margin-bottom: #{$-baseline * 2};
   }
 
-  .page-block__header-slot,
-  .page-block__link {
-    margin-left: auto;
-  }
-
   .page-block__header-text {
+    flex: 1 1 #{$-baseline * 24};
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: #{$-baseline * 0.5};
@@ -128,7 +102,10 @@ $-baseline: measures.$baseline;
     font-weight: 600;
     letter-spacing: -0.025em;
 
-    &.page-block__title--size-L {
+    &.page-block__title--S {
+      font-size: #{$-baseline * 2};
+    }
+    &.page-block__title--L {
       font-size: #{$-baseline * 3};
     }
   }

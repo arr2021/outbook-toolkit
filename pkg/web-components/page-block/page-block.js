@@ -83,28 +83,36 @@ export class ComponentPageBlock extends LitElement {
                       this.isHero
                         ? html`
                             <div class="page-block__title-hero">
-                              <div
-                                class="page-block__hero-level-1"
-                                role="heading"
-                                aria-level="${headingLevel}"
-                                id="${this._titleId}"
-                              >
-                                ${this.title}
-                              </div>
+                              ${
+                                this.title
+                                  ? html`<div
+                                      class="page-block__hero-level-1"
+                                      role="heading"
+                                      aria-level="${headingLevel}"
+                                      id="${this._titleId}"
+                                    >
+                                      ${this.title}
+                                    </div>`
+                                  : nothing
+                              }
                               <div class="page-block__hero-level-2">
                                 ${this.subtitle}
                               </div>
                             </div>
                           `
                         : html`
-                            <div
-                              class="${titleClasses}"
-                              role="heading"
-                              aria-level="${headingLevel}"
-                              id="${this._titleId}"
-                            >
-                              ${this.title}
-                            </div>
+                            ${
+                              this.title
+                                ? html`<div
+                                    class="${titleClasses}"
+                                    role="heading"
+                                    aria-level="${headingLevel}"
+                                    id="${this._titleId}"
+                                  >
+                                    ${this.title}
+                                  </div>`
+                                : nothing
+                            }
                             ${
                               this.subtitle
                                 ? html`<p class="page-block__subtitle">
@@ -115,13 +123,15 @@ export class ComponentPageBlock extends LitElement {
                           `
                     }
                   </div>
-                  ${
-                    this.hasHeaderSlot()
-                      ? html`<div class="page-block__header-slot">
-                          <slot name="header"></slot>
-                        </div>`
-                      : nothing
-                  }
+                  <div
+                    class="page-block__header-slot"
+                    ?hidden="${!this.hasHeaderSlot()}"
+                  >
+                    <slot
+                      name="header"
+                      @slotchange="${() => this.requestUpdate()}"
+                    ></slot>
+                  </div>
                   ${
                     this.link.text
                       ? html`
