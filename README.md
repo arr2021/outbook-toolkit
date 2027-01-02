@@ -94,6 +94,8 @@ Builds a single PDF from the root README, the design-system README and every pac
 
 The title page shows the generation date and the last commit with its date. Components that have a page of the same name in `design-system/outbook-ds.figcraft` include their design in their chapter.
 
+Pages are A4. All designs are drawn at the same scale: large ones go on landscape pages, split into several parts when they do not fit on one.
+
 ```bash
 npm run docs:pdf
 ```

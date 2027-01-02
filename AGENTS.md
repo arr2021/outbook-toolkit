@@ -119,6 +119,8 @@ Committed in `.agents/skills/`:
 
 ## Editing Rules
 
+- Units: always metric (mm, cm), never imperial (inches…), in code, generated
+  documents and docs. Paper size is A4.
 - Follow existing style and patterns in nearby files.
 - oxlint enforces `import/extensions: always` — include `.js` in relative imports.
 - oxfmt: single quotes, printWidth 80, no trailing commas, `arrowParens: avoid`, final newline.
